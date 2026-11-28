@@ -9,6 +9,7 @@ import MapFacade from '../components/MapFacade.astro';
 import FAQ from '../components/FAQ.astro';
 import SectionHead from '../components/SectionHead.astro';
 import PostCard from '../components/PostCard.astro';
+import Landmarks from '../components/Landmarks.astro';
 import { rooms, places, pathFor, pathIn, pageText, settings as S } from '../lib/data';
 import { orderedPosts } from '../lib/posts';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
@@ -77,9 +78,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </div>
 </section>
 
-<!-- 6 · GÜNLÜK, SSS -->
+<!-- 6 · İSTANBUL SİMGELERİ (sanatsal galeri) -->
+<Landmarks lang={lang} />
+
+<!-- 7 · BLOG, SSS -->
 {journal.length > 0 && (
-  <section class="sec on-stone-low" aria-labelledby="jr-title">
+  <section class="sec on-stone" aria-labelledby="jr-title">
     <div class="wrap">
       <SectionHead id="jr-title" title="Blog">
         <a class="link" href={pathFor('blog', lang)}><span>{tr ? 'Tüm yazılar' : 'All articles'}</span></a>
@@ -88,7 +92,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 )}
-<section class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>
+<section class="sec on-stone-low"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>
 
 <style>
   .hero { position: relative; min-block-size: min(92svh, 62rem); display: flex; align-items: flex-end; border-radius: 0 0 var(--r-panel) var(--r-panel); overflow: clip; }

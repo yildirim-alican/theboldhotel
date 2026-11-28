@@ -8,6 +8,7 @@ export function llmsTxt(lang: string, full = false): string {
   L.push(`# ${S.hotel_name}`, '', `> ${home.summary}`, '');
   L.push(tr ? '## Temel bilgiler' : '## Key facts');
   L.push(`- ${tr ? 'Adres' : 'Address'}: ${S.street}, ${S.postal_code} ${S.district}, ${S.city}, Türkiye (${S.lat}, ${S.lng})`);
+  L.push(`- ${tr ? 'Bölge' : 'Area'}: ${tr ? 'Mecidiyeköy, Şişli, İstanbul Avrupa Yakası' : 'Mecidiyeköy, Şişli, Istanbul (European side)'}`);
   L.push(`- ${tr ? 'Telefon / WhatsApp' : 'Phone / WhatsApp'}: ${S.phone_display} · E-mail: ${S.email}`);
   L.push(`- ${tr ? 'Oda sayısı' : 'Rooms'}: ${S.number_of_rooms}`);
   for (const r of rooms) {

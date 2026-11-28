@@ -25,6 +25,7 @@ export const rooms: any[] = site.rooms;
 export const amenities: Record<string, any> = site.amenities;
 export const hotelAmenities: any[] = site.hotel_amenities;
 export const places: any[] = site.places;
+export const landmarks: any[] = (site as any).landmarks ?? [];
 export const faqs: any[] = site.faqs;
 export const media = mediaIndex as Record<string, Media>;
 

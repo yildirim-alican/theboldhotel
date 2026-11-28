@@ -357,7 +357,13 @@
         "daily_cleaning",
         "towels"
       ],
-      "images": [],
+      "images": [
+        "single-oda-banyo-gorunum-01",
+        "single-oda-kose-01",
+        "single-oda-yatak-01",
+        "single-oda-yatak-02",
+        "single-oda-banyo-01"
+      ],
       "i18n": {
         "tr": {
           "name": "Single Oda",
@@ -395,12 +401,13 @@
         "tv"
       ],
       "images": [
-        "standart-oda-cift-kisilik-yatak-01",
-        "standart-oda-oturma-alani-01",
-        "standart-oda-yatak-ve-oturma-alani-01",
-        "oda-yatak-detay-01",
-        "oda-calisma-masasi-minibar-01",
-        "oda-banyo-dusakabin-01"
+        "standart-oda-yatak-detay-01",
+        "standart-oda-kose-01",
+        "standart-oda-calisma-masasi-01",
+        "standart-oda-minibar-01",
+        "standart-oda-yatak-minibar-01",
+        "standart-oda-yatak-genis-01",
+        "standart-oda-banyo-01"
       ],
       "i18n": {
         "tr": {
@@ -435,7 +442,13 @@
         "daily_cleaning",
         "towels"
       ],
-      "images": [],
+      "images": [
+        "twin-oda-panorama-01",
+        "twin-oda-yatak-01",
+        "twin-oda-yatak-bas-01",
+        "twin-oda-yataklar-01",
+        "twin-oda-banyo-01"
+      ],
       "i18n": {
         "tr": {
           "name": "Twin Oda",
@@ -478,8 +491,7 @@
         "deluxe-oda-sehir-manzarali-yatak-01",
         "deluxe-oda-kadife-koltuklar-01",
         "deluxe-oda-okuma-koltuklari-01",
-        "oda-calisma-masasi-minibar-01",
-        "oda-banyo-lavabo-01"
+        "deluxe-oda-banyo-01"
       ],
       "i18n": {
         "tr": {
@@ -514,7 +526,12 @@
         "daily_cleaning",
         "towels"
       ],
-      "images": [],
+      "images": [
+        "king-oda-oturma-01",
+        "king-oda-genis-01",
+        "king-oda-yatak-01",
+        "king-oda-banyo-01"
+      ],
       "i18n": {
         "tr": {
           "name": "King Oda",
@@ -584,12 +601,11 @@
         "jacuzzi"
       ],
       "images": [
-        "jakuzili-lux-suit-yatak-ve-jakuzi-01",
-        "jakuzili-lux-suit-romantik-jakuzi-01",
-        "jakuzili-lux-suit-romantik-jakuzi-02",
         "jakuzili-lux-suit-jakuzi-oturma-alani-01",
-        "jakuzili-lux-suit-jakuzi-01",
-        "oda-banyo-lavabo-01"
+        "jakuzili-lux-suit-romantik-jakuzi-02",
+        "jakuzili-lux-suit-yatak-ve-jakuzi-01",
+        "jakuzili-lux-suit-oturma-alani-01",
+        "jakuzili-lux-suit-jakuzi-01"
       ],
       "i18n": {
         "tr": {
@@ -873,5 +889,97 @@
       }
     }
   ],
-  "_todo": "Otelden/HMS'den doğrulanacak: Single/Twin/King/Triple için m², yatak düzeni (Triple), oda fotoğrafları ve tüm tiplerin hms_code değeri. Deluxe = eski Suit (kullanıcı onayı 2026-11-24)."
+  "_todo": "Otelden/HMS'den doğrulanacak: Single/Twin/King/Triple için m², yatak düzeni (Triple), oda fotoğrafları ve tüm tiplerin hms_code değeri. Deluxe = eski Suit (kullanıcı onayı 2026-11-24).",
+  "landmarks": [
+    {
+      "id": "ayasofya",
+      "art": "hagia",
+      "verified": true,
+      "tr": {
+        "name": "Ayasofya",
+        "district": "Fatih",
+        "note": "Büyük kubbesi ve minareleriyle tarihî yarımadanın simgesi."
+      },
+      "en": {
+        "name": "Hagia Sophia",
+        "district": "Fatih",
+        "note": "The great dome and minarets that mark the historic peninsula."
+      }
+    },
+    {
+      "id": "galata-kulesi",
+      "art": "galata",
+      "verified": true,
+      "tr": {
+        "name": "Galata Kulesi",
+        "district": "Beyoğlu",
+        "note": "Taş silueti şehir manzarasının en tanıdık çizgilerinden biri."
+      },
+      "en": {
+        "name": "Galata Tower",
+        "district": "Beyoğlu",
+        "note": "Its stone silhouette is among the most familiar lines of the skyline."
+      }
+    },
+    {
+      "id": "kiz-kulesi",
+      "art": "maiden",
+      "verified": true,
+      "tr": {
+        "name": "Kız Kulesi",
+        "district": "Üsküdar",
+        "note": "Boğaz'ın girişinde, suyun ortasında küçük bir kule."
+      },
+      "en": {
+        "name": "Maiden's Tower",
+        "district": "Üsküdar",
+        "note": "A small tower standing in the water at the mouth of the Bosphorus."
+      }
+    },
+    {
+      "id": "bogaz-koprusu",
+      "art": "bridge",
+      "verified": true,
+      "tr": {
+        "name": "Boğaz Köprüsü",
+        "district": "Beşiktaş · Üsküdar",
+        "note": "İki kıtayı birbirine bağlayan asma köprü."
+      },
+      "en": {
+        "name": "Bosphorus Bridge",
+        "district": "Beşiktaş · Üsküdar",
+        "note": "The suspension bridge that joins two continents."
+      }
+    },
+    {
+      "id": "dolmabahce-sarayi",
+      "art": "dolmabahce",
+      "verified": true,
+      "tr": {
+        "name": "Dolmabahçe Sarayı",
+        "district": "Beşiktaş",
+        "note": "Boğaz kıyısında uzanan uzun, simetrik bir cephe."
+      },
+      "en": {
+        "name": "Dolmabahçe Palace",
+        "district": "Beşiktaş",
+        "note": "A long, symmetrical facade stretching along the Bosphorus shore."
+      }
+    },
+    {
+      "id": "yerebatan-sarnici",
+      "art": "cistern",
+      "verified": true,
+      "tr": {
+        "name": "Yerebatan Sarnıcı",
+        "district": "Fatih",
+        "note": "Sıra sıra sütunlarla yer altında bir su deposu."
+      },
+      "en": {
+        "name": "Basilica Cistern",
+        "district": "Fatih",
+        "note": "An underground water reservoir of columns in long rows."
+      }
+    }
+  ]
 }

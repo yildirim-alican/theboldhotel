@@ -1,0 +1,106 @@
+---
+// İstanbul simge yapılarının özgün çizimleri: mermer yeşili zemin, altın ve fildişi çizgi. Kemer (arch) kadrajında.
+// Lisans sorunu olmayan, markaya ait illüstrasyonlar; gerçek fotoğraf geldiğinde `tbh_landmarks.media_id` ile yerini alır.
+interface Props { art: string; label: string; uid: string; }
+const { art, label, uid } = Astro.props;
+const clip = `lm-clip-${uid}`;
+const sky = `lm-sky-${uid}`;
+const glow = `lm-glow-${uid}`;
+---
+<svg class="lm-art" viewBox="0 0 240 320" role="img" aria-label={label} focusable="false">
+  <defs>
+    <clipPath id={clip}><path d="M0 320V120C0 54 54 0 120 0s120 54 120 120v200Z" /></clipPath>
+    <linearGradient id={sky} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--marble)" />
+      <stop offset="1" stop-color="var(--marble-high)" />
+    </linearGradient>
+    <radialGradient id={glow} cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="var(--gold)" stop-opacity="0.55" />
+      <stop offset="1" stop-color="var(--gold)" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <g clip-path={`url(#${clip})`}>
+    <rect width="240" height="320" fill={`url(#${sky})`} />
+
+    {art === 'hagia' && <>
+      <circle cx="168" cy="86" r="64" fill={`url(#${glow})`} /><circle cx="168" cy="86" r="14" fill="var(--gold)" />
+      <g fill="var(--on-marble)" fill-opacity="0.9">
+        <path d="M64 232a56 56 0 0 1 112 0Z" /><path d="M36 232a28 28 0 0 1 28-28v28Z" /><path d="M176 204a28 28 0 0 1 28 28h-28Z" />
+        <rect x="52" y="232" width="136" height="60" />
+      </g>
+      <g fill="var(--on-marble)" fill-opacity="0.9">
+        <rect x="26" y="150" width="7" height="110" /><path d="M24 150l5.5-22 5.5 22Z" />
+        <rect x="207" y="150" width="7" height="110" /><path d="M205 150l5.5-22 5.5 22Z" />
+      </g>
+      <g stroke="var(--gold)" stroke-width="1.2" fill="none" opacity="0.8">
+        <path d="M120 176v-14M116 166h8" /><path d="M72 246v32M96 246v32M120 246v32M144 246v32M168 246v32" />
+      </g>
+    </>}
+
+    {art === 'galata' && <>
+      <circle cx="74" cy="76" r="60" fill={`url(#${glow})`} /><circle cx="74" cy="76" r="12" fill="var(--gold)" />
+      <path d="M0 292c40-26 90-34 140-30s70 14 100 30v28H0Z" fill="var(--on-marble)" fill-opacity="0.14" />
+      <g fill="var(--on-marble)" fill-opacity="0.92">
+        <path d="M96 276V138h48v138Z" /><path d="M90 138h60l-6-14H96Z" /><path d="M100 124l20-58 20 58Z" />
+      </g>
+      <g stroke="var(--marble)" stroke-width="3" opacity="0.8"><path d="M120 156v18M120 190v18M120 224v18" /></g>
+      <path d="M120 66V50" stroke="var(--gold)" stroke-width="2" /><circle cx="120" cy="46" r="3.5" fill="var(--gold)" />
+    </>}
+
+    {art === 'maiden' && <>
+      <path d="M170 74a22 22 0 1 0 22 26 17 17 0 1 1-22-26Z" fill="var(--gold)" />
+      <circle cx="170" cy="96" r="58" fill={`url(#${glow})`} opacity="0.6" />
+      <g fill="var(--on-marble)" fill-opacity="0.92">
+        <path d="M88 232h64l-6-82h-52Z" /><path d="M94 150h52l-26-44Z" /><rect x="76" y="232" width="88" height="16" rx="4" />
+      </g>
+      <path d="M120 106V90" stroke="var(--gold)" stroke-width="2" />
+      <g fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" opacity="0.75">
+        <path d="M0 262q15-8 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0" /><path d="M0 282q15-8 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0" opacity="0.6" /><path d="M0 302q15-8 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0" opacity="0.4" />
+      </g>
+    </>}
+
+    {art === 'bridge' && <>
+      <circle cx="120" cy="104" r="70" fill={`url(#${glow})`} /><circle cx="120" cy="104" r="16" fill="var(--gold)" />
+      <g fill="var(--on-marble)" fill-opacity="0.92"><rect x="58" y="108" width="9" height="170" /><rect x="173" y="108" width="9" height="170" /><rect x="0" y="214" width="240" height="7" /></g>
+      <g fill="none" stroke="var(--on-marble)" stroke-opacity="0.75" stroke-width="1.2">
+        <path d="M0 196C30 200 48 150 62.500 108M62.500 108C90 190 150 190 177.500 108M177.500 108C192 150 210 200 240 196" />
+        <path d="M80 214V172M96 214V182M112 214V188M128 214V188M144 214V182M160 214V172" />
+      </g>
+      <g fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" opacity="0.7">
+        <path d="M0 262q15-8 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0" /><path d="M0 284q15-8 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0" opacity="0.55" />
+      </g>
+    </>}
+
+    {art === 'dolmabahce' && <>
+      <circle cx="40" cy="70" r="56" fill={`url(#${glow})`} /><circle cx="40" cy="70" r="11" fill="var(--gold)" />
+      <g fill="var(--on-marble)" fill-opacity="0.92">
+        <rect x="14" y="196" width="212" height="62" /><rect x="88" y="172" width="64" height="86" /><path d="M96 172a24 24 0 0 1 48 0Z" /><path d="M114 148h12v-14h-12Z" />
+      </g>
+      <g stroke="var(--marble)" stroke-width="3" opacity="0.8">
+        <path d="M30 208v38M50 208v38M70 208v38M170 208v38M190 208v38M210 208v38" /><path d="M100 188v62M120 188v62M140 188v62" />
+      </g>
+      <g fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" opacity="0.7">
+        <path d="M0 276q15-8 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0" /><path d="M0 298q15-8 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0" opacity="0.5" />
+      </g>
+    </>}
+
+    {art === 'cistern' && <>
+      <circle cx="120" cy="60" r="60" fill={`url(#${glow})`} opacity="0.6" />
+      <g fill="var(--on-marble)" fill-opacity="0.92">
+        <rect x="30" y="120" width="12" height="150" /><rect x="76" y="120" width="12" height="150" /><rect x="122" y="120" width="12" height="150" /><rect x="168" y="120" width="12" height="150" /><rect x="214" y="120" width="12" height="150" />
+        <rect x="0" y="108" width="240" height="14" />
+      </g>
+      <g fill="none" stroke="var(--gold)" stroke-width="1.4" opacity="0.8">
+        <path d="M42 122a17 17 0 0 0 34 0M88 122a17 17 0 0 0 34 0M134 122a17 17 0 0 0 34 0M180 122a17 17 0 0 0 34 0" />
+        <path d="M0 296q15-6 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0" opacity="0.6" />
+      </g>
+      <g fill="var(--on-marble)" fill-opacity="0.18"><rect x="30" y="278" width="12" height="42" /><rect x="76" y="278" width="12" height="42" /><rect x="122" y="278" width="12" height="42" /><rect x="168" y="278" width="12" height="42" /><rect x="214" y="278" width="12" height="42" /></g>
+    </>}
+
+    <rect width="240" height="320" fill="var(--grain)" opacity="0.5" />
+  </g>
+  <path d="M1 320V120C1 54 55 1 120 1s119 53 119 119v200" fill="none" stroke="var(--gold)" stroke-opacity="0.55" stroke-width="1" />
+</svg>
+<style>
+  .lm-art { display: block; inline-size: 100%; block-size: auto; }
+</style>

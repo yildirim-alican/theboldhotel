@@ -12,7 +12,8 @@ const SITE_ID = `${S.site_url}/#website`;
 const img = (id: string, lang: string) => {
   const m = media[id];
   return m && { '@type': 'ImageObject', contentUrl: absUrl(m.src), url: absUrl(m.src), width: m.width, height: m.height,
-    caption: m.alt[lang] ?? m.alt.en, creditText: S.hotel_name, copyrightNotice: `© ${S.hotel_name}`, creator: { '@id': ORG_ID } };
+    name: (m.alt[lang] ?? m.alt.en).split(' – ')[0], caption: m.alt[lang] ?? m.alt.en, keywords: ['İstanbul', 'Şişli', 'Mecidiyeköy', 'Avrupa Yakası', S.hotel_name].join(', '),
+    contentLocation: { '@type': 'Place', name: 'Mecidiyeköy, Şişli, İstanbul', geo: { '@type': 'GeoCoordinates', latitude: S.lat, longitude: S.lng } }, creditText: S.hotel_name, copyrightNotice: `© ${S.hotel_name}`, creator: { '@id': ORG_ID } };
 };
 const feature = (name: string) => ({ '@type': 'LocationFeatureSpecification', name, value: true });
 
@@ -29,7 +30,8 @@ export function hotelNode(lang: string) {
     numberOfRooms: S.number_of_rooms,
     amenityFeature: hotelAmenities.map((a) => feature(a.schema)),
     availableLanguage: languages.map((l) => l.name),
-    containedInPlace: { '@type': 'Place', name: 'Şişli, İstanbul' },
+    containedInPlace: { '@type': 'Place', name: lang === 'tr' ? 'Mecidiyeköy, Şişli, İstanbul (Avrupa Yakası)' : 'Mecidiyeköy, Şişli, Istanbul (European side)' },
+    areaServed: ['Mecidiyeköy', 'Şişli', 'İstanbul'].map((name) => ({ '@type': 'Place', name })),
     sameAs: [S.instagram].filter(Boolean),
     containsPlace: rooms.map((r) => ({ '@id': absUrl(pathFor(r.route, lang)) + '#room' })),
   };

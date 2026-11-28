@@ -1,0 +1,48 @@
+---
+// İstanbul'un simge yapıları: kemer kadrajında özgün çizimler, altında ad ve semt. Galeri duvarı gibi dengeli kayık yerleşim.
+// Sanatsal hava: kemer şekli (marka imza şekli), altın ince çizgi, film tanesi; hareket yalnızca CSS (belirme).
+import LandmarkArt from './LandmarkArt.astro';
+import { landmarks } from '../lib/data';
+const { lang } = Astro.props as { lang: string };
+const tr = lang === 'tr';
+const items = landmarks.filter((l) => l.verified !== false && l[lang]);
+---
+{items.length > 0 && (
+  <section class="on-stone-low sec" aria-labelledby="lm-title">
+    <div class="wrap">
+      <header class="lm__head">
+        <h2 id="lm-title">{tr ? 'İstanbul\'dan altı kare' : 'Six frames of Istanbul'}</h2>
+        <p class="lead">{tr ? 'Şehrin simge yapıları; keşif rotanıza buradan başlayın.' : 'The city\'s landmarks; start your route here.'}</p>
+      </header>
+      <ul class="lm__row" role="list">
+        {items.map((l, i) => (
+          <li class="lm__item" style={`--i:${i}`} data-reveal>
+            <figure>
+              <LandmarkArt art={l.art} label={l[lang].name} uid={l.id} />
+              <figcaption><b>{l[lang].name}</b><span>{l[lang].district}</span></figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+<style>
+  .lm__head { display: grid; justify-items: center; text-align: center; gap: var(--space-3); margin-block-end: var(--space-8); }
+  .lm__head .lead { max-inline-size: 34em; margin: 0; }
+  .lm__row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-5); align-items: start; padding: 0; margin: 0; list-style: none; }
+  /* Galeri duvarı: tek-çift sütunlar küçük bir dikey kayıkla asılır */
+  .lm__item:nth-child(even) { margin-block-start: var(--space-7); }
+  .lm__item figure { margin: 0; display: grid; gap: var(--space-3); }
+  .lm__item :global(.lm-art) { transition: translate var(--d-3) var(--ease-out); }
+  .lm__item:hover :global(.lm-art) { translate: 0 -0.35rem; }
+  .lm__item figcaption { display: grid; gap: 0.1rem; text-align: center; }
+  .lm__item b { font-family: var(--font-display); font-weight: 600; font-size: var(--t-4); letter-spacing: -0.01em; }
+  .lm__item span { font-size: var(--t-1); letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); }
+  @media (max-width: 1099px) { .lm__row { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-7); } .lm__item:nth-child(even) { margin-block-start: 0; } .lm__item:nth-child(3n + 2) { margin-block-start: var(--space-7); } }
+  @media (max-width: 639px) {
+    .lm__row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: var(--space-4); padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); scrollbar-width: none; }
+    .lm__item { flex: 0 0 62%; scroll-snap-align: center; }
+    .lm__row > .lm__item:nth-child(n) { margin: 0; }
+  }
+</style>
