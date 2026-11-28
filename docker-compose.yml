@@ -1,0 +1,55 @@
+# Yerel geliştirme: MySQL 8 + phpMyAdmin + PHP 8.3/Apache (panel ve API) + derlenmiş site.
+#   docker compose up -d
+#   docker compose exec php php bin/migrate.php && docker compose exec php php bin/import-seed.php /seed
+#   Site + panel: http://localhost:8080  (panel: /yonetim)   phpMyAdmin: http://localhost:8081
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: theboldhotel
+      MYSQL_USER: tbh_app
+      MYSQL_PASSWORD: tbh_dev_password
+      MYSQL_ROOT_PASSWORD: tbh_dev_root
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports: ["3307:3306"]
+    volumes: [dbdata:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ptbh_dev_root"]
+      interval: 5s
+      retries: 20
+
+  php:
+    build: ./ops/docker
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      APP_ENV: development
+      APP_SALT: dev-salt
+      APP_KEY: ZGV2LWFwcC1rZXktMDEyMzQ1Njc4OWFiY2RlZjAxMjM=   # yalnızca yerel geliştirme
+      SITE_URL: http://localhost:8080
+      DEV_ORIGIN: http://localhost:4321
+      DB_HOST: db
+      DB_NAME: theboldhotel
+      DB_USER: tbh_app
+      DB_PASS: tbh_dev_password
+      PUBLIC_DIR: /var/www/html
+      TBH_APP_DIR: /app
+      LEAD_NOTIFY_TO: dev@example.test
+      MAIL_TRANSPORT: log
+      EXPORT_TOKEN: dev-export-token-0123456789abcdef0123456789
+      BUILD_CALLBACK_TOKEN: dev-callback-token-0123456789abcdef012345678
+    ports: ["8080:80"]
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+      - ./frontend/dist:/var/www/html
+      - ./backend/public:/var/www/html/_app:ro
+      - ./frontend/src/data/seed:/seed:ro
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    depends_on: [db]
+    environment: { PMA_HOST: db, PMA_USER: root, PMA_PASSWORD: tbh_dev_root, UPLOAD_LIMIT: 64M }
+    ports: ["8081:80"]
+
+volumes:
+  dbdata:

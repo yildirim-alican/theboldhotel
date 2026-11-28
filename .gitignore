@@ -1,0 +1,16 @@
+node_modules/
+frontend/dist/
+frontend/.astro/
+frontend/src/data/generated/*.json
+backend/.env
+backend/storage/
+*.log
+.DS_Store
+
+# Yerel editor yapilandirmalari ve eski icerik yansilari (depoya girmez)
+legacy/
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
