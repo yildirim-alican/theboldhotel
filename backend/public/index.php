@@ -1,0 +1,32 @@
+<?php
+// Tek giriş noktası: /yonetim/* (panel), /api/* (runtime uç noktaları), 404 handler.
+// Sunucuda bu dosya public_html/_app/index.php olarak durur; kaynak kodu web kökü dışındadır (TBH_APP_DIR).
+declare(strict_types=1);
+
+$appDir = getenv('TBH_APP_DIR') ?: dirname(__DIR__);
+require $appDir . '/src/bootstrap.php';
+
+use TBH\{Admin, Api};
+
+$path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+// Apache ErrorDocument ile gelindiyse orijinal yol REDIRECT_URL'dedir
+if (isset($_SERVER['REDIRECT_STATUS']) && $_SERVER['REDIRECT_STATUS'] == '404') Api::notFound();
+
+try {
+    match (true) {
+        $path === '/api/lead' => Api::lead(),
+        $path === '/api/availability' => Api::availability(),
+        $path === '/api/export' => Api::export(),
+        $path === '/api/build-callback' => Api::buildCallback(),
+        $path === '/api/go' => Api::go(),
+        $path === '/api/channel-webhook' => Api::channelWebhook(),
+        $path === '/api/health' => Api::health(),
+        str_starts_with($path, '/yonetim') => Admin::dispatch($path),
+        default => Api::notFound(),
+    };
+} catch (Throwable $e) {
+    error_log('[tbh] ' . $e);
+    if (str_starts_with($path, '/api/')) json_out(['error' => 'server'], 500);
+    http_response_code(500);
+    echo env('APP_ENV') === 'production' ? 'Beklenmeyen bir hata oluştu.' : '<pre>' . e($e) . '</pre>';
+}
