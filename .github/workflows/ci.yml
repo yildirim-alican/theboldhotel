@@ -46,5 +46,7 @@ jobs:
           php backend/bin/import-seed.php frontend/src/data/seed
           php -r 'require "backend/src/bootstrap.php"; echo json_encode(TBH\SiteRepository::export());' > /tmp/export.json
           node ops/deploy/compare-export.mjs /tmp/export.json frontend/src/data/seed/site.json
+      - name: Veri mimarisi ve kimlik doğrulama testleri (DB)
+        run: php backend/tests/schema.php
       - name: Kanal yönetimi entegrasyon testleri (DB)
         run: php backend/tests/db.php

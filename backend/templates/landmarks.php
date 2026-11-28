@@ -1,0 +1,43 @@
+<h1>İstanbul simgeleri</h1>
+<p class="muted">Ana sayfadaki "İstanbul'dan altı kare" bölümü. Çizimler markaya özgüdür; gerçek fotoğraf eklemek için bir <code>medya kimliği</code> girin. Yazılı bilgiler doğrulanmadan "doğrulandı" işaretlenmemelidir; işaretsiz kayıt siteye yansımaz.</p>
+
+<table>
+  <tr><th>#</th><th>Simge</th><th>Çizim</th><th>Durum</th><th></th></tr>
+  <?php foreach ($list as $l): ?>
+  <tr style="<?= $l['active'] ? '' : 'opacity:.5' ?>"><td><?= (int)$l['sort'] ?></td>
+    <td><b><?= e($l['name'] ?? $l['id']) ?></b><br><span class="muted"><?= e($l['district'] ?? '') ?> · <code><?= e($l['id']) ?></code></span></td>
+    <td><?= e($arts[$l['art']] ?? $l['art']) ?></td>
+    <td><?= $l['verified'] ? '<span class="pill good">doğrulandı</span>' : '<span class="pill bad">doğrulanmadı</span>' ?></td>
+    <td><a class="btn sm ghost" href="?id=<?= e(rawurlencode($l['id'])) ?>">Düzenle</a></td></tr>
+  <?php endforeach ?>
+</table>
+<p><a class="btn gold" href="?id=yeni-simge">+ Yeni simge</a></p>
+
+<?php if ($edit): $r = $edit['row']; ?>
+<form method="post" class="card">
+  <?= csrf_field() ?>
+  <h2 style="margin-top:0"><?= $edit['isNew'] ? 'Yeni simge' : e($edit['id']) ?></h2>
+  <div class="grid" style="grid-template-columns:2fr 1.5fr 1.5fr 1fr">
+    <div><label for="lm-id">Kimlik</label><input id="lm-id" type="text" name="id" value="<?= e($edit['id']) ?>" <?= $edit['isNew'] ? '' : 'readonly' ?> required pattern="[a-z0-9]+(-[a-z0-9]+)*"></div>
+    <div><label for="lm-art">Çizim</label><select id="lm-art" name="art"><?php foreach ($arts as $k => $label): ?><option value="<?= e($k) ?>" <?= $k === $r['art'] ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach ?></select></div>
+    <div><label for="lm-cat">Kategori</label><select id="lm-cat" name="category"><?php foreach ($categories as $k => $label): ?><option value="<?= e($k) ?>" <?= $k === $r['category'] ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach ?></select></div>
+    <div><label for="lm-sort">Sıra</label><input id="lm-sort" type="number" name="sort" value="<?= (int)$r['sort'] ?>" min="0" max="999"></div>
+  </div>
+  <label for="lm-media">Fotoğraf (medya kimliği, isteğe bağlı)</label><input id="lm-media" type="text" name="media_id" value="<?= e($r['media_id'] ?? '') ?>">
+  <div class="row" style="margin-top:10px">
+    <label class="row" style="margin:0;font-weight:400"><input type="checkbox" name="verified" value="1" <?= $r['verified'] ? 'checked' : '' ?>> bilgiler doğrulandı</label>
+    <label class="row" style="margin:0;font-weight:400"><input type="checkbox" name="active" value="1" <?= $r['active'] ? 'checked' : '' ?>> etkin</label>
+  </div>
+  <?php foreach ($langs as $l): $t = $edit['tx'][$l['code']] ?? []; ?>
+  <h2><?= e($l['name']) ?> <span class="muted">(<?= e($l['code']) ?>)</span></h2>
+  <div class="grid" style="grid-template-columns:2fr 1.5fr">
+    <div><label for="n-<?= e($l['code']) ?>">Ad</label><input id="n-<?= e($l['code']) ?>" type="text" name="name[<?= e($l['code']) ?>]" value="<?= e($t['name'] ?? '') ?>" maxlength="120"></div>
+    <div><label for="d-<?= e($l['code']) ?>">Semt</label><input id="d-<?= e($l['code']) ?>" type="text" name="district[<?= e($l['code']) ?>]" value="<?= e($t['district'] ?? '') ?>" maxlength="80"></div>
+  </div>
+  <label for="t-<?= e($l['code']) ?>">Kısa not</label><input id="t-<?= e($l['code']) ?>" type="text" name="note[<?= e($l['code']) ?>]" value="<?= e($t['note'] ?? '') ?>" maxlength="240">
+  <?php endforeach ?>
+  <p class="row"><button class="btn gold" type="submit">Kaydet</button>
+    <?php if (!$edit['isNew']): ?><button class="btn ghost" name="delete" value="<?= e($edit['id']) ?>" onclick="return confirm('Bu simge silinsin mi?')" formnovalidate>Sil</button><?php endif ?>
+    <a href="/yonetim/mekanlar">İptal</a></p>
+</form>
+<?php endif ?>

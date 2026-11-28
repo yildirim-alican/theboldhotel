@@ -33,6 +33,9 @@ final class Admin
             'talepler' => self::leads($post),
             'ai-gorunurluk' => self::ai($post),
             'blog', 'kampanyalar' => Posts::screen($post),
+            'kullanicilar' => Users::screen($post),
+            'hesabim' => Users::account($post),
+            'mekanlar' => Landmarks::screen($post),
             'yayinla' => self::publish($post),
             'denetim' => self::auditLog(),
             default => (function () { http_response_code(404); exit('Bulunamadı'); })(),
@@ -322,7 +325,7 @@ final class Admin
                 'room' => q('SELECT * FROM tbh_rooms WHERE id = ?', [$id])->fetch(),
                 'row' => q('SELECT * FROM tbh_room_translations WHERE room_id = ? AND lang = ?', [$id, $lang])->fetch() ?: []]);
         }
-        render('rooms', ['title' => 'Odalar', 'list' => q('SELECT r.*, t.name FROM tbh_rooms r LEFT JOIN tbh_room_translations t ON t.room_id = r.id AND t.lang = "tr" ORDER BY r.sort')->fetchAll(), 'langs' => $langs]);
+        render('rooms', ['title' => 'Odalar', 'list' => q('SELECT r.*, t.name, (SELECT COUNT(*) FROM tbh_room_media m WHERE m.room_id = r.id) AS media_count FROM tbh_rooms r LEFT JOIN tbh_room_translations t ON t.room_id = r.id AND t.lang = "tr" ORDER BY r.sort')->fetchAll(), 'langs' => $langs]);
     }
 
     private static function media(bool $post): never
@@ -346,7 +349,7 @@ final class Admin
         $alts = [];
         foreach (q('SELECT * FROM tbh_media_translations') as $t) $alts[$t['media_id']][$t['lang']] = $t['alt'];
         $usage = [];
-        foreach (q('SELECT id, images FROM tbh_rooms') as $r) foreach (json_decode($r['images'], true) as $mid) $usage[$mid][] = "oda:{$r['id']}";
+        foreach (q('SELECT room_id, media_id FROM tbh_room_media') as $r) $usage[$r['media_id']][] = "oda:{$r['room_id']}";
         render('media', ['title' => 'Medya kütüphanesi', 'items' => q('SELECT * FROM tbh_media ORDER BY folder, id')->fetchAll(), 'alts' => $alts, 'langs' => $langs, 'usage' => $usage,
             'publicBase' => rtrim(env('MEDIA_PREVIEW_BASE', env('SITE_URL', '')), '/')]);
     }

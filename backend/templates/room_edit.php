@@ -17,6 +17,6 @@
   <label for="summary">Özet (GEO)</label><textarea id="summary" name="summary" rows="4"><?= e($row['summary'] ?? '') ?></textarea>
   <label for="highlight">Öne çıkan cümle</label><input id="highlight" type="text" name="highlight" value="<?= e($row['highlight'] ?? '') ?>">
   <label for="view">Manzara</label><input id="view" type="text" name="view" value="<?= e($row['view'] ?? '') ?>">
-  <p class="muted">Olanaklar ve görsel sırası: <code>tbh_rooms.amenities</code> / <code>images</code> (phpMyAdmin). Doğrulanmamış olanaklar (<code>tbh_amenities.verified = 0</code>) siteye yansımaz.</p>
+  <p class="muted">Olanaklar ve görsel sırası: <code>tbh_room_amenities</code> / <code>tbh_room_media</code> (phpMyAdmin). Doğrulanmamış olanaklar (<code>tbh_amenities.verified = 0</code>) siteye yansımaz.</p>
   <p><button class="btn gold" type="submit">Kaydet</button> <a href="/yonetim/odalar">Listeye dön</a></p>
 </form>
