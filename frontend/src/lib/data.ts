@@ -1,0 +1,78 @@
+// Tek veri kaynağı: CI'da panelin export API'sinden çekilen src/data/generated/site.json,
+// yoksa geliştirme için src/data/seed/site.json kullanılır.
+import seed from '../data/seed/site.json';
+import mediaIndex from '../data/media-index.json';
+
+const generated = import.meta.glob('../data/generated/site.json', { eager: true, import: 'default' });
+const site: any = Object.values(generated)[0] ?? seed;
+
+export type Lang = string;
+export type Route = { key: string; template: string; parent?: string; room?: string; slugs: Record<string, string> };
+export type Media = {
+  src: string; base: string; width: number; height: number; variants: number[];
+  focus: string; alt: Record<string, string>; featured: boolean; folder: string;
+};
+
+export const settings = site.settings;
+/** Panelden bağlanan izleyici kimlikleri (gtm, ga4, meta_pixel, adsense). Seed'de yoksa boş. */
+export const integrations: Record<string, Record<string, string>> = site.integrations ?? {};
+export const languages: any[] = site.languages.filter((l: any) => l.active);
+export const defaultLang: string = site.default_lang;
+export const xDefaultLang: string = site.x_default_lang;
+export const routes: Route[] = site.routes;
+export const pages: Record<string, Record<string, any>> = site.pages;
+export const rooms: any[] = site.rooms;
+export const amenities: Record<string, any> = site.amenities;
+export const hotelAmenities: any[] = site.hotel_amenities;
+export const places: any[] = site.places;
+export const faqs: any[] = site.faqs;
+export const media = mediaIndex as Record<string, Media>;
+
+export const langInfo = (code: string) => languages.find((l) => l.code === code)!;
+export const routeByKey = (key: string) => routes.find((r) => r.key === key)!;
+
+/** Bir rotanın verilen dildeki yolu: "/", "/odalar/", "/en/rooms/standard-room/". Rota o dilde yoksa anasayfa. */
+export function pathFor(key: string, lang: string): string {
+  return pathIn(key, lang) ?? pathIn('home', lang)!;
+}
+/** Rota o dilde yayında değilse null (ör. yalnızca TR olan blog). */
+export function pathIn(key: string, lang: string): string | null {
+  const r = routeByKey(key);
+  if (!r || r.slugs[lang] === undefined || !langInfo(lang)) return null;
+  const parts = [langInfo(lang).prefix, r.slugs[lang]].filter(Boolean).join('/');
+  return parts ? `/${parts}/` : '/';
+}
+export const langsFor = (key: string) => languages.filter((l) => pathIn(key, l.code) !== null);
+/** Dil → yol haritası (hreflang ve dil seçici için). */
+export const alternatesFor = (key: string) => Object.fromEntries(langsFor(key).map((l) => [l.code, pathIn(key, l.code)!]));
+
+// ---- Blog ve politikalar (yalnızca TR; çeviri eklenince alternates genişler)
+import postsSeed from '../data/seed/posts.json';
+import policiesSeed from '../data/seed/policies.json';
+const genPosts = import.meta.glob('../data/generated/posts.json', { eager: true, import: 'default' });
+export const posts: any[] = ((Object.values(genPosts)[0] as any[]) ?? postsSeed).slice().sort((a, b) => (a.published < b.published ? 1 : -1));
+export const policies: any[] = policiesSeed;
+export const absUrl = (p: string) => new URL(p, settings.site_url).href;
+
+export function pageText(key: string, lang: string) {
+  const r = routeByKey(key);
+  if (r.template === 'room') {
+    const room = rooms.find((x) => x.id === r.room);
+    return room.i18n[lang];
+  }
+  return pages[key]?.[lang];
+}
+
+export type Crumb = { name: string; url: string };
+export function breadcrumb(key: string, lang: string): Crumb[] {
+  const chain: Route[] = [];
+  let r: Route | undefined = routeByKey(key);
+  while (r) { chain.unshift(r); r = r.parent ? routeByKey(r.parent) : undefined; }
+  return chain.map((x) => ({
+    key: x.key,
+    name: x.key === 'home' ? (lang === 'tr' ? 'Anasayfa' : 'Home') : (pageText(x.key, lang)?.name ?? pageText(x.key, lang)?.h1),
+    url: pathFor(x.key, lang),
+  }));
+}
+
+export const faqsFor = (key: string) => faqs.filter((f) => f.pages.includes(key));

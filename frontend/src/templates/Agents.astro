@@ -1,0 +1,71 @@
+---
+// Acenta, tur operatörü ve kurumsal (Kurumsal altında). Fact sheet yalnızca doğrulanmış verilerden üretilir.
+import SectionHead from '../components/SectionHead.astro';
+import LeadForm from '../components/LeadForm.astro';
+import PageHero from '../components/PageHero.astro';
+import { pageText, rooms, settings as S, hotelAmenities, places } from '../lib/data';
+import { roomFacts } from '../lib/rooms';
+const { lang } = Astro.props as { lang: string };
+const tx = pageText('agents', lang);
+const tr = lang === 'tr';
+const segments = tr
+  ? [['DMC ve butik tur operatörleri', 'Küçük, kişiye özel gruplar ve VIP misafirler için jakuzili suitler.'], ['Körfez ve Orta Doğu operatörleri', 'Cevahir, Astoria ve Mecidiyeköy AVM\'lerine yürüme mesafesi; aileler için Triple oda.'], ['Sağlık turizmi kuruluşları', 'Şişli hastanelerine yakın konum ve uzun konaklama imkânı.'], ['Yatak bankaları ve OTA\'lar', 'Otel sisteminde yönetilen güncel müsaitlik ve 7 oda tipiyle esnek envanter.']]
+  : [['DMCs & boutique tour operators', 'Jacuzzi suites for small tailor-made groups and VIP guests.'], ['Gulf & Middle East operators', 'Walking distance to Cevahir, Astoria and Mecidiyeköy malls; Triple rooms for families.'], ['Medical tourism organisations', 'Close to Şişli hospitals, with longer stays available.'], ['Bed banks & OTAs', 'Up-to-date availability from the hotel system and a flexible inventory of seven room types.']];
+const models = tr
+  ? ['Serbest satış (free sale)', 'Grup rezervasyonu (10+ oda)', 'Sınırlı kontenjan (allotment)', 'Kurumsal anlaşmalı fiyat', 'Partner / kampanya kodu']
+  : ['Free sale', 'Group bookings (10+ rooms)', 'Limited allotment', 'Corporate agreed rates', 'Partner / promo code'];
+---
+<PageHero title={tx.h1} lead={tx.summary} image="lobi-resepsiyon-02" lang={lang}>
+  <a href="#basvuru" class="btn btn--outline btn--arrow">{tr ? 'İş birliği talebi' : 'Partnership request'}</a>
+</PageHero>
+
+<section class="sec on-marble">
+  <div class="wrap">
+    <SectionHead title={tr ? 'Doğru misafir, doğru oda' : 'The right guest, the right room'} />
+    <div class="bento bento--quad">{segments.map(([h, d], i) => <article class="stat" data-reveal><h3>{h}</h3><p class="stat__l">{d}</p></article>)}</div>
+  </div>
+</section>
+
+<section class="sec on-stone" aria-labelledby="fs">
+  <div class="wrap split split--even">
+    <div class="stack" style="--stack: var(--space-4)">
+      <h2 id="fs" class="title-md">{tr ? 'Otel bilgi formu' : 'Hotel fact sheet'}</h2>
+      <p class="muted">{tr ? 'Bu bilgiler otel yönetim panelinden üretilir ve güncel tutulur.' : 'This information is generated from the hotel management panel and kept up to date.'}</p>
+      <h3 class="m-title">{tr ? 'İş birliği seçenekleri' : 'Partnership options'}</h3>
+      <ul class="list-check">{models.map((m) => <li>{m}</li>)}</ul>
+    </div>
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">{tr ? 'Otel' : 'Hotel'}</th><td>{S.hotel_name}</td></tr>
+        <tr><th scope="row">{tr ? 'Adres' : 'Address'}</th><td>{S.street}, {S.postal_code} {S.district}, {S.city}<br /><span class="muted">{S.lat}, {S.lng}</span></td></tr>
+        <tr><th scope="row">{tr ? 'İletişim' : 'Contact'}</th><td>{S.phone_display} · {S.email}</td></tr>
+        <tr><th scope="row">{tr ? 'Kapasite' : 'Capacity'}</th><td>{S.number_of_rooms} {tr ? 'oda' : 'rooms'} · {rooms.length} {tr ? 'oda tipi' : 'room types'}</td></tr>
+        {rooms.map((r) => <tr><th scope="row">{r.i18n[lang].name}</th><td>{roomFacts(r, lang).join(' · ')}</td></tr>)}
+        <tr><th scope="row">{tr ? 'Giriş / çıkış' : 'Check-in / out'}</th><td>{S.checkin_time} / {S.checkout_time}</td></tr>
+        <tr><th scope="row">{tr ? 'Fiyat esası' : 'Rate basis'}</th><td>{tr ? 'Sadece oda; kahvaltı ayrıca ücretlendirilir' : 'Room only; breakfast charged separately'}</td></tr>
+        <tr><th scope="row">{tr ? 'Hizmetler' : 'Facilities'}</th><td>{hotelAmenities.map((a) => a[lang]).join(' · ')}</td></tr>
+        <tr><th scope="row">{tr ? 'Ulaşım' : 'Transport'}</th><td>{places.filter((p) => p.walk_min).map((p) => `${p[lang]} ${p.walk_min}′`).join(' · ')}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec sec--tight on-stone-low" id="kurumsal">
+  <div class="wrap split">
+    <div class="stack" style="--stack: var(--space-4)">
+      <h2 class="title-md">{tr ? 'Şirketler için düzenli konaklama' : 'Regular stays for companies'}</h2></div>
+    <p class="lead">{tr ? 'Mecidiyeköy ve Şişli iş merkezlerine yürüme mesafesinde, şirket çalışanları ve misafirleri için özel çözümler üretiyoruz. Faturalandırma ve tahmini konaklama hacminizi formda belirtin.' : 'Within walking distance of the Mecidiyeköy and Şişli business districts, we create tailored solutions for companies and their guests. Share your invoicing needs and expected volume in the form.'}</p>
+  </div>
+</section>
+
+<section class="sec on-stone" id="basvuru">
+  <div class="wrap form-panel">
+    <div class="stack" style="--stack: var(--space-4)"><h2 class="title-md">{tr ? 'Kontrat, grup ve kurumsal talep' : 'Contract, group and corporate request'}</h2>
+      <p class="muted">{tr ? 'Medya kiti (yüksek çözünürlüklü fotoğraflar ve logo) ve net fiyat bilgisi başvuru sonrası paylaşılır.' : 'The media kit (high-resolution photos and logo) and net rates are shared after your application.'}</p></div>
+    <LeadForm lang={lang} type="agent" />
+  </div>
+</section>
+<style>
+  .m-title { font-size: var(--t-4); margin-block-start: var(--space-4); }
+  .on-marble h3 { font-size: var(--t-5); }
+</style>

@@ -1,0 +1,877 @@
+{
+  "settings": {
+    "site_url": "https://www.theboldhotel.com",
+    "hotel_name": "The Bold Hotel Şişli",
+    "hotel_short": "The Bold Hotel",
+    "alternate_names": [
+      "The Bold Otel Şişli",
+      "فندق ذا بولد شيشلي",
+      "Отель The Bold Шишли"
+    ],
+    "street": "Selahattin Pınar Cd. No:28",
+    "district": "Mecidiyeköy, Şişli",
+    "city": "İstanbul",
+    "postal_code": "34394",
+    "country": "TR",
+    "lat": 41.0683286,
+    "lng": 28.9996449,
+    "phone": "+905421743434",
+    "phone_display": "+90 542 174 34 34",
+    "whatsapp": "905421743434",
+    "email": "info@theboldhotel.com",
+    "instagram": "https://www.instagram.com/theboldotel/",
+    "number_of_rooms": 36,
+    "checkin_time": "14:00",
+    "checkout_time": "11:00",
+    "price_range": "",
+    "gtm_id": "GTM-K6CF5D3J",
+    "hms_booking_url": "",
+    "hms_params": {
+      "checkin": "checkin",
+      "checkout": "checkout",
+      "adults": "adults",
+      "children": "children",
+      "lang": "lang",
+      "promo": "promo"
+    },
+    "maps_embed_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d57281.37199259494!2d28.96591111751583!3d41.014725567049545!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab6561f041437%3A0xa94a37efd7a14bfb!2sThe%20Bold%20Hotel!5e0!3m2!1str!2str!4v1793742869250!5m2!1str!2str",
+    "maps_link": "https://www.google.com/maps/search/?api=1&query=The+Bold+Hotel+%C5%9Ei%C5%9Fli",
+    "verification": {
+      "google": "",
+      "bing": "",
+      "yandex": "",
+      "baidu": "",
+      "naver": ""
+    },
+    "breakfast_included": false
+  },
+  "languages": [
+    {
+      "code": "tr",
+      "hreflang": "tr",
+      "name": "Türkçe",
+      "dir": "ltr",
+      "prefix": "",
+      "og_locale": "tr_TR",
+      "indexable": true,
+      "active": true
+    },
+    {
+      "code": "en",
+      "hreflang": "en",
+      "name": "English",
+      "dir": "ltr",
+      "prefix": "en",
+      "og_locale": "en_US",
+      "indexable": true,
+      "active": true
+    }
+  ],
+  "default_lang": "tr",
+  "x_default_lang": "en",
+  "routes": [
+    {
+      "key": "home",
+      "template": "home",
+      "slugs": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "key": "rooms",
+      "template": "rooms",
+      "parent": "home",
+      "slugs": {
+        "tr": "odalar",
+        "en": "rooms"
+      }
+    },
+    {
+      "key": "room-single",
+      "template": "room",
+      "parent": "rooms",
+      "room": "single",
+      "slugs": {
+        "tr": "single-oda",
+        "en": "rooms/single-room"
+      }
+    },
+    {
+      "key": "room-standard",
+      "template": "room",
+      "parent": "rooms",
+      "room": "standard",
+      "slugs": {
+        "tr": "standart-oda",
+        "en": "rooms/standard-room"
+      }
+    },
+    {
+      "key": "room-twin",
+      "template": "room",
+      "parent": "rooms",
+      "room": "twin",
+      "slugs": {
+        "tr": "twin-oda",
+        "en": "rooms/twin-room"
+      }
+    },
+    {
+      "key": "room-deluxe",
+      "template": "room",
+      "parent": "rooms",
+      "room": "deluxe",
+      "slugs": {
+        "tr": "deluxe-oda",
+        "en": "rooms/deluxe-room"
+      }
+    },
+    {
+      "key": "room-king",
+      "template": "room",
+      "parent": "rooms",
+      "room": "king",
+      "slugs": {
+        "tr": "king-oda",
+        "en": "rooms/king-room"
+      }
+    },
+    {
+      "key": "room-triple",
+      "template": "room",
+      "parent": "rooms",
+      "room": "triple",
+      "slugs": {
+        "tr": "triple-oda",
+        "en": "rooms/triple-room"
+      }
+    },
+    {
+      "key": "room-jacuzzi",
+      "template": "room",
+      "parent": "rooms",
+      "room": "jacuzzi",
+      "slugs": {
+        "tr": "lux-suit-oda",
+        "en": "rooms/jacuzzi-suite"
+      }
+    },
+    {
+      "key": "location",
+      "template": "location",
+      "parent": "home",
+      "slugs": {
+        "tr": "konum",
+        "en": "location"
+      }
+    },
+    {
+      "key": "gallery",
+      "template": "gallery",
+      "parent": "home",
+      "slugs": {
+        "tr": "galeri",
+        "en": "gallery"
+      }
+    },
+    {
+      "key": "corporate",
+      "template": "corporate",
+      "parent": "home",
+      "slugs": {
+        "tr": "kurumsal",
+        "en": "corporate"
+      }
+    },
+    {
+      "key": "medical",
+      "template": "medical",
+      "parent": "corporate",
+      "slugs": {
+        "tr": "kurumsal/saglik-turizmi",
+        "en": "corporate/medical-tourism"
+      }
+    },
+    {
+      "key": "agents",
+      "template": "agents",
+      "parent": "corporate",
+      "slugs": {
+        "tr": "kurumsal/acentalar",
+        "en": "corporate/travel-agents"
+      }
+    },
+    {
+      "key": "blog",
+      "template": "blog",
+      "parent": "home",
+      "slugs": {
+        "tr": "blog"
+      }
+    },
+    {
+      "key": "contact",
+      "template": "contact",
+      "parent": "home",
+      "slugs": {
+        "tr": "iletisim",
+        "en": "contact"
+      }
+    }
+  ],
+  "pages": {
+    "home": {
+      "tr": {
+        "title": "The Bold Hotel Şişli | Mecidiyeköy Jakuzili Butik Otel",
+        "description": "Mecidiyeköy, Şişli'de metroya yaklaşık 7 dk yürüme mesafesinde butik otel. Jakuzili suitler, 7/24 restoran ve havalimanı transferi. Direkt rezervasyon.",
+        "h1": "The Bold Hotel Şişli — Mecidiyeköy'de şehir oteli",
+        "summary": "The Bold Hotel Şişli, İstanbul'un iş ve yaşam merkezi Mecidiyeköy'de 36 odalı bir şehir otelidir. Metroya yaklaşık yedi dakika yürüme mesafesindeki otel; jakuzili suitleri, 7/24 açık restoranı ve kişisel karşılamasıyla şehre gelişinizi zahmetsiz kılar."
+      },
+      "en": {
+        "title": "The Bold Hotel Istanbul | Boutique Hotel in Şişli Center",
+        "description": "Boutique hotel in Mecidiyeköy, Şişli: about a 7 min walk to the metro. Jacuzzi suites, a 24/7 restaurant and airport transfers in Istanbul. Book direct.",
+        "h1": "The Bold Hotel Şişli — a city hotel in Mecidiyeköy",
+        "summary": "The Bold Hotel Şişli is a 36-room city hotel in Mecidiyeköy, Istanbul's business and lifestyle district. About a seven-minute walk from the metro, it makes arriving in the city effortless with jacuzzi suites, a 24/7 restaurant and a personal welcome."
+      }
+    },
+    "rooms": {
+      "tr": {
+        "title": "Odalar – Single, Twin, King, Jakuzili Suit | The Bold Hotel",
+        "description": "The Bold Hotel Şişli'de 7 oda tipi: Single, Standart, Twin, Deluxe, King, Triple ve Jakuzili Lüx Suit. Tarih seçin, müsait odaları anında görün.",
+        "h1": "Odalar ve Suitler",
+        "summary": "Single'dan Jakuzili Lüx Suit'e yedi oda tipi. Her odada çay ve kahve seti ile havlu takımı bulunur."
+      },
+      "en": {
+        "title": "Rooms – Single, Twin, King & Jacuzzi Suite | The Bold Hotel",
+        "description": "Seven room types at The Bold Hotel Şişli: Single, Standard, Twin, Deluxe, King, Triple and Jacuzzi Lux Suite. Pick your dates and see available rooms instantly.",
+        "h1": "Rooms & Suites",
+        "summary": "Seven room types, from the Single to the Jacuzzi Lux Suite. Every room has a tea and coffee set and towels."
+      }
+    },
+    "location": {
+      "tr": {
+        "title": "Mecidiyeköy Otel – Metroya Yürüme Mesafesi | The Bold Hotel",
+        "description": "The Bold Hotel Şişli, Selahattin Pınar Cd. No:28 Mecidiyeköy'de. Metro yaklaşık 7, metrobüs 11, Cevahir AVM 15 dk yürüme. Havalimanından nasıl gelinir, öğrenin.",
+        "h1": "Şehrin merkezinde, her yere yakın",
+        "summary": "The Bold Hotel Şişli, Selahattin Pınar Caddesi No:28, Mecidiyeköy, Şişli/İstanbul adresindedir. Mecidiyeköy metro istasyonu otele yaklaşık 7, Mecidiyeköy metrobüs durağı yaklaşık 11, Cevahir AVM yaklaşık 15 dakika yürüme mesafesindedir."
+      },
+      "en": {
+        "title": "Hotel a Short Walk from Mecidiyeköy Metro | The Bold Hotel",
+        "description": "The Bold Hotel Şişli is at Selahattin Pınar Cd. No:28, Mecidiyeköy: about 7 min on foot to the metro, 11 to Metrobüs, 15 to Cevahir Mall. See how to get here.",
+        "h1": "At the centre of the city, close to everything",
+        "summary": "The Bold Hotel Şişli is located at Selahattin Pınar Caddesi No:28, Mecidiyeköy, Şişli, Istanbul. Mecidiyeköy metro station is about a 7-minute walk away, the Mecidiyeköy Metrobüs stop about 11, and Cevahir Mall about 15."
+      }
+    },
+    "medical": {
+      "tr": {
+        "title": "Şişli Hastanelerine Yakın Otel | The Bold Hotel Şişli",
+        "description": "Şişli'deki hastane ve kliniklere yakın, transferli ve 7/24 oda servisli konaklama. Hasta ve refakatçiler için uzun konaklama seçenekleri. Talep gönderin.",
+        "h1": "Sağlık yolculuğunuzda huzurlu bir konaklama",
+        "summary": "The Bold Hotel Şişli, Şişli'deki hastane ve kliniklere kısa mesafede, hasta ve refakatçiler için konaklama sunar. Havalimanı-otel-hastane transferi, 7/24 restoran ve uzun konaklama seçenekleri mevcuttur. Otel tıbbi hizmet vermez; yalnızca konaklama ve ulaşım desteği sağlar."
+      },
+      "en": {
+        "title": "Hotel near Şişli Hospitals, Istanbul | The Bold Hotel",
+        "description": "Stay close to Şişli hospitals and clinics with transfers, a 24/7 restaurant and long-stay rates for patients and companions. Send a request to The Bold Hotel.",
+        "h1": "A calm stay on your medical journey",
+        "summary": "The Bold Hotel Şişli hosts patients and companions a short drive from the hospitals and clinics of Şişli, Istanbul. Airport-hotel-hospital transfers, a 24/7 restaurant and long-stay options are available. The hotel does not provide medical services; it offers accommodation and transport support only."
+      }
+    },
+    "agents": {
+      "tr": {
+        "title": "Acentalar ve Grup Rezervasyonu | The Bold Hotel Şişli",
+        "description": "Acenta, tur operatörü ve kurumsal firmalar için fact sheet, medya kiti, kontrat ve grup rezervasyonu talebi. The Bold Hotel Şişli, Mecidiyeköy, İstanbul.",
+        "h1": "İş ortaklarımız için",
+        "summary": "The Bold Hotel Şişli, acenta, tur operatörü ve kurumsal firmalarla kontratlı çalışır. Bu sayfada otel bilgi formu (fact sheet), medya kiti ve kontrat, grup (10+ oda) ve kurumsal fiyat talep formu yer alır."
+      },
+      "en": {
+        "title": "Travel Agents & Group Bookings | The Bold Hotel Şişli",
+        "description": "Fact sheet, media kit and contract, group and corporate rate requests for travel agents and tour operators at The Bold Hotel Şişli, Mecidiyeköy, Istanbul.",
+        "h1": "For our partners",
+        "summary": "The Bold Hotel Şişli works with travel agents, tour operators and companies on contracted rates. This page provides the hotel fact sheet, the media kit and request forms for contracts, group bookings (10+ rooms) and corporate rates."
+      }
+    },
+    "contact": {
+      "tr": {
+        "title": "İletişim ve Rezervasyon | The Bold Hotel Şişli, İstanbul",
+        "description": "The Bold Hotel Şişli iletişim: +90 542 174 34 34, WhatsApp ve info@theboldhotel.com. Adres: Selahattin Pınar Cd. No:28, Mecidiyeköy, Şişli/İstanbul.",
+        "h1": "Bize ulaşın",
+        "summary": "The Bold Hotel Şişli'ye 7/24 telefon ve WhatsApp (+90 542 174 34 34) veya info@theboldhotel.com üzerinden ulaşabilirsiniz. Adres: Selahattin Pınar Cd. No:28, 34394 Mecidiyeköy, Şişli/İstanbul."
+      },
+      "en": {
+        "title": "Contact & Reservations | The Bold Hotel Şişli, Istanbul",
+        "description": "Contact The Bold Hotel Şişli 24/7 by phone or WhatsApp on +90 542 174 34 34 or at info@theboldhotel.com. Selahattin Pınar Cd. No:28, Mecidiyeköy, Istanbul.",
+        "h1": "Get in touch",
+        "summary": "You can reach The Bold Hotel Şişli 24/7 by phone and WhatsApp on +90 542 174 34 34 or by email at info@theboldhotel.com. Address: Selahattin Pınar Cd. No:28, 34394 Mecidiyeköy, Şişli, Istanbul."
+      }
+    },
+    "gallery": {
+      "tr": {
+        "title": "Galeri – Şişli Otel Odaları ve Lobi | The Bold Hotel Şişli",
+        "description": "The Bold Hotel Şişli fotoğraf galerisi: Standart Oda, şehir manzaralı Suit, Jakuzili Lüx Suit, altın ışıklı lobi, resepsiyon ve banyolar. Mecidiyeköy, İstanbul.",
+        "h1": "Galeri",
+        "summary": "The Bold Hotel Şişli galerisi; odaları, jakuzili suitleri, lobi ve resepsiyonu gösteren otele ait profesyonel fotoğraflardan oluşur. Tüm fotoğraflar Mecidiyeköy, Şişli'deki otelde çekilmiştir."
+      },
+      "en": {
+        "title": "Photo Gallery – Rooms and Lobby | The Bold Hotel Şişli",
+        "description": "Photo gallery of The Bold Hotel Şişli: Standard Room, City-View Suite, Jacuzzi Lux Suite, the gold-lit lobby, reception and bathrooms in Mecidiyeköy, Istanbul.",
+        "h1": "Gallery",
+        "summary": "The Bold Hotel Şişli gallery shows professional photos of the hotel itself: rooms, jacuzzi suites, the lobby and reception. All photos were taken at the hotel in Mecidiyeköy, Şişli."
+      }
+    },
+    "blog": {
+      "tr": {
+        "title": "Blog – Şişli Rehberi ve Kampanyalar | The Bold Hotel",
+        "description": "The Bold Hotel Şişli kampanyaları, yılbaşı ve balayı paketleri, özel gün fırsatları ve Mecidiyeköy konaklama rehberleri. Güncel duyuruları buradan takip edin.",
+        "h1": "Blog",
+        "summary": "The Bold Hotel Şişli'nin güncel kampanyaları, özel gün paketleri ve duyuruları ile Şişli ve Mecidiyeköy'de konaklama planlayanlar için rehber yazılar."
+      }
+    },
+    "corporate": {
+      "tr": {
+        "title": "Kurumsal – Acenta, Sağlık Turizmi ve Politikalar | The Bold",
+        "description": "The Bold Hotel Şişli kurumsal: acenta ve tur operatörü iş birlikleri, sağlık turizmi konaklaması, kurumsal anlaşmalar ve politikalarımız. Mecidiyeköy, İstanbul.",
+        "h1": "Kurumsal",
+        "summary": "The Bold Hotel Şişli; acentalar, tur operatörleri, sağlık turizmi kuruluşları ve şirketlerle doğrudan çalışır. Bu bölümde iş birliği modellerimiz, sağlık turizmi konaklaması ve kurumsal politikalarımız yer alır."
+      },
+      "en": {
+        "title": "Corporate – Agents, Medical Tourism | The Bold Hotel Şişli",
+        "description": "The Bold Hotel Şişli corporate: partnerships with travel agents and tour operators, medical tourism stays, corporate agreements and our policies in Istanbul.",
+        "h1": "Corporate",
+        "summary": "The Bold Hotel Şişli works directly with travel agents, tour operators, medical tourism organisations and companies. This section covers our partnership models, medical tourism stays and corporate policies."
+      }
+    }
+  },
+  "rooms": [
+    {
+      "id": "single",
+      "route": "room-single",
+      "hms_code": "",
+      "size_m2": null,
+      "occupancy_min": 1,
+      "occupancy_max": 1,
+      "bed": "single",
+      "amenities": [
+        "minibar",
+        "tea_coffee",
+        "daily_cleaning",
+        "towels"
+      ],
+      "images": [],
+      "i18n": {
+        "tr": {
+          "name": "Single Oda",
+          "title": "Single Oda Şişli – Tek Kişilik Konaklama | The Bold Hotel",
+          "description": "The Bold Hotel Şişli Single Oda: tek kişilik yataklı, iş ve kısa şehir seyahatleri için. Ücretli minibar, odada çay-kahve, her gün dezenfeksiyon ve temizlik.",
+          "summary": "Single Oda, tek başına seyahat edenler için tek kişilik yataklı, sade ve odaklı bir oda. Metroya yaklaşık 7 dakika yürüme mesafesinde, iş ve şehir seyahatleri için.",
+          "highlight": "Tek başına seyahat edenler için",
+          "view": null
+        },
+        "en": {
+          "name": "Single Room",
+          "title": "Single Room in Şişli, Istanbul | The Bold Hotel Şişli",
+          "description": "Single Room at The Bold Hotel Şişli: a single bed for solo business and city trips, with a paid minibar, tea and coffee in the room and daily disinfection.",
+          "summary": "The Single Room is a calm, focused room with one single bed for solo travellers, about a seven-minute walk from the metro — for business and city trips.",
+          "highlight": "For solo travellers",
+          "view": null
+        }
+      }
+    },
+    {
+      "id": "standard",
+      "route": "room-standard",
+      "hms_code": "",
+      "size_m2": 14,
+      "occupancy_min": 1,
+      "occupancy_max": 2,
+      "bed": "double_or_twin",
+      "amenities": [
+        "minibar",
+        "tea_coffee",
+        "daily_cleaning",
+        "towels",
+        "private_bath",
+        "ac",
+        "tv"
+      ],
+      "images": [
+        "standart-oda-cift-kisilik-yatak-01",
+        "standart-oda-oturma-alani-01",
+        "standart-oda-yatak-ve-oturma-alani-01",
+        "oda-yatak-detay-01",
+        "oda-calisma-masasi-minibar-01",
+        "oda-banyo-dusakabin-01"
+      ],
+      "i18n": {
+        "tr": {
+          "name": "Standart Oda",
+          "title": "Standart Oda Şişli – 14 m² Konforlu Oda | The Bold Hotel",
+          "description": "The Bold Hotel Şişli Standart Oda: 14 m², 1–2 kişilik çift yatak, çay-kahve seti, minibar ve günlük temizlik. Metroya ~7 dk yürüme. Direkt rezervasyon yapın.",
+          "summary": "Standart Oda, 14 m² büyüklüğünde; çift kişilik ya da iki ayrı yatak seçeneğiyle bir veya iki misafir için tasarlandı. Kısa şehir seyahatlerinde ve iş yolculuklarında rahat, sıcak bir üs.",
+          "highlight": "Şehir seyahatleri için sıcak bir üs",
+          "view": null
+        },
+        "en": {
+          "name": "Standard Room",
+          "title": "Standard Room in Şişli, 14 m² | The Bold Hotel Istanbul",
+          "description": "Standard Room at The Bold Hotel Şişli: 14 m², double bed for 1–2 guests, tea and coffee set, minibar and daily cleaning. 7 min to the metro. Book direct.",
+          "summary": "The 14 m² Standard Room is designed for one or two guests with a double bed or two separate beds — a warm, comfortable base for city breaks and business trips.",
+          "highlight": "A warm base for city breaks",
+          "view": null
+        }
+      }
+    },
+    {
+      "id": "twin",
+      "route": "room-twin",
+      "hms_code": "",
+      "size_m2": null,
+      "occupancy_min": 2,
+      "occupancy_max": 2,
+      "bed": "twin",
+      "amenities": [
+        "minibar",
+        "tea_coffee",
+        "daily_cleaning",
+        "towels"
+      ],
+      "images": [],
+      "i18n": {
+        "tr": {
+          "name": "Twin Oda",
+          "title": "Twin Oda Şişli – İki Ayrı Yataklı Oda | The Bold Hotel",
+          "description": "The Bold Hotel Şişli Twin Oda: iki ayrı tek kişilik yatak, arkadaş ve iş arkadaşı konaklamaları için. Metroya ~7 dk yürüme, her gün dezenfeksiyon ve temizlik.",
+          "summary": "Twin Oda, iki ayrı tek kişilik yataklı, iki kişilik konaklama için bir odadır. Birlikte seyahat eden arkadaşlar ve iş arkadaşları için uygundur.",
+          "highlight": "İki ayrı yatak, iki misafir",
+          "view": null
+        },
+        "en": {
+          "name": "Twin Room",
+          "title": "Twin Room with Two Beds in Şişli | The Bold Hotel Şişli",
+          "description": "Twin Room at The Bold Hotel Şişli: two single beds for friends and colleagues travelling together, 7 min walk to the metro, daily disinfection and cleaning.",
+          "summary": "The Twin Room has two separate single beds for two guests. It suits friends and colleagues travelling together.",
+          "highlight": "Two separate beds for two",
+          "view": null
+        }
+      }
+    },
+    {
+      "id": "deluxe",
+      "route": "room-deluxe",
+      "hms_code": "",
+      "size_m2": 18,
+      "occupancy_min": 2,
+      "occupancy_max": 3,
+      "bed": null,
+      "amenities": [
+        "minibar",
+        "tea_coffee",
+        "daily_cleaning",
+        "towels",
+        "private_bath",
+        "ac",
+        "tv",
+        "sitting_area",
+        "city_view"
+      ],
+      "images": [
+        "deluxe-oda-sehir-manzarali-yatak-01",
+        "deluxe-oda-kadife-koltuklar-01",
+        "deluxe-oda-okuma-koltuklari-01",
+        "oda-calisma-masasi-minibar-01",
+        "oda-banyo-lavabo-01"
+      ],
+      "i18n": {
+        "tr": {
+          "name": "Deluxe Oda",
+          "title": "Deluxe Oda Şişli – 18 m² Şehir Manzaralı | The Bold Hotel",
+          "description": "The Bold Hotel Şişli Deluxe Oda: 18 m², 2–3 kişilik, şehir manzaralı, oturma alanlı geniş oda. Klima, TV, özel banyo, kablosuz internet. Müsaitliği hemen görün.",
+          "summary": "Deluxe Oda, 18 m² büyüklüğünde, şehir manzaralı ve oturma alanlı; iki veya üç misafiri ağırlayacak genişlikte. Uzun konaklamalarda ve aile seyahatlerinde ferah bir hareket alanı sunar.",
+          "highlight": "Şehir manzarası ve oturma köşesi",
+          "view": "Şehir manzarası"
+        },
+        "en": {
+          "name": "Deluxe Room",
+          "title": "Deluxe City-View Room in Şişli, 18 m² | The Bold Hotel",
+          "description": "Deluxe Room at The Bold Hotel Şişli: 18 m² for 2–3 guests with a city view and sitting area, air conditioning, TV, private bathroom and Wi-Fi. Book direct.",
+          "summary": "The 18 m² Deluxe Room has a city view and a sitting area, with space for two or three guests — generous room to move for longer stays and family trips.",
+          "highlight": "City views and a sitting corner",
+          "view": "City view"
+        }
+      }
+    },
+    {
+      "id": "king",
+      "route": "room-king",
+      "hms_code": "",
+      "size_m2": null,
+      "occupancy_min": 1,
+      "occupancy_max": 2,
+      "bed": "king",
+      "amenities": [
+        "minibar",
+        "tea_coffee",
+        "daily_cleaning",
+        "towels"
+      ],
+      "images": [],
+      "i18n": {
+        "tr": {
+          "name": "King Oda",
+          "title": "King Oda Şişli – King Size Yataklı Oda | The Bold Hotel",
+          "description": "The Bold Hotel Şişli King Oda: king size yataklı, çiftler ve konforu önemseyenler için. Ücretli minibar, odada çay-kahve, her gün dezenfeksiyon ve temizlik.",
+          "summary": "King Oda, king size yataklı, çiftler ve geniş yatak tercih eden misafirler için bir odadır.",
+          "highlight": "King size yatakta rahat uyku",
+          "view": null
+        },
+        "en": {
+          "name": "King Room",
+          "title": "King Room with King-Size Bed in Şişli | The Bold Hotel",
+          "description": "King Room at The Bold Hotel Şişli: a king-size bed for couples and guests who want more space to sleep, with a paid minibar, tea and coffee and daily cleaning.",
+          "summary": "The King Room has a king-size bed, for couples and guests who prefer a larger bed.",
+          "highlight": "Sleep well in a king-size bed",
+          "view": null
+        }
+      }
+    },
+    {
+      "id": "triple",
+      "route": "room-triple",
+      "hms_code": "",
+      "size_m2": null,
+      "occupancy_min": 3,
+      "occupancy_max": 3,
+      "bed": null,
+      "amenities": [
+        "minibar",
+        "tea_coffee",
+        "daily_cleaning",
+        "towels"
+      ],
+      "images": [],
+      "i18n": {
+        "tr": {
+          "name": "Triple Oda",
+          "title": "Triple Oda Şişli – Üç Kişilik Aile Odası | The Bold Hotel",
+          "description": "The Bold Hotel Şişli Triple Oda: üç kişilik konaklama, aileler ve küçük gruplar için. Cevahir AVM'ye yaklaşık 15 dk yürüme, her gün dezenfeksiyon ve temizlik.",
+          "summary": "Triple Oda, üç kişilik konaklama için tasarlanmış bir odadır. Aileler ve birlikte seyahat eden küçük gruplar için uygundur.",
+          "highlight": "Üç kişilik aile ve grup konaklaması",
+          "view": null
+        },
+        "en": {
+          "name": "Triple Room",
+          "title": "Triple Room for Families in Şişli | The Bold Hotel",
+          "description": "Triple Room at The Bold Hotel Şişli: for three guests, ideal for families and small groups, 15 min from Cevahir Mall, with daily disinfection and cleaning.",
+          "summary": "The Triple Room is designed for three guests. It suits families and small groups travelling together.",
+          "highlight": "For families and small groups",
+          "view": null
+        }
+      }
+    },
+    {
+      "id": "jacuzzi",
+      "route": "room-jacuzzi",
+      "hms_code": "",
+      "size_m2": 22,
+      "occupancy_min": 2,
+      "occupancy_max": 2,
+      "bed": "double",
+      "amenities": [
+        "minibar",
+        "tea_coffee",
+        "daily_cleaning",
+        "towels",
+        "jacuzzi"
+      ],
+      "images": [
+        "jakuzili-lux-suit-yatak-ve-jakuzi-01",
+        "jakuzili-lux-suit-romantik-jakuzi-01",
+        "jakuzili-lux-suit-romantik-jakuzi-02",
+        "jakuzili-lux-suit-jakuzi-oturma-alani-01",
+        "jakuzili-lux-suit-jakuzi-01",
+        "oda-banyo-lavabo-01"
+      ],
+      "i18n": {
+        "tr": {
+          "name": "Jakuzili Lüx Suit",
+          "title": "Jakuzili Lüx Suit Şişli – Çiftlere Özel | The Bold Hotel",
+          "description": "The Bold Hotel Şişli Jakuzili Lüx Suit: 22 m², çiftler için özel jakuzi, çift kişilik yatak ve oturma alanı. Balayı ve özel günler için. Direkt rezervasyon.",
+          "summary": "Jakuzili Lüx Suit, 22 m² büyüklüğünde ve çiftler için tasarlandı: odanın içinde size ait bir jakuzi, kadife koltuklar ve sıcak, loş bir atmosfer. Balayı ve özel günlerin adresi.",
+          "highlight": "Odanızın içinde size ait bir jakuzi",
+          "view": "Şehir"
+        },
+        "en": {
+          "name": "Jacuzzi Lux Suite",
+          "title": "Jacuzzi Suite for Couples in Şişli | The Bold Hotel",
+          "description": "Jacuzzi Lux Suite at The Bold Hotel Şişli: 22 m² for couples with a private in-room jacuzzi, double bed and sitting area. Perfect for honeymoons. Book direct.",
+          "summary": "The 22 m² Jacuzzi Lux Suite is designed for couples: a private jacuzzi inside the room, velvet armchairs and a warm, softly lit atmosphere. Made for honeymoons and special occasions.",
+          "highlight": "A private jacuzzi inside your room",
+          "view": "City"
+        }
+      }
+    }
+  ],
+  "amenities": {
+    "minibar": {
+      "tr": "Minibar (ücretli)",
+      "en": "Minibar (paid)",
+      "schema": "Minibar"
+    },
+    "tea_coffee": {
+      "tr": "Odada çay, kahve ve bitki çayı",
+      "en": "Tea, coffee and herbal tea in the room",
+      "schema": "Tea/coffee maker"
+    },
+    "daily_cleaning": {
+      "tr": "Her gün düzenli dezenfeksiyon ve temizlik",
+      "en": "Daily disinfection and cleaning",
+      "schema": "Daily housekeeping"
+    },
+    "towels": {
+      "tr": "Büyük ve küçük havlular",
+      "en": "Large and small towels",
+      "schema": "Towels"
+    },
+    "private_bath": {
+      "tr": "Özel banyo ve duş",
+      "en": "Private bathroom with shower",
+      "schema": "Private bathroom"
+    },
+    "ac": {
+      "tr": "Klima",
+      "en": "Air conditioning",
+      "schema": "Air conditioning"
+    },
+    "tv": {
+      "tr": "Televizyon",
+      "en": "Television",
+      "schema": "TV"
+    },
+    "sitting_area": {
+      "tr": "Oturma alanı",
+      "en": "Sitting area",
+      "schema": "Sitting area"
+    },
+    "city_view": {
+      "tr": "Şehir manzarası seçeneği",
+      "en": "City view option",
+      "schema": "City view"
+    },
+    "jacuzzi": {
+      "tr": "Oda içi özel jakuzi",
+      "en": "Private in-room jacuzzi",
+      "schema": "Hot tub"
+    }
+  },
+  "hotel_amenities": [
+    {
+      "id": "reception_24h",
+      "tr": "7/24 resepsiyon",
+      "en": "24/7 reception",
+      "schema": "24-hour front desk"
+    },
+    {
+      "id": "restaurant",
+      "tr": "7/24 restoran ve kafe",
+      "en": "24/7 restaurant and café",
+      "schema": "Restaurant"
+    },
+    {
+      "id": "wifi",
+      "tr": "Kablosuz internet",
+      "en": "Wireless internet",
+      "schema": "Wi-Fi"
+    },
+    {
+      "id": "breakfast",
+      "tr": "Kahvaltı (oda fiyatına dahil değil)",
+      "en": "Breakfast (not included in the room rate)",
+      "schema": "Breakfast available"
+    },
+    {
+      "id": "airport_transfer",
+      "tr": "Havalimanı transferi",
+      "en": "Airport transfer",
+      "schema": "Airport shuttle"
+    }
+  ],
+  "places": [
+    {
+      "id": "metro",
+      "type": "TrainStation",
+      "walk_min": 7,
+      "tr": "Mecidiyeköy Metro",
+      "en": "Mecidiyeköy Metro"
+    },
+    {
+      "id": "metrobus",
+      "type": "BusStation",
+      "walk_min": 11,
+      "tr": "Mecidiyeköy Metrobüs Durağı",
+      "en": "Mecidiyeköy Metrobüs stop"
+    },
+    {
+      "id": "trump-avm",
+      "type": "ShoppingCenter",
+      "walk_min": 12,
+      "tr": "Trump AVM",
+      "en": "Trump Mall"
+    },
+    {
+      "id": "astoria",
+      "type": "ShoppingCenter",
+      "walk_min": 12,
+      "tr": "Astoria AVM",
+      "en": "Astoria Mall"
+    },
+    {
+      "id": "cevahir",
+      "type": "ShoppingCenter",
+      "walk_min": 15,
+      "tr": "Cevahir AVM",
+      "en": "Cevahir Mall"
+    },
+    {
+      "id": "kent-fasil",
+      "type": "Place",
+      "walk_min": null,
+      "tr": "Kent Fasıl",
+      "en": "Kent Fasıl"
+    },
+    {
+      "id": "buyuk-sahne",
+      "type": "PerformingArtsTheater",
+      "walk_min": null,
+      "tr": "Büyük Sahne",
+      "en": "Büyük Sahne"
+    }
+  ],
+  "faqs": [
+    {
+      "pages": [
+        "home",
+        "contact"
+      ],
+      "tr": {
+        "q": "The Bold Hotel Şişli'de nasıl rezervasyon yapabilirim?",
+        "a": "Sitedeki Rezervasyon butonundan tarih ve kişi sayısını seçerek talep gönderebilir veya 7/24 +90 542 174 34 34 numarasından telefon ya da WhatsApp ile rezervasyon yapabilirsiniz."
+      },
+      "en": {
+        "q": "How can I book a room at The Bold Hotel Şişli?",
+        "a": "Use the Book button on this site to choose your dates and guests, or book 24/7 by phone or WhatsApp on +90 542 174 34 34."
+      }
+    },
+    {
+      "pages": [
+        "home",
+        "rooms",
+        "contact"
+      ],
+      "tr": {
+        "q": "Giriş ve çıkış saatleri nedir?",
+        "a": "The Bold Hotel Şişli'de girişler 14:00'te, çıkışlar 11:00'de yapılır."
+      },
+      "en": {
+        "q": "What are the check-in and check-out times?",
+        "a": "Check-in at The Bold Hotel Şişli is at 14:00 and check-out is at 11:00."
+      }
+    },
+    {
+      "pages": [
+        "home",
+        "rooms"
+      ],
+      "tr": {
+        "q": "Kahvaltı oda fiyatına dahil mi?",
+        "a": "Konaklamalarımız yalnızca oda olarak fiyatlandırılır; kahvaltıyı dilediğiniz sabah ayrıca tercih edebilirsiniz. Otelimizin 7/24 açık restoranı ve kafesi bulunur."
+      },
+      "en": {
+        "q": "Is breakfast included in the room rate?",
+        "a": "Stays are priced room only, so you can add breakfast on the mornings you choose. The hotel's restaurant and café are open 24/7."
+      }
+    },
+    {
+      "pages": [
+        "home",
+        "rooms"
+      ],
+      "tr": {
+        "q": "Hangi oda tipleri var?",
+        "a": "Otelde 36 oda ve 7 oda tipi vardır: Single, Standart, Twin, Deluxe, King, Triple ve Jakuzili Lüx Suit."
+      },
+      "en": {
+        "q": "Which room types are available?",
+        "a": "The hotel has 36 rooms in seven types: Single, Standard, Twin, Deluxe, King, Triple and Jacuzzi Lux Suite."
+      }
+    },
+    {
+      "pages": [
+        "home",
+        "location"
+      ],
+      "tr": {
+        "q": "The Bold Hotel Şişli nerede?",
+        "a": "Otel, Selahattin Pınar Cd. No:28, 34394 Mecidiyeköy, Şişli/İstanbul adresindedir. Mecidiyeköy metro istasyonuna yaklaşık 7, metrobüs durağına yaklaşık 11 dakika yürüme mesafesindedir."
+      },
+      "en": {
+        "q": "Where is The Bold Hotel Şişli?",
+        "a": "The hotel is at Selahattin Pınar Cd. No:28, 34394 Mecidiyeköy, Şişli, Istanbul, about a 7-minute walk from Mecidiyeköy metro station and about 11 minutes from the Metrobüs stop."
+      }
+    },
+    {
+      "pages": [
+        "home",
+        "location"
+      ],
+      "tr": {
+        "q": "Otelden Cevahir AVM'ye kaç dakika?",
+        "a": "Cevahir AVM, The Bold Hotel Şişli'ye yaklaşık 15 dakika yürüme mesafesindedir. Trump AVM yaklaşık 12, Astoria yaklaşık 12 dakikadır."
+      },
+      "en": {
+        "q": "How far is Cevahir Mall from the hotel?",
+        "a": "Cevahir Mall is about a 15-minute walk from The Bold Hotel Şişli. Trump Mall is about 12 minutes and Astoria about 12 minutes on foot."
+      }
+    },
+    {
+      "pages": [
+        "home",
+        "location"
+      ],
+      "tr": {
+        "q": "Havalimanından otele nasıl gelinir?",
+        "a": "Otelin havalimanı transfer hizmeti için önceden rezervasyon yapabilirsiniz. Toplu taşımada İstanbul Havalimanı'ndan M11 ve M2 metro hatlarıyla Şişli-Mecidiyeköy istasyonuna gelebilirsiniz."
+      },
+      "en": {
+        "q": "How do I get to the hotel from the airport?",
+        "a": "You can pre-book the hotel's airport transfer. By public transport from Istanbul Airport, take the M11 and then the M2 metro line to Şişli-Mecidiyeköy station."
+      }
+    },
+    {
+      "pages": [
+        "medical"
+      ],
+      "tr": {
+        "q": "Refakatçiler otelde kalabilir mi?",
+        "a": "Evet. Hasta ve refakatçiler için çift ve üç kişilik odalar ile uzun konaklama seçenekleri sunulur. Hastaneye transfer için resepsiyonla iletişime geçebilirsiniz."
+      },
+      "en": {
+        "q": "Can companions stay at the hotel?",
+        "a": "Yes. Double and triple rooms and long-stay options are available for patients and companions. Contact reception to arrange hospital transfers."
+      }
+    },
+    {
+      "pages": [
+        "medical"
+      ],
+      "tr": {
+        "q": "Otel tıbbi hizmet veriyor mu?",
+        "a": "Hayır. The Bold Hotel Şişli tıbbi hizmet vermez; konaklama, 7/24 restoran ve havalimanı-otel-hastane transferi ile destek olur."
+      },
+      "en": {
+        "q": "Does the hotel provide medical services?",
+        "a": "No. The Bold Hotel Şişli does not provide medical services; it supports guests with accommodation, a 24/7 restaurant and airport-hotel-hospital transfers."
+      }
+    }
+  ],
+  "_todo": "Otelden/HMS'den doğrulanacak: Single/Twin/King/Triple için m², yatak düzeni (Triple), oda fotoğrafları ve tüm tiplerin hms_code değeri. Deluxe = eski Suit (kullanıcı onayı 2026-11-24)."
+}

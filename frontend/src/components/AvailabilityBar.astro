@@ -1,0 +1,112 @@
+---
+// Hızlı rezervasyon çubuğu — HMS'e doğrudan bağlı.
+// Tarih/kişi değiştikçe /api/availability (HMS) anlık sorgulanır ve çubuğun altında canlı durum gösterilir.
+// "Müsaitlik" düğmesi rezervasyon çekmecesini sonuç adımında açar (oda kartları, alternatifler, HMS rezervasyon bağlantısı).
+const { lang, variant = 'light' } = Astro.props as { lang: string; variant?: 'light' | 'dock' };
+const tr = lang === 'tr';
+const T = tr
+  ? { checking: 'Müsaitlik otel sisteminden sorgulanıyor…', avail: '{n} oda tipi bu tarihlerde müsait', from: 'en uygun {p} / {g} gece', none: 'Bu tarihlerde uygun oda görünmüyor — yakın tarihleri deneyin ya da bize ulaşın.', request: 'Anlık müsaitlik şu an alınamıyor; talebiniz otel ekibine iletilir ve hızla teyit edilir.', test: 'test verisi', see: 'Odaları gör' }
+  : { checking: 'Checking availability with the hotel system…', avail: '{n} room types available for these dates', from: 'from {p} for {g} nights', none: 'No suitable rooms for these dates — try nearby dates or contact us.', request: 'Live availability is unavailable right now; your request goes to the hotel team for quick confirmation.', test: 'test data', see: 'See rooms' };
+---
+<form class:list={['ab', `ab--${variant}`]} data-availability-bar data-lang={lang} data-t={JSON.stringify(T)} aria-label={tr ? 'Müsaitlik sorgula' : 'Check availability'}>
+  <div class="ab__row">
+    <label class="ab__f"><span>{tr ? 'Giriş' : 'Check-in'}</span><input type="date" name="checkin" required /></label>
+    <label class="ab__f"><span>{tr ? 'Çıkış' : 'Check-out'}</span><input type="date" name="checkout" required /></label>
+    <div class="ab__f ab__f--nights"><span>{tr ? 'Gece' : 'Nights'}</span><output class="ab__n" data-nights>1</output></div>
+    <label class="ab__f"><span>{tr ? 'Misafir' : 'Guests'}</span>
+      <select name="adults">{[1, 2, 3].map((n) => <option value={n} selected={n === 2}>{n} {tr ? 'yetişkin' : n === 1 ? 'adult' : 'adults'}</option>)}</select>
+    </label>
+    <button class="btn btn--filled btn--arrow ab__go" type="submit">{tr ? 'Müsaitlik' : 'Availability'}</button>
+  </div>
+  <p class="ab-live" data-live aria-live="polite" hidden></p>
+</form>
+<style>
+  /* Minimal premium: tek pill, çizgi ve kutu yok; alanlar yalnızca boşlukla ayrılır. Cam yalnızca görsel üstündeki dock'ta. */
+  .ab { display: grid; gap: var(--space-3); justify-items: center; inline-size: 100%; text-align: start; }
+  .ab__row { display: flex; align-items: stretch; inline-size: min(100%, 58rem); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5); border-radius: var(--r-pill); background: var(--paper); color: var(--ink); }
+  .ab--dock .ab__row { background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); }
+  .ab__f { flex: 1 1 0; display: grid; align-content: center; gap: 2px; padding: var(--space-2) var(--space-4); border-radius: var(--r-pill); min-inline-size: 0; cursor: pointer; transition: background var(--d-1); }
+  .ab__f:hover, .ab__f:focus-within { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  .ab__f > span { font-size: var(--t-1); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); white-space: nowrap; }
+  .ab input, .ab select { border: 0; background-color: transparent; color: inherit; font: inherit; font-size: var(--t-3); font-weight: 500; padding: 0; min-block-size: 1.75rem; inline-size: 100%; }
+  .ab select { background-position: right 0 center; padding-inline-end: var(--space-5); }
+  [dir='rtl'] .ab select { background-position: left 0 center; }
+  .ab__f--nights { flex: 0 0 5.5rem; cursor: default; }
+  .ab__f--nights:hover { background: none; }
+  .ab__n { font-size: var(--t-3); font-weight: 600; font-variant-numeric: lining-nums tabular-nums; min-block-size: 1.75rem; display: flex; align-items: center; }
+  .ab__go { min-block-size: 3.5rem; padding-inline: var(--space-6); margin-inline-start: var(--space-2); }
+
+  .ab-live { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-1) var(--space-4); padding: var(--space-2) var(--space-4); border-radius: var(--r-pill); background: var(--paper); font-size: var(--t-2); color: var(--ink-muted); }
+  .ab-live[hidden] { display: none; }
+  .ab--dock .ab-live { background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+  .ab-live :global(strong) { color: var(--ink); font-weight: 600; }
+  .ab-live :global(.ok) { color: var(--success); }
+  .ab-live :global(.tst) { padding: 0 var(--space-2); border-radius: var(--r-pill); background: var(--surface-high); color: var(--ink); font-size: var(--t-1); }
+  .ab-live :global(button) { border: 0; background: none; padding: var(--space-1) 0; font: inherit; font-size: var(--t-2); font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 0.3em; }
+
+  /* Dar ekran: iki sütunlu yumuşak panel, düğme tam genişlik */
+  @media (max-width: 760px) {
+    .ab__row { display: grid; grid-template-columns: 1fr 1fr; border-radius: var(--r-card); padding: var(--space-2); gap: var(--space-1); }
+    .ab__f { border-radius: var(--r-media); background: color-mix(in srgb, var(--ink) 5%, transparent); }
+    .ab__f--nights { flex: none; }
+    .ab__go { grid-column: 1 / -1; margin: var(--space-1) 0 0; }
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-availability-bar]').forEach((form) => {
+    const T = JSON.parse(form.dataset.t || '{}');
+    const lang = form.dataset.lang || 'tr';
+    const live = form.querySelector<HTMLElement>('[data-live]')!;
+    const iso = (d: Date) => d.toISOString().slice(0, 10);
+    const ci = form.elements.namedItem('checkin') as HTMLInputElement;
+    const co = form.elements.namedItem('checkout') as HTMLInputElement;
+    ci.min = iso(new Date()); ci.value = iso(new Date());
+    co.min = iso(new Date(Date.now() + 864e5)); co.value = iso(new Date(Date.now() + 864e5));
+    ci.addEventListener('change', () => { co.min = ci.value; if (co.value <= ci.value) co.value = iso(new Date(+new Date(ci.value) + 864e5)); });
+    const nightsEl = form.querySelector<HTMLElement>('[data-nights]');
+    const showNights = () => {
+      if (!nightsEl || !ci.value || !co.value) return;
+      const n = Math.round((+new Date(co.value) - +new Date(ci.value)) / 864e5);
+      nightsEl.textContent = n > 0 ? String(n) : '—';
+    };
+    ci.addEventListener('change', showNights); co.addEventListener('change', showNights); showNights();
+    const data = () => Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    const open = () => { const d = data(); dispatchEvent(new CustomEvent('tbh:booking-search', { detail: { checkin: d.checkin, checkout: d.checkout, adults: Number(d.adults), children: 0, room: d.room } })); };
+    form.addEventListener('submit', (e) => { e.preventDefault(); open(); });
+
+    // Anlık HMS sorgusu: değişiklikten 450 ms sonra; önceki istek iptal edilir. Sunucu 60 sn önbellekler.
+    let timer = 0, ctrl: AbortController | null = null;
+    const fmt = (n: number, c: string | null) => { try { return new Intl.NumberFormat(lang === 'tr' ? 'tr-TR' : 'en-GB', { style: 'currency', currency: c || 'TRY', maximumFractionDigits: 0 }).format(n); } catch { return String(n); } };
+    const show = (html: string) => { live.innerHTML = html; live.hidden = false; };
+    const check = async () => {
+      const d = data();
+      if (!d.checkin || !d.checkout || d.checkout <= d.checkin) return;
+      ctrl?.abort(); ctrl = new AbortController();
+      show(`<span>${T.checking}</span>`);
+      try {
+        const p = new URLSearchParams({ checkin: d.checkin, checkout: d.checkout, adults: d.adults, children: '0', lang, ...(d.room ? { room: d.room } : {}) });
+        const r = await fetch(`/api/availability?${p}`, { headers: { Accept: 'application/json' }, signal: ctrl.signal });
+        if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) throw new Error(String(r.status));
+        const j = await r.json();
+        const test = j.source === 'mock' ? ` <span class="tst">${T.test}</span>` : '';
+        const btn = `<button type="button" data-see>${T.see}</button>`;
+        if (j.mode !== 'live') { show(`<span>${T.request}</span>${btn}`); }
+        else {
+          const ok = (j.rooms || []).filter((x: any) => x.fits && x.status === 'available');
+          if (!ok.length) show(`<span>${T.none}</span>${test}${btn}`);
+          else {
+            const priced = ok.filter((x: any) => typeof x.total === 'number').sort((a: any, b: any) => a.total - b.total)[0];
+            const from = priced ? ` · ${T.from.replace('{p}', fmt(priced.total, priced.currency)).replace('{g}', String(j.nights))}` : '';
+            show(`<strong class="ok">● ${T.avail.replace('{n}', String(ok.length))}</strong><span>${from}</span>${test}${btn}`);
+          }
+        }
+        dispatchEvent(new CustomEvent('tbh:track', { detail: { event: 'availability_peek', mode: j.mode } }));
+      } catch (e: any) {
+        if (e?.name === 'AbortError') return;
+        live.hidden = true; // API yoksa (statik önizleme) sessizce gizle
+      }
+    };
+    form.addEventListener('change', () => { clearTimeout(timer); timer = window.setTimeout(check, 450); });
+    live.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-see]')) open(); });
+  });
+</script>

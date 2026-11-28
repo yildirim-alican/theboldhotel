@@ -1,0 +1,15 @@
+---
+import type { Crumb } from '../lib/data';
+const { items, lang } = Astro.props as { items: Crumb[]; lang: string };
+---
+<nav class="bc wrap" aria-label={lang === 'tr' ? 'Sayfa konumu' : 'Breadcrumb'}>
+  <ol>
+    {items.map((b, i) => <li>{i < items.length - 1 ? <a href={b.url}>{b.name}</a> : <span aria-current="page">{b.name}</span>}</li>)}
+  </ol>
+</nav>
+<style>
+  .bc ol { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: var(--space-5) 0 0; margin: 0; font-size: var(--t-1); color: var(--ink-muted); }
+  .bc li + li::before { content: '/'; margin-inline-end: var(--space-2); color: var(--line-strong); }
+  .bc a { text-decoration: none; }
+  .bc a:hover { text-decoration: underline; }
+</style>

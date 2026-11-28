@@ -1,0 +1,76 @@
+---
+// Talep formu v2 → PHP /api/lead. Honeypot + KVKK onayı; sağlık verisi istenmez. Tasarım: .field alanları, hap seçimler.
+import { t } from '../i18n/ui';
+interface Props { lang: string; type: 'contact' | 'medical' | 'agent'; }
+const { lang, type } = Astro.props;
+const tr = lang === 'tr';
+---
+<form class="lf" data-lead-form data-type={type} novalidate>
+  <input type="hidden" name="type" value={type} />
+  <input type="hidden" name="lang" value={lang} />
+  {type === 'agent' && (
+    <fieldset class="lf-pills">
+      <legend class="eyebrow">{t(lang, 'agents.type')}</legend>
+      <label><input type="radio" name="subtype" value="contract" checked /><span>{t(lang, 'agents.contract')}</span></label>
+      <label><input type="radio" name="subtype" value="group" /><span>{t(lang, 'agents.group')}</span></label>
+      <label><input type="radio" name="subtype" value="corporate" /><span>{t(lang, 'agents.corporate')}</span></label>
+    </fieldset>
+  )}
+  <div class="lf-grid">
+    {type === 'agent' && <label class="field">{t(lang, 'agents.company')}<input name="company" required autocomplete="organization" /></label>}
+    {type === 'agent' && <label class="field">{t(lang, 'agents.license')}<input name="license_no" /></label>}
+    <label class="field">{t(lang, 'booking.name')}<input name="name" required autocomplete="name" /></label>
+    <label class="field">{t(lang, 'booking.phone')}<input name="contact" type="tel" required autocomplete="tel" /></label>
+    <label class="field">{t(lang, 'booking.email')}<input name="email" type="email" autocomplete="email" /></label>
+    {type === 'agent' && <label class="field">{t(lang, 'agents.country')}<input name="country" autocomplete="country-name" /></label>}
+    {type === 'agent' && <label class="field">{t(lang, 'agents.nights')}<input name="room_nights" inputmode="numeric" /></label>}
+    {type !== 'agent' && <label class="field">{t(lang, 'booking.checkin')}<input name="checkin" type="date" /></label>}
+    {type !== 'agent' && <label class="field">{t(lang, 'booking.checkout')}<input name="checkout" type="date" /></label>}
+    {type === 'medical' && <label class="field">{t(lang, 'medical.hospital')}<input name="hospital" /></label>}
+  </div>
+  {type === 'medical' && <label class="lf-check"><input type="checkbox" name="transfer" value="1" /> <span>{t(lang, 'medical.transfer')}</span></label>}
+  <label class="field">{tr ? 'Mesajınız' : 'Your message'}<textarea name="message" rows="4"></textarea></label>
+  <label class="lf-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+  <label class="lf-check"><input type="checkbox" name="consent" value="1" required /> <span>{t(lang, 'booking.consent')}</span></label>
+  <div class="lf-foot">
+    <button class="btn btn--filled" type="submit">{t(lang, 'booking.request')}</button>
+    <p class="lf-status" role="status" aria-live="polite" data-ok={t(lang, 'booking.sent')} data-err={t(lang, 'booking.error')}></p>
+  </div>
+</form>
+<style>
+  .lf { display: grid; gap: var(--space-4); }
+  .lf-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  .lf-pills { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .lf-pills legend { margin-block-end: var(--space-2); }
+  .lf-pills label { position: relative; cursor: pointer; }
+  .lf-pills input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .lf-pills span { display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-inline: var(--space-4); border-radius: var(--r-pill); border: 1px solid var(--line-strong); background: var(--paper); font-size: var(--t-2); transition: background var(--d-1), color var(--d-1); }
+  .lf-pills input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .lf-pills input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .lf-check { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--t-1); color: var(--ink-muted); line-height: 1.5; }
+  .lf-check input { inline-size: 1.25rem; block-size: 1.25rem; margin-block-start: 1px; accent-color: var(--ink); flex: none; }
+  .lf-hp { position: absolute; inset-inline-start: -9999px; }
+  .lf-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .lf-status { font-size: var(--t-2); }
+  .lf-status:empty { display: none; }
+</style>
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-lead-form]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>('.lf-status')!;
+      if (!form.reportValidity()) return;
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (data.website) return;
+      const btn = form.querySelector('button')!; btn.disabled = true;
+      try {
+        const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, page: location.pathname, utm: location.search }) });
+        if (!r.ok) throw new Error();
+        status.textContent = status.dataset.ok!; form.reset();
+        const typ = form.dataset.type === 'agent' ? `${data.subtype}_inquiry` : form.dataset.type === 'medical' ? 'medical_inquiry' : 'contact';
+        (window as any).dataLayer?.push({ event: 'generate_lead', lead_type: typ });
+      } catch { status.textContent = status.dataset.err!; }
+      btn.disabled = false;
+    });
+  });
+</script>

@@ -1,0 +1,19 @@
+---
+// Responsive <picture>: AVIF → WebP → JPEG (kanonik URL). width/height her zaman dolu (CLS=0).
+import { media } from '../lib/data';
+interface Props { id: string; lang: string; sizes?: string; eager?: boolean; class?: string; decorative?: boolean; }
+const { id, lang, sizes = '100vw', eager = false, class: cls, decorative = false } = Astro.props;
+const m = media[id];
+if (!m) throw new Error(`Görsel bulunamadı: ${id}`);
+const set = (fmt: string) => m.variants.map((w) => `${m.base}-${w}.${fmt} ${w}w`).join(', ');
+const alt = decorative ? '' : (m.alt[lang] ?? m.alt.en);
+---
+<picture class={cls}>
+  <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+  <source type="image/webp" srcset={set('webp')} sizes={sizes} />
+  <img
+    src={m.src} width={m.width} height={m.height} alt={alt}
+    loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'}
+    fetchpriority={eager ? 'high' : 'auto'} style={`object-position:${m.focus}`}
+  />
+</picture>

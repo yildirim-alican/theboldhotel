@@ -1,0 +1,34 @@
+/* Kart: düz görsel + altında yazı. Çerçeve, gölge, cam yok; vurgu görselin yavaş yakınlaşması ve başlığın altı çizilmesi.
+   Tek bağlantı: başlık bağlantısı tüm kartı kaplar. */
+@layer components {
+  .card { position: relative; display: grid; gap: var(--space-4); align-content: start; min-inline-size: 0; color: var(--ink); }
+  .card:focus-within .card__media { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+  /* Görsel çerçevesi (kartta, satırda, galeride, kapakta aynı) */
+  .card__media { position: relative; aspect-ratio: 4 / 5; overflow: clip; border-radius: var(--r-media); background: var(--surface-high); }
+  .card__media > picture, .card__media > picture img, .card__media > img, .card__media > .poster { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .card__media img { transition: scale var(--d-3) var(--ease-out), opacity var(--d-3) var(--ease-out); }
+  .card:hover .card__media img { scale: 1.02; }
+
+  .card__body { display: grid; gap: var(--space-2); justify-items: start; }
+  .card__title { font-size: var(--t-5); }
+  .card__title a { text-decoration: none; }
+  .card__title a::after { content: ''; position: absolute; inset: 0; z-index: 1; } /* kartın tamamı tek bağlantı */
+  .card:hover .card__title a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+  .card__meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); font-size: var(--t-2); color: var(--ink-muted); }
+  .card .link { margin-block-start: var(--space-1); }
+  .card__body--row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+  .card__body--row .link { margin: 0; flex: none; }
+
+  /* Düz modül (bento): çizgisiz, cam değil; hafif ton farkı */
+  .stat { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); border-radius: var(--r-media); background: var(--tile); }
+  .stat__l { font-size: var(--t-3); color: var(--fg-muted); max-inline-size: 32ch; }
+  .stat h3 { font-size: var(--t-5); }
+
+  /* Yer tutucu: fotoğrafı olmayan oda tipi — taş gradyanı üzerinde yumuşak altın disk (günün son ışığı); yazı yok, ad kartın altında */
+  .poster { position: relative; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--gold) 26%, transparent) 0 20%, transparent 21%), radial-gradient(70% 60% at 50% 40%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 75%), linear-gradient(165deg, var(--surface-high), var(--surface-low)); }
+  .poster::after { content: ''; position: absolute; inset: 0; background: var(--grain); opacity: 0.05; mix-blend-mode: multiply; pointer-events: none; }
+  .poster__no, .poster__tag { display: none; }
+
+  @media (prefers-reduced-motion: reduce) { .card:hover .card__media img { scale: 1; } }
+}

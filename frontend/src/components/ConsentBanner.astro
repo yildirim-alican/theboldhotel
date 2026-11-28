@@ -1,0 +1,35 @@
+---
+const { lang } = Astro.props as { lang: string };
+const tx = lang === 'tr'
+  ? { text: 'Sitemizi geliştirmek ve ölçümleme yapmak için çerezleri kullanırız. Analitik ve reklam çerezleri yalnızca onayınızla çalışır.', accept: 'Kabul et', reject: 'Reddet', analytics: 'Sadece analitik' }
+  : { text: 'We use cookies to improve our site and measure performance. Analytics and advertising cookies run only with your consent.', accept: 'Accept all', reject: 'Reject', analytics: 'Analytics only' };
+---
+<div class="consent on-marble" role="dialog" aria-live="polite" aria-label={lang === 'tr' ? 'Çerez tercihleri' : 'Cookie preferences'} data-consent hidden>
+  <p>{tx.text}</p>
+  <div class="consent-actions">
+    <button class="btn btn--sm btn--outline" type="button" data-consent-choice="reject">{tx.reject}</button>
+    <button class="btn btn--sm btn--outline" type="button" data-consent-choice="analytics">{tx.analytics}</button>
+    <button class="btn btn--sm btn--filled" type="button" data-consent-choice="all">{tx.accept}</button>
+  </div>
+</div>
+<style>
+  .consent { position: fixed; z-index: 60; inset-inline: var(--space-4); bottom: 5.5rem; max-inline-size: 32rem; margin-inline: auto; padding: var(--space-5); border-radius: var(--r-card); background: var(--glass-dark); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow-dark); font-size: var(--t-2); display: grid; gap: var(--space-4); }
+  .consent[hidden] { display: none; }
+  .consent-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  @media (min-width: 860px) { .consent { bottom: var(--space-5); inset-inline-start: var(--space-5); inset-inline-end: auto; } }
+</style>
+<script>
+  const box = document.querySelector<HTMLElement>('[data-consent]')!;
+  let saved: unknown = null; try { saved = localStorage.getItem('tbh-consent'); } catch {}
+  if (!saved) box.hidden = false;
+  box.addEventListener('click', (e) => {
+    const c = (e.target as HTMLElement).closest('[data-consent-choice]')?.getAttribute('data-consent-choice'); if (!c) return;
+    const g = (v: boolean) => (v ? 'granted' : 'denied');
+    const state = { analytics_storage: g(c !== 'reject'), ad_storage: g(c === 'all'), ad_user_data: g(c === 'all'), ad_personalization: g(c === 'all') };
+    (window as any).gtag?.('consent', 'update', state);
+    (window as any).tbhConsent?.(state);
+    try { localStorage.setItem('tbh-consent', JSON.stringify(state)); } catch {}
+    (window as any).dataLayer?.push({ event: 'consent_update', consent_choice: c });
+    box.hidden = true;
+  });
+</script>

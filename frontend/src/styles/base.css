@@ -1,0 +1,42 @@
+/* Sıfırlama + temel eleman stilleri */
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body, h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul, ol { margin: 0; }
+  ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
+  img, picture, svg, video, canvas { display: block; max-width: 100%; height: auto; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  table { border-collapse: collapse; width: 100%; }
+  address { font-style: normal; }
+}
+
+@layer base {
+  html { scroll-padding-top: calc(var(--header-h) + var(--space-4)); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body {
+    font-family: var(--font-body); font-size: var(--t-3); line-height: 1.6;
+    color: var(--ink); background: var(--surface);
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display); font-weight: 600; line-height: 1.05; letter-spacing: -0.015em;
+    font-optical-sizing: auto; text-wrap: balance;
+  }
+  h1 { font-size: var(--t-8); font-weight: 650; line-height: 1; letter-spacing: -0.025em; }
+  h2 { font-size: var(--t-6); font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; }
+  h3 { font-size: var(--t-5); }
+  h4 { font-size: var(--t-4); }
+  p { text-wrap: pretty; }
+  a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 0.2em; }
+  a:hover { text-decoration-color: currentColor; }
+  html { -webkit-tap-highlight-color: transparent; scrollbar-color: color-mix(in srgb, var(--ink) 30%, transparent) transparent; }
+  a, button, summary, [role=button] { transition: color var(--d-1), background-color var(--d-1), border-color var(--d-1), opacity var(--d-1), text-decoration-color var(--d-1); }
+  ::selection { background: var(--gold); color: var(--on-gold); }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 5px var(--gold); border-radius: var(--r-field); }
+  .on-marble :focus-visible { outline-color: var(--on-marble); box-shadow: 0 0 0 5px var(--gold); }
+  .skip-link { position: absolute; inset-inline-start: var(--space-2); top: -5rem; z-index: 100; background: var(--ink); color: var(--paper); padding: var(--space-2) var(--space-4); border-radius: var(--r-field); }
+  .skip-link:focus { top: var(--space-2); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  @media (forced-colors: active) { :focus-visible { outline: 2px solid CanvasText; box-shadow: none; } }
+}

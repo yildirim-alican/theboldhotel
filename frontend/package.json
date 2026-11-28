@@ -1,0 +1,29 @@
+{
+  "name": "theboldhotel-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "map:build": "node scripts/build-map.mjs",
+    "build": "astro build && node scripts/check-design.mjs && node scripts/check-contrast.mjs && node scripts/check-seo.mjs && node scripts/check-hreflang.mjs && node scripts/check-llms.mjs",
+    "build:only": "astro build",
+    "preview": "astro preview",
+    "check:seo": "node scripts/check-seo.mjs",
+    "images:migrate": "node scripts/migrate-images.mjs",
+    "crawl:legacy": "node scripts/crawl-legacy.mjs",
+    "fetch:content": "node scripts/fetch-content.mjs",
+    "blog:import": "node scripts/import-blog.mjs",
+    "blog:migrate": "node scripts/migrate-blog.mjs"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.1.6",
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/instrument-sans": "^5.3.0",
+    "astro": "^7.4.13",
+    "preact": "^11.2.0"
+  },
+  "devDependencies": {
+    "node-html-parser": "^9.0.7",
+    "sharp": "^0.35.5"
+  }
+}

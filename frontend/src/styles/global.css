@@ -1,0 +1,7 @@
+/* Giriş noktası: katman sırası tokens.css'te de bildirilir; burada @import sırası önemlidir. */
+@layer reset, tokens, base, layout, components, utilities;
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './motion.css';
+@import './components/index.css';

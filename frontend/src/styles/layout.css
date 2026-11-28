@@ -1,0 +1,44 @@
+/* Yerleşim: sarmalayıcı, bölüm ritmi (altın oran), yüzey rolleri, simetrik ızgaralar */
+@layer layout {
+  .wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+
+  /* Bölüm ritmi: ana boşluk akışkan; sıkı olan = ana / φ; geniş olan = ana × 1.25 */
+  :root { --sec: clamp(4rem, 2.4rem + 6.4vw, 8rem); }
+  .sec { padding-block: var(--sec); }
+  .sec--tight { padding-block: calc(var(--sec) / var(--phi)); }
+
+  /* Yüzey rolleri: zemin, metin ve "karo" (cam modül) renkleri tek yerden; her yüzeyin kendi ışık sızıntısı vardır */
+  .on-stone { --bg: var(--surface); --fg: var(--ink); --fg-muted: var(--ink-muted); --rule: var(--line); --tile: var(--paper); background: var(--glow-stone), var(--bg); color: var(--fg); }
+  .on-stone-low { --bg: var(--surface-low); --fg: var(--ink); --fg-muted: var(--ink-muted); --rule: var(--line); --tile: var(--paper); background: var(--glow-low), var(--bg); color: var(--fg); }
+  .on-marble { --bg: var(--marble); --fg: var(--on-marble); --fg-muted: var(--on-marble-muted); --rule: var(--line-on-marble); --tile: color-mix(in srgb, var(--white) 7%, transparent); background: var(--glow-marble), var(--bg); color: var(--fg); }
+  .sec.on-marble, .ft.on-marble, .panel.on-marble { position: relative; isolation: isolate; }
+  .sec.on-marble::before, .ft.on-marble::before, .panel.on-marble::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--grain); opacity: 0.06; mix-blend-mode: soft-light; pointer-events: none; }
+
+  /* Altın oran bölmesi (1.618 : 1) — tek sütunda alt alta, geniş ekranda yan yana; aralarındaki boşluk bölüm boşluğunun yarısı */
+  .split { display: grid; gap: var(--space-7); grid-template-columns: minmax(0, 1fr); align-items: center; }
+  @media (min-width: 960px) {
+    .split { grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); gap: calc(var(--sec) / 2); }
+    .split--rev { grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr); }
+    .split--rev > :first-child { order: 2; }
+    .split--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+
+  /* Simetrik modül ızgarası: sütun sayısı genişliğe göre kendiliğinden (1 · 2 · 3 · 4) */
+  .bento { display: grid; gap: var(--space-7) var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+
+  /* Dört modül: 1 · 2 · 4 sütun (3+1 yetim satır olmaz) */
+  .bento--quad { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 640px) { .bento--quad { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .bento--quad { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  .stack > * + * { margin-block-start: var(--stack, var(--space-4)); }
+  .cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+  .cluster--center { justify-content: center; }
+
+  /* Tipografik yardımcılar */
+  .eyebrow { display: inline-block; font-size: var(--t-1); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-muted); }
+  .on-marble .eyebrow { color: var(--gold-bright); }
+  .lead { font-size: var(--t-4); line-height: 1.55; color: var(--fg-muted); max-inline-size: 38em; }
+  .muted { color: var(--fg-muted); }
+  .center { text-align: center; }
+}

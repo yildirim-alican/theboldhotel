@@ -1,0 +1,99 @@
+---
+import RoomCover from '../components/RoomCover.astro';
+import Picture from '../components/Picture.astro';
+import RoomCard from '../components/RoomCard.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { rooms, hotelAmenities, settings as S } from '../lib/data';
+import { roomFacts, roomAmenities, bedLabel, occupancyLabel } from '../lib/rooms';
+import { t } from '../i18n/ui';
+const { lang, room: roomId } = Astro.props as { lang: string; room: string };
+const r = rooms.find((x) => x.id === roomId)!;
+const tx = r.i18n[lang];
+const tr = lang === 'tr';
+const others = rooms.filter((x) => x.id !== roomId).sort((a, b) => (b.images.length > 0 ? 1 : 0) - (a.images.length > 0 ? 1 : 0)).slice(0, 3);
+---
+<article>
+  <PageHero title={tx.name} lead={tx.summary} lang={lang} />
+
+  <div class="wrap gallery">
+    <div class="gallery__main card__media" style={`view-transition-name: room-${r.id}`} data-lightbox={r.images.length ? 'room' : undefined}><RoomCover room={r} lang={lang} eager sizes="(min-width: 900px) 62vw, 100vw" /></div>
+    {r.images.slice(1, 3).map((id: string) => <div class="gallery__side card__media" data-lightbox="room"><Picture id={id} lang={lang} sizes="(min-width: 900px) 38vw, 100vw" /></div>)}
+    {r.images.length > 3 && <p class="gallery__more">+{r.images.length - 3} {tr ? 'fotoğraf' : 'photos'}</p>}
+    {r.images.slice(3).map((id: string) => <div data-lightbox="room" hidden><Picture id={id} lang={lang} sizes="100vw" /></div>)}
+  </div>
+
+  <section class="sec on-stone">
+    <div class="wrap room-grid">
+      <div class="stack" style="--stack: var(--space-8)">
+        <div>
+          <h2 class="visually-hidden">{t(lang, 'facts')}</h2>
+          <table class="facts">
+            <caption class="visually-hidden">{tx.name} – {t(lang, 'facts')}</caption>
+            <tbody>
+              {r.size_m2 && <tr><th scope="row">{t(lang, 'size')}</th><td>{r.size_m2} m²</td></tr>}
+              <tr><th scope="row">{t(lang, 'guests')}</th><td>{occupancyLabel(r, lang)}</td></tr>
+              {bedLabel(r.bed, lang) && <tr><th scope="row">{t(lang, 'bed')}</th><td>{bedLabel(r.bed, lang)}</td></tr>}
+              {tx.view && <tr><th scope="row">{t(lang, 'view')}</th><td>{tx.view}</td></tr>}
+              <tr><th scope="row">{tr ? 'Giriş / çıkış' : 'Check-in / out'}</th><td>{S.checkin_time} / {S.checkout_time}</td></tr>
+              <tr><th scope="row">{tr ? 'Kahvaltı' : 'Breakfast'}</th><td>{tr ? 'Oda fiyatına dahil değil (ayrıca ücretlendirilir)' : 'Not included in the rate (charged separately)'}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <SectionHead align="start" title={tr ? 'Odada ve otelde' : 'In the room and hotel'} />
+          <ul class="list-check">{roomAmenities(r, lang).map((a) => <li>{a}</li>)}{hotelAmenities.map((a) => <li>{a[lang]}</li>)}</ul>
+        </div>
+      </div>
+      <aside class="panel panel--sticky on-marble" aria-label={tr ? 'Müsaitlik' : 'Availability'}>
+        <p class="panel__title">{tr ? 'Müsaitlik' : 'Availability'}</p>
+        <form class="bc-form" data-room-search data-room={r.id}>
+          <div class="bc-row"><label class="field">{t(lang, 'booking.checkin')}<input type="date" name="checkin" required /></label>
+          <label class="field">{t(lang, 'booking.checkout')}<input type="date" name="checkout" required /></label></div>
+          <label class="field">{t(lang, 'booking.adults')}<input type="number" name="adults" min="1" max={r.occupancy_max} value={Math.min(2, r.occupancy_max)} /></label>
+          <button class="btn btn--filled btn--block" type="submit">{t(lang, 'cta.check')}</button>
+        </form>
+        <p class="muted bc-note">{tr ? 'Bu oda doluysa uygun müsait odaları gösteririz.' : 'If this room is sold out, we show available alternatives.'}</p>
+        <a href={`tel:${S.phone}`} data-track="click_call" data-loc="room">{S.phone_display}</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec on-stone-low">
+    <div class="wrap">
+      <SectionHead title={tr ? 'Diğer odalar' : 'Other rooms'} />
+      <div class="grid-cards">{others.map((o) => <RoomCard room={o} lang={lang} />)}</div>
+    </div>
+  </section>
+</article>
+<style>
+  .gallery { display: grid; gap: var(--space-3); grid-template-columns: 1fr; }
+  .gallery__main, .gallery__side { aspect-ratio: 4 / 3; border-radius: var(--r-panel); }
+  @media (min-width: 900px) {
+    .gallery { grid-template-columns: 1.6fr 1fr; grid-template-rows: repeat(2, auto); }
+    .gallery__main { grid-row: 1 / span 2; aspect-ratio: auto; min-block-size: 100%; }
+  }
+  .gallery__more { grid-column: 1 / -1; justify-self: end; font-size: var(--t-1); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); }
+  .room-grid { display: grid; gap: var(--space-7); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1000px) { .room-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; } }
+  .room-grid :global(.sh) { margin-block-end: var(--space-5); grid-template-columns: 1fr; }
+  .room-grid :global(.sh h2) { font-size: var(--t-6); }
+  .bc-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: var(--space-2); }
+  .bc-form { display: grid; gap: var(--space-3); }
+  .bc-form input { min-inline-size: 0; inline-size: 100%; }
+  .bc-note { font-size: var(--t-1); }
+</style>
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-room-search]').forEach((form) => {
+    const iso = (d: Date) => d.toISOString().slice(0, 10);
+    const ci = form.elements.namedItem('checkin') as HTMLInputElement;
+    const co = form.elements.namedItem('checkout') as HTMLInputElement;
+    ci.min = ci.value = iso(new Date()); co.min = co.value = iso(new Date(Date.now() + 864e5));
+    ci.addEventListener('change', () => { co.min = ci.value; if (co.value <= ci.value) co.value = iso(new Date(+new Date(ci.value) + 864e5)); });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(form).entries());
+      dispatchEvent(new CustomEvent('tbh:booking-search', { detail: { checkin: d.checkin, checkout: d.checkout, adults: Number(d.adults), children: 0, room: form.dataset.room } }));
+    });
+  });
+</script>

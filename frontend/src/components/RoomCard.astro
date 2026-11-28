@@ -1,0 +1,16 @@
+---
+// Oda kartı: görsel + altında ad (solda) ve "Odayı incele" (sağda). Tüm kart tek bağlantı.
+import RoomCover from './RoomCover.astro';
+import { pathFor } from '../lib/data';
+import { t } from '../i18n/ui';
+const { room, lang } = Astro.props as { room: any; lang: string };
+const tx = room.i18n[lang];
+const href = pathFor(room.route, lang);
+---
+<article class="card" data-reveal>
+  <div class="card__media" style={`view-transition-name: room-${room.id}`}><RoomCover room={room} lang={lang} sizes="(min-width: 1100px) 30vw, (min-width: 600px) 50vw, 100vw" /></div>
+  <div class="card__body card__body--row">
+    <h3 class="card__title"><a href={href}>{tx.name}</a></h3>
+    <span class="link" aria-hidden="true"><span>{t(lang, 'cta.details')}</span></span>
+  </div>
+</article>

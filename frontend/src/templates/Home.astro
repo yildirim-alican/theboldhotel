@@ -1,0 +1,171 @@
+---
+// Anasayfa — akış: hero → otel → oda şeridi (aşağı kaydırırken sağa akar) → konaklama (mermer) → konum → günlük, SSS.
+// Referans kalıp (Aman, The Hoxton): düz dikdörtgen görsel + altında yazı, yatay şerit, ince ilerleme çizgisi, cam yok.
+import Picture from '../components/Picture.astro';
+import RoomCard from '../components/RoomCard.astro';
+import AvailabilityBar from '../components/AvailabilityBar.astro';
+import Facilities from '../components/Facilities.astro';
+import MapFacade from '../components/MapFacade.astro';
+import FAQ from '../components/FAQ.astro';
+import SectionHead from '../components/SectionHead.astro';
+import PostCard from '../components/PostCard.astro';
+import { rooms, places, pathFor, pathIn, pageText, settings as S } from '../lib/data';
+import { orderedPosts } from '../lib/posts';
+const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
+const tx = pageText('home', lang);
+const tr = lang === 'tr';
+const walk = places.filter((p) => p.walk_min);
+const journal = pathIn('blog', lang) ? orderedPosts().slice(0, 3) : [];
+// Fotoğrafı olan odalar önce (yer tutucular sonda)
+const showcase = rooms.slice().sort((a, b) => (b.images?.length ? 1 : 0) - (a.images?.length ? 1 : 0));
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<!-- 1 · HERO -->
+<section class="hero on-marble" aria-labelledby="hero-title">
+  <Picture id="lobi-resepsiyon-altin-isik-01" lang={lang} eager sizes="100vw" class="hero__img" decorative />
+  <div class="hero__shade"></div>
+  <div class="wrap hero__inner">
+    <h1 id="hero-title">{tx.h1}</h1>
+    <div class="hero__dock"><AvailabilityBar lang={lang} variant="dock" /></div>
+  </div>
+</section>
+
+<!-- 2 · OTEL -->
+<section class="sec on-stone" aria-labelledby="about-title">
+  <div class="wrap split split--rev">
+    <div class="about__text stack" style="--stack: var(--space-5)" data-reveal>
+      <h2 id="about-title" class="visually-hidden">{tr ? 'Otel' : 'The hotel'}</h2>
+      <p class="about__lead">{tr
+        ? `${S.number_of_rooms} odalı küçük bir otel. Tek kişilik odadan jakuzili suite ${rooms.length} oda tipi; resepsiyon her saat açık.`
+        : `A small hotel of ${S.number_of_rooms} rooms. ${rooms.length} room types, from single rooms to jacuzzi suites; reception is open at every hour.`}</p>
+      <a class="link" href={pathFor('rooms', lang)}><span>{tr ? 'Odaları gör' : 'See the rooms'}</span></a>
+    </div>
+    <div class="about__media drift" data-reveal><Picture id="lobi-merdiven-01" lang={lang} sizes="(min-width: 960px) 34vw, 90vw" /></div>
+  </div>
+</section>
+
+<!-- 3 · ODA ŞERİDİ: ≥ 900 px'te bölüm sabitlenir, aşağı kaydırdıkça kartlar sağa akar; diğer durumlarda kaydırılabilir şerit -->
+<section class="hs on-stone-low" data-hscroll aria-labelledby="rooms-title">
+  <div class="hs__stage">
+    <div class="wrap hs__head">
+      <h2 id="rooms-title">{tr ? 'Oda tipleri' : 'Room types'}</h2>
+      <a class="link" href={pathFor('rooms', lang)}><span>{tr ? 'Tümünü karşılaştır' : 'Compare all'}</span></a>
+    </div>
+    <div class="hs__view" tabindex="0" role="group" aria-label={tr ? 'Oda tipleri' : 'Room types'} data-hs-view>
+      <div class="hs__track" data-hs-track>{showcase.map((r) => <div class="hs__item"><RoomCard room={r} lang={lang} /></div>)}</div>
+    </div>
+    <div class="wrap hs__meta" aria-hidden="true">
+      <span class="hs__bar"><i data-hs-bar></i></span>
+      <span class="hs__count"><b data-hs-now>01</b> / {pad(showcase.length)}</span>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · KONAKLAMA (mermer bant) -->
+<Facilities lang={lang} />
+
+<!-- 5 · KONUM -->
+<section class="sec on-stone" aria-labelledby="loc-title">
+  <div class="wrap">
+    <SectionHead id="loc-title" title={tr ? 'Konum' : 'Location'}>
+      <a class="link" href={pathFor('location', lang)}><span>{tr ? 'Konum ve ulaşım' : 'Location & getting here'}</span></a>
+    </SectionHead>
+    <div class="split">
+      <MapFacade lang={lang} compact />
+      <ol class="walk" role="list">{walk.map((p) => <li><strong>~{p.walk_min}<small>{tr ? 'dk' : 'min'}</small></strong><span>{p[lang]}</span></li>)}</ol>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · GÜNLÜK, SSS -->
+{journal.length > 0 && (
+  <section class="sec on-stone-low" aria-labelledby="jr-title">
+    <div class="wrap">
+      <SectionHead id="jr-title" title="Blog">
+        <a class="link" href={pathFor('blog', lang)}><span>{tr ? 'Tüm yazılar' : 'All articles'}</span></a>
+      </SectionHead>
+      <div class="grid-cards">{journal.map((p) => <PostCard post={p} lang={lang} />)}</div>
+    </div>
+  </section>
+)}
+<section class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>
+
+<style>
+  .hero { position: relative; min-block-size: min(92svh, 62rem); display: flex; align-items: flex-end; border-radius: 0 0 var(--r-panel) var(--r-panel); overflow: clip; }
+  .hero :global(.hero__img), .hero :global(.hero__img img) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--marble) 55%, transparent) 0%, color-mix(in srgb, var(--marble) 48%, transparent) 45%, color-mix(in srgb, var(--marble) 90%, transparent) 100%); }
+  .hero__inner { position: relative; display: grid; justify-items: center; text-align: center; gap: var(--space-6); padding-block: calc(var(--header-h) + var(--sec) / var(--phi)) var(--space-7); }
+  .hero h1 { font-size: var(--t-9); max-inline-size: 14em; line-height: 1; }
+  .hero__dock { inline-size: min(100%, 60rem); }
+  .hero :global(.hero__img img) { animation: hero-settle 2.4s var(--ease-out) both; }
+  @keyframes hero-settle { from { scale: 1.07; } to { scale: 1; } }
+  @media (prefers-reduced-motion: reduce) { .hero :global(.hero__img img) { animation: none; } }
+  @media (max-width: 599px) { .hero { min-block-size: 0; } .hero__inner { padding-block: calc(var(--header-h) + var(--space-7)) var(--space-5); } }
+
+  .about__lead { font-family: var(--font-display); font-size: var(--t-6); font-weight: 500; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance; }
+  .about__media { aspect-ratio: 4 / 5; border-radius: var(--r-media); background: var(--surface-high); inline-size: min(100%, 28rem); justify-self: center; }
+  .about__media :global(picture), .about__media :global(img) { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+  /* Oda şeridi: bölüm ekran yüksekliğindedir (100svh); kartlar boyutunu ekrandan alır. Varsayılan: kaydırılabilir şerit */
+  .hs { --hs-media: clamp(15rem, calc(100svh - 22rem), 42rem); min-block-size: 100svh; display: flex; align-items: center; padding-block: var(--header-h) var(--space-6); }
+  .hs__stage { inline-size: 100%; }
+  .hs__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); margin-block-end: var(--space-6); }
+  .hs__head h2 { font-size: var(--t-7); }
+  .hs__view { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .hs__view::-webkit-scrollbar { display: none; }
+  .hs__track { display: flex; gap: var(--space-5); inline-size: max-content; padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2)); }
+  .hs__item { flex: 0 0 min(78vw, calc(var(--hs-media) * 0.8)); scroll-snap-align: start; }
+  .hs__meta { display: flex; align-items: center; gap: var(--space-5); margin-block-start: var(--space-6); }
+  .hs__bar { flex: 1; block-size: 2px; background: var(--line); border-radius: var(--r-pill); overflow: clip; }
+  .hs__bar i { display: block; inline-size: 100%; block-size: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0.14); }
+  [dir='rtl'] .hs__bar i { transform-origin: right; }
+  .hs__count { font-variant-numeric: lining-nums tabular-nums; color: var(--ink-muted); font-size: var(--t-2); }
+  .hs__count b { color: var(--ink); font-weight: 600; }
+
+  /* ≥ 900 px ve hareket serbest: bölüm yüksekliği = ekran + şerit mesafesi; sahne tam ekran sabit, şerit scroll ile sağa akar */
+  .hs.is-pinned { display: block; padding-block: 0; min-block-size: 0; block-size: var(--hs-h, 100svh); }
+  .hs.is-pinned .hs__stage { position: sticky; top: 0; block-size: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: clip; padding-block: var(--header-h) var(--space-6); }
+  .hs.is-pinned .hs__view { overflow: visible; scroll-snap-type: none; }
+  .hs.is-pinned .hs__track { will-change: transform; }
+  .hs.is-pinned .hs__item { flex-basis: calc(var(--hs-media) * 0.8); }
+  .hs.is-pinned .hs__meta { margin-block-start: var(--space-5); }
+</style>
+<script>
+  // Oda şeridi: aşağı kaydırma ilerlemesi → yatay kayma. Ölçüm: şerit genişliği − görünür genişlik.
+  const hs = document.querySelector<HTMLElement>('[data-hscroll]');
+  if (hs) {
+    const view = hs.querySelector<HTMLElement>('[data-hs-view]')!;
+    const track = hs.querySelector<HTMLElement>('[data-hs-track]')!;
+    const bar = hs.querySelector<HTMLElement>('[data-hs-bar]')!;
+    const now = hs.querySelector<HTMLElement>('[data-hs-now]')!;
+    const n = track.children.length;
+    const mq = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
+    let dist = 0, pinned = false, raf = 0;
+    const setCount = (p: number) => { bar.style.transform = `scaleX(${Math.max(0.14, p)})`; now.textContent = String(Math.min(n, Math.round(p * (n - 1)) + 1)).padStart(2, '0'); };
+    const update = () => {
+      raf = 0;
+      if (!pinned) return;
+      const span = hs.offsetHeight - innerHeight;
+      const p = span > 0 ? Math.min(1, Math.max(0, -hs.getBoundingClientRect().top / span)) : 0;
+      track.style.transform = `translate3d(${(document.dir === 'rtl' ? 1 : -1) * p * dist}px,0,0)`;
+      setCount(p);
+    };
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
+    const measure = () => {
+      pinned = mq.matches;
+      hs.classList.toggle('is-pinned', pinned);
+      track.style.transform = '';
+      if (!pinned) { hs.style.removeProperty('--hs-h'); return; }
+      dist = Math.max(0, track.scrollWidth - view.clientWidth);
+      hs.style.setProperty('--hs-h', `${innerHeight + dist}px`);
+      update();
+    };
+    // Kaydırılabilir şerit modunda ilerleme çizgisi yerel kaydırmayı izler
+    view.addEventListener('scroll', () => { if (pinned) return; const m = view.scrollWidth - view.clientWidth; setCount(m > 0 ? Math.abs(view.scrollLeft) / m : 0); }, { passive: true });
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', measure);
+    mq.addEventListener('change', measure);
+    addEventListener('load', measure);
+    measure();
+  }
+</script>

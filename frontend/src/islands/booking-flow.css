@@ -1,0 +1,38 @@
+/* Rezervasyon akışı — sağdan çekmece (mobilde alttan sayfa). Yalnızca belirteçler. */
+.bf-backdrop { position: fixed; inset: 0; z-index: 80; background: var(--scrim); display: flex; justify-content: flex-end; padding: var(--space-3); animation: bf-fade var(--d-2) var(--ease-out); }
+[dir='rtl'] .bf-backdrop { justify-content: flex-start; }
+.bf { inline-size: min(100%, 30rem); max-block-size: 100%; overflow-y: auto; background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); color: var(--ink); border-radius: var(--r-panel); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); animation: bf-in var(--d-3) var(--spring); }
+.bf-head { display: flex; align-items: center; justify-content: space-between; }
+.bf-head h2 { font-size: var(--t-5); }
+.bf-x { inline-size: var(--tap); block-size: var(--tap); border-radius: 50%; border: 0; background: var(--paper); font-size: 1.5rem; line-height: 1; }
+.bf-form { display: grid; gap: var(--space-3); }
+.bf-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.bf-form .btn { justify-self: start; }
+.bf-note { font-size: var(--t-1); color: var(--ink-muted); }
+.bf-err { color: var(--danger); }
+.bf-summary { display: flex; justify-content: space-between; gap: var(--space-3); inline-size: 100%; text-align: start; padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--r-field); background: var(--surface-low); font-size: var(--t-2); }
+.bf-link { text-decoration: underline; text-underline-offset: 0.25em; white-space: nowrap; font-weight: 600; }
+.bf-loading { color: var(--ink-muted); }
+.bf-badge { padding: var(--space-2) var(--space-3); border-radius: var(--r-field); background: var(--surface-high); font-size: var(--t-1); }
+.bf-info { padding: var(--space-3) var(--space-4); border-radius: var(--r-field); background: var(--marble); color: var(--on-marble); font-size: var(--t-2); }
+.bf-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.bf-room { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--paper); border-radius: var(--r-card); }
+.bf-room.is-wanted { box-shadow: 0 0 0 2px var(--ink); }
+.bf-room.is-off { opacity: 0.55; }
+.bf-rname { font-family: var(--font-display); font-weight: 650; font-size: var(--t-4); line-height: 1.1; }
+.bf-rfacts { font-size: var(--t-1); color: var(--ink-muted); margin-block-start: var(--space-1); }
+.bf-status { font-size: var(--t-1); margin-block-start: var(--space-1); font-weight: 600; color: var(--success); }
+.is-off .bf-status { color: var(--ink-muted); }
+.bf-act { display: grid; justify-items: end; gap: var(--space-1); }
+.bf-price { font-weight: 600; }
+.bf-price small { font-weight: 400; color: var(--ink-muted); }
+.bf-act .btn:disabled { cursor: not-allowed; }
+.bf-check { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--t-1); color: var(--ink-muted); }
+.bf-check input { inline-size: 1.25rem; block-size: 1.25rem; margin-block-start: 2px; accent-color: var(--ink); }
+.bf-hp { position: absolute; inset-inline-start: -9999px; }
+.bf-ok { font-family: var(--font-display); font-size: var(--t-5); }
+.bf-foot { display: flex; gap: var(--space-2); margin-block-start: auto; padding-block-start: var(--space-3); }
+@media (max-width: 599px) { .bf-backdrop { padding: 0; align-items: flex-end; } .bf { inline-size: 100%; max-block-size: 92%; border-radius: var(--r-panel) var(--r-panel) 0 0; animation-name: bf-up; } }
+@keyframes bf-in { from { translate: 2rem 0; opacity: 0; } }
+@keyframes bf-up { from { translate: 0 2rem; opacity: 0; } }
+@keyframes bf-fade { from { opacity: 0; } }

@@ -1,0 +1,113 @@
+---
+// Kâğıt zeminli ince üst çubuk. Ana sayfada hero üstünde şeffaf başlar, kaydırınca kâğıt zemine döner.
+import { languages, pathFor, pathIn, settings as S } from '../lib/data';
+import { t } from '../i18n/ui';
+import SocialLinks from './SocialLinks.astro';
+interface Props { lang: string; routeKey: string; alternates: Record<string, string>; }
+const { lang, routeKey, alternates } = Astro.props;
+const nav = [['rooms', 'nav.rooms'], ['location', 'nav.location'], ['gallery', 'nav.gallery'], ['corporate', 'nav.corporate'], ['blog', 'nav.blog'], ['contact', 'nav.contact']]
+  .filter(([k]) => pathIn(k, lang));
+const isHome = routeKey === 'home';
+const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey.startsWith('room-')) || (key === 'corporate' && ['medical', 'agents', 'policy'].includes(routeKey));
+---
+<header class:list={['hdr', { 'hdr--overlay': isHome }]} data-header>
+  <div class="hdr__bar wrap">
+    <a href={pathFor('home', lang)} class="hdr__brand" aria-label={`${S.hotel_name} – ${lang === 'tr' ? 'Anasayfa' : 'Home'}`}>
+      <img class="hdr__logo hdr__logo--light" src="/media/brand/logo/the-bold-hotel-logo-ivory.webp" width="140" height="32" alt="The Bold Hotel" />
+      <img class="hdr__logo hdr__logo--dark" src="/media/brand/logo/the-bold-hotel-logo-ink.webp" width="140" height="32" alt="" aria-hidden="true" />
+    </a>
+    <nav class="hdr__nav" aria-label={lang === 'tr' ? 'Ana menü' : 'Main menu'}>
+      <ul role="list">{nav.map(([key, label]) => <li><a href={pathFor(key, lang)} aria-current={active(key) ? 'page' : undefined}><span>{t(lang, label)}</span></a></li>)}</ul>
+    </nav>
+    <div class="hdr__actions">
+      <SocialLinks lang={lang} class="hdr__social" />
+      <details class="lang">
+        <summary aria-label={t(lang, 'nav.lang')}>{lang.toUpperCase()}</summary>
+        <ul role="list">{languages.map((l) => <li><a href={alternates[l.code] ?? pathFor('home', l.code)} hreflang={l.hreflang} lang={l.hreflang} aria-current={l.code === lang ? 'true' : undefined} data-lang-switch={l.code}>{l.name}</a></li>)}</ul>
+      </details>
+      <button class="btn btn--filled hdr__book" type="button" data-open-booking data-loc="header">{t(lang, 'cta.book')}</button>
+      <button class="hdr__menu" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
+        <span class="visually-hidden">{t(lang, 'nav.menu')}</span><span class="bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="mnav on-marble" aria-label={lang === 'tr' ? 'Mobil menü' : 'Mobile menu'} hidden>
+    <div class="wrap">
+      <ul role="list">
+        <li><a href={pathFor('home', lang)}>{lang === 'tr' ? 'Anasayfa' : 'Home'}</a></li>
+        {nav.map(([key, label]) => <li><a href={pathFor(key, lang)}>{t(lang, label)}</a></li>)}
+      </ul>
+      <SocialLinks lang={lang} class="mnav__social" />
+      <p class="mnav__contact"><a href={`tel:${S.phone}`}>{S.phone_display}</a><br />{S.street}, {S.district}</p>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; view-transition-name: site-header; background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--ink);
+    transition: background var(--d-2), color var(--d-2), box-shadow var(--d-2), translate var(--d-2) var(--ease-out); }
+  .hdr--overlay { position: fixed; inset-inline: 0; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--on-marble); }
+  .hdr--overlay.is-scrolled { background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--ink); box-shadow: var(--shade); }
+  .hdr.is-scrolled:not(.hdr--overlay) { box-shadow: var(--shade); }
+  /* Hero üstünde tek birincil eylem dock'taki; başlıktaki düğme sakin kalır */
+  .hdr--overlay:not(.is-scrolled) .hdr__book { --_bg: transparent; --_fg: currentColor; --_bd: currentColor; }
+  .hdr.is-hidden { translate: 0 -100%; }
+  @media (prefers-reduced-motion: reduce) { .hdr.is-hidden { translate: none; } }
+  .hdr__bar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-5); min-block-size: var(--header-h); }
+  .hdr__brand { display: flex; align-items: center; text-decoration: none; }
+  .hdr__logo { inline-size: 9rem; block-size: auto; }
+  .hdr__logo--light { display: none; }
+  .hdr--overlay:not(.is-scrolled) .hdr__logo--light { display: block; }
+  .hdr--overlay:not(.is-scrolled) .hdr__logo--dark { display: none; }
+  .hdr__nav ul { display: flex; justify-content: center; gap: var(--space-2); }
+  .hdr__nav a { display: block; padding: var(--space-2) var(--space-4); border-radius: var(--r-pill); text-decoration: none; font-size: var(--t-2); font-weight: 500; }
+  .hdr__nav a:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
+  .hdr__nav a[aria-current='page'] span { background: linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 2px no-repeat; padding-block-end: var(--space-1); }
+  .hdr__actions { display: flex; align-items: center; gap: var(--space-3); }
+  .lang { position: relative; }
+  .lang summary { list-style: none; cursor: pointer; display: grid; place-items: center; inline-size: var(--tap); block-size: var(--tap); border: 1px solid currentColor; border-radius: 50%; font-size: var(--t-1); font-weight: 600; letter-spacing: 0.08em; }
+  .lang summary::-webkit-details-marker { display: none; }
+  .lang ul { position: absolute; inset-inline-end: 0; top: calc(100% + var(--space-2)); min-inline-size: 11rem; padding: var(--space-2); background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--ink); border-radius: var(--r-card); box-shadow: var(--glass-shadow); }
+  .lang a { display: block; padding: var(--space-2) var(--space-3); border-radius: var(--r-field); text-decoration: none; }
+  .lang a:hover, .lang a[aria-current] { background: var(--surface-low); }
+  .hdr__menu { display: none; position: relative; inline-size: var(--tap); block-size: var(--tap); border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit; }
+  .bars, .bars::before, .bars::after { position: absolute; inset-inline-start: 0.9rem; inline-size: 1.15rem; block-size: 1.5px; background: currentColor; content: ''; transition: transform var(--d-2) var(--ease-out); }
+  .bars { top: 1.4rem; } .bars::before { top: -0.4rem; inset-inline-start: 0; } .bars::after { top: 0.4rem; inset-inline-start: 0; }
+  [aria-expanded='true'] .bars { background: transparent; }
+  [aria-expanded='true'] .bars::before { transform: translateY(0.4rem) rotate(45deg); }
+  [aria-expanded='true'] .bars::after { transform: translateY(-0.4rem) rotate(-45deg); }
+  .mnav { padding-block: var(--space-5) var(--space-6); }
+  .mnav ul { display: grid; }
+  .mnav a { display: block; padding: var(--space-3) 0; font-family: var(--font-display); font-size: var(--t-6); font-weight: 600; text-decoration: none; }
+  .mnav__contact { margin-block-start: var(--space-5); color: var(--fg-muted); font-size: var(--t-2); }
+  .hdr__social { gap: var(--space-2); }
+  .mnav__social { margin-block-start: var(--space-5); }
+  @media (max-width: 1280px) { .hdr__social { display: none; } }
+  @media (max-width: 1100px) { .hdr__nav { display: none; } .hdr__menu { display: block; } .hdr__bar { grid-template-columns: 1fr auto; } }
+  @media (max-width: 899px) { .hdr__book { display: none; } }
+  @media (max-width: 599px) { .hdr__logo { inline-size: 7.5rem; } }
+</style>
+
+<script>
+  const header = document.querySelector('[data-header]')!;
+  let lastY = scrollY;
+  const onScroll = () => {
+    const y = scrollY;
+    header.classList.toggle('is-scrolled', y > 40);
+    // Aşağı kaydırınca gizlen, yukarı kaydırınca geri gel (menü açıkken veya sayfa başında gizlenmez)
+    const menuOpen = document.querySelector('[data-menu-toggle]')?.getAttribute('aria-expanded') === 'true';
+    if (!menuOpen && y > 320 && y > lastY + 6) header.classList.add('is-hidden');
+    else if (y < lastY - 6 || y <= 320 || menuOpen) header.classList.remove('is-hidden');
+    lastY = y;
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const panel = document.getElementById('mobile-nav')!;
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open)); panel.hidden = !open;
+    header.classList.toggle('is-scrolled', open || scrollY > 40);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) toggle.click(); });
+</script>
