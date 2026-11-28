@@ -1,0 +1,42 @@
+---
+// SSS: başlık + akordeon. FAQPage schema ile birebir aynı içerik; <details> semantiği korunur. Öğeler çizgisiz, tonal.
+import { faqsFor } from '../lib/data';
+import { t } from '../i18n/ui';
+const { routeKey, lang, stacked = false } = Astro.props as { routeKey: string; lang: string; stacked?: boolean };
+const items = faqsFor(routeKey);
+const tr = lang === 'tr';
+---
+{items.length > 0 && (
+  <section class:list={['faq', { 'faq--stacked': stacked }]} aria-labelledby={`faq-${routeKey}`}>
+    <header class="faq__head">
+      <h2 id={`faq-${routeKey}`}>{t(lang, 'faq')}</h2>
+    </header>
+    <div class="faq__list">
+      {items.map((f, i) => (
+        <details class="faq__item" data-track-toggle="faq_open" open={i === 0 ? true : undefined}>
+          <summary><h3>{f[lang].q}</h3><span class="faq__ic" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>{f[lang].a}</p></div>
+        </details>
+      ))}
+    </div>
+  </section>
+)}
+<style>
+  .faq { display: grid; gap: var(--space-7); justify-items: center; }
+  .faq__head { display: grid; gap: var(--space-4); justify-items: center; text-align: center; }
+  .faq__head h2 { font-size: var(--t-6); }
+  .faq--stacked .faq__head { justify-items: start; text-align: start; }
+  .faq__list { display: grid; gap: var(--space-2); inline-size: min(100%, 52rem); }
+  .faq--stacked .faq__list { inline-size: 100%; }
+  .faq__item { background: var(--tile); border-radius: var(--r-media); padding-inline: var(--space-5); }
+  .faq__item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: var(--space-4); align-items: center; padding-block: var(--space-4); }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__item h3 { font-size: var(--t-4); font-weight: 600; }
+  .faq__ic { position: relative; inline-size: 2.25rem; block-size: 2.25rem; border-radius: 50%; background: var(--surface-low); transition: background var(--d-2); }
+  .faq__ic::before, .faq__ic::after { content: ''; position: absolute; inset-inline-start: 50%; top: 50%; inline-size: 0.75rem; block-size: 1.5px; background: currentColor; translate: -50% -50%; }
+  .faq__ic::after { rotate: 90deg; transition: rotate var(--d-2) var(--spring); }
+  .faq__item[open] .faq__ic { background: var(--gold); color: var(--on-gold); }
+  .faq__item[open] .faq__ic::after { rotate: 0deg; }
+  .faq__a { padding-block-end: var(--space-5); }
+  .faq__a p { color: var(--fg-muted); max-inline-size: 60ch; }
+</style>

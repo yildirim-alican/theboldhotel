@@ -1,0 +1,20 @@
+---
+// Bölüm başlığı: etiket + başlık + açıklama (+ eylem). Varsayılan ortalı (simetrik); bölme içinde align="start".
+interface Props { title: string; lead?: string; dark?: boolean; id?: string; level?: 'h2' | 'h1'; align?: 'center' | 'start'; }
+const { title, lead, id, level = 'h2', align = 'center' } = Astro.props;
+const H = level;
+const plain = title.replace(/\*/g, '');
+---
+<header class:list={['sh', `sh--${align}`]}>
+  <H id={id}>{plain}</H>
+  {lead && <p class="lead">{lead}</p>}
+  {Astro.slots.has('default') && <div class="sh__act"><slot /></div>}
+</header>
+<style>
+  .sh { display: grid; gap: var(--space-4); margin-block-end: var(--space-8); }
+  .sh--center { justify-items: center; text-align: center; }
+  .sh--start { justify-items: start; }
+  .sh h2, .sh h1 { max-inline-size: 18em; }
+  .sh--center .lead { margin-inline: auto; }
+  .sh__act { margin-block-start: var(--space-2); }
+</style>

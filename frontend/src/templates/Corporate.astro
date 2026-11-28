@@ -1,0 +1,46 @@
+---
+// Kurumsal hub: üç iş birliği yolu editoryal satırlarda + politikalar listesi.
+import SectionHead from '../components/SectionHead.astro';
+import Picture from '../components/Picture.astro';
+import PageHero from '../components/PageHero.astro';
+import { pageText, pathFor, policies, settings as S } from '../lib/data';
+const { lang } = Astro.props as { lang: string };
+const tx = pageText('corporate', lang);
+const tr = lang === 'tr';
+const tiles = [
+  { href: pathFor('agents', lang), img: 'lobi-resepsiyon-02', t: tr ? 'Acenta ve tur operatörleri' : 'Travel agents & tour operators',
+    d: tr ? 'DMC, tur operatörü ve yatak bankaları için serbest satış, net fiyat ve sınırlı kontenjan modelleri.' : 'Free-sale, net-rate and limited-allotment models for DMCs, tour operators and bed banks.' },
+  { href: pathFor('medical', lang), img: 'koridor-01', t: tr ? 'Sağlık turizmi' : 'Medical tourism',
+    d: tr ? 'Şişli hastanelerine yakın odalarda hasta ve refakatçi konaklaması.' : 'Stays for patients and companions near Şişli hospitals.' },
+  { href: `${pathFor('agents', lang)}#kurumsal`, img: 'oda-calisma-masasi-minibar-01', t: tr ? 'Kurumsal anlaşmalar' : 'Corporate agreements',
+    d: tr ? 'Mecidiyeköy iş merkezlerine yakın konumda şirketler için düzenli konaklama.' : 'Regular stays for companies, close to the Mecidiyeköy business district.' },
+];
+---
+<PageHero title={tx.h1} lead={tx.summary} lang={lang} />
+<section class="sec sec--tight on-stone">
+  <div class="wrap rows">
+    {tiles.map((x, i) => (
+      <article class:list={['split', i % 2 ? 'split--rev' : null]} data-reveal>
+        <div class="row__media card__media"><Picture id={x.img} lang={lang} sizes="(min-width: 900px) 58vw, 100vw" decorative /></div>
+        <div class="stack" style="--stack: var(--space-4)">
+          <h2 class="row__title"><a href={x.href}>{x.t}</a></h2>
+          <p class="lead">{x.d}</p>
+          <a class="btn btn--outline btn--arrow" href={x.href}>{tr ? 'İncele' : 'Explore'}</a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+<section class="sec on-marble">
+  <div class="wrap split split--even">
+    <SectionHead align="start" title={tr ? 'Sorumlu işletmecilik' : 'Responsible operations'}
+      lead={tr ? 'Tedarik, çevre ve atık yönetiminde uyduğumuz ilkeler.' : 'The principles we follow in sourcing, environmental and waste management.'} />
+    <ul class="pol-list" role="list">{policies.map((p) => <li><a href={p.url}><span>{p.title}</span><span aria-hidden="true">→</span></a></li>)}</ul>
+  </div>
+</section>
+<style>
+  .on-marble :global(.sh) { margin: 0; grid-template-columns: 1fr; }
+  .pol-list { display: grid; gap: var(--space-2); }
+  .pol-list a { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-5); border-radius: var(--r-card); background: var(--marble-high); text-decoration: none; font-family: var(--font-display); font-size: var(--t-4); font-weight: 600; }
+  .pol-list a:hover { text-decoration: underline; }
+</style>

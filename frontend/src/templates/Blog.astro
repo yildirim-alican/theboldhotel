@@ -1,0 +1,43 @@
+---
+// Blog: kampanyalar + duyurular + rehber tek listede. Filtre çipleri JS ile; JS'siz tüm liste görünür.
+import PageHero from '../components/PageHero.astro';
+import PostCard from '../components/PostCard.astro';
+import { pageText } from '../lib/data';
+import { orderedPosts } from '../lib/posts';
+const { lang } = Astro.props as { lang: string };
+const tx = pageText('blog', lang);
+const tr = lang === 'tr';
+const list = orderedPosts();
+const [lead, ...rest] = list;
+const hasCampaign = list.some((p) => p.kind === 'campaign');
+const chips = [['all', tr ? 'Tümü' : 'All'], ['campaign', tr ? 'Kampanyalar' : 'Offers'], ['announcement', tr ? 'Duyurular' : 'News'], ['guide', tr ? 'Rehber' : 'Guides']]
+  .filter(([k]) => k === 'all' || list.some((p) => p.kind === k));
+---
+<PageHero title={tx.h1} lead={tx.summary} lang={lang} />
+
+<section class="sec sec--tight on-stone" aria-label={tr ? 'Yazılar' : 'Articles'}>
+  <div class="wrap">
+    <div class="blog-bar">
+      {chips.length > 2
+        ? <div class="cluster" role="group" aria-label={tr ? 'Filtre' : 'Filter'} data-chips>{chips.map(([k, l], i) => <button type="button" class="chip" data-filter={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}</div>
+        : <p class="muted">{list.length} {tr ? 'yazı' : 'articles'}</p>}
+      {!hasCampaign && <p class="muted camp-note">{tr ? 'Yılbaşı, balayı ve özel gün kampanyaları yayınlandığında burada yer alacak.' : 'New Year, honeymoon and special-day offers will appear here when published.'}</p>}
+    </div>
+    {lead && <PostCard post={lead} lang={lang} variant="feature" eager level="h2" />}
+    <div class="grid-cards blog-grid">{rest.map((p) => <PostCard post={p} lang={lang} level="h2" />)}</div>
+  </div>
+</section>
+<style>
+  .blog-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3) var(--space-5); margin-block-end: var(--space-6); }
+  .camp-note { font-size: var(--t-2); max-inline-size: 34em; }
+  .blog-grid { margin-block-start: var(--space-4); }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-chips]').forEach((g) => {
+    g.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]'); if (!b) return;
+      g.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLElement>('[data-kind]').forEach((c) => { c.hidden = b.dataset.filter !== 'all' && c.dataset.kind !== b.dataset.filter; });
+    });
+  });
+</script>

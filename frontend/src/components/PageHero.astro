@@ -1,0 +1,24 @@
+---
+// Tüm iç sayfalar için tek başlık kalıbı: ortalı başlık + açıklama + eylem; altında isteğe bağlı görsel şerit.
+import Picture from './Picture.astro';
+interface Props { title: string; lead?: string; image?: string; lang: string; }
+const { title, lead, image, lang } = Astro.props;
+---
+<header class="ph on-stone">
+  <div class="wrap ph__inner">
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    {Astro.slots.has('default') && <div class="ph__act"><slot /></div>}
+  </div>
+  {image && <div class="wrap"><div class="ph__img drift" data-lightbox="hero"><Picture id={image} lang={lang} eager sizes="(min-width: 1360px) 1360px, 100vw" /></div></div>}
+</header>
+<style>
+  .ph { padding-block: calc(var(--sec) / var(--phi)) 0; padding-block-end: calc(var(--sec) / var(--phi)); }
+  .ph__inner { display: grid; justify-items: center; text-align: center; gap: var(--space-4); }
+  .ph h1 { font-size: var(--t-8); max-inline-size: 16em; }
+  .ph .lead { margin-inline: auto; }
+  .ph__act { margin-block-start: var(--space-3); }
+  .ph__img { aspect-ratio: 2.618 / 1; margin-block-start: calc(var(--sec) / var(--phi)); border-radius: var(--r-panel); background: var(--surface-high); }
+  .ph__img :global(picture), .ph__img :global(img) { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  @media (max-width: 599px) { .ph__img { aspect-ratio: 1.618 / 1; } }
+</style>

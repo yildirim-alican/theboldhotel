@@ -1,0 +1,30 @@
+---
+// Rota tablosundaki sayfalar (panel → export → routes). Dil başına yerelleştirilmiş slug;
+// bir rota yalnızca slug'ı tanımlı dillerde üretilir (ör. blog yalnızca TR).
+import { routes, languages, pathIn } from '../lib/data';
+import Base from '../layouts/Base.astro';
+import Home from '../templates/Home.astro';
+import Rooms from '../templates/Rooms.astro';
+import Room from '../templates/Room.astro';
+import Location from '../templates/Location.astro';
+import Medical from '../templates/Medical.astro';
+import Agents from '../templates/Agents.astro';
+import Contact from '../templates/Contact.astro';
+import Gallery from '../templates/Gallery.astro';
+import Blog from '../templates/Blog.astro';
+import Corporate from '../templates/Corporate.astro';
+
+export function getStaticPaths() {
+  return routes.flatMap((r) => languages.filter((l) => pathIn(r.key, l.code)).map((l) => ({
+    params: { path: pathIn(r.key, l.code)!.replace(/^\/|\/$/g, '') || undefined },
+    props: { routeKey: r.key, lang: l.code, template: r.template, room: r.room },
+  })));
+}
+const { routeKey, lang, template, room } = Astro.props;
+const T: Record<string, any> = { home: Home, rooms: Rooms, room: Room, location: Location, medical: Medical, agents: Agents, contact: Contact, gallery: Gallery, blog: Blog, corporate: Corporate };
+const Tpl = T[template];
+const HERO = 'dis-cephe-gece-isiklandirma-01';
+---
+<Base routeKey={routeKey} lang={lang} preloadImage={template === 'home' ? HERO : undefined}>
+  <Tpl routeKey={routeKey} lang={lang} room={room} />
+</Base>

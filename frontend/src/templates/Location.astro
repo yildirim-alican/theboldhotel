@@ -1,0 +1,52 @@
+---
+import SectionHead from '../components/SectionHead.astro';
+import PageHero from '../components/PageHero.astro';
+import MapFacade from '../components/MapFacade.astro';
+import FAQ from '../components/FAQ.astro';
+import { pageText, places, settings as S } from '../lib/data';
+import { t } from '../i18n/ui';
+const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
+const tx = pageText('location', lang);
+const tr = lang === 'tr';
+const walk = places.filter((p) => p.walk_min);
+const steps = tr ? [
+  ['İstanbul Havalimanı', 'IST', 'M11 metro ile Gayrettepe\'ye, oradan M2 ile bir durak Şişli-Mecidiyeköy\'e. İstasyondan otele yürüyerek yaklaşık 7 dakika; dilerseniz otel transferiyle kapıdan kapıya.'],
+  ['Sabiha Gökçen Havalimanı', 'SAW', 'Otelin transfer hizmetini önceden planlayabilir ya da taksiyle doğrudan otele gelebilirsiniz.'],
+  ['Taksim', 'M2', 'M2 metro hattıyla Taksim\'den Şişli-Mecidiyeköy istasyonuna aktarmasız.'],
+  ['Metrobüs', '34', 'Mecidiyeköy metrobüs durağı otele yürüyerek yaklaşık 11 dakika.'],
+] : [
+  ['Istanbul Airport', 'IST', 'Take the M11 to Gayrettepe, then the M2 one stop to Şişli-Mecidiyeköy — about a 7-minute walk from the hotel. Or book the hotel transfer, door to door.'],
+  ['Sabiha Gökçen Airport', 'SAW', 'Pre-arrange the hotel transfer or come directly by taxi.'],
+  ['Taksim', 'M2', 'Ride the M2 metro from Taksim to Şişli-Mecidiyeköy without changing.'],
+  ['Metrobüs', '34', 'The Mecidiyeköy Metrobüs stop is a one-minute walk from the hotel.'],
+];
+---
+<PageHero title={tx.h1} lead={tx.summary} lang={lang}>
+  <a class="btn btn--outline btn--arrow" href={`https://www.google.com/maps/dir/?api=1&destination=${S.lat},${S.lng}`} target="_blank" rel="noopener" data-track="click_directions" data-loc="location_hero">{t(lang, 'cta.directions')}</a>
+</PageHero>
+
+<section class="sec sec--tight on-stone">
+  <div class="wrap loc">
+    <MapFacade lang={lang} />
+    <ol class="walk walk--row" role="list">
+      {walk.map((p) => <li><strong>~{p.walk_min}<small>{tr ? 'dk' : 'min'}</small></strong><span>{p[lang]}</span></li>)}
+    </ol>
+  </div>
+</section>
+
+<section class="sec on-marble">
+  <div class="wrap">
+    <SectionHead title={tr ? 'Otele nasıl gelinir?' : 'How do I get to the hotel?'} />
+    <ol class="bento bento--quad ways" role="list">
+      {steps.map(([h, code, p]) => <li class="stat" data-reveal><h3>{h}</h3><p class="stat__l">{p}</p></li>)}
+    </ol>
+  </div>
+</section>
+
+<section class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>
+<style>
+  .loc { display: grid; gap: var(--space-7); justify-items: center; }
+  .loc :global(.mf) { inline-size: min(100%, 64rem); }
+  .ways { list-style: none; padding: 0; }
+  .ways h3 { font-size: var(--t-5); }
+</style>

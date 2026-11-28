@@ -1,0 +1,132 @@
+/* =====================================================================
+   The Bold Hotel Şişli — tasarım belirteçleri ("Konak")
+   Renk 60 / 30 / 10:  taş (60) · mermer yeşili + mürekkep (30) · altın (10)
+   Tüm değerler yalnızca burada tanımlanır; bileşenler yalnızca var(--…) kullanır (scripts/check-design.mjs).
+   ===================================================================== */
+@layer reset, tokens, base, layout, components, utilities;
+
+@layer tokens {
+  :root {
+    /* --- 60 %  yüzey: "taş" (kireç taşı, kâğıt) */
+    --surface: #f6f2ea;
+    --surface-low: #efe9de;
+    --surface-high: #e6dfd0;
+    --paper: #fcfaf6;
+
+    /* --- 30 %  yapı: "mermer yeşili" paneller + "mürekkep" metin */
+    --marble: #1e3530;
+    --marble-high: #2a4640;
+    --ink: #1c2127;
+    --ink-muted: #5a5346;          /* taş üzerinde ikincil metin */
+
+    /* --- 10 %  vurgu: "altın" (logo altını) — yalnızca birincil rezervasyon eylemi */
+    --gold: #c9a24a;
+    --gold-hover: #d6b05a;
+    --gold-press: #b78f3b;
+    --on-gold: #1c2127;
+    --gold-bright: #ddbd6c;         /* mermer üstünde küçük altın metin (AA) */
+
+    /* --- mermer üstünde metin */
+    --on-marble: #f3eee2;
+    --on-marble-muted: #c3cbc4;
+    --line-on-marble: color-mix(in srgb, #f3eee2 18%, transparent);
+
+    /* --- çizgi / durum */
+    --line: color-mix(in srgb, var(--ink) 14%, transparent);
+    --line-strong: color-mix(in srgb, var(--ink) 32%, transparent);
+    --control-line: color-mix(in srgb, var(--ink) 55%, transparent);   /* form kontrolü sınırı: ≥ 3:1 (WCAG 1.4.11) */
+    --scrim: color-mix(in srgb, var(--ink) 55%, transparent);
+    --success: #2f6b4b;
+    --danger: #a23b32;
+    --warn: #8a5a12;
+
+    /* --- Etkileşim durum katmanı (Material 3) */
+    --state-hover: 8%;
+    --state-focus: 12%;
+    --state-press: 16%;
+
+    /* --- Tipografi */
+    --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+    --font-body: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    /* Modüler ölçek: oran 1.2 (360 px) → 1.25 (1440 px); gövde 16 → 17 px. Aralarda akışkan (clamp). */
+    --t-1: 0.8125rem;
+    --t-2: 0.9375rem;
+    --t-3: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+    --t-4: clamp(1.2rem, 1.157rem + 0.193vw, 1.33rem);
+    --t-5: clamp(1.44rem, 1.367rem + 0.326vw, 1.66rem);
+    --t-6: clamp(1.73rem, 1.613rem + 0.519vw, 2.08rem);
+    --t-7: clamp(2.07rem, 1.893rem + 0.785vw, 2.6rem);
+    --t-8: clamp(2.1rem, 1.446rem + 2.907vw, 4.06rem);
+    --t-9: clamp(2.25rem, 1.31rem + 4.17vw, 5.06rem);
+    --phi: 1.618;
+
+    /* --- Boşluk: 8 pt taban */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+    --space-9: 6rem;
+    --space-10: 8rem;
+
+    /* --- Şekil (Material 3 Expressive: köşe aileleri) */
+    --r-field: 10px;
+    --r-media: 12px;
+    --r-card: 24px;
+    --r-panel: 32px;
+    --r-pill: 999px;
+
+    /* --- Yükseklik: tonal yüzey + ince çizgi; yalnızca hover'da tek kaldırma gölgesi */
+    --lift: 0 18px 40px -24px color-mix(in srgb, var(--ink) 45%, transparent);
+    --shade: 0 12px 32px -22px color-mix(in srgb, var(--ink) 40%, transparent);
+
+    /* --- Cam (glassmorphism): açık cam kartlarda ve dock'ta, koyu cam sabit çubuklarda. Metin her zaman ≥ AA kalacak kadar opak. */
+    --white: #ffffff;
+    --glass: color-mix(in srgb, var(--paper) 74%, transparent);
+    --glass-strong: color-mix(in srgb, var(--paper) 88%, transparent);
+    --glass-dark: color-mix(in srgb, var(--marble) 86%, transparent);
+    --glass-tint: color-mix(in srgb, var(--white) 42%, transparent);
+    --glass-blur: blur(18px) saturate(1.5);
+    --glass-shadow: inset 0 1px 0 color-mix(in srgb, var(--white) 70%, transparent), 0 14px 34px -18px color-mix(in srgb, var(--ink) 55%, transparent);
+    --glass-shadow-dark: inset 0 1px 0 color-mix(in srgb, var(--white) 20%, transparent), 0 18px 40px -20px color-mix(in srgb, var(--ink) 70%, transparent);
+
+    /* --- Işık: bölümlere yön veren sıcak ışık sızıntısı (tek kaynak: sağ üst lamba) */
+    --glow-stone: radial-gradient(52rem 32rem at 100% 0%, color-mix(in srgb, var(--gold) 13%, transparent), transparent 70%);
+    --glow-low: radial-gradient(52rem 32rem at 0% 100%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 70%);
+    --glow-marble: radial-gradient(56rem 36rem at 88% 0%, color-mix(in srgb, var(--gold) 20%, transparent), transparent 70%), radial-gradient(44rem 30rem at 0% 100%, color-mix(in srgb, var(--marble-high) 75%, transparent), transparent 70%);
+    /* Film tanesi: mermer yüzeylere dokunsal derinlik (çok düşük opaklıkla) */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+
+    /* --- Hareket */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163 27%, 1.154, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1);
+    --d-1: 150ms;
+    --d-2: 300ms;
+    --d-3: 600ms;
+
+    /* --- Yerleşim */
+    --max: 1280px;
+    --gutter: clamp(1rem, 4vw, 2.5rem);
+    --header-h: 4.5rem;
+    --tap: 3rem;
+
+
+    /* --- Rol çifti: bölüm yüzeyleri bunları yeniden atar (bkz. layout.css .on-*) */
+    --bg: var(--surface);
+    --fg: var(--ink);
+    --fg-muted: var(--ink-muted);
+    --rule: var(--line);
+
+    color-scheme: light;
+  }
+
+  /* Büyük ekranlar: kök yazı boyutu ve içerik genişliği birlikte büyür (oranlar korunur) */
+  @media (min-width: 1440px) { :root { --max: 1360px; } }
+  @media (min-width: 1920px) { html { font-size: 112.5%; } :root { --max: 1520px; } }
+  @media (min-width: 2560px) { html { font-size: 137.5%; } :root { --max: 1680px; } }
+  @media (max-width: 599px) { :root { --header-h: 4rem; } }
+}

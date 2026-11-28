@@ -1,0 +1,457 @@
+{
+  "lobi-resepsiyon-altin-isik-01": {
+    "src": "/media/hotel/lobby/the-bold-hotel-sisli-lobi-resepsiyon-altin-isik-01.jpg",
+    "base": "/media/hotel/lobby/the-bold-hotel-sisli-lobi-resepsiyon-altin-isik-01",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 60%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli lobisinde altın ışıklı duvar, resepsiyon ve kırmızı kadife kanepe",
+      "en": "Gold-lit lobby wall, reception desk and red velvet sofa at The Bold Hotel Şişli, Istanbul"
+    },
+    "featured": true,
+    "folder": "hotel/lobby"
+  },
+  "lobi-resepsiyon-02": {
+    "src": "/media/hotel/lobby/the-bold-hotel-sisli-lobi-resepsiyon-02.jpg",
+    "base": "/media/hotel/lobby/the-bold-hotel-sisli-lobi-resepsiyon-02",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli resepsiyonu, mermer zemin ve cam korkuluklu merdiven",
+      "en": "Reception, marble floor and glass staircase in the lobby of The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "hotel/lobby"
+  },
+  "lobi-resepsiyon-03": {
+    "src": "/media/hotel/reception/the-bold-hotel-sisli-lobi-resepsiyon-03.jpg",
+    "base": "/media/hotel/reception/the-bold-hotel-sisli-lobi-resepsiyon-03",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli'de oymalı resepsiyon bankosu ve dünya saatleri",
+      "en": "Carved reception desk and world clocks at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "hotel/reception"
+  },
+  "lobi-merdiven-01": {
+    "src": "/media/hotel/lobby/the-bold-hotel-sisli-lobi-merdiven-01.jpg",
+    "base": "/media/hotel/lobby/the-bold-hotel-sisli-lobi-merdiven-01",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli lobisinde dokulu taş duvar ve asma kata çıkan merdiven",
+      "en": "Textured stone wall and staircase to the mezzanine in The Bold Hotel Şişli lobby"
+    },
+    "featured": false,
+    "folder": "hotel/lobby"
+  },
+  "lobi-oturma-salonu-01": {
+    "src": "/media/hotel/lounge/the-bold-hotel-sisli-lobi-oturma-salonu-01.jpg",
+    "base": "/media/hotel/lounge/the-bold-hotel-sisli-lobi-oturma-salonu-01",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli'de chester koltuklu geniş oturma salonu",
+      "en": "Spacious lounge with chesterfield sofas at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "hotel/lounge"
+  },
+  "giris-kapisi-aksam-01": {
+    "src": "/media/hotel/exterior/the-bold-hotel-sisli-giris-kapisi-aksam-01.jpg",
+    "base": "/media/hotel/exterior/the-bold-hotel-sisli-giris-kapisi-aksam-01",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli otomatik cam giriş kapısı ve altın ışıklı giriş",
+      "en": "Automatic glass entrance doors and gold-lit entry of The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "hotel/exterior"
+  },
+  "koridor-01": {
+    "src": "/media/hotel/corridors/the-bold-hotel-sisli-koridor-01.jpg",
+    "base": "/media/hotel/corridors/the-bold-hotel-sisli-koridor-01",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli'de mermer zeminli aydınlık oda koridoru",
+      "en": "Bright marble-floored room corridor at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "hotel/corridors"
+  },
+  "standart-oda-cift-kisilik-yatak-01": {
+    "src": "/media/rooms/standart-oda/the-bold-hotel-sisli-standart-oda-cift-kisilik-yatak-01.jpg",
+    "base": "/media/rooms/standart-oda/the-bold-hotel-sisli-standart-oda-cift-kisilik-yatak-01",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli Standart Odada çift kişilik yatak ve çay-kahve seti",
+      "en": "Double bed and tea and coffee set in the Standard Room at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "rooms/standart-oda"
+  },
+  "oda-yatak-detay-01": {
+    "src": "/media/rooms/standart-oda/the-bold-hotel-sisli-oda-yatak-detay-01.jpg",
+    "base": "/media/rooms/standart-oda/the-bold-hotel-sisli-oda-yatak-detay-01",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli odasında beyaz nevresimli çift kişilik yatak ve kapitone başlık",
+      "en": "Double bed with white linen and a quilted headboard at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "rooms/standart-oda"
+  },
+  "oda-calisma-masasi-minibar-01": {
+    "src": "/media/rooms/standart-oda/the-bold-hotel-sisli-oda-calisma-masasi-minibar-01.jpg",
+    "base": "/media/rooms/standart-oda/the-bold-hotel-sisli-oda-calisma-masasi-minibar-01",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli odasında çalışma masası, minibar ve televizyon",
+      "en": "Desk, minibar and television in a room at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "rooms/standart-oda"
+  },
+  "oda-banyo-dusakabin-01": {
+    "src": "/media/rooms/banyo/the-bold-hotel-sisli-oda-banyo-dusakabin-01.jpg",
+    "base": "/media/rooms/banyo/the-bold-hotel-sisli-oda-banyo-dusakabin-01",
+    "width": 1067,
+    "height": 1600,
+    "variants": [
+      480,
+      960
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli oda banyosunda mermer duvar, lavabo ve duşakabin",
+      "en": "Marble bathroom with sink and glass shower at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "rooms/banyo"
+  },
+  "oda-banyo-02": {
+    "src": "/media/rooms/banyo/the-bold-hotel-sisli-oda-banyo-02.jpg",
+    "base": "/media/rooms/banyo/the-bold-hotel-sisli-oda-banyo-02",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli'de beyaz mermer kaplı modern oda banyosu",
+      "en": "Modern white marble bathroom in a room at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "rooms/banyo"
+  },
+  "oda-banyo-lavabo-01": {
+    "src": "/media/rooms/banyo/the-bold-hotel-sisli-oda-banyo-lavabo-01.jpg",
+    "base": "/media/rooms/banyo/the-bold-hotel-sisli-oda-banyo-lavabo-01",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli banyosunda lavabo, makyaj aynası ve havlular",
+      "en": "Sink, vanity mirror and towels in a bathroom at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "rooms/banyo"
+  },
+  "standart-oda-oturma-alani-01": {
+    "src": "/media/rooms/standart-oda/the-bold-hotel-sisli-standart-oda-oturma-alani-01.jpg",
+    "base": "/media/rooms/standart-oda/the-bold-hotel-sisli-standart-oda-oturma-alani-01",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli Standart Odada kanepeli oturma alanı ve çift kişilik yatak",
+      "en": "Sofa seating area and double bed in the Standard Room at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "rooms/standart-oda"
+  },
+  "deluxe-oda-sehir-manzarali-yatak-01": {
+    "src": "/media/rooms/deluxe-oda/the-bold-hotel-sisli-deluxe-oda-sehir-manzarali-yatak-01.jpg",
+    "base": "/media/rooms/deluxe-oda/the-bold-hotel-sisli-deluxe-oda-sehir-manzarali-yatak-01",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli Deluxe Odada geniş pencere, şehir manzarası ve çift kişilik yatak",
+      "en": "Wide window, city view and double bed in the Deluxe Room at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "rooms/deluxe-oda"
+  },
+  "standart-oda-yatak-ve-oturma-alani-01": {
+    "src": "/media/rooms/standart-oda/the-bold-hotel-sisli-standart-oda-yatak-ve-oturma-alani-01.jpg",
+    "base": "/media/rooms/standart-oda/the-bold-hotel-sisli-standart-oda-yatak-ve-oturma-alani-01",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli Standart Odada çift kişilik yatak, pencere önü kanepe ve sanat eseri",
+      "en": "Double bed, window sofa and artwork in the Standard Room at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "rooms/standart-oda"
+  },
+  "deluxe-oda-okuma-koltuklari-01": {
+    "src": "/media/rooms/deluxe-oda/the-bold-hotel-sisli-deluxe-oda-okuma-koltuklari-01.jpg",
+    "base": "/media/rooms/deluxe-oda/the-bold-hotel-sisli-deluxe-oda-okuma-koltuklari-01",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli Deluxe Odada okuma koltukları ve perdeli geniş pencere",
+      "en": "Reading armchairs and a wide curtained window in the Deluxe Room at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "rooms/deluxe-oda"
+  },
+  "jakuzili-lux-suit-yatak-ve-jakuzi-01": {
+    "src": "/media/rooms/jakuzili-lux-suit/the-bold-hotel-sisli-jakuzili-lux-suit-yatak-ve-jakuzi-01.jpg",
+    "base": "/media/rooms/jakuzili-lux-suit/the-bold-hotel-sisli-jakuzili-lux-suit-yatak-ve-jakuzi-01",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli Jakuzili Lüx Suit'te çift kişilik yatak ve oda içi jakuzi",
+      "en": "Double bed and in-room jacuzzi in the Jacuzzi Lux Suite at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "rooms/jakuzili-lux-suit"
+  },
+  "jakuzili-lux-suit-jakuzi-01": {
+    "src": "/media/rooms/jakuzili-lux-suit/the-bold-hotel-sisli-jakuzili-lux-suit-jakuzi-01.jpg",
+    "base": "/media/rooms/jakuzili-lux-suit/the-bold-hotel-sisli-jakuzili-lux-suit-jakuzi-01",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli Jakuzili Lüx Suit'te mermer duvar önünde özel jakuzi",
+      "en": "Private jacuzzi against a marble wall in the Jacuzzi Lux Suite at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "rooms/jakuzili-lux-suit"
+  },
+  "jakuzili-lux-suit-romantik-jakuzi-01": {
+    "src": "/media/rooms/jakuzili-lux-suit/the-bold-hotel-sisli-jakuzili-lux-suit-romantik-jakuzi-01.jpg",
+    "base": "/media/rooms/jakuzili-lux-suit/the-bold-hotel-sisli-jakuzili-lux-suit-romantik-jakuzi-01",
+    "width": 800,
+    "height": 534,
+    "variants": [
+      480
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli Jakuzili Lüx Suit'te mum ışığında romantik jakuzi düzeni",
+      "en": "Candle-lit romantic jacuzzi set-up in the Jacuzzi Lux Suite at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "rooms/jakuzili-lux-suit"
+  },
+  "jakuzili-lux-suit-romantik-jakuzi-02": {
+    "src": "/media/rooms/jakuzili-lux-suit/the-bold-hotel-sisli-jakuzili-lux-suit-romantik-jakuzi-02.jpg",
+    "base": "/media/rooms/jakuzili-lux-suit/the-bold-hotel-sisli-jakuzili-lux-suit-romantik-jakuzi-02",
+    "width": 800,
+    "height": 534,
+    "variants": [
+      480
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli Jakuzili Lüx Suit'te mumlar, meyve tabağı ve köpüklü jakuzi",
+      "en": "Candles, fruit plate and bubble-filled jacuzzi in the Jacuzzi Lux Suite at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "rooms/jakuzili-lux-suit"
+  },
+  "jakuzili-lux-suit-jakuzi-oturma-alani-01": {
+    "src": "/media/rooms/jakuzili-lux-suit/the-bold-hotel-sisli-jakuzili-lux-suit-jakuzi-oturma-alani-01.jpg",
+    "base": "/media/rooms/jakuzili-lux-suit/the-bold-hotel-sisli-jakuzili-lux-suit-jakuzi-oturma-alani-01",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli Jakuzili Lüx Suit'te kadife koltuklar ve jakuzi",
+      "en": "Velvet armchairs beside the jacuzzi in the Jacuzzi Lux Suite at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "rooms/jakuzili-lux-suit"
+  },
+  "oda-sanat-eseri-01": {
+    "src": "/media/rooms/genel/the-bold-hotel-sisli-oda-sanat-eseri-01.jpg",
+    "base": "/media/rooms/genel/the-bold-hotel-sisli-oda-sanat-eseri-01",
+    "width": 800,
+    "height": 534,
+    "variants": [
+      480
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli odasında dans eden çift temalı renkli yağlı boya tablo",
+      "en": "Colourful oil painting of a dancing couple in a room at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "rooms/genel"
+  },
+  "deluxe-oda-kadife-koltuklar-01": {
+    "src": "/media/rooms/deluxe-oda/the-bold-hotel-sisli-deluxe-oda-kadife-koltuklar-01.jpg",
+    "base": "/media/rooms/deluxe-oda/the-bold-hotel-sisli-deluxe-oda-kadife-koltuklar-01",
+    "width": 800,
+    "height": 534,
+    "variants": [
+      480
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli Deluxe Odada kadife koltuklu oturma köşesi ve çift kişilik yatak",
+      "en": "Velvet armchair seating corner and double bed in the Deluxe Room at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "rooms/deluxe-oda"
+  },
+  "jakuzili-lux-suit-mum-isiginda-jakuzi-02": {
+    "src": "/media/rooms/jakuzili-lux-suit/the-bold-hotel-sisli-jakuzili-lux-suit-mum-isiginda-jakuzi-02.jpg",
+    "base": "/media/rooms/jakuzili-lux-suit/the-bold-hotel-sisli-jakuzili-lux-suit-mum-isiginda-jakuzi-02",
+    "width": 800,
+    "height": 534,
+    "variants": [
+      480
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli Jakuzili Lüx Suitte mum ışığında jakuzi, şarap kadehleri ve meyve tabağı",
+      "en": "Candle-lit jacuzzi with wine glasses and a fruit plate in the Jacuzzi Lux Suite at The Bold Hotel Şişli"
+    },
+    "featured": false,
+    "folder": "rooms/jakuzili-lux-suit"
+  },
+  "dis-cephe-gece-isiklandirma-01": {
+    "src": "/media/hotel/exterior/the-bold-hotel-sisli-dis-cephe-gece-isiklandirma-01.jpg",
+    "base": "/media/hotel/exterior/the-bold-hotel-sisli-dis-cephe-gece-isiklandirma-01",
+    "width": 870,
+    "height": 847,
+    "variants": [
+      480
+    ],
+    "focus": "50% 40%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli binasının gece ışıklandırılmış cam cephesi ve tabelası",
+      "en": "Illuminated glass facade and sign of The Bold Hotel Şişli building at night"
+    },
+    "featured": false,
+    "folder": "hotel/exterior"
+  }
+}

@@ -1,0 +1,218 @@
+// Rezervasyon akışı: Tarih/kişi → /api/availability (HMS) → kategori bazlı müsaitlik → alternatif öneri → HMS'ye derin link veya talep.
+// Canlı müsaitlik alınamazsa "talep modu": misafir seçimini bırakır, otel teyit eder (yanıltıcı "müsait" gösterilmez).
+import { useEffect, useRef, useState } from 'preact/hooks';
+import './booking-flow.css';
+
+type Room = { id: string; name: string; capacity: number; facts: string[] };
+type Result = { id: string; name: string; fits: boolean; capacity: number; status: 'available' | 'sold_out' | 'unknown' | 'unmapped'; left: number | null; total: number | null; currency: string | null; booking_url: string | null };
+type Resp = { mode: 'live' | 'cached' | 'request'; stale?: boolean; as_of?: string | null; channel?: string | null; source: string | null; nights: number; guests: number; rooms: Result[]; alternatives: string[]; message: string | null };
+type Props = { lang: string; rooms: Room[]; whatsapp: string; phone: string };
+
+const L: Record<string, Record<string, string>> = {
+  tr: { title: 'Rezervasyon', checkin: 'Giriş', checkout: 'Çıkış', adults: 'Yetişkin', children: 'Çocuk', promo: 'Kampanya / partner kodu', search: 'Müsaitliği göster',
+    loading: 'Müsaitlik kontrol ediliyor…', nights: 'gece', guests: 'kişi', available: 'Müsait', left: 'Son {n} oda', soldOut: 'Bu tarihlerde dolu', noFit: '{n} kişiye kadar',
+    unknown: 'Müsaitlik ekibimizce teyit edilecek', unmapped: 'Müsaitlik ekibimizce teyit edilecek', select: 'Seç', book: 'Rezervasyona devam', request: 'Talep gönder',
+    altTitle: '{room} seçtiğiniz tarihlerde dolu. Size uygun müsait odalar:', reqTitle: 'Canlı müsaitlik şu an alınamadı. Oda tercihinizi bırakın; ekibimiz müsaitliği teyit edip size dönsün.',
+    cachedTitle: 'Otel sistemine şu an ulaşılamıyor. Gösterilen müsaitlik son bilinen duruma göredir ve kesin değildir; rezervasyonu tamamlarken güncel müsaitlik teyit edilir.', viaChannel: 'Rezervasyon {ch} üzerinden tamamlanır',
+    test: 'Test verisi — HMS bağlantısı kurulunca gerçek müsaitlik gösterilir', change: 'Tarihleri değiştir', name: 'Ad soyad', phone: 'Telefon / WhatsApp', email: 'E-posta',
+    consent: 'KVKK aydınlatma metnini okudum; talebim için iletişime geçilmesini kabul ediyorum.', sent: 'Talebiniz alındı. Ekibimiz müsaitliği teyit edip size dönecek.',
+    error: 'Gönderilemedi. Lütfen WhatsApp veya telefonla ulaşın.', close: 'Kapat', whatsapp: 'WhatsApp', call: 'Ara', back: 'Geri', total: 'toplam', breakfast: 'Fiyatlar sadece oda içindir; kahvaltı ayrıca ücretlendirilir.',
+    why: 'Direkt rezervasyonda aracı komisyonu yoktur; özel istekleriniz önceden hazırlanır.', datesErr: 'Lütfen geçerli tarihler seçin.' },
+  en: { title: 'Book your stay', checkin: 'Check-in', checkout: 'Check-out', adults: 'Adults', children: 'Children', promo: 'Offer / partner code', search: 'Show availability',
+    loading: 'Checking availability…', nights: 'nights', guests: 'guests', available: 'Available', left: 'Only {n} left', soldOut: 'Sold out for these dates', noFit: 'Up to {n} guests',
+    unknown: 'Availability confirmed by our team', unmapped: 'Availability confirmed by our team', select: 'Select', book: 'Continue to booking', request: 'Send request',
+    altTitle: '{room} is sold out for your dates. Available rooms that fit your party:', reqTitle: 'Live availability is not reachable right now. Leave your room choice and our team will confirm availability.',
+    cachedTitle: 'The hotel system is not reachable right now. Availability shown is the last known state and is not guaranteed; it is confirmed when you complete the booking.', viaChannel: 'Booking is completed on {ch}',
+    test: 'Test data — real availability appears once HMS is connected', change: 'Change dates', name: 'Full name', phone: 'Phone / WhatsApp', email: 'Email',
+    consent: 'I have read the privacy notice and agree to be contacted about my request.', sent: 'Request received. Our team will confirm availability and get back to you.',
+    error: 'Could not send. Please reach us by WhatsApp or phone.', close: 'Close', whatsapp: 'WhatsApp', call: 'Call', back: 'Back', total: 'total', breakfast: 'Rates are room only; breakfast is charged separately.',
+    why: 'Booking direct means no middleman commission, and special requests are prepared in advance.', datesErr: 'Please choose valid dates.' },
+};
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const push = (o: object) => (window as any).dataLayer?.push(o);
+
+export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
+  const T = L[lang] ?? L.en;
+  const tt = (k: string, v: Record<string, string | number> = {}) => T[k].replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''));
+  const today = new Date(); const tomorrow = new Date(Date.now() + 864e5);
+  const [open, setOpen] = useState(false);
+  const [step, setStep] = useState<'search' | 'results' | 'request' | 'sent'>('search');
+  const [q, setQ] = useState({ checkin: iso(today), checkout: iso(tomorrow), adults: 2, children: 0, promo: '', room: '' });
+  const [resp, setResp] = useState<Resp | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState('');
+  const [picked, setPicked] = useState<string>('');
+  const [f, setF] = useState({ name: '', contact: '', email: '', consent: false, website: '' });
+  const dlg = useRef<HTMLDivElement>(null);
+  const opener = useRef<Element | null>(null);
+
+  async function search(next = q) {
+    if (!next.checkin || !next.checkout || next.checkout <= next.checkin) { setErr(T.datesErr); return; }
+    setErr(''); setLoading(true); setStep('results');
+    const p = new URLSearchParams({ checkin: next.checkin, checkout: next.checkout, adults: String(next.adults), children: String(next.children), lang, room: next.room, promo: next.promo });
+    push({ event: 'booking_search', checkin: next.checkin, adults: next.adults, children: next.children, room_type: next.room || 'any' });
+    try {
+      const r = await fetch(`/api/availability?${p}`, { headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error(String(r.status));
+      setResp(await r.json());
+    } catch {
+      // API yoksa (ör. statik önizleme) talep moduna düş — müsaitlik uydurulmaz
+      setResp({ mode: 'request', source: null, nights: Math.round((+new Date(next.checkout) - +new Date(next.checkin)) / 864e5), guests: next.adults + next.children,
+        rooms: rooms.map((x) => ({ id: x.id, name: x.name, fits: next.adults + next.children <= x.capacity, capacity: x.capacity, status: 'unknown', left: null, total: null, currency: null, booking_url: null })),
+        alternatives: [], message: 'availability_unavailable' });
+    }
+    setLoading(false);
+  }
+
+  useEffect(() => {
+    const onClick = (e: Event) => {
+      const btn = (e.target as HTMLElement).closest('[data-open-booking]');
+      if (!btn) return;
+      e.preventDefault();
+      opener.current = btn;
+      const room = btn.getAttribute('data-room') || '';
+      const promo = btn.getAttribute('data-promo');
+      setQ((s) => ({ ...s, room, promo: promo || s.promo })); setStep('search'); setOpen(true);
+      push({ event: 'booking_panel_open', location: btn.getAttribute('data-loc') || 'unknown' });
+    };
+    const onSearch = (e: Event) => {
+      const d = (e as CustomEvent).detail;
+      const next = { ...q, ...d };
+      setQ(next); setOpen(true); search(next);
+    };
+    document.addEventListener('click', onClick);
+    addEventListener('tbh:booking-search', onSearch);
+    try { const p = new URLSearchParams(location.search).get('partner') || new URLSearchParams(location.search).get('promo'); if (p) setQ((s) => ({ ...s, promo: p })); } catch {}
+    return () => { document.removeEventListener('click', onClick); removeEventListener('tbh:booking-search', onSearch); };
+  }, [q]);
+
+  useEffect(() => {
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) setTimeout(() => dlg.current?.querySelector<HTMLElement>('input,button.bf-x')?.focus(), 60);
+    else (opener.current as HTMLElement | null)?.focus?.();
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    if (open) addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
+  }, [open]);
+
+  const setQv = (k: string) => (e: any) => setQ({ ...q, [k]: e.currentTarget.type === 'number' ? Number(e.currentTarget.value) : e.currentTarget.value });
+  const setFv = (k: string) => (e: any) => setF({ ...f, [k]: e.currentTarget.type === 'checkbox' ? e.currentTarget.checked : e.currentTarget.value });
+  const roomInfo = (id: string) => rooms.find((r) => r.id === id);
+
+  function choose(r: Result) {
+    setPicked(r.id);
+    push({ event: 'begin_booking', room_type: r.id, checkin: q.checkin, nights: resp?.nights, adults: q.adults, children: q.children, partner_code: q.promo || undefined, availability_mode: resp?.mode });
+    if (r.booking_url) { location.href = r.booking_url; return; }
+    setStep('request');
+  }
+
+  async function sendRequest(e: Event) {
+    e.preventDefault();
+    if (f.website) return;
+    try {
+      const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'booking_request', lang, name: f.name, contact: f.contact, email: f.email, consent: f.consent, checkin: q.checkin, checkout: q.checkout, adults: q.adults, children: q.children, room: picked, promo: q.promo, page: location.pathname, utm: location.search, message: resp?.mode === 'live' ? 'availability:live' : 'availability:unconfirmed' }) });
+      if (!r.ok) throw new Error();
+      setStep('sent'); push({ event: 'generate_lead', lead_type: 'booking_request', room_type: picked });
+    } catch { setErr(T.error); }
+  }
+
+  if (!open) return null;
+  const wanted = resp?.rooms.find((r) => r.id === q.room);
+  const showAlt = resp?.mode === 'live' && wanted && (wanted.status === 'sold_out' || !wanted.fits) && resp.alternatives.length > 0;
+  const ordered = resp ? (showAlt ? [...resp.rooms.filter((r) => resp.alternatives.includes(r.id)), ...resp.rooms.filter((r) => !resp.alternatives.includes(r.id))] : resp.rooms) : [];
+  const waText = encodeURIComponent(`${T.title}: ${q.checkin} → ${q.checkout}, ${q.adults}+${q.children}${picked ? ', ' + (roomInfo(picked)?.name ?? '') : ''}`);
+
+  return (
+    <div class="bf-backdrop" onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
+      <div class="bf" role="dialog" aria-modal="true" aria-labelledby="bf-title" ref={dlg}>
+        <header class="bf-head">
+          <h2 id="bf-title">{T.title}</h2>
+          <button type="button" class="bf-x" onClick={() => setOpen(false)} aria-label={T.close}>×</button>
+        </header>
+
+        {step === 'search' && (
+          <form class="bf-form" onSubmit={(e) => { e.preventDefault(); search(); }}>
+            <div class="bf-row">
+              <label class="field">{T.checkin}<input type="date" required min={iso(today)} value={q.checkin} onInput={setQv('checkin')} /></label>
+              <label class="field">{T.checkout}<input type="date" required min={q.checkin} value={q.checkout} onInput={setQv('checkout')} /></label>
+            </div>
+            <div class="bf-row">
+              <label class="field">{T.adults}<input type="number" min={1} max={6} value={q.adults} onInput={setQv('adults')} /></label>
+              <label class="field">{T.children}<input type="number" min={0} max={4} value={q.children} onInput={setQv('children')} /></label>
+            </div>
+            <label class="field">{T.promo}<input type="text" value={q.promo} onInput={setQv('promo')} autocomplete="off" /></label>
+            {err && <p class="bf-err" role="alert">{err}</p>}
+            <button class="btn btn--filled" type="submit">{T.search}</button>
+            <p class="bf-note">{T.why}</p>
+          </form>
+        )}
+
+        {step === 'results' && (
+          <div class="bf-results" aria-live="polite">
+            <button type="button" class="bf-summary" onClick={() => setStep('search')}>
+              <span>{q.checkin} → {q.checkout} · {resp?.nights ?? ''} {T.nights} · {q.adults + q.children} {T.guests}</span><span class="bf-link">{T.change}</span>
+            </button>
+            {loading && <p class="bf-loading">{T.loading}</p>}
+            {!loading && resp && (
+              <>
+                {resp.source === 'mock' && <p class="bf-badge">{T.test}</p>}
+                {resp.mode === 'request' && <p class="bf-info">{T.reqTitle}</p>}
+                {resp.mode === 'cached' && <p class="bf-info">{T.cachedTitle}{resp.channel ? ' ' + tt('viaChannel', { ch: resp.channel }) + '.' : ''}</p>}
+                {showAlt && <p class="bf-info">{tt('altTitle', { room: wanted!.name })}</p>}
+                <ul class="bf-list">
+                  {ordered.map((r) => {
+                    const ok = r.status === 'available' && r.fits;
+                    const pending = r.status === 'unknown' || r.status === 'unmapped';
+                    const disabled = !r.fits || r.status === 'sold_out';
+                    return (
+                      <li class={`bf-room${ok ? ' is-ok' : ''}${disabled ? ' is-off' : ''}${r.id === q.room ? ' is-wanted' : ''}`}>
+                        <div>
+                          <p class="bf-rname">{r.name}</p>
+                          <p class="bf-rfacts">{roomInfo(r.id)?.facts.join(' · ')}</p>
+                          <p class="bf-status">
+                            {!r.fits ? tt('noFit', { n: r.capacity })
+                              : r.status === 'sold_out' ? T.soldOut
+                              : pending ? T.unknown
+                              : r.left !== null && r.left <= 2 ? tt('left', { n: r.left }) : T.available}
+                          </p>
+                        </div>
+                        <div class="bf-act">
+                          {r.total !== null && <p class="bf-price">{new Intl.NumberFormat(lang, { style: 'currency', currency: r.currency || 'TRY', maximumFractionDigits: 0 }).format(r.total)}<small> {T.total}</small></p>}
+                          <button type="button" class={ok ? 'btn btn--sm btn--filled' : 'btn btn--sm btn--outline'} disabled={disabled} onClick={() => choose(r)}>{r.booking_url ? T.book : T.select}</button>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p class="bf-note">{T.breakfast}</p>
+              </>
+            )}
+          </div>
+        )}
+
+        {step === 'request' && (
+          <form class="bf-form" onSubmit={sendRequest}>
+            <button type="button" class="bf-summary" onClick={() => setStep('results')}>
+              <span>{roomInfo(picked)?.name} · {q.checkin} → {q.checkout} · {q.adults + q.children} {T.guests}</span><span class="bf-link">{T.back}</span>
+            </button>
+            <label class="field">{T.name}<input type="text" required autocomplete="name" value={f.name} onInput={setFv('name')} /></label>
+            <label class="field">{T.phone}<input type="tel" required autocomplete="tel" value={f.contact} onInput={setFv('contact')} /></label>
+            <label class="field">{T.email}<input type="email" autocomplete="email" value={f.email} onInput={setFv('email')} /></label>
+            <label class="bf-hp" aria-hidden="true">Website<input type="text" tabIndex={-1} value={f.website} onInput={setFv('website')} /></label>
+            <label class="bf-check"><input type="checkbox" required checked={f.consent} onChange={setFv('consent')} /> <span>{T.consent}</span></label>
+            {err && <p class="bf-err" role="alert">{err}</p>}
+            <button class="btn btn--filled" type="submit">{T.request}</button>
+          </form>
+        )}
+
+        {step === 'sent' && <p class="bf-ok" role="status">{T.sent}</p>}
+
+        <footer class="bf-foot">
+          <a class="btn btn--sm btn--outline" href={`https://wa.me/${whatsapp}?text=${waText}`} target="_blank" rel="noopener" data-track="click_whatsapp" data-loc="booking_flow">{T.whatsapp}</a>
+          <a class="btn btn--sm btn--outline" href={`tel:${phone}`} data-track="click_call" data-loc="booking_flow">{T.call}</a>
+        </footer>
+      </div>
+    </div>
+  );
+}

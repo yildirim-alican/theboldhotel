@@ -1,0 +1,49 @@
+---
+import PageHero from '../components/PageHero.astro';
+import MapFacade from '../components/MapFacade.astro';
+import LeadForm from '../components/LeadForm.astro';
+import FAQ from '../components/FAQ.astro';
+import { pageText, settings as S } from '../lib/data';
+import { t } from '../i18n/ui';
+const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
+const tx = pageText('contact', lang);
+const tr = lang === 'tr';
+const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(tr ? 'Merhaba, The Bold Hotel Şişli hakkında bilgi almak istiyorum.' : 'Hello, I would like some information about The Bold Hotel Şişli.')}`;
+const channels = [
+  { k: tr ? 'Telefon · 7/24' : 'Phone · 24/7', v: S.phone_display, href: `tel:${S.phone}`, track: 'click_call' },
+  { k: 'WhatsApp', v: S.phone_display, href: wa, track: 'click_whatsapp', ext: true },
+  { k: tr ? 'E-posta' : 'Email', v: S.email, href: `mailto:${S.email}`, track: 'click_email' },
+];
+---
+<PageHero title={tx.h1} lead={tx.summary} lang={lang}>
+  <button type="button" class="btn btn--filled btn--arrow" data-open-booking data-loc="contact_hero">{t(lang, 'cta.check')}</button>
+</PageHero>
+
+<section class="sec sec--tight on-stone">
+  <div class="wrap bento">
+    {channels.map((c) => (
+      <a class="stat ch" href={c.href} target={c.ext ? '_blank' : undefined} rel={c.ext ? 'noopener' : undefined} data-track={c.track} data-loc="contact">
+        <span class="eyebrow">{c.k}</span>
+        <span class="ch__v">{c.v}</span>
+      </a>
+    ))}
+  </div>
+</section>
+
+<section class="sec sec--tight on-stone-low">
+  <div class="wrap split split--even">
+    <div class="stack" style="--stack: var(--space-5)">
+      <h2 class="title-md">{tr ? 'Size nasıl yardımcı olabiliriz?' : 'How can we help?'}</h2>
+      <LeadForm lang={lang} type="contact" />
+    </div>
+    <MapFacade lang={lang} compact />
+  </div>
+</section>
+
+<section class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>
+<style>
+  .ch { text-decoration: none; align-items: center; text-align: center; gap: var(--space-2); }
+  .ch__v { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; transition: text-decoration-color var(--d-2); }
+  .ch:hover .ch__v { text-decoration-color: var(--gold); }
+  .ch__v { font-family: var(--font-display); font-size: var(--t-4); font-weight: 650; overflow-wrap: anywhere; }
+</style>

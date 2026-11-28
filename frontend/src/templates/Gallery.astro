@@ -1,0 +1,54 @@
+---
+// Galeri: otele ait fotoğraflar alana göre gruplu. Açıklama alt metninde kalır (erişilebilirlik, Google Görseller).
+import Picture from '../components/Picture.astro';
+import PageHero from '../components/PageHero.astro';
+import { media, pageText } from '../lib/data';
+const { lang } = Astro.props as { lang: string };
+const tx = pageText('gallery', lang);
+const tr = lang === 'tr';
+const groups: [string, string, string[]][] = [
+  ['hotel', tr ? 'Lobi, resepsiyon ve giriş' : 'Lobby, reception and entrance', ['hotel/']],
+  ['standart', tr ? 'Standart Oda' : 'Standard Room', ['rooms/standart-oda']],
+  ['deluxe', tr ? 'Deluxe Oda' : 'Deluxe Room', ['rooms/deluxe-oda']],
+  ['jakuzi', tr ? 'Jakuzili Lüx Suit' : 'Jacuzzi Lux Suite', ['rooms/jakuzili-lux-suit']],
+  ['banyo', tr ? 'Banyolar ve detaylar' : 'Bathrooms & details', ['rooms/banyo', 'rooms/genel']],
+];
+const all = Object.entries(media);
+---
+<PageHero title={tx.h1} lead={tx.summary} lang={lang} />
+<nav class="wrap g-nav" aria-label={tr ? 'Galeri bölümleri' : 'Gallery sections'}>
+  {groups.map(([id, name]) => <a class="chip" href={`#${id}`}>{name}</a>)}
+</nav>
+<div class="on-stone">
+{groups.map(([id, name, prefixes]) => {
+  const items = all.filter(([, m]) => prefixes.some((p) => m.folder.startsWith(p)));
+  return items.length > 0 && (
+    <section class="sec sec--tight g-sec" id={id} aria-labelledby={`h-${id}`}>
+      <div class="wrap">
+        <div class="g-head"><h2 id={`h-${id}`}>{name}</h2></div>
+        <div class="g-grid">
+          {items.map(([mid, m], i) => (
+            <figure class:list={[{ 'g-wide': i % 5 === 0 }]}>
+              <div class="card__media g-item" data-lightbox="gallery"><Picture id={mid} lang={lang} sizes={i % 5 === 0 ? '(min-width: 900px) 62vw, 100vw' : '(min-width: 900px) 31vw, 100vw'} /></div>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+})}
+</div>
+<style>
+  .g-nav { display: flex; gap: var(--space-2); overflow-x: auto; scrollbar-width: none; padding-block: var(--space-3); position: sticky; top: var(--header-h); z-index: 5; background: var(--surface); }
+  .g-nav::-webkit-scrollbar { display: none; }
+  .g-nav :global(.chip) { flex: none; }
+  .g-sec { scroll-margin-top: calc(var(--header-h) + 4rem); }
+  .g-head { display: flex; align-items: baseline; justify-content: space-between; margin-block-end: var(--space-5); }
+  .g-head h2 { font-size: var(--t-6); }
+  .g-grid { display: grid; grid-auto-flow: dense; gap: var(--space-3); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 600px) { .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .g-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .g-wide { grid-column: span 2; grid-row: span 2; } }
+  .g-grid figure { display: flex; flex-direction: column; }
+  .g-item { aspect-ratio: 3 / 2; border-radius: var(--r-card); }
+  @media (min-width: 900px) { .g-wide .g-item { aspect-ratio: auto; flex: 1; min-block-size: 18rem; } }
+</style>

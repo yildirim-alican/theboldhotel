@@ -1,0 +1,42 @@
+---
+// Slider altı bölüm (mermer): slogan + kısa açıklama, ardından saatler ve ayrıntılar. Tüm blok sayfa eksenine göre ortalı.
+// Yalnızca otelin kendi sitesinde yazan hizmetler ve panelde doğrulanmış saatler.
+import { settings as S, pathFor } from '../lib/data';
+const { lang } = Astro.props as { lang: string };
+const tr = lang === 'tr';
+const slogan = tr ? 'Şehrin ortasında, sakin bir konaklama.' : 'A calm stay in the middle of the city.';
+const about = tr
+  ? 'Resepsiyon, restoran ve kafe gün boyu açık; ihtiyaç duyabileceğiniz hizmetler otelin içinde.'
+  : 'Reception, restaurant and café are open all day; the services you may need are right in the hotel.';
+const items = tr
+  ? ['Kahvaltı (ayrıca ücretli)', 'Havalimanı transferi', 'Günlük temizlik ve dezenfeksiyon', 'Kablosuz internet']
+  : ['Breakfast (charged separately)', 'Airport transfer', 'Daily cleaning and disinfection', 'Wireless internet'];
+const info = [
+  [tr ? 'Giriş' : 'Check-in', S.checkin_time],
+  [tr ? 'Çıkış' : 'Check-out', S.checkout_time],
+  [tr ? 'Resepsiyon' : 'Reception', '7/24'],
+].filter(([, v]) => v);
+---
+<section class="svc on-marble sec" aria-labelledby="svc-title">
+  <div class="wrap svc__inner">
+    <header class="svc__head">
+      <h2 id="svc-title">{slogan}</h2>
+      <p class="lead">{about}</p>
+    </header>
+    <dl class="svc__times">{info.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    <ul class="list-check svc__list" role="list">{items.map((it) => <li>{it}</li>)}</ul>
+    <a class="link" href={pathFor('contact', lang)}><span>{tr ? 'Sorunuz mu var?' : 'Any questions?'}</span></a>
+  </div>
+</section>
+<style>
+  .svc__inner { display: grid; justify-items: center; text-align: center; gap: var(--space-8); }
+  .svc__head { display: grid; justify-items: center; gap: var(--space-4); }
+  .svc__head h2 { font-size: var(--t-8); max-inline-size: 14em; }
+  .svc__head .lead { margin-inline: auto; max-inline-size: 34em; }
+  .svc__times { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-5) var(--space-9); margin: 0; }
+  .svc__times dt { font-size: var(--t-1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-muted); }
+  .svc__times dd { margin: var(--space-2) 0 0; font-family: var(--font-display); font-size: var(--t-7); font-weight: 600; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+  /* Liste: sütunlar içerik genişliğinde ve bloğun tamamı ortada (2 × 2); dar ekranda tek sütun, yine ortada */
+  .list-check.svc__list { grid-template-columns: repeat(2, max-content); justify-content: center; column-gap: var(--space-9); row-gap: var(--space-3); text-align: start; }
+  @media (max-width: 599px) { .list-check.svc__list { grid-template-columns: max-content; } }
+</style>

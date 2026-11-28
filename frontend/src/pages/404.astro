@@ -1,0 +1,38 @@
+---
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/instrument-sans';
+import '../styles/global.css';
+---
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sayfa bulunamadı | The Bold Hotel Şişli</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon/icon-32.png" />
+</head>
+<body>
+  <main class="nf on-marble">
+    <div class="nf__card">
+      <img src="/media/brand/logo/the-bold-hotel-logo-gold.webp" width="200" height="46" alt="The Bold Hotel" />
+      <p class="nf__no" aria-hidden="true">404</p>
+      <h1>Aradığınız sayfa taşınmış olabilir</h1>
+      <p class="nf__en" lang="en">The page you are looking for may have moved.</p>
+      <div class="cluster">
+        <a class="btn btn--filled" href="/">Anasayfa</a>
+        <a class="btn btn--outline" href="/odalar/">Odalar</a>
+        <a class="btn btn--outline" href="/en/">English</a>
+      </div>
+    </div>
+  </main>
+  <style>
+    .nf { min-block-size: 100svh; display: grid; place-items: center; padding: var(--space-4); }
+    .nf__card { display: grid; justify-items: center; text-align: center; gap: var(--space-4); max-inline-size: 40rem; }
+    .nf__card img { inline-size: 11rem; }
+    .nf__no { font-family: var(--font-display); font-size: var(--t-9); font-weight: 750; line-height: 0.9; letter-spacing: -0.04em; color: color-mix(in srgb, var(--gold) 55%, transparent); }
+    .nf__card h1 { font-size: var(--t-6); max-inline-size: 14em; }
+    .nf__en { color: var(--fg-muted); }
+  </style>
+</body>
+</html>

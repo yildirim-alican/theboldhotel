@@ -1,0 +1,138 @@
+---
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/instrument-sans';
+import '../styles/global.css';
+import { settings as S, integrations as INT, languages, langInfo, pathFor, absUrl, pageText, xDefaultLang, defaultLang, media, alternatesFor, breadcrumb, type Crumb } from '../lib/data';
+import { graphFor } from '../lib/schema';
+import { t } from '../i18n/ui';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import BookingFlow from '../islands/BookingFlow';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { rooms as allRooms } from '../lib/data';
+import { roomFacts } from '../lib/rooms';
+
+/** Rota tablosu dışındaki sayfalar (blog yazısı, politika) için açık meta. */
+export type PageMeta = {
+  title: string; description: string; path: string; alternates: Record<string, string>;
+  graph: object; crumbs: Crumb[]; ogType?: 'website' | 'article'; published?: string; modified?: string; noindex?: boolean;
+};
+interface Props { routeKey: string; lang: string; ogImage?: string; preloadImage?: string; page?: PageMeta; }
+const { routeKey, lang, ogImage = 'lobi-resepsiyon-altin-isik-01', preloadImage, page } = Astro.props;
+const L = langInfo(lang);
+const tx = page ?? pageText(routeKey, lang);
+const meta: PageMeta = page ?? {
+  title: tx.title, description: tx.description, path: pathFor(routeKey, lang),
+  alternates: alternatesFor(routeKey), graph: graphFor(routeKey, lang), crumbs: breadcrumb(routeKey, lang),
+};
+const canonical = absUrl(meta.path);
+const alt = meta.alternates;
+const xDefault = alt[xDefaultLang] ?? alt[defaultLang] ?? meta.path;
+const og = media[ogImage];
+const pre = preloadImage ? media[preloadImage] : undefined;
+const jsonld = JSON.stringify(meta.graph).replace(/</g, '\\u003c');
+const v = S.verification || {};
+// Bağlı izleyiciler: panelden (integrations) gelir; GTM için eski gtm_id ayarına düşer.
+const trackers = { gtm: INT.gtm?.container_id || S.gtm_id || '', ga4: INT.ga4?.measurement_id || '', pixel: INT.meta_pixel?.pixel_id || '', adsense: INT.adsense?.publisher_id || '' };
+const roomsForFlow = allRooms.map((r) => ({ id: r.id, name: r.i18n[lang].name, capacity: r.occupancy_max, facts: roomFacts(r, lang) }));
+---
+<!doctype html>
+<html lang={L.hreflang} dir={L.dir}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{tx.title}</title>
+  <meta name="description" content={tx.description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="robots" content={L.indexable && !meta.noindex ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, follow'} />
+  {languages.filter((l) => l.indexable && alt[l.code]).map((l) => <link rel="alternate" hreflang={l.hreflang} href={absUrl(alt[l.code])} />)}
+  <link rel="alternate" hreflang="x-default" href={absUrl(xDefault)} />
+  <link rel="alternate" type="text/plain" title="llms.txt" href={lang === 'tr' ? '/llms.txt' : `/${L.prefix}/llms.txt`} />
+
+  <meta property="og:type" content={meta.ogType ?? 'website'} />
+  {meta.published && <meta property="article:published_time" content={meta.published} />}
+  {meta.modified && <meta property="article:modified_time" content={meta.modified} />}
+  <meta property="og:site_name" content={S.hotel_name} />
+  <meta property="og:title" content={tx.title} />
+  <meta property="og:description" content={tx.description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content={L.og_locale} />
+  {languages.filter((l) => l.code !== lang && alt[l.code]).map((l) => <meta property="og:locale:alternate" content={l.og_locale} />)}
+  {og && <meta property="og:image" content={absUrl(og.src)} />}
+  {og && <meta property="og:image:type" content="image/jpeg" />}
+  {og && <meta property="og:image:width" content={String(og.width)} />}
+  {og && <meta property="og:image:height" content={String(og.height)} />}
+  {og && <meta property="og:image:alt" content={og.alt[lang] ?? og.alt.en} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={tx.title} />
+  <meta name="twitter:description" content={tx.description} />
+  {og && <meta name="twitter:image" content={absUrl(og.src)} />}
+
+  <meta name="theme-color" content="#1c1612" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="icon" href="/favicon/icon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/favicon/icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  {v.google && <meta name="google-site-verification" content={v.google} />}
+  {v.bing && <meta name="msvalidate.01" content={v.bing} />}
+  {v.yandex && <meta name="yandex-verification" content={v.yandex} />}
+  {v.baidu && <meta name="baidu-site-verification" content={v.baidu} />}
+  {v.naver && <meta name="naver-site-verification" content={v.naver} />}
+  {pre && <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+    imagesrcset={pre.variants.map((w) => `${pre.base}-${w}.avif ${w}w`).join(', ')} imagesizes="100vw" />}
+
+  <script type="application/ld+json" set:html={jsonld} />
+
+  <!-- Consent Mode v2: varsayılan "denied"; GTM boşta yüklenir (LCP'yi engellemez) -->
+  <script is:inline define:vars={{ tr: trackers, lang, routeKey }}>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    var c = null; try { c = JSON.parse(localStorage.getItem('tbh-consent') || 'null'); } catch (e) {}
+    gtag('consent', 'default', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+    if (c) gtag('consent', 'update', c);
+    dataLayer.push({ page_type: routeKey, lang: lang });
+    document.documentElement.classList.add('js');
+    var loaded = {};
+    function add(src){ var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); }
+    function granted(k){ return !!(c && c[k] === 'granted'); }
+    // Onaydan bağımsız (Consent Mode "denied" ile yüklenir): GTM veya doğrudan GA4. Çerez/kimlik yalnızca onayla yazılır.
+    function loadMeasurement(){
+      if (tr.gtm && !loaded.gtm) { loaded.gtm = 1; dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); add('https://www.googletagmanager.com/gtm.js?id=' + tr.gtm); }
+      else if (!tr.gtm && tr.ga4 && !loaded.ga4) { loaded.ga4 = 1; gtag('js', new Date()); gtag('config', tr.ga4); add('https://www.googletagmanager.com/gtag/js?id=' + tr.ga4); }
+    }
+    // Yalnızca reklam çerezleri kabul edilince: Meta Pixel ve AdSense
+    function loadAds(){
+      if (!granted('ad_storage')) return;
+      if (tr.pixel && !loaded.pixel) { loaded.pixel = 1;
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', tr.pixel); fbq('track', 'PageView'); }
+      if (tr.adsense && !loaded.adsense) { loaded.adsense = 1; add('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + tr.adsense); }
+    }
+    window.tbhConsent = function(state){ c = state; loadAds(); };
+    (window.requestIdleCallback || function(f){ setTimeout(f, 2000); })(function(){ loadMeasurement(); loadAds(); }, { timeout: 4000 });
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">{t(lang, 'skip')}</a>
+  <Header lang={lang} routeKey={routeKey} alternates={alt} />
+  <main id="main">
+    {routeKey !== 'home' && <Breadcrumbs items={meta.crumbs} lang={lang} />}
+    <slot />
+  </main>
+  <Footer lang={lang} routeKey={routeKey} alternates={alt} />
+  <MobileActionBar lang={lang} />
+  <BookingFlow client:load lang={lang} rooms={roomsForFlow} whatsapp={S.whatsapp} phone={S.phone} />
+  <ConsentBanner lang={lang} />
+  <script>
+    import { initTracking } from '../motion/tracking';
+    import { initLightbox, initImages } from '../motion/ux';
+    initTracking();
+    initLightbox(document.documentElement.lang);
+    initImages();
+  </script>
+</body>
+</html>

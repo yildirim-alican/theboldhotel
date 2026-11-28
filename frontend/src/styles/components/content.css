@@ -1,0 +1,63 @@
+/* İçerik bileşenleri: olgu tablosu, karşılaştırma tablosu, liste, panel, form paneli, adımlar, uzun metin */
+@layer components {
+  /* Olgu tablosu: çizgisiz; etiket solda sönük, değer sağda; satırlar boşlukla ayrılır */
+  .facts { inline-size: 100%; }
+  .facts th, .facts td { text-align: start; padding-block: var(--space-3); vertical-align: top; }
+  .facts th { inline-size: 36%; font-weight: 600; font-size: var(--t-1); letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); padding-inline-end: var(--space-4); }
+  .facts td { font-size: var(--t-3); }
+
+  /* Karşılaştırma tablosu: yoğun veri olduğu için çizgi yerine zebra */
+  .table-wrap { overflow-x: auto; background: var(--paper); border-radius: var(--r-card); padding: var(--space-3); }
+  .cmp { min-inline-size: 52rem; }
+  .cmp th, .cmp td { padding: var(--space-3) var(--space-4); text-align: start; font-size: var(--t-2); }
+  .cmp tbody tr:nth-child(odd) { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+  .cmp thead th { font-family: var(--font-display); font-weight: 650; font-size: var(--t-4); vertical-align: bottom; padding-block-end: var(--space-4); }
+  .cmp thead a { text-decoration: none; }
+  .cmp tbody th { font-weight: 600; color: var(--ink-muted); font-size: var(--t-1); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .list-check { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3) var(--space-7); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .list-check li { display: flex; gap: var(--space-3); align-items: baseline; }
+  .list-check li::before { content: ''; flex: none; inline-size: 0.4rem; block-size: 0.4rem; border-radius: 50%; background: var(--gold); translate: 0 -0.12em; }
+
+  .panel { position: relative; padding: var(--space-6); border-radius: var(--r-panel); box-shadow: var(--glass-shadow-dark); display: grid; gap: var(--space-4); align-content: start; }
+  .panel--sticky { position: sticky; top: calc(var(--header-h) + var(--space-5)); }
+  .panel__title { font-family: var(--font-display); font-size: var(--t-5); font-weight: 650; line-height: 1.1; }
+  .panel .field { color: var(--fg-muted); }
+  .panel .field :is(input, select, textarea) { background: var(--marble-high); border-color: var(--line-on-marble); color: var(--on-marble); color-scheme: dark; }
+  .panel a:not(.btn) { color: var(--gold-bright); text-underline-offset: 0.2em; }
+
+  .grid-cards { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+
+  .form-panel { display: grid; gap: var(--space-6); padding: var(--space-6); background: var(--paper); border-radius: var(--r-panel); }
+  @media (min-width: 960px) { .form-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr); gap: var(--space-8); padding: var(--space-8); } }
+
+  .steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: '0' counter(s); display: block; margin-block-end: var(--space-3); font-family: var(--font-display); font-size: var(--t-6); font-weight: 650; color: var(--gold-bright); }
+  .steps h3 { font-size: var(--t-4); margin-block-end: var(--space-2); }
+  .steps p { color: var(--fg-muted); }
+
+  /* Uzun metin (yazı, politika) */
+  .prose { font-size: var(--t-3); line-height: 1.8; max-inline-size: 44em; }
+  .prose h2 { font-size: var(--t-6); margin-block: var(--space-7) var(--space-3); }
+  .prose h3 { font-size: var(--t-5); margin-block: var(--space-6) var(--space-2); }
+  .prose p, .prose ul, .prose ol { margin-block-end: var(--space-4); }
+  .prose ul, .prose ol { padding-inline-start: 1.2em; }
+  .prose li { margin-block-end: var(--space-2); }
+  .prose a { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+  .prose .post-fig { margin-block: var(--space-6); border-radius: var(--r-card); overflow: clip; }
+
+  /* Paylaşılan yapılar: zigzag satırlar, yürüme süreleri, başlık boyutu */
+  .rows { display: grid; gap: var(--sec); }
+  .row__media { aspect-ratio: 1.618 / 1; border-radius: var(--r-panel); }
+  .row__title { font-size: var(--t-6); }
+  .row__title a { text-decoration: none; }
+  .title-md { font-size: var(--t-6); }
+  .walk { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+  .walk li { display: grid; grid-template-columns: 5.5rem 1fr; align-items: baseline; gap: var(--space-4); }
+  .walk strong { font-family: var(--font-display); font-size: var(--t-6); font-weight: 600; line-height: 1; font-variant-numeric: lining-nums; }
+  .walk small { font-family: var(--font-body); font-size: var(--t-1); font-weight: 500; margin-inline-start: var(--space-1); color: var(--fg-muted); }
+  .walk span { font-size: var(--t-3); }
+  .walk--row { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--space-5) var(--space-6); text-align: center; inline-size: min(100%, 64rem); }
+  .walk--row li { grid-template-columns: 1fr; gap: var(--space-1); justify-items: center; }
+}

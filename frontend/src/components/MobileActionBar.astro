@@ -1,0 +1,17 @@
+---
+import { settings as S } from '../lib/data';
+import { t } from '../i18n/ui';
+const { lang } = Astro.props as { lang: string };
+const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(lang === 'tr' ? 'Merhaba, The Bold Hotel Şişli için rezervasyon bilgisi almak istiyorum.' : 'Hello, I would like information about booking at The Bold Hotel Şişli.')}`;
+---
+<nav class="mab on-marble" aria-label={lang === 'tr' ? 'Hızlı iletişim' : 'Quick contact'}>
+  <a href={`tel:${S.phone}`} data-track="click_call" data-loc="sticky">{t(lang, 'cta.call')}</a>
+  <a href={wa} rel="noopener" target="_blank" data-track="click_whatsapp" data-loc="sticky">{t(lang, 'cta.whatsapp')}</a>
+  <button type="button" class="btn btn--filled btn--sm" data-open-booking data-loc="sticky">{t(lang, 'cta.book')}</button>
+</nav>
+<style>
+  .mab { position: fixed; z-index: 40; inset-inline: var(--space-3); bottom: calc(var(--space-3) + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: var(--space-1); padding: var(--space-1); border-radius: var(--r-pill); background: var(--glass-dark); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow-dark); }
+  .mab a { min-block-size: var(--tap); display: grid; place-items: center; color: var(--fg); text-decoration: none; font-size: var(--t-2); font-weight: 600; border-radius: var(--r-pill); }
+  .mab .btn { min-block-size: var(--tap); }
+  @media (min-width: 900px) { .mab { display: none; } }
+</style>

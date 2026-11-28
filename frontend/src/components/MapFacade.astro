@@ -1,0 +1,123 @@
+---
+// Harita kapağı: otelin GERÇEK konumunun (OpenStreetMap verisinden üretilmiş) sadeleştirilmiş çizimi. Pencere, "yakınımızdaki noktalar"ın
+// (metro, metrobüs, AVM'ler) hepsini kapsayacak şekilde ölçeklenir; her nokta işaretli ve yürüme süresiyle etiketli.
+// Veri: scripts/build-map.mjs → src/data/map-geo.json (çalışma zamanında dış istek yok). "Haritayı göster" ile isteğe bağlı canlı Google Maps yüklenir.
+import geo from '../data/map-geo.json';
+import { settings as S, places } from '../lib/data';
+import { t } from '../i18n/ui';
+const { lang } = Astro.props as { lang: string; compact?: boolean };
+const embed = S.maps_embed_url.replace(/!1str!2str/g, `!1s${lang}!2str`);
+const tr = lang === 'tr';
+const [vx, vy, vw, vh] = geo.view;
+const u = vw / 1300; // etiket ve çizgi kalınlıkları pencere genişliğiyle ölçeklenir
+const short = (s: string) => s.replace(/Caddesi/, 'Cd.').replace(/Sokağı/, 'Sk.');
+const kinds: Record<string, string> = { metro: 'm', metrobus: 'b', 'trump-avm': 'a', astoria: 'a', cevahir: 'a' };
+const pois = Object.entries(geo.pois as Record<string, any>).map(([id, g]) => {
+  const pl: any = places.find((p: any) => p.id === id);
+  return pl ? { id, x: g.x, y: g.y, k: kinds[id] ?? 'a', name: pl[lang], min: pl.walk_min } : null;
+}).filter(Boolean) as { id: string; x: number; y: number; k: string; name: string; min: number }[];
+// Etiket çakışması: aynı yandaki noktaların etiketleri en az 78 birim (iki satır) arayla dizilir
+const labelShift: Record<string, number> = {};
+for (const side of [true, false]) {
+  let last = -1e9;
+  for (const p of pois.filter((q) => (q.x >= 0) === side).sort((a, b) => a.y - b.y)) {
+    const y = Math.max(p.y, last + 78 * u); labelShift[p.id] = y - p.y; last = y;
+  }
+}
+const streets = geo.roadLabels.filter((l: any) => !/viyad/i.test(l.t)).slice(0, 2);
+---
+<div class="mf" data-map data-src={embed} data-title={t(lang, 'map.title')}>
+  <div class="mf-frame">
+    <div class="mf-map">
+    <svg class="mf-art" viewBox={`${vx} ${vy} ${vw} ${vh}`} preserveAspectRatio="xMidYMid slice" style={`--u:${u}`} role="img" aria-label={tr ? `${S.hotel_name} ve yakın noktaların haritası` : `Map of ${S.hotel_name} and nearby places`}>
+      <g class="b">{geo.buildings.map((d: string) => <path d={d} />)}</g>
+      <g class="r r--minor">{geo.roads.filter((r: any) => r.c === 'minor').map((r: any) => <path d={r.d} />)}</g>
+      <g class="r r--mid">{geo.roads.filter((r: any) => r.c === 'mid').map((r: any) => <path d={r.d} />)}</g>
+      <g class="r r--major">{geo.roads.filter((r: any) => r.c === 'major').map((r: any) => <path d={r.d} />)}</g>
+      <g class="m">{geo.rail.map((r: any) => <path d={r.d} />)}</g>
+      {geo.hotel && <path class="h" d={geo.hotel} />}
+      <g class="sl">{streets.map((l: any) => <text transform={`translate(${l.x} ${l.y}) rotate(${l.a})`} text-anchor="middle">{short(l.t)}</text>)}</g>
+      <g class="pl">{pois.map((p) => {
+        const right = p.x >= 0; const gx = right ? 26 * u : -26 * u;
+        const ly = labelShift[p.id] ?? 0;
+        return (
+          <g transform={`translate(${p.x} ${p.y})`}>
+            <circle r={16 * u} />
+            {p.k === 'm' && <text class="g" y={6.5 * u} text-anchor="middle">M</text>}
+            {p.k === 'b' && <text class="g" y={6.5 * u} text-anchor="middle">B</text>}
+            {p.k === 'a' && <path class="g2" transform={`scale(${u * 1.4})`} d="M-5 -2.5h10l1 8.5h-12zM-2.6 -2.5v-1.4a2.6 2.6 0 0 1 5.2 0v1.4" />}
+            <text class="n" x={gx} y={-4 * u + ly} text-anchor={right ? 'start' : 'end'}>{p.name}</text>
+            <text class="t" x={gx} y={26 * u + ly} text-anchor={right ? 'start' : 'end'}>~{p.min} {tr ? 'dk yürüme' : 'min walk'}</text>
+          </g>
+        );
+      })}</g>
+      <g class="me">
+        <circle class="pulse" r={22 * u} />
+        <circle class="dot" r={14 * u} />
+        <text y={-40 * u} text-anchor="middle">{S.hotel_name}</text>
+      </g>
+    </svg>
+    <a class="mf-attr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">{geo.attribution}</a>
+    </div>
+    <div class="mf-info">
+      <p class="mf-addr">{S.street}<br />{S.postal_code} {S.district}, {S.city}</p>
+      <div class="mf-actions">
+        <button type="button" class="btn btn--filled btn--sm" data-map-load>{t(lang, 'map.load')}</button>
+        <a class="btn btn--outline btn--sm" href={`https://www.google.com/maps/dir/?api=1&destination=${S.lat},${S.lng}`} target="_blank" rel="noopener" data-track="click_directions" data-loc="map">{t(lang, 'cta.directions')}</a>
+      </div>
+    </div>
+  </div>
+  <p class="mf-links">
+    <a href={S.maps_link} target="_blank" rel="noopener" data-track="click_directions" data-loc="map">Google Maps ↗</a>
+    <a href={`https://maps.apple.com/?ll=${S.lat},${S.lng}&q=The%20Bold%20Hotel`} target="_blank" rel="noopener">Apple Maps ↗</a>
+    <a href={`https://yandex.com/maps/?pt=${S.lng},${S.lat}&z=16`} target="_blank" rel="noopener">Yandex ↗</a>
+  </p>
+</div>
+<style>
+  .mf-frame { border-radius: var(--r-panel); overflow: clip; background: var(--marble); color: var(--on-marble); }
+  .mf-map { position: relative; aspect-ratio: 1.6 / 1; overflow: clip; }
+  .mf-art { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+
+  /* Katmanlar: binalar → yollar (küçükten büyüğe) → metro → otel → noktalar. Sokak vurgusu yok; kalınlıklar --u ile ölçeklenir. */
+  .mf-art .b path { fill: color-mix(in srgb, var(--on-marble) 6%, transparent); }
+  .mf-art .r path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .mf-art .r--minor path { stroke: color-mix(in srgb, var(--on-marble) 13%, transparent); stroke-width: calc(2.4px * var(--u)); }
+  .mf-art .r--mid path { stroke: color-mix(in srgb, var(--on-marble) 22%, transparent); stroke-width: calc(4px * var(--u)); }
+  .mf-art .r--major path { stroke: color-mix(in srgb, var(--on-marble) 38%, transparent); stroke-width: calc(8px * var(--u)); }
+  .mf-art .m path { fill: none; stroke: var(--gold-bright); stroke-opacity: 0.55; stroke-width: calc(2.5px * var(--u)); stroke-dasharray: calc(2px * var(--u)) calc(8px * var(--u)); stroke-linecap: round; }
+  .mf-art .h { fill: var(--gold); }
+  .mf-art text { font-family: var(--font-body); fill: var(--on-marble-muted); paint-order: stroke; stroke: var(--marble); stroke-width: calc(5px * var(--u)); stroke-linejoin: round; }
+  .mf-art .sl text { font-size: calc(22px * var(--u)); font-weight: 500; letter-spacing: calc(1.5px * var(--u)); }
+  .mf-art .pl circle { fill: var(--marble); stroke: var(--gold-bright); stroke-width: calc(2.5px * var(--u)); }
+  .mf-art .pl .g { font-size: calc(19px * var(--u)); font-weight: 700; fill: var(--gold-bright); stroke: none; }
+  .mf-art .pl .g2 { fill: none; stroke: var(--gold-bright); stroke-width: 1.6px; stroke-linecap: round; stroke-linejoin: round; }
+  .mf-art .pl .n { font-size: calc(34px * var(--u)); font-weight: 600; fill: var(--on-marble); }
+  .mf-art .pl .t { font-size: calc(26px * var(--u)); font-weight: 500; }
+  .mf-art .me text { font-size: calc(38px * var(--u)); font-weight: 700; fill: var(--gold-bright); }
+  .mf-art .me .dot { fill: var(--gold); stroke: var(--marble); stroke-width: calc(4px * var(--u)); }
+  .mf-art .me .pulse { fill: var(--gold); opacity: 0.35; transform-box: fill-box; transform-origin: center; animation: mf-pulse 3s var(--ease-out) infinite; }
+  @keyframes mf-pulse { 0% { scale: 0.6; opacity: 0.5; } 100% { scale: 3.4; opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .mf-art .me .pulse { animation: none; scale: 1.8; opacity: 0.25; } }
+
+  .mf-attr { position: absolute; inset-block-start: var(--space-3); inset-inline-end: var(--space-4); z-index: 1; font-size: var(--t-1); color: var(--on-marble-muted); text-decoration: none; }
+  .mf-attr:hover { color: var(--on-marble); text-decoration: underline; }
+  .mf-info { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); padding: var(--space-4) var(--space-5) var(--space-5); }
+  .mf-addr { font-family: var(--font-display); font-size: var(--t-4); font-weight: 600; line-height: 1.25; margin: 0; }
+  .mf-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .mf-map iframe { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: 0; }
+  .mf-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-3) var(--space-1) 0; font-size: var(--t-1); }
+  .mf-links a { text-decoration: none; color: var(--ink-muted); }
+  .mf-links a:hover { color: var(--ink); text-decoration: underline; }
+  @media (max-width: 599px) { .mf-info { padding: var(--space-4); } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-map]').forEach((m) => {
+    m.querySelector('[data-map-load]')!.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = m.dataset.src!; f.title = m.dataset.title!; f.loading = 'lazy'; f.allowFullscreen = true;
+      f.referrerPolicy = 'no-referrer-when-downgrade'; f.width = '100%'; f.height = '450';
+      const frame = m.querySelector('.mf-map')!; frame.innerHTML = ''; frame.appendChild(f);
+      (window as any).dataLayer?.push({ event: 'map_load' });
+    });
+  });
+</script>

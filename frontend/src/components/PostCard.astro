@@ -1,0 +1,42 @@
+---
+// Blog / kampanya kartı — blog listesi, anasayfa "Günlük" bölümü ve yazı sayfası önerilerinde aynı kalıp.
+// variant="feature": altın oranlı yatay vitrin kartı (görsel 1.618 : metin 1).
+import Picture from './Picture.astro';
+import { kindLabel, campaignState, fmtRange } from '../lib/posts';
+import { readingMinutes } from '../lib/content';
+interface Props { post: any; lang: string; variant?: 'default' | 'feature'; eager?: boolean; level?: 'h2' | 'h3'; }
+const { post: p, lang, variant = 'default', eager = false, level = 'h3' } = Astro.props;
+const tr = lang === 'tr';
+const st = campaignState(p);
+const H = level;
+const meta = p.kind === 'campaign' && fmtRange(p, lang) ? fmtRange(p, lang) : `${readingMinutes(p.words)} ${tr ? 'dk okuma' : 'min read'}`;
+const feature = variant === 'feature';
+---
+<article class:list={['card pc', { 'pc--feature': feature, 'pc--ended': st === 'ended' }]} data-kind={p.kind} data-reveal>
+  <div class="card__media pc__media">
+    <Picture id={p.cover} lang={lang} eager={eager} decorative sizes={feature ? '(min-width: 900px) 62vw, 100vw' : '(min-width: 1024px) 31vw, (min-width: 640px) 50vw, 100vw'} />
+    <span class="pc__kind">{kindLabel(p.kind, lang)}</span>
+  </div>
+  <div class="card__body">
+    <p class="card__meta">
+      {st === 'ended' && <span class="pc__state">{tr ? 'Sona erdi' : 'Ended'}</span>}
+      {st === 'upcoming' && <span class="pc__state">{tr ? 'Yakında' : 'Coming soon'}</span>}
+      <span>{meta}</span>
+    </p>
+    <H class="card__title"><a href={p.url}>{p.title}</a></H>
+    <p class="pc__d">{p.description}</p>
+    <span class="link" aria-hidden="true"><span>{p.kind === 'campaign' ? (tr ? 'Kampanyayı incele' : 'View offer') : (tr ? 'Yazıyı oku' : 'Read article')}</span></span>
+  </div>
+</article>
+<style>
+  .pc__media { aspect-ratio: 3 / 2; }
+  .pc__kind { position: absolute; z-index: 1; inset-block-start: var(--space-3); inset-inline-start: var(--space-3); padding: var(--space-1) var(--space-3); border-radius: var(--r-pill); background: var(--paper); font-size: var(--t-1); font-weight: 600; color: var(--ink); }
+  .pc__state { padding: 0 var(--space-2); border-radius: var(--r-pill); background: var(--surface-high); color: var(--ink); }
+  .pc__d { color: var(--ink-muted); font-size: var(--t-2); max-inline-size: 48ch; }
+  .pc--ended { opacity: 0.7; }
+  @media (min-width: 900px) {
+    .pc--feature { grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); align-items: center; gap: var(--space-7); }
+    .pc--feature .pc__media { aspect-ratio: 1.618 / 1; }
+    .pc--feature .card__title { font-size: var(--t-6); }
+  }
+</style>
