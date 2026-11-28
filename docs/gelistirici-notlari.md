@@ -59,6 +59,7 @@ CI ek olarak iç bağlantıları (lychee) ve Lighthouse bütçesini (mobil: perf
 |---|---|
 | Yürüme süreleri / otel koordinatı | OSM'den hesaplı; otelle doğrulanacak |
 | Fotoğraflar | Single, Twin, King, Triple için fotoğraf yok (tipografik yer tutucu); restoran fotoğrafı yok; yeni çekim bekleniyor ([brif](foto-cekim-brifi.md)) |
+| Mobil LCP (ana sayfa) | Hero görseli LCP öğesi; simüle yavaş ağda ≈ 3.5–3.8 sn (bütçe 2.5 sn). CI'da performans ve LCP geçici olarak `warn`; hedef: yükleme/çizim gecikmesini azaltıp `error`'a döndürmek |
 | Logo | İvory/ink/gold PNG-WebP var; vektör (SVG) dosyası temin edilecek |
 | Önizlemede rezervasyon | `/api` yok; yalnızca üretimde tam çalışır |
 | Çeviriler | Ana diller TR/EN; diğer diller onay akışıyla `noindex` başlar |

@@ -87,7 +87,7 @@ const roomsForFlow = allRooms.map((r) => ({ id: r.id, name: r.i18n[lang].name, c
   {v.naver && <meta name="naver-site-verification" content={v.naver} />}
   {[frLatin, frExt, isLatin, isExt].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
   {pre && <link rel="preload" as="image" type="image/avif" fetchpriority="high"
-    imagesrcset={pre.variants.map((w) => `${pre.base}-${w}.avif ${w}w`).join(', ')} imagesizes="100vw" />}
+    imagesrcset={pre.variants.map((w) => `${pre.base}-${w}.avif ${w}w`).join(', ')} imagesizes="(max-width: 700px) 66vw, 100vw" />}
 
   <script type="application/ld+json" set:html={jsonld} />
 
