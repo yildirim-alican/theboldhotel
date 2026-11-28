@@ -20,7 +20,7 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
       <ul role="list">{nav.map(([key, label]) => <li><a href={pathFor(key, lang)} aria-current={active(key) ? 'page' : undefined}><span>{t(lang, label)}</span></a></li>)}</ul>
     </nav>
     <div class="hdr__actions">
-      <SocialLinks lang={lang} class="hdr__social" />
+      <div class="hdr__social"><SocialLinks lang={lang} /></div>
       <details class="lang">
         <summary aria-label={t(lang, 'nav.lang')}>{lang.toUpperCase()}</summary>
         <ul role="list">{languages.map((l) => <li><a href={alternates[l.code] ?? pathFor('home', l.code)} hreflang={l.hreflang} lang={l.hreflang} aria-current={l.code === lang ? 'true' : undefined} data-lang-switch={l.code}>{l.name}</a></li>)}</ul>
@@ -37,7 +37,7 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
         <li><a href={pathFor('home', lang)}>{lang === 'tr' ? 'Anasayfa' : 'Home'}</a></li>
         {nav.map(([key, label]) => <li><a href={pathFor(key, lang)}>{t(lang, label)}</a></li>)}
       </ul>
-      <SocialLinks lang={lang} class="mnav__social" />
+      <div class="mnav__social"><SocialLinks lang={lang} /></div>
       <p class="mnav__contact"><a href={`tel:${S.phone}`}>{S.phone_display}</a><br />{S.street}, {S.district}</p>
     </div>
   </nav>
@@ -63,14 +63,18 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
   .hdr__nav a { display: block; padding: var(--space-2) var(--space-4); border-radius: var(--r-pill); text-decoration: none; font-size: var(--t-2); font-weight: 500; }
   .hdr__nav a:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
   .hdr__nav a[aria-current='page'] span { background: linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 2px no-repeat; padding-block-end: var(--space-1); }
-  .hdr__actions { display: flex; align-items: center; gap: var(--space-3); }
+  .hdr__actions { display: flex; align-items: center; gap: var(--space-2); }
+  .hdr__book { margin-inline-start: var(--space-2); }
   .lang { position: relative; }
-  .lang summary { list-style: none; cursor: pointer; display: grid; place-items: center; inline-size: var(--tap); block-size: var(--tap); border: 1px solid currentColor; border-radius: 50%; font-size: var(--t-1); font-weight: 600; letter-spacing: 0.08em; }
+  .lang summary { list-style: none; cursor: pointer; display: grid; place-items: center; inline-size: var(--tap); block-size: var(--tap); border-radius: var(--r-pill); font-size: var(--t-1); font-weight: 600; letter-spacing: 0.08em; }
+  .lang summary { inline-size: auto; padding-inline: var(--space-3); font-weight: 600; letter-spacing: 0.08em; opacity: 0.9; transition: background var(--d-1), opacity var(--d-1); }
+  .lang summary:hover, .lang[open] summary { background: color-mix(in srgb, currentColor 8%, transparent); opacity: 1; }
   .lang summary::-webkit-details-marker { display: none; }
   .lang ul { position: absolute; inset-inline-end: 0; top: calc(100% + var(--space-2)); min-inline-size: 11rem; padding: var(--space-2); background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--ink); border-radius: var(--r-card); box-shadow: var(--glass-shadow); }
   .lang a { display: block; padding: var(--space-2) var(--space-3); border-radius: var(--r-field); text-decoration: none; }
   .lang a:hover, .lang a[aria-current] { background: var(--surface-low); }
-  .hdr__menu { display: none; position: relative; inline-size: var(--tap); block-size: var(--tap); border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit; }
+  .hdr__menu { display: none; position: relative; inline-size: var(--tap); block-size: var(--tap); border: 0; border-radius: var(--r-field); background: none; color: inherit; }
+  .hdr__menu:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
   .bars, .bars::before, .bars::after { position: absolute; inset-inline-start: 0.9rem; inline-size: 1.15rem; block-size: 1.5px; background: currentColor; content: ''; transition: transform var(--d-2) var(--ease-out); }
   .bars { top: 1.4rem; } .bars::before { top: -0.4rem; inset-inline-start: 0; } .bars::after { top: 0.4rem; inset-inline-start: 0; }
   [aria-expanded='true'] .bars { background: transparent; }
@@ -80,7 +84,10 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
   .mnav ul { display: grid; }
   .mnav a { display: block; padding: var(--space-3) 0; font-family: var(--font-display); font-size: var(--t-6); font-weight: 600; text-decoration: none; }
   .mnav__contact { margin-block-start: var(--space-5); color: var(--fg-muted); font-size: var(--t-2); }
-  .hdr__social { gap: var(--space-2); }
+  .hdr__social { gap: 0; }
+  .hdr__social :global(.social__btn) { border: 0; inline-size: 2.5rem; block-size: 2.5rem; border-radius: var(--r-field); opacity: 0.85; }
+  .hdr__social :global(.social__btn svg) { inline-size: 1.15rem; block-size: 1.15rem; }
+  .hdr__social :global(.social__btn:hover) { background: color-mix(in srgb, currentColor 8%, transparent); opacity: 1; }
   .mnav__social { margin-block-start: var(--space-5); }
   @media (max-width: 1280px) { .hdr__social { display: none; } }
   @media (max-width: 1100px) { .hdr__nav { display: none; } .hdr__menu { display: block; } .hdr__bar { grid-template-columns: 1fr auto; } }
