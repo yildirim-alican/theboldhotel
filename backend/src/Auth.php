@@ -2,29 +2,70 @@
 declare(strict_types=1);
 namespace TBH;
 
-/** Giriş akışı: parola (argon2id) → TOTP (zorunlu; yoksa kurulum) → oturum. Kilitlenme ve rol kontrolü. */
+/**
+ * Giriş akışı: parola (argon2id) → TOTP (zorunlu; yoksa kurulum) → oturum.
+ * Roller ve izinler veritabanındadır (tbh_roles, tbh_role_permissions); tablo yoksa yerleşik varsayılan kullanılır.
+ * Her oturum tbh_user_sessions'ta izlenir (listele / uzaktan sonlandır); giriş denemeleri tbh_login_attempts'e yazılır.
+ */
 final class Auth
 {
-    public const ROLES = [
+    public const MIN_PASSWORD = 12;
+    public const IDLE_SECONDS = 900;
+
+    /** Veritabanı henüz kurulmadıysa (ilk migration öncesi) kullanılan yedek izin matrisi. */
+    private const FALLBACK = [
         'admin' => ['*'],
-        'editor' => ['dashboard', 'pages', 'rooms', 'media', 'faqs', 'places', 'posts', 'publish'],
+        'editor' => ['dashboard', 'pages', 'rooms', 'media', 'faqs', 'places', 'landmarks', 'posts', 'publish'],
         'seo' => ['dashboard', 'pages', 'posts', 'media', 'redirects', 'notfound', 'seo', 'ai', 'publish'],
         'sales' => ['dashboard', 'leads', 'partners'],
         'translator' => ['dashboard', 'pages', 'rooms', 'media'],
     ];
 
+    /** @return array<string, string[]> rol → modüller */
+    public static function permissions(): array
+    {
+        static $perm = null;
+        if ($perm !== null) return $perm;
+        try {
+            $perm = [];
+            foreach (q('SELECT role, module FROM tbh_role_permissions ORDER BY role, module') as $r) $perm[$r['role']][] = $r['module'];
+            if (!$perm) $perm = self::FALLBACK;
+        } catch (\Throwable) {
+            $perm = self::FALLBACK;
+        }
+        return $perm;
+    }
+
+    /** @return array<string, string> rol → etiket */
+    public static function roles(): array
+    {
+        try {
+            $rows = q('SELECT role, label FROM tbh_roles ORDER BY is_system DESC, role')->fetchAll();
+            if ($rows) return array_column($rows, 'label', 'role');
+        } catch (\Throwable) {}
+        return array_combine(array_keys(self::FALLBACK), array_keys(self::FALLBACK));
+    }
+
     public static function user(): ?array
     {
+        static $u = false;
+        if ($u !== false) return $u;
+        $u = null;
         if (empty($_SESSION['uid']) || empty($_SESSION['mfa'])) return null;
-        static $u = null;
-        return $u ??= q('SELECT id, email, name, role, translator_lang FROM tbh_users WHERE id = ? AND active = 1', [$_SESSION['uid']])->fetch() ?: null;
+        $row = q('SELECT id, email, name, role, translator_lang, must_change_password FROM tbh_users WHERE id = ? AND active = 1', [$_SESSION['uid']])->fetch();
+        if (!$row) return null;
+        $token = (string)($_SESSION['stoken'] ?? '');
+        $sess = $token === '' ? null : q('SELECT last_seen_at FROM tbh_user_sessions WHERE token_hash = ? AND user_id = ? AND revoked_at IS NULL', [hash('sha256', $token), $row['id']])->fetch();
+        if (!$sess) { $_SESSION['uid'] = null; $_SESSION['mfa'] = false; return null; }   // sonlandırılmış / bilinmeyen oturum
+        if (time() - strtotime($sess['last_seen_at']) > 60) q('UPDATE tbh_user_sessions SET last_seen_at = NOW() WHERE token_hash = ?', [hash('sha256', $token)]);
+        return $u = $row;
     }
 
     public static function can(string $module): bool
     {
         $u = self::user();
         if (!$u) return false;
-        $allowed = self::ROLES[$u['role']] ?? [];
+        $allowed = self::permissions()[$u['role']] ?? [];
         return in_array('*', $allowed, true) || in_array($module, $allowed, true);
     }
 
@@ -32,21 +73,38 @@ final class Auth
     {
         $u = self::user();
         if (!$u) redirect('/yonetim/giris');
+        if ($u['must_change_password'] && !str_starts_with((string)parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/yonetim/hesabim')) {
+            flash('Devam etmeden önce geçici parolanızı değiştirin.', 'warn');
+            redirect('/yonetim/hesabim');
+        }
         if (!self::can($module)) { http_response_code(403); exit('Bu modüle erişim yetkiniz yok.'); }
         return $u;
+    }
+
+    /** Giriş (kimliği doğrulanmış, 2FA bekleyen) ve oturumdaki herkes için yalnızca kimlik ister; modül izni aramaz. */
+    public static function requireLogin(): array
+    {
+        return self::user() ?? redirect('/yonetim/giris');
+    }
+
+    private static function logAttempt(string $email, bool $ok, string $reason): void
+    {
+        try { q('INSERT INTO tbh_login_attempts (email, ip, success, reason) VALUES (?,?,?,?)', [mb_substr($email, 0, 190), client_ip(), (int)$ok, $reason]); } catch (\Throwable) {}
     }
 
     /** @return string|null hata mesajı */
     public static function attemptPassword(string $email, string $password): ?string
     {
-        if (!rate_limit('login:' . client_ip(), 10, 900)) return 'Çok fazla deneme. 15 dakika sonra tekrar deneyin.';
-        $u = q('SELECT * FROM tbh_users WHERE email = ? AND active = 1', [mb_strtolower(trim($email))])->fetch();
-        if ($u && $u['locked_until'] && strtotime($u['locked_until']) > time()) return 'Hesap geçici olarak kilitli. Daha sonra deneyin.';
+        $email = mb_strtolower(trim($email));
+        if (!rate_limit('login:' . client_ip(), 10, 900)) { self::logAttempt($email, false, 'rate_limited'); return 'Çok fazla deneme. 15 dakika sonra tekrar deneyin.'; }
+        $u = q('SELECT * FROM tbh_users WHERE email = ? AND active = 1', [$email])->fetch();
+        if ($u && $u['locked_until'] && strtotime($u['locked_until']) > time()) { self::logAttempt($email, false, 'locked'); return 'Hesap geçici olarak kilitli. Daha sonra deneyin.'; }
         if (!$u || !password_verify($password, $u['password_hash'])) {
             if ($u) {
                 $fails = $u['failed_logins'] + 1;
                 q('UPDATE tbh_users SET failed_logins = ?, locked_until = IF(? >= 5, DATE_ADD(NOW(), INTERVAL 15 MINUTE), NULL) WHERE id = ?', [$fails, $fails, $u['id']]);
             }
+            self::logAttempt($email, false, 'bad_password');
             usleep(random_int(200000, 500000));
             return 'E-posta veya parola hatalı.';
         }
@@ -68,21 +126,66 @@ final class Auth
     public static function completeMfa(array $u, string $code, ?string $newSecret = null): bool
     {
         $secret = $newSecret ?? $u['totp_secret'];
-        if (!$secret || !Totp::verify($secret, $code)) return false;
+        if (!$secret || !Totp::verify($secret, $code)) { self::logAttempt($u['email'], false, 'bad_totp'); return false; }
         if ($newSecret) q('UPDATE tbh_users SET totp_secret = ? WHERE id = ?', [$newSecret, $u['id']]);
         session_regenerate_id(true);
         unset($_SESSION['pending_uid'], $_SESSION['totp_setup']);
         $_SESSION['uid'] = (int)$u['id'];
         $_SESSION['mfa'] = true;
+        $token = bin2hex(random_bytes(32));
+        $_SESSION['stoken'] = $token;
+        q('INSERT INTO tbh_user_sessions (token_hash, user_id, ip, user_agent) VALUES (?,?,?,?)', [hash('sha256', $token), $u['id'], client_ip(), mb_substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 250)]);
         q('UPDATE tbh_users SET failed_logins = 0, locked_until = NULL, last_login_at = NOW() WHERE id = ?', [$u['id']]);
+        self::logAttempt($u['email'], true, 'ok');
         audit('login', 'user', (string)$u['id']);
         return true;
     }
 
     public static function logout(): void
     {
+        if (!empty($_SESSION['stoken'])) q('UPDATE tbh_user_sessions SET revoked_at = NOW() WHERE token_hash = ? AND revoked_at IS NULL', [hash('sha256', (string)$_SESSION['stoken'])]);
         $_SESSION = [];
         session_regenerate_id(true);
         session_destroy();
+    }
+
+    /** Parola politikası. @return string|null hata mesajı */
+    public static function validatePassword(string $password, string $email = ''): ?string
+    {
+        if (mb_strlen($password) < self::MIN_PASSWORD) return 'Parola en az ' . self::MIN_PASSWORD . ' karakter olmalı.';
+        if (!preg_match('/\p{L}/u', $password) || !preg_match('/\d/', $password)) return 'Parola en az bir harf ve bir rakam içermeli.';
+        if ($email !== '' && str_contains(mb_strtolower($password), mb_strtolower(explode('@', $email)[0]))) return 'Parola e-posta adresinizi içeremez.';
+        return null;
+    }
+
+    /** Kendi parolasını değiştirir; diğer tüm oturumlar sonlandırılır. @return string|null hata mesajı */
+    public static function changePassword(int $uid, string $current, string $new): ?string
+    {
+        $u = q('SELECT email, password_hash FROM tbh_users WHERE id = ?', [$uid])->fetch();
+        if (!$u || !password_verify($current, $u['password_hash'])) return 'Mevcut parola hatalı.';
+        if ($current === $new) return 'Yeni parola mevcut parolayla aynı olamaz.';
+        if ($err = self::validatePassword($new, $u['email'])) return $err;
+        q('UPDATE tbh_users SET password_hash = ?, must_change_password = 0, password_changed_at = NOW() WHERE id = ?', [password_hash($new, PASSWORD_ARGON2ID), $uid]);
+        self::revokeSessions($uid, (string)($_SESSION['stoken'] ?? ''));
+        audit('password_change', 'user', (string)$uid);
+        return null;
+    }
+
+    /** Kullanıcının oturumlarını sonlandırır ($exceptToken: mevcut oturum korunur). @return int sonlandırılan oturum sayısı */
+    public static function revokeSessions(int $uid, string $exceptToken = ''): int
+    {
+        $except = $exceptToken === '' ? '' : hash('sha256', $exceptToken);
+        return q('UPDATE tbh_user_sessions SET revoked_at = NOW() WHERE user_id = ? AND revoked_at IS NULL AND token_hash <> ?', [$uid, $except])->rowCount();
+    }
+
+    /** Okunaklı geçici parola (karışabilen karakterler yok). */
+    public static function temporaryPassword(): string
+    {
+        $alphabet = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789';
+        do {
+            $p = '';
+            for ($i = 0; $i < 16; $i++) $p .= $alphabet[random_int(0, strlen($alphabet) - 1)];
+        } while (!preg_match('/\d/', $p));
+        return $p;
     }
 }

@@ -29,6 +29,14 @@ final class SiteRepository
         return 'general';
     }
 
+    /** INSERT … ON DUPLICATE KEY UPDATE: kayıt varsa günceller (REPLACE gibi silip eklemez; yabancı anahtar zincirini bozmaz). */
+    public static function upsert(string $table, array $row): void
+    {
+        $cols = array_keys($row);
+        $set = implode(', ', array_map(fn($c) => "`$c` = VALUES(`$c`)", $cols));
+        q("INSERT INTO `$table` (`" . implode('`, `', $cols) . '`) VALUES (' . implode(',', array_fill(0, count($cols), '?')) . ") ON DUPLICATE KEY UPDATE $set", array_values($row));
+    }
+
     public static function import(array $site, array $media): void
     {
         $pdo = db();
@@ -39,56 +47,93 @@ final class SiteRepository
                 q('REPLACE INTO tbh_settings (`key`, `value`, `type`, `group`) VALUES (?,?,?,?)',
                     [$k, $type === 'json' ? json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : (string)$v, $type, self::groupOf($k)]);
             }
+            // Ebeveyn tablolar upsert ile yazılır (REPLACE silip ekler; ON DELETE CASCADE çeviri/bağlantı satırlarını yok ederdi).
             foreach ($site['languages'] as $i => $l) {
-                q('REPLACE INTO tbh_languages (code, hreflang, name, dir, prefix, og_locale, active, indexable, sort, is_default, is_x_default) VALUES (?,?,?,?,?,?,?,?,?,?,?)',
-                    [$l['code'], $l['hreflang'], $l['name'], $l['dir'], $l['prefix'], $l['og_locale'], (int)$l['active'], (int)$l['indexable'], $i,
-                     (int)($l['code'] === $site['default_lang']), (int)($l['code'] === $site['x_default_lang'])]);
+                self::upsert('tbh_languages', ['code' => $l['code'], 'hreflang' => $l['hreflang'], 'name' => $l['name'], 'dir' => $l['dir'], 'prefix' => $l['prefix'],
+                    'og_locale' => $l['og_locale'], 'active' => (int)$l['active'], 'indexable' => (int)$l['indexable'], 'sort' => $i,
+                    'is_default' => (int)($l['code'] === $site['default_lang']), 'is_x_default' => (int)($l['code'] === $site['x_default_lang'])]);
             }
-            // Seed'de olmayan eski kayıtlar (ör. kaldırılan "suite" oda tipi) temizlenir
             $keep = fn(array $ids) => implode(',', array_map(fn($x) => db()->quote((string)$x), $ids ?: ['__none__']));
-            q('DELETE FROM tbh_route_slugs WHERE route_key NOT IN (' . $keep(array_column($site['routes'], 'key')) . ')');
+
+            // 1) Medya (odalar ve simgeler buna bağlanır)
+            foreach ($media as $m) {
+                self::upsert('tbh_media', ['id' => $m['id'], 'folder' => $m['folder'], 'legacy_file' => $m['legacy'] ?? null, 'focus' => $m['focus'] ?? '50% 50%', 'featured' => (int)!empty($m['featured'])]);
+                q('DELETE FROM tbh_media_translations WHERE media_id = ?', [$m['id']]);
+                foreach (['tr', 'en'] as $lang) if (!empty($m[$lang])) q('INSERT INTO tbh_media_translations (media_id, lang, alt) VALUES (?,?,?)', [$m['id'], $lang, $m[$lang]]);
+            }
+            $mediaIds = array_column($media, 'id');
+
+            // 2) Seed'de olmayan eski kayıtlar (ör. kaldırılan "suite" oda tipi); sıra: oda → rota (rooms.route_key FK)
+            q('DELETE FROM tbh_rooms WHERE id NOT IN (' . $keep(array_column($site['rooms'], 'id')) . ')');
             q('DELETE FROM tbh_routes WHERE route_key NOT IN (' . $keep(array_column($site['routes'], 'key')) . ')');
             q('DELETE FROM tbh_page_translations WHERE route_key NOT IN (' . $keep(array_keys($site['pages'])) . ')');
-            q('DELETE FROM tbh_room_translations WHERE room_id NOT IN (' . $keep(array_column($site['rooms'], 'id')) . ')');
-            q('DELETE FROM tbh_rooms WHERE id NOT IN (' . $keep(array_column($site['rooms'], 'id')) . ')');
             $amenIds = array_merge(array_keys($site['amenities']), array_map(fn($a) => 'hotel:' . $a['id'], $site['hotel_amenities']));
             q('DELETE FROM tbh_amenities WHERE id NOT IN (' . $keep($amenIds) . ')');
+            q('DELETE FROM tbh_places WHERE id NOT IN (' . $keep(array_column($site['places'], 'id')) . ')');
+
+            // 3) Rotalar: önce ebeveynsiz yazılır, sonra ebeveyn bağlanır (sıra bağımsız)
             foreach ($site['routes'] as $i => $r) {
-                q('REPLACE INTO tbh_routes (route_key, template, parent_key, room_id, sort) VALUES (?,?,?,?,?)', [$r['key'], $r['template'], $r['parent'] ?? null, $r['room'] ?? null, $i]);
+                self::upsert('tbh_routes', ['route_key' => $r['key'], 'template' => $r['template'], 'parent_key' => null, 'sort' => $i]);
                 foreach ($r['slugs'] as $lang => $slug) q('REPLACE INTO tbh_route_slugs (route_key, lang, slug) VALUES (?,?,?)', [$r['key'], $lang, $slug]);
             }
+            foreach ($site['routes'] as $r) if (!empty($r['parent'])) q('UPDATE tbh_routes SET parent_key = ? WHERE route_key = ?', [$r['parent'], $r['key']]);
             foreach ($site['pages'] as $key => $langs) foreach ($langs as $lang => $p) {
-                q('REPLACE INTO tbh_page_translations (route_key, lang, title, description, h1, summary) VALUES (?,?,?,?,?,?)', [$key, $lang, $p['title'], $p['description'], $p['h1'], $p['summary']]);
+                q('REPLACE INTO tbh_page_translations (route_key, lang, title, description, h1, summary) VALUES (?,?,?,?,?,?)', [$key, $lang, $p['title'], $p['description'], $p['h1'], $p['summary'] ?? null]);
             }
+
+            // 4) Olanaklar + çevirileri
+            $i = 0;
+            $amen = [];
+            foreach ($site['amenities'] as $id => $a) $amen[] = ['id' => $id, 'scope' => 'room', 'schema' => $a['schema'], 'labels' => array_diff_key($a, ['schema' => 1])];
+            foreach ($site['hotel_amenities'] as $a) $amen[] = ['id' => 'hotel:' . $a['id'], 'scope' => 'hotel', 'schema' => $a['schema'], 'labels' => array_diff_key($a, ['schema' => 1, 'id' => 1])];
+            foreach ($amen as $a) {
+                self::upsert('tbh_amenities', ['id' => $a['id'], 'scope' => $a['scope'], 'schema_name' => $a['schema'], 'sort' => $i++]);
+                q('DELETE FROM tbh_amenity_translations WHERE amenity_id = ?', [$a['id']]);
+                foreach ($a['labels'] as $lang => $label) q('INSERT INTO tbh_amenity_translations (amenity_id, lang, label) VALUES (?,?,?)', [$a['id'], $lang, $label]);
+            }
+
+            // 5) Odalar + çeviri + olanak + görsel bağlantıları
             foreach ($site['rooms'] as $i => $r) {
-                q('REPLACE INTO tbh_rooms (id, route_key, hms_code, size_m2, occupancy_min, occupancy_max, bed, amenities, images, sort) VALUES (?,?,?,?,?,?,?,?,?,?)',
-                    [$r['id'], $r['route'], ($r['hms_code'] ?? '') ?: null, $r['size_m2'], $r['occupancy_min'], $r['occupancy_max'], $r['bed'], json_encode($r['amenities']), json_encode($r['images']), $i]);
+                self::upsert('tbh_rooms', ['id' => $r['id'], 'route_key' => $r['route'], 'hms_code' => ($r['hms_code'] ?? '') ?: null, 'size_m2' => $r['size_m2'],
+                    'occupancy_min' => $r['occupancy_min'], 'occupancy_max' => $r['occupancy_max'], 'bed' => $r['bed'], 'sort' => $i]);
+                q('DELETE FROM tbh_room_translations WHERE room_id = ? AND lang NOT IN (' . $keep(array_keys($r['i18n'])) . ')', [$r['id']]);
                 foreach ($r['i18n'] as $lang => $t) {
                     q('REPLACE INTO tbh_room_translations (room_id, lang, name, title, description, summary, highlight, view) VALUES (?,?,?,?,?,?,?,?)',
                         [$r['id'], $lang, $t['name'], $t['title'], $t['description'], $t['summary'], $t['highlight'], $t['view']]);
                 }
+                q('DELETE FROM tbh_room_amenities WHERE room_id = ?', [$r['id']]);
+                foreach (array_values($r['amenities']) as $n => $aid) q('INSERT INTO tbh_room_amenities (room_id, amenity_id, sort) VALUES (?,?,?)', [$r['id'], $aid, $n]);
+                q('DELETE FROM tbh_room_media WHERE room_id = ?', [$r['id']]);
+                $missing = array_diff($r['images'], $mediaIds);
+                if ($missing) throw new \RuntimeException("Oda {$r['id']}: medya kütüphanesinde olmayan görsel kimlikleri: " . implode(', ', $missing));
+                foreach (array_values($r['images']) as $n => $mid) q('INSERT INTO tbh_room_media (room_id, media_id, sort) VALUES (?,?,?)', [$r['id'], $mid, $n]);
             }
-            $i = 0;
-            foreach ($site['amenities'] as $id => $a) {
-                $labels = array_diff_key($a, ['schema' => 1]);
-                q('REPLACE INTO tbh_amenities (id, scope, schema_name, labels, sort) VALUES (?,?,?,?,?)', [$id, 'room', $a['schema'], json_encode($labels, JSON_UNESCAPED_UNICODE), $i++]);
-            }
-            foreach ($site['hotel_amenities'] as $a) {
-                $labels = array_diff_key($a, ['schema' => 1, 'id' => 1]);
-                q('REPLACE INTO tbh_amenities (id, scope, schema_name, labels, sort) VALUES (?,?,?,?,?)', ['hotel:' . $a['id'], 'hotel', $a['schema'], json_encode($labels, JSON_UNESCAPED_UNICODE), $i++]);
-            }
+
+            // 6) Yakındaki yerler
             foreach ($site['places'] as $i => $p) {
-                $names = array_diff_key($p, ['id' => 1, 'type' => 1, 'walk_min' => 1]);
-                q('REPLACE INTO tbh_places (id, type, walk_min, names, sort) VALUES (?,?,?,?,?)', [$p['id'], $p['type'], $p['walk_min'], json_encode($names, JSON_UNESCAPED_UNICODE), $i]);
+                self::upsert('tbh_places', ['id' => $p['id'], 'type' => $p['type'], 'walk_min' => $p['walk_min'], 'sort' => $i]);
+                q('DELETE FROM tbh_place_translations WHERE place_id = ?', [$p['id']]);
+                foreach (array_diff_key($p, ['id' => 1, 'type' => 1, 'walk_min' => 1]) as $lang => $name) q('INSERT INTO tbh_place_translations (place_id, lang, name) VALUES (?,?,?)', [$p['id'], $lang, $name]);
             }
+
+            // 7) SSS
             q('DELETE FROM tbh_faqs');
             foreach ($site['faqs'] as $i => $f) {
-                $content = array_diff_key($f, ['pages' => 1]);
-                q('INSERT INTO tbh_faqs (pages, content, sort) VALUES (?,?,?)', [json_encode($f['pages']), json_encode($content, JSON_UNESCAPED_UNICODE), $i]);
+                q('INSERT INTO tbh_faqs (sort) VALUES (?)', [$i]);
+                $fid = (int)db()->lastInsertId();
+                foreach (array_values($f['pages']) as $n => $route) q('INSERT INTO tbh_faq_pages (faq_id, route_key, sort) VALUES (?,?,?)', [$fid, $route, $n]);
+                foreach (array_diff_key($f, ['pages' => 1]) as $lang => $c) q('INSERT INTO tbh_faq_translations (faq_id, lang, question, answer) VALUES (?,?,?,?)', [$fid, $lang, $c['q'], $c['a']]);
             }
-            foreach ($media as $m) {
-                q('REPLACE INTO tbh_media (id, folder, legacy_file, focus, featured) VALUES (?,?,?,?,?)', [$m['id'], $m['folder'], $m['legacy'] ?? null, $m['focus'] ?? '50% 50%', (int)!empty($m['featured'])]);
-                foreach (['tr', 'en'] as $lang) if (!empty($m[$lang])) q('REPLACE INTO tbh_media_translations (media_id, lang, alt) VALUES (?,?,?)', [$m['id'], $lang, $m[$lang]]);
+
+            // 8) İstanbul simgeleri
+            $lmIds = array_column($site['landmarks'] ?? [], 'id');
+            q('DELETE FROM tbh_landmarks WHERE id NOT IN (' . $keep($lmIds) . ')');
+            foreach (($site['landmarks'] ?? []) as $i => $l) {
+                self::upsert('tbh_landmarks', ['id' => $l['id'], 'art' => $l['art'], 'category' => $l['category'] ?? 'monument', 'media_id' => $l['media'] ?? null, 'verified' => (int)($l['verified'] ?? true), 'sort' => $i]);
+                q('DELETE FROM tbh_landmark_translations WHERE landmark_id = ?', [$l['id']]);
+                foreach (array_diff_key($l, ['id' => 1, 'art' => 1, 'category' => 1, 'media' => 1, 'verified' => 1]) as $lang => $t) {
+                    q('INSERT INTO tbh_landmark_translations (landmark_id, lang, name, district, note) VALUES (?,?,?,?,?)', [$l['id'], $lang, $t['name'], $t['district'] ?? null, $t['note'] ?? null]);
+                }
             }
             $pdo->commit();
         } catch (\Throwable $e) {
@@ -115,10 +160,11 @@ final class SiteRepository
 
         $slugs = [];
         foreach (q('SELECT * FROM tbh_route_slugs') as $s) $slugs[$s['route_key']][$s['lang']] = $s['slug'];
+        $roomOfRoute = array_column(q('SELECT id, route_key FROM tbh_rooms')->fetchAll(), 'id', 'route_key');
         $routes = [];
         foreach (q('SELECT * FROM tbh_routes ORDER BY sort') as $r) {
             $routes[] = array_filter([
-                'key' => $r['route_key'], 'template' => $r['template'], 'parent' => $r['parent_key'], 'room' => $r['room_id'],
+                'key' => $r['route_key'], 'template' => $r['template'], 'parent' => $r['parent_key'], 'room' => $roomOfRoute[$r['route_key']] ?? null,
                 'slugs' => array_intersect_key($slugs[$r['route_key']] ?? [], array_flip($active)),
             ], fn($v) => $v !== null);
         }
@@ -132,7 +178,9 @@ final class SiteRepository
             if (!in_array($t['lang'], $active, true)) continue;
             $rtx[$t['room_id']][$t['lang']] = ['name' => $t['name'], 'title' => $t['title'], 'description' => $t['description'], 'summary' => $t['summary'], 'highlight' => $t['highlight'], 'view' => $t['view']];
         }
-        $verified = array_column(q("SELECT id FROM tbh_amenities WHERE verified = 1")->fetchAll(), 'id');
+        $roomAmen = []; $roomMedia = [];
+        foreach (q('SELECT ra.room_id, ra.amenity_id FROM tbh_room_amenities ra JOIN tbh_amenities a ON a.id = ra.amenity_id WHERE a.verified = 1 ORDER BY ra.room_id, ra.sort') as $x) $roomAmen[$x['room_id']][] = $x['amenity_id'];
+        foreach (q('SELECT room_id, media_id FROM tbh_room_media ORDER BY room_id, sort') as $x) $roomMedia[$x['room_id']][] = $x['media_id'];
         $rooms = [];
         foreach (q('SELECT * FROM tbh_rooms ORDER BY sort') as $r) {
             $size = $r['size_m2'] === null ? null : (float)$r['size_m2'];
@@ -140,22 +188,33 @@ final class SiteRepository
                 'id' => $r['id'], 'route' => $r['route_key'], 'hms_code' => (string)($r['hms_code'] ?? ''),
                 'size_m2' => $size === null ? null : (fmod($size, 1.0) === 0.0 ? (int)$size : $size),
                 'occupancy_min' => (int)$r['occupancy_min'], 'occupancy_max' => (int)$r['occupancy_max'], 'bed' => $r['bed'],
-                'amenities' => array_values(array_intersect(json_decode($r['amenities'], true), $verified)),
-                'images' => json_decode($r['images'], true), 'i18n' => $rtx[$r['id']] ?? [],
+                'amenities' => $roomAmen[$r['id']] ?? [], 'images' => $roomMedia[$r['id']] ?? [], 'i18n' => $rtx[$r['id']] ?? [],
             ];
         }
+        $labels = [];
+        foreach (q('SELECT amenity_id, lang, label FROM tbh_amenity_translations ORDER BY amenity_id, lang') as $x) $labels[$x['amenity_id']][$x['lang']] = $x['label'];
         $amen = []; $hotelAmen = [];
         foreach (q('SELECT * FROM tbh_amenities WHERE verified = 1 ORDER BY sort') as $a) {
-            $labels = json_decode($a['labels'], true);
-            if ($a['scope'] === 'room') $amen[$a['id']] = $labels + ['schema' => $a['schema_name']];
-            else $hotelAmen[] = ['id' => substr($a['id'], 6)] + $labels + ['schema' => $a['schema_name']];
+            if ($a['scope'] === 'room') $amen[$a['id']] = ($labels[$a['id']] ?? []) + ['schema' => $a['schema_name']];
+            else $hotelAmen[] = ['id' => substr($a['id'], 6)] + ($labels[$a['id']] ?? []) + ['schema' => $a['schema_name']];
         }
+        $names = [];
+        foreach (q('SELECT place_id, lang, name FROM tbh_place_translations ORDER BY place_id, lang') as $x) $names[$x['place_id']][$x['lang']] = $x['name'];
         $places = [];
         foreach (q('SELECT * FROM tbh_places WHERE verified = 1 ORDER BY sort') as $p) {
-            $places[] = ['id' => $p['id'], 'type' => $p['type'], 'walk_min' => $p['walk_min'] === null ? null : (int)$p['walk_min']] + json_decode($p['names'], true);
+            $places[] = ['id' => $p['id'], 'type' => $p['type'], 'walk_min' => $p['walk_min'] === null ? null : (int)$p['walk_min']] + ($names[$p['id']] ?? []);
         }
+        $faqPages = []; $faqText = [];
+        foreach (q('SELECT faq_id, route_key FROM tbh_faq_pages ORDER BY faq_id, sort') as $x) $faqPages[$x['faq_id']][] = $x['route_key'];
+        foreach (q('SELECT faq_id, lang, question, answer FROM tbh_faq_translations ORDER BY faq_id, lang') as $x) $faqText[$x['faq_id']][$x['lang']] = ['q' => $x['question'], 'a' => $x['answer']];
         $faqs = [];
-        foreach (q('SELECT * FROM tbh_faqs ORDER BY sort') as $f) $faqs[] = ['pages' => json_decode($f['pages'], true)] + json_decode($f['content'], true);
+        foreach (q('SELECT id FROM tbh_faqs ORDER BY sort, id') as $f) $faqs[] = ['pages' => $faqPages[$f['id']] ?? []] + ($faqText[$f['id']] ?? []);
+        $lmText = [];
+        foreach (q('SELECT landmark_id, lang, name, district, note FROM tbh_landmark_translations ORDER BY landmark_id, lang') as $x) $lmText[$x['landmark_id']][$x['lang']] = array_filter(['name' => $x['name'], 'district' => $x['district'], 'note' => $x['note']], fn($v) => $v !== null);
+        $landmarks = [];
+        foreach (q('SELECT * FROM tbh_landmarks WHERE active = 1 ORDER BY sort, id') as $l) {
+            $landmarks[] = array_filter(['id' => $l['id'], 'art' => $l['art'], 'verified' => (bool)$l['verified'], 'media' => $l['media_id']], fn($v) => $v !== null) + ($lmText[$l['id']] ?? []);
+        }
 
         return [
             'settings' => $settings,
@@ -165,7 +224,7 @@ final class SiteRepository
             ], $langs),
             'default_lang' => $default, 'x_default_lang' => $xdef,
             'routes' => $routes, 'pages' => $pages, 'rooms' => $rooms,
-            'amenities' => $amen, 'hotel_amenities' => $hotelAmen, 'places' => $places, 'faqs' => $faqs,
+            'amenities' => $amen, 'hotel_amenities' => $hotelAmen, 'places' => $places, 'faqs' => $faqs, 'landmarks' => $landmarks,
             // Yalnızca herkese açık kimlikler (GTM/GA4/Pixel/AdSense); gizli alan asla buraya girmez
             'integrations' => Integrations::publicExport(),
         ];
