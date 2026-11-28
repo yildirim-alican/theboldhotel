@@ -5,6 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
+// Kullanımdan kalktı: yerini scripts/build-media.mjs aldı (`npm run media:build`). Yalnızca eski WordPress yansısından yeniden üretim için.
+if (!process.argv.includes('--legacy')) { console.error('Kullanımdan kalktı. `npm run media:build` kullanın (eski kaynaktan zorlamak için --legacy).'); process.exit(1); }
+
 const root = path.resolve(import.meta.dirname, '..');
 const srcArg = process.argv.indexOf('--src');
 const SRC = path.resolve(root, srcArg > -1 ? process.argv[srcArg + 1] : '../legacy/wp-content/uploads/2020/11');

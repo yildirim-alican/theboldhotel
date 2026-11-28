@@ -1,194 +1,409 @@
 [
   {
-    "id": "lobi-resepsiyon-altin-isik-01",
-    "legacy": "dqFCLJGMuv4B.jpeg",
-    "folder": "hotel/lobby",
-    "focus": "50% 60%",
-    "featured": true,
-    "tr": "The Bold Hotel Şişli lobisinde altın ışıklı duvar, resepsiyon ve kırmızı kadife kanepe",
-    "en": "Gold-lit lobby wall, reception desk and red velvet sofa at The Bold Hotel Şişli, Istanbul"
-  },
-  {
-    "id": "lobi-resepsiyon-02",
-    "legacy": "HzqYrtlnzeBh.jpeg",
-    "folder": "hotel/lobby",
-    "tr": "The Bold Hotel Şişli resepsiyonu, mermer zemin ve cam korkuluklu merdiven",
-    "en": "Reception, marble floor and glass staircase in the lobby of The Bold Hotel Şişli"
-  },
-  {
-    "id": "lobi-resepsiyon-03",
-    "legacy": "pI5OXJuXp6Pb.jpeg",
-    "folder": "hotel/reception",
-    "tr": "The Bold Hotel Şişli'de oymalı resepsiyon bankosu ve dünya saatleri",
-    "en": "Carved reception desk and world clocks at The Bold Hotel Şişli"
-  },
-  {
-    "id": "lobi-merdiven-01",
-    "legacy": "hhXD58ZBitbt.jpeg",
-    "folder": "hotel/lobby",
-    "tr": "The Bold Hotel Şişli lobisinde dokulu taş duvar ve asma kata çıkan merdiven",
-    "en": "Textured stone wall and staircase to the mezzanine in The Bold Hotel Şişli lobby"
-  },
-  {
-    "id": "lobi-oturma-salonu-01",
-    "legacy": "13UkFj9xXDsv.jpeg",
-    "folder": "hotel/lounge",
-    "tr": "The Bold Hotel Şişli'de chester koltuklu geniş oturma salonu",
-    "en": "Spacious lounge with chesterfield sofas at The Bold Hotel Şişli"
-  },
-  {
     "id": "giris-kapisi-aksam-01",
     "legacy": "FnW3eLod39Gh.jpeg",
     "folder": "hotel/exterior",
     "tr": "The Bold Hotel Şişli otomatik cam giriş kapısı ve altın ışıklı giriş",
-    "en": "Automatic glass entrance doors and gold-lit entry of The Bold Hotel Şişli"
+    "en": "Automatic glass entrance doors and gold-lit entry of The Bold Hotel Şişli",
+    "legacy_aliases": [
+      "theboldhotel-kac-yildiz.jpg"
+    ]
+  },
+  {
+    "id": "lobi-resepsiyon-altin-isik-01",
+    "folder": "hotel/lobby",
+    "source": "lobby/1R3A0856.jpg",
+    "focus": "28% 78%",
+    "tr": "The Bold Hotel Şişli lobisinde altın ışıklı taş duvar, resepsiyon, merdiven ve kırmızı kadife kanepe – Şişli, İstanbul Avrupa Yakası",
+    "en": "Gold-lit stone wall, reception, staircase and red velvet sofa in the lobby of The Bold Hotel Şişli – Şişli, Istanbul European side",
+    "featured": true,
+    "legacy": "dqFCLJGMuv4B.jpeg",
+    "score": 84.6,
+    "slug": "the-bold-hotel-istanbul-avrupa-yakasi-sisli-lobi-resepsiyon-altin-isik-01"
+  },
+  {
+    "id": "lobi-merdiven-01",
+    "folder": "hotel/lobby",
+    "source": "lobby/1R3A0850.jpg",
+    "focus": "50% 50%",
+    "tr": "Lobide siyah mermer basamaklı merdiven, cam korkuluk ve altın ışıklı duvar – Şişli, İstanbul Avrupa Yakası",
+    "en": "Black marble staircase with glass balustrade and a gold-lit wall in the hotel lobby – Şişli, Istanbul European side",
+    "legacy": "hhXD58ZBitbt.jpeg",
+    "score": 83.2,
+    "slug": "the-bold-hotel-istanbul-avrupa-yakasi-sisli-lobi-merdiven-01"
+  },
+  {
+    "id": "lobi-resepsiyon-02",
+    "folder": "hotel/lobby",
+    "source": "lobby/Lobby.jpg",
+    "focus": "50% 55%",
+    "tr": "Resepsiyon masası, altın ışıklı dokulu duvar ve asansör girişi – Şişli, İstanbul Avrupa Yakası",
+    "en": "Reception desk, gold-lit textured wall and the lift entrance – Şişli, Istanbul European side",
+    "legacy": "HzqYrtlnzeBh.jpeg",
+    "score": 78.6,
+    "slug": "the-bold-hotel-istanbul-avrupa-yakasi-sisli-lobi-resepsiyon-02"
+  },
+  {
+    "id": "lobi-resepsiyon-03",
+    "folder": "hotel/reception",
+    "source": "lobby/Lobby3.jpg",
+    "focus": "50% 55%",
+    "tr": "Oymalı resepsiyon tezgâhı, dünya saatleri ve kırmızı kadife kanepe – Şişli, İstanbul Avrupa Yakası",
+    "en": "Carved reception counter, world clocks and a red velvet sofa – Şişli, Istanbul European side",
+    "legacy": "pI5OXJuXp6Pb.jpeg",
+    "score": 82.9,
+    "slug": "the-bold-hotel-istanbul-avrupa-yakasi-sisli-lobi-resepsiyon-03"
+  },
+  {
+    "id": "lobi-oturma-salonu-02",
+    "folder": "hotel/lounge",
+    "source": "lobby/1R3A0883.jpg",
+    "focus": "50% 55%",
+    "tr": "Lobi salonunda kapitone koltuklar, mermer sehpa ve resepsiyon – Şişli, İstanbul Avrupa Yakası",
+    "en": "Lobby lounge with tufted armchairs, a marble coffee table and the reception beyond – Şişli, Istanbul European side",
+    "legacy": "13UkFj9xXDsv.jpeg",
+    "score": 73.3,
+    "slug": "the-bold-hotel-istanbul-avrupa-yakasi-sisli-lobi-oturma-salonu-02"
   },
   {
     "id": "koridor-01",
-    "legacy": "TdWRtloXCSXa.jpeg",
     "folder": "hotel/corridors",
-    "tr": "The Bold Hotel Şişli'de mermer zeminli aydınlık oda koridoru",
-    "en": "Bright marble-floored room corridor at The Bold Hotel Şişli"
+    "source": "lobby/KORİDOR.jpg",
+    "focus": "50% 50%",
+    "tr": "Beyaz panelli kapıları ve mermer zeminiyle otel koridoru – Şişli, İstanbul Avrupa Yakası",
+    "en": "Hotel corridor with white panelled doors and a marble floor – Şişli, Istanbul European side",
+    "legacy": "TdWRtloXCSXa.jpeg",
+    "score": 46.8,
+    "slug": "the-bold-hotel-istanbul-avrupa-yakasi-sisli-koridor-01"
   },
   {
-    "id": "standart-oda-cift-kisilik-yatak-01",
+    "id": "single-oda-yatak-01",
+    "folder": "rooms/single-oda",
+    "source": "single oda fotoları 105,205,305,405/Single 1",
+    "focus": "40% 60%",
+    "tr": "Single odada tek kişilik yatak, mor örtü, minibar ve gri perde – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Single room with a single bed, lilac throw, minibar and grey blind – Mecidiyeköy, Şişli, Istanbul",
+    "featured": true,
+    "score": 51.3,
+    "slug": "the-bold-hotel-istanbul-sisli-mecidiyekoy-single-oda-yatak-01"
+  },
+  {
+    "id": "single-oda-yatak-02",
+    "folder": "rooms/single-oda",
+    "source": "single oda fotoları 105,205,305,405/Single 3.jpg",
+    "focus": "50% 55%",
+    "tr": "Single odada beyaz yatak takımı, çalışma rafı, bitki ve televizyon – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Single room with white bedding, a shelf, a plant and a television – Mecidiyeköy, Şişli, Istanbul",
+    "score": 50.9,
+    "slug": "the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-single-oda-yatak-02"
+  },
+  {
+    "id": "single-oda-kose-01",
+    "folder": "rooms/single-oda",
+    "source": "single oda fotoları 105,205,305,405/Single 5.jpg",
+    "focus": "50% 55%",
+    "tr": "Single odanın köşesinde yatak, radyatör, bitki ve cam duşa açılan kapı – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Corner of the single room with bed, radiator, plant and glass door to the shower – Mecidiyeköy, Şişli, Istanbul",
+    "score": 54.3,
+    "slug": "the-bold-hotel-istanbul-sisli-mecidiyekoy-single-oda-kose-01"
+  },
+  {
+    "id": "single-oda-banyo-gorunum-01",
+    "folder": "rooms/single-oda",
+    "source": "single oda fotoları 105,205,305,405/Single 4.jpg",
+    "focus": "50% 55%",
+    "tr": "Single odada yatak ve cam kapının ardında mermer desenli banyo – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Single room with the bed and the marble-tiled bathroom behind a glass door – Mecidiyeköy, Şişli, Istanbul",
+    "score": 62.5,
+    "slug": "the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-single-oda-banyo-gorunum-01"
+  },
+  {
+    "id": "single-oda-banyo-01",
+    "folder": "rooms/single-oda",
+    "source": "single oda fotoları 105,205,305,405/Single 2.jpg",
+    "focus": "50% 50%",
+    "tr": "Single oda banyosunda mermer desenli seramik, lavabo ve klozet – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Single room bathroom with marble-effect tiles, washbasin and toilet – Mecidiyeköy, Şişli, Istanbul",
+    "score": 53.2,
+    "slug": "the-bold-hotel-istanbul-sisli-mecidiyekoy-single-oda-banyo-01"
+  },
+  {
+    "id": "standart-oda-yatak-genis-01",
+    "folder": "rooms/standart-oda",
+    "source": "Standart-Double-Room 104,106,107,108,204,206,207,208,304,306,307,308,404,406,407,408/404,,.jpg",
+    "focus": "50% 72%",
+    "tr": "Standart odada kapitone başlıklı çift kişilik yatak, çalışma tezgâhı ve bitki – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Standard room with a quilted-headboard double bed, work counter and a plant – Mecidiyeköy, Şişli, Istanbul",
+    "featured": true,
     "legacy": "bkmKO7nuJyCY.jpeg",
+    "score": 52.4,
+    "slug": "the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-standart-oda-yatak-genis-01"
+  },
+  {
+    "id": "standart-oda-yatak-minibar-01",
     "folder": "rooms/standart-oda",
-    "tr": "The Bold Hotel Şişli Standart Odada çift kişilik yatak ve çay-kahve seti",
-    "en": "Double bed and tea and coffee set in the Standard Room at The Bold Hotel Şişli"
-  },
-  {
-    "id": "oda-yatak-detay-01",
-    "legacy": "bshgclz7es51.jpeg",
-    "folder": "rooms/standart-oda",
-    "tr": "The Bold Hotel Şişli odasında beyaz nevresimli çift kişilik yatak ve kapitone başlık",
-    "en": "Double bed with white linen and a quilted headboard at The Bold Hotel Şişli"
-  },
-  {
-    "id": "oda-calisma-masasi-minibar-01",
-    "legacy": "K3BRrUpLCw28.jpeg",
-    "folder": "rooms/standart-oda",
-    "tr": "The Bold Hotel Şişli odasında çalışma masası, minibar ve televizyon",
-    "en": "Desk, minibar and television in a room at The Bold Hotel Şişli"
-  },
-  {
-    "id": "oda-banyo-dusakabin-01",
-    "legacy": "LK8wvIzWW06s.jpeg",
-    "folder": "rooms/banyo",
-    "tr": "The Bold Hotel Şişli oda banyosunda mermer duvar, lavabo ve duşakabin",
-    "en": "Marble bathroom with sink and glass shower at The Bold Hotel Şişli"
-  },
-  {
-    "id": "oda-banyo-02",
-    "legacy": "Vht0ckZGtr0J.jpeg",
-    "folder": "rooms/banyo",
-    "tr": "The Bold Hotel Şişli'de beyaz mermer kaplı modern oda banyosu",
-    "en": "Modern white marble bathroom in a room at The Bold Hotel Şişli"
-  },
-  {
-    "id": "oda-banyo-lavabo-01",
-    "legacy": "ZycDwFXm7Fc1.jpeg",
-    "folder": "rooms/banyo",
-    "tr": "The Bold Hotel Şişli banyosunda lavabo, makyaj aynası ve havlular",
-    "en": "Sink, vanity mirror and towels in a bathroom at The Bold Hotel Şişli"
-  },
-  {
-    "id": "standart-oda-oturma-alani-01",
-    "legacy": "1wxDt2ZbNvzb.jpeg",
-    "folder": "rooms/standart-oda",
-    "tr": "The Bold Hotel Şişli Standart Odada kanepeli oturma alanı ve çift kişilik yatak",
-    "en": "Sofa seating area and double bed in the Standard Room at The Bold Hotel Şişli",
-    "old_id": "suit-oda-oturma-alani-01"
-  },
-  {
-    "id": "deluxe-oda-sehir-manzarali-yatak-01",
-    "legacy": "1iWPaMSNTP5z.jpeg",
-    "folder": "rooms/deluxe-oda",
-    "tr": "The Bold Hotel Şişli Deluxe Odada geniş pencere, şehir manzarası ve çift kişilik yatak",
-    "en": "Wide window, city view and double bed in the Deluxe Room at The Bold Hotel Şişli",
-    "old_id": "suit-oda-cift-kisilik-yatak-01"
-  },
-  {
-    "id": "standart-oda-yatak-ve-oturma-alani-01",
+    "source": "Standart-Double-Room 104,106,107,108,204,206,207,208,304,306,307,308,404,406,407,408/308.jpg",
+    "focus": "40% 55%",
+    "tr": "Standart odada yatak, minibar, çay-kahve seti ve duvarda tablo – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Standard room with bed, minibar, tea and coffee set and a painting on the wall – Mecidiyeköy, Şişli, Istanbul",
     "legacy": "HRytZWt6pP72.jpeg",
+    "score": 53.9,
+    "slug": "the-bold-hotel-istanbul-sisli-mecidiyekoy-standart-oda-yatak-minibar-01"
+  },
+  {
+    "id": "standart-oda-yatak-detay-01",
     "folder": "rooms/standart-oda",
-    "tr": "The Bold Hotel Şişli Standart Odada çift kişilik yatak, pencere önü kanepe ve sanat eseri",
-    "en": "Double bed, window sofa and artwork in the Standard Room at The Bold Hotel Şişli",
-    "old_id": "suit-oda-oturma-alani-02"
+    "source": "Standart-Double-Room 104,106,107,108,204,206,207,208,304,306,307,308,404,406,407,408/407,.jpg",
+    "focus": "50% 55%",
+    "tr": "Standart oda yatağında beyaz nevresim, saten örtü ve duvar aplikleri – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Standard room bed with white linen, satin throw and wall sconces – Mecidiyeköy, Şişli, Istanbul",
+    "legacy": "bshgclz7es51.jpeg",
+    "score": 78.7,
+    "slug": "the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-standart-oda-yatak-detay-01"
   },
   {
-    "id": "deluxe-oda-okuma-koltuklari-01",
-    "legacy": "epzH0vetlnuo.jpeg",
-    "folder": "rooms/deluxe-oda",
-    "tr": "The Bold Hotel Şişli Deluxe Odada okuma koltukları ve perdeli geniş pencere",
-    "en": "Reading armchairs and a wide curtained window in the Deluxe Room at The Bold Hotel Şişli",
-    "old_id": "suit-oda-yatak-koltuk-01"
+    "id": "standart-oda-calisma-masasi-01",
+    "folder": "rooms/standart-oda",
+    "source": "Standart-Double-Room 104,106,107,108,204,206,207,208,304,306,307,308,404,406,407,408/406,,.jpg",
+    "focus": "50% 55%",
+    "tr": "Standart odada yatak, çalışma masası, ayna ve çay seti – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Standard room with bed, desk, mirror and tea set – Mecidiyeköy, Şişli, Istanbul",
+    "legacy": "K3BRrUpLCw28.jpeg",
+    "score": 58.9,
+    "slug": "the-bold-hotel-istanbul-sisli-mecidiyekoy-standart-oda-calisma-masasi-01"
   },
   {
-    "id": "jakuzili-lux-suit-yatak-ve-jakuzi-01",
-    "legacy": "BLJkWQtYVYmh.jpeg",
-    "folder": "rooms/jakuzili-lux-suit",
-    "tr": "The Bold Hotel Şişli Jakuzili Lüx Suit'te çift kişilik yatak ve oda içi jakuzi",
-    "en": "Double bed and in-room jacuzzi in the Jacuzzi Lux Suite at The Bold Hotel Şişli"
+    "id": "standart-oda-kose-01",
+    "folder": "rooms/standart-oda",
+    "source": "Standart-Double-Room 104,106,107,108,204,206,207,208,304,306,307,308,404,406,407,408/408,.jpg",
+    "focus": "50% 55%",
+    "tr": "Standart odada baş ucu, klima, tablo ve masa üstü aynası – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Standard room headboard, air conditioning, painting and dressing mirror – Mecidiyeköy, Şişli, Istanbul",
+    "legacy": "1wxDt2ZbNvzb.jpeg",
+    "score": 62.4,
+    "slug": "the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-standart-oda-kose-01"
   },
   {
-    "id": "jakuzili-lux-suit-jakuzi-01",
-    "legacy": "1HNpjZbBM1V6.jpeg",
-    "folder": "rooms/jakuzili-lux-suit",
-    "tr": "The Bold Hotel Şişli Jakuzili Lüx Suit'te mermer duvar önünde özel jakuzi",
-    "en": "Private jacuzzi against a marble wall in the Jacuzzi Lux Suite at The Bold Hotel Şişli"
+    "id": "standart-oda-minibar-01",
+    "folder": "rooms/standart-oda",
+    "source": "Standart-Double-Room 104,106,107,108,204,206,207,208,304,306,307,308,404,406,407,408/408,,.jpg",
+    "focus": "45% 55%",
+    "tr": "Yatak başında minibar, su şişeleri ve puf – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Bedside minibar, water bottles and pouffe – Mecidiyeköy, Şişli, Istanbul",
+    "score": 58.5,
+    "slug": "the-bold-hotel-istanbul-sisli-mecidiyekoy-standart-oda-minibar-01"
   },
   {
-    "id": "jakuzili-lux-suit-romantik-jakuzi-01",
-    "legacy": "KUHYlEI0PRzA.jpg",
-    "folder": "rooms/jakuzili-lux-suit",
-    "tr": "The Bold Hotel Şişli Jakuzili Lüx Suit'te mum ışığında romantik jakuzi düzeni",
-    "en": "Candle-lit romantic jacuzzi set-up in the Jacuzzi Lux Suite at The Bold Hotel Şişli"
+    "id": "standart-oda-banyo-01",
+    "folder": "rooms/standart-oda",
+    "source": "Standart-Double-Room 104,106,107,108,204,206,207,208,304,306,307,308,404,406,407,408/407,,.jpg",
+    "focus": "50% 50%",
+    "tr": "Standart oda banyosunda kavisli cam duş, mermer desenli zemin ve lavabo – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Standard room bathroom with curved glass shower, marble-effect floor and basin – Mecidiyeköy, Şişli, Istanbul",
+    "legacy": "LK8wvIzWW06s.jpeg",
+    "score": 53.7,
+    "slug": "the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-standart-oda-banyo-01"
   },
   {
-    "id": "jakuzili-lux-suit-romantik-jakuzi-02",
-    "legacy": "sS1aKgqVhq0y.jpg",
-    "folder": "rooms/jakuzili-lux-suit",
-    "tr": "The Bold Hotel Şişli Jakuzili Lüx Suit'te mumlar, meyve tabağı ve köpüklü jakuzi",
-    "en": "Candles, fruit plate and bubble-filled jacuzzi in the Jacuzzi Lux Suite at The Bold Hotel Şişli"
+    "id": "twin-oda-yataklar-01",
+    "folder": "rooms/twin-oda",
+    "source": "twin odalar 102-103,202,203,302,303,402,403/402 TWİNN.jpg",
+    "focus": "50% 72%",
+    "tr": "Twin odada iki ayrı yatak, çalışma masası, minibar ve televizyon – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Twin room with two separate beds, a desk, minibar and television – Mecidiyeköy, Şişli, Istanbul",
+    "featured": true,
+    "score": 53.5,
+    "slug": "the-bold-hotel-istanbul-sisli-mecidiyekoy-twin-oda-yataklar-01"
   },
   {
-    "id": "jakuzili-lux-suit-jakuzi-oturma-alani-01",
-    "legacy": "beHyCi7j59fW.jpeg",
-    "folder": "rooms/jakuzili-lux-suit",
-    "tr": "The Bold Hotel Şişli Jakuzili Lüx Suit'te kadife koltuklar ve jakuzi",
-    "en": "Velvet armchairs beside the jacuzzi in the Jacuzzi Lux Suite at The Bold Hotel Şişli"
+    "id": "twin-oda-panorama-01",
+    "folder": "rooms/twin-oda",
+    "source": "twin odalar 102-103,202,203,302,303,402,403/402 TWİN.jpg",
+    "focus": "50% 55%",
+    "tr": "Twin odada iki yatak, bronz başlık, tablo ve perdeli pencere – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Twin room with two beds, bronze headboard, painting and curtained window – Mecidiyeköy, Şişli, Istanbul",
+    "score": 64.4,
+    "slug": "the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-twin-oda-panorama-01"
   },
   {
-    "id": "oda-sanat-eseri-01",
-    "legacy": "owipFeXQYnUO.jpg",
-    "folder": "rooms/genel",
-    "tr": "The Bold Hotel Şişli odasında dans eden çift temalı renkli yağlı boya tablo",
-    "en": "Colourful oil painting of a dancing couple in a room at The Bold Hotel Şişli",
-    "old_id": "suit-oda-dekoratif-tablo-01"
+    "id": "twin-oda-yatak-bas-01",
+    "folder": "rooms/twin-oda",
+    "source": "twin odalar 102-103,202,203,302,303,402,403/402,,.jpg",
+    "focus": "50% 55%",
+    "tr": "Twin odada kapitone başlık, gri duvar ve yatak başı aplikleri – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Twin room quilted headboard, grey wall and bedside sconces – Mecidiyeköy, Şişli, Istanbul",
+    "score": 53.7,
+    "slug": "the-bold-hotel-istanbul-sisli-mecidiyekoy-twin-oda-yatak-bas-01"
+  },
+  {
+    "id": "twin-oda-yatak-01",
+    "folder": "rooms/twin-oda",
+    "source": "twin odalar 102-103,202,203,302,303,402,403/402.jpg",
+    "focus": "50% 55%",
+    "tr": "Twin odada yatak, koltuk ve ahşap zemin – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Twin room with bed, armchair and wooden floor – Mecidiyeköy, Şişli, Istanbul",
+    "score": 62.5,
+    "slug": "the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-twin-oda-yatak-01"
+  },
+  {
+    "id": "twin-oda-banyo-01",
+    "folder": "rooms/twin-oda",
+    "source": "twin odalar 102-103,202,203,302,303,402,403/402,,,,.jpg",
+    "focus": "50% 50%",
+    "tr": "Twin oda banyosunda cam duş, mermer desenli duvar ve asma klozet – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Twin room bathroom with glass shower, marble-effect walls and wall-hung toilet – Mecidiyeköy, Şişli, Istanbul",
+    "score": 50.7,
+    "slug": "the-bold-hotel-istanbul-sisli-mecidiyekoy-twin-oda-banyo-01"
   },
   {
     "id": "deluxe-oda-kadife-koltuklar-01",
-    "legacy": "1R3A0544.jpg",
     "folder": "rooms/deluxe-oda",
-    "tr": "The Bold Hotel Şişli Deluxe Odada kadife koltuklu oturma köşesi ve çift kişilik yatak",
-    "en": "Velvet armchair seating corner and double bed in the Deluxe Room at The Bold Hotel Şişli",
-    "old_id": "suit-oda-yatak-ve-oturma-koltuklari-01"
+    "source": "deluxe oda 101-201-301/1R3A0544.jpg",
+    "focus": "50% 72%",
+    "tr": "Deluxe odada yatak, kadife koltuklar, ahşap zemin ve şehir manzaralı pencere – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Deluxe room with bed, velvet armchairs, wooden floor and a city-view window – Mecidiyeköy, Şişli, Istanbul",
+    "featured": true,
+    "legacy": "1R3A0544.jpg",
+    "legacy_aliases": [
+      "owipFeXQYnUO.jpg"
+    ],
+    "score": 69.6,
+    "slug": "the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-deluxe-oda-kadife-koltuklar-01"
   },
   {
-    "id": "jakuzili-lux-suit-mum-isiginda-jakuzi-02",
-    "legacy": "1R3A0780.jpg",
+    "id": "deluxe-oda-sehir-manzarali-yatak-01",
+    "folder": "rooms/deluxe-oda",
+    "source": "deluxe oda 101-201-301/401. - Yatak.jpg",
+    "focus": "50% 55%",
+    "tr": "Deluxe oda yatağı, kapitone başlık, şehir tablosu ve perdeli pencere – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Deluxe room bed with quilted headboard, a city painting and curtained window – Mecidiyeköy, Şişli, Istanbul",
+    "legacy": "1iWPaMSNTP5z.jpeg",
+    "score": 71.4,
+    "slug": "the-bold-hotel-istanbul-sisli-mecidiyekoy-deluxe-oda-sehir-manzarali-yatak-01"
+  },
+  {
+    "id": "deluxe-oda-okuma-koltuklari-01",
+    "folder": "rooms/deluxe-oda",
+    "source": "deluxe oda 101-201-301/Deluxe.jpg",
+    "focus": "50% 60%",
+    "tr": "Deluxe odada yatak, iki kadife okuma koltuğu ve yuvarlak sehpa – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Deluxe room with bed, two velvet reading chairs and a round side table – Mecidiyeköy, Şişli, Istanbul",
+    "legacy": "epzH0vetlnuo.jpeg",
+    "score": 62.8,
+    "slug": "the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-deluxe-oda-okuma-koltuklari-01"
+  },
+  {
+    "id": "deluxe-oda-banyo-01",
+    "folder": "rooms/deluxe-oda",
+    "source": "deluxe oda 101-201-301/Deluxe Banyo.jpg",
+    "focus": "50% 50%",
+    "tr": "Deluxe oda banyosunda geniş lavabo, aynalı dolap, cam duş ve asma klozet – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Deluxe room bathroom with wide basin, mirror, glass shower and wall-hung toilet – Mecidiyeköy, Şişli, Istanbul",
+    "legacy": "ZycDwFXm7Fc1.jpeg",
+    "legacy_aliases": [
+      "Vht0ckZGtr0J.jpeg"
+    ],
+    "score": 63.3,
+    "slug": "the-bold-hotel-istanbul-sisli-mecidiyekoy-deluxe-oda-banyo-01"
+  },
+  {
+    "id": "king-oda-yatak-01",
+    "folder": "rooms/king-oda",
+    "source": "king odalar 109-209-309-409/King Oda 2.jpg",
+    "focus": "50% 72%",
+    "tr": "King odada beyaz nevresimli geniş yatak, kapitone başlık ve renkli ağaç tablosu – Mecidiyeköy, Şişli, İstanbul",
+    "en": "King room with a wide bed in white linen, quilted headboard and a colourful tree painting – Mecidiyeköy, Şişli, Istanbul",
+    "featured": true,
+    "score": 58.1,
+    "slug": "the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-king-oda-yatak-01"
+  },
+  {
+    "id": "king-oda-oturma-01",
+    "folder": "rooms/king-oda",
+    "source": "king odalar 109-209-309-409/King Oda 4.jpg",
+    "focus": "50% 55%",
+    "tr": "King odada gri kanepe, şehir tablosu ve arkada yatak alanı – Mecidiyeköy, Şişli, İstanbul",
+    "en": "King room with a grey sofa, a city painting and the bed area beyond – Mecidiyeköy, Şişli, Istanbul",
+    "score": 70.1,
+    "slug": "the-bold-hotel-istanbul-sisli-mecidiyekoy-king-oda-oturma-01"
+  },
+  {
+    "id": "king-oda-genis-01",
+    "folder": "rooms/king-oda",
+    "source": "king odalar 109-209-309-409/King Oda 5.jpg",
+    "focus": "50% 55%",
+    "tr": "King odanın geniş görünümü: yatak, oturma alanı ve pencere – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Wide view of the king room: bed, sofa area and window – Mecidiyeköy, Şişli, Istanbul",
+    "score": 62.4,
+    "slug": "the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-king-oda-genis-01"
+  },
+  {
+    "id": "king-oda-banyo-01",
+    "folder": "rooms/king-oda",
+    "source": "king odalar 109-209-309-409/King Oda 1.jpg",
+    "focus": "50% 50%",
+    "tr": "King oda banyosunda cam duş, mermer desenli duvar ve lavabo – Mecidiyeköy, Şişli, İstanbul",
+    "en": "King room bathroom with glass shower, marble-effect walls and basin – Mecidiyeköy, Şişli, Istanbul",
+    "score": 44.4,
+    "slug": "the-bold-hotel-istanbul-sisli-mecidiyekoy-king-oda-banyo-01"
+  },
+  {
+    "id": "jakuzili-lux-suit-oturma-alani-01",
     "folder": "rooms/jakuzili-lux-suit",
-    "tr": "The Bold Hotel Şişli Jakuzili Lüx Suitte mum ışığında jakuzi, şarap kadehleri ve meyve tabağı",
-    "en": "Candle-lit jacuzzi with wine glasses and a fruit plate in the Jacuzzi Lux Suite at The Bold Hotel Şişli"
+    "source": "deluxe king jakuzili oda 401/1R3A0562.jpg",
+    "focus": "50% 72%",
+    "tr": "Jakuzili lüks suitte yatak, kadife koltuklar ve yeşil mermer duvarlı jakuzi – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Jacuzzi luxury suite with bed, velvet armchairs and a jacuzzi against a green marble wall – Mecidiyeköy, Şişli, Istanbul",
+    "featured": true,
+    "score": 70.0,
+    "slug": "the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-jakuzili-lux-suit-oturma-alani-01"
   },
   {
-    "id": "dis-cephe-gece-isiklandirma-01",
-    "legacy": "theboldhotel-kac-yildiz.jpg",
-    "folder": "hotel/exterior",
-    "focus": "50% 40%",
-    "verify": "Gerçek fotoğraf mı render mı? Otelden doğrulanmalı",
-    "tr": "The Bold Hotel Şişli binasının gece ışıklandırılmış cam cephesi ve tabelası",
-    "en": "Illuminated glass facade and sign of The Bold Hotel Şişli building at night"
+    "id": "jakuzili-lux-suit-yatak-ve-jakuzi-01",
+    "folder": "rooms/jakuzili-lux-suit",
+    "source": "deluxe king jakuzili oda 401/401.jpg",
+    "focus": "50% 60%",
+    "tr": "Jakuzili suitte yatak, ahşap zemin ve arkada jakuzi – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Jacuzzi suite with bed, wooden floor and the jacuzzi beyond – Mecidiyeköy, Şişli, Istanbul",
+    "legacy": "BLJkWQtYVYmh.jpeg",
+    "score": 72.2,
+    "slug": "the-bold-hotel-istanbul-sisli-mecidiyekoy-jakuzili-lux-suit-yatak-ve-jakuzi-01"
+  },
+  {
+    "id": "jakuzili-lux-suit-jakuzi-oturma-alani-01",
+    "folder": "rooms/jakuzili-lux-suit",
+    "source": "deluxe king jakuzili oda 401/401,,,,.jpg",
+    "focus": "50% 60%",
+    "tr": "Suitte kadife koltuklar, perde ve yeşil mermer duvarlı jakuzi – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Suite with velvet armchairs, curtains and the jacuzzi by a green marble wall – Mecidiyeköy, Şişli, Istanbul",
+    "legacy": "beHyCi7j59fW.jpeg",
+    "score": 75.0,
+    "slug": "the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-jakuzili-lux-suit-jakuzi-oturma-alani-01"
+  },
+  {
+    "id": "jakuzili-lux-suit-romantik-jakuzi-02",
+    "folder": "rooms/jakuzili-lux-suit",
+    "source": "deluxe king jakuzili oda 401/401Jakuzi.jpg",
+    "focus": "40% 55%",
+    "tr": "Mum ışığında köpüklü jakuzi ve yeşil mermer duvar – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Candlelit foam-filled jacuzzi against a green marble wall – Mecidiyeköy, Şişli, Istanbul",
+    "legacy": "sS1aKgqVhq0y.jpg",
+    "legacy_aliases": [
+      "KUHYlEI0PRzA.jpg",
+      "1R3A0780.jpg"
+    ],
+    "score": 73.0,
+    "slug": "the-bold-hotel-istanbul-sisli-mecidiyekoy-jakuzili-lux-suit-romantik-jakuzi-02"
+  },
+  {
+    "id": "jakuzili-lux-suit-jakuzi-01",
+    "folder": "rooms/jakuzili-lux-suit",
+    "source": "deluxe king jakuzili oda 401/401,.jpg",
+    "focus": "50% 55%",
+    "tr": "Kadife koltuk, şarap ve meyve tabağıyla jakuzi köşesi – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Jacuzzi corner with a velvet armchair, wine and a fruit platter – Mecidiyeköy, Şişli, Istanbul",
+    "legacy": "1HNpjZbBM1V6.jpeg",
+    "score": 63.8,
+    "slug": "the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-jakuzili-lux-suit-jakuzi-01"
   }
 ]
