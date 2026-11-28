@@ -1,0 +1,184 @@
+<?php
+declare(strict_types=1);
+namespace TBH;
+
+/** Herkese açık runtime uç noktaları: /api/lead, /api/export, /api/build-callback, /api/health, 404 kaydı. */
+final class Api
+{
+    private const LEAD_TYPES = ['booking_request', 'medical', 'agent', 'contact'];
+
+    public static function lead(): never
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_out(['error' => 'method'], 405);
+        $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+        $site = env('SITE_URL', 'https://www.theboldhotel.com');
+        if ($origin && !in_array($origin, [$site, preg_replace('#//www\.#', '//', $site), env('DEV_ORIGIN', '')], true)) json_out(['error' => 'origin'], 403);
+        $ip = client_ip();
+        if (!rate_limit('lead:' . $ip, 5, 600)) json_out(['error' => 'rate_limited'], 429);
+
+        $in = json_decode(file_get_contents('php://input') ?: '[]', true);
+        if (!is_array($in)) json_out(['error' => 'invalid'], 400);
+        if (!empty($in['website'])) json_out(['ok' => true]); // honeypot: botlara başarı gibi görün
+        $str = fn(string $k, int $max = 190) => mb_substr(trim((string)($in[$k] ?? '')), 0, $max);
+        $type = $str('type', 30);
+        if (!in_array($type, self::LEAD_TYPES, true)) json_out(['error' => 'type'], 422);
+        $name = $str('name', 160); $contact = $str('contact', 160); $email = $str('email');
+        $errors = [];
+        if (mb_strlen($name) < 2) $errors[] = 'name';
+        if (!preg_match('/^[+\d][\d\s().-]{6,}$/', $contact)) $errors[] = 'contact';
+        if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = 'email';
+        if (empty($in['consent'])) $errors[] = 'consent';
+        $date = fn(string $k) => preg_match('/^\d{4}-\d{2}-\d{2}$/', $str($k, 10)) ? $str($k, 10) : null;
+        $checkin = $date('checkin'); $checkout = $date('checkout');
+        if ($checkin && $checkout && $checkout <= $checkin) $errors[] = 'dates';
+        if ($errors) json_out(['error' => 'validation', 'fields' => $errors], 422);
+
+        // Bilinen alanlar dışındakiler payload'a (whitelist; sağlık verisi alanı yok)
+        $extra = array_intersect_key($in, array_flip(['license_no', 'country', 'room_nights', 'hospital', 'transfer', 'message']));
+        $extra = array_map(fn($v) => mb_substr((string)$v, 0, 1000), $extra);
+        q('INSERT INTO tbh_leads (type, subtype, lang, name, contact, email, company, checkin, checkout, adults, children, room, partner_code, payload, page, utm, consent_at, ip_hash)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,NOW(),?)', [
+            $type, $str('subtype', 30) ?: null, $str('lang', 10) ?: 'tr', $name, $contact, $email ?: null, $str('company') ?: null,
+            $checkin, $checkout, isset($in['adults']) ? min(20, (int)$in['adults']) : null, isset($in['children']) ? min(20, (int)$in['children']) : null,
+            $str('room', 30) ?: null, $str('promo', 60) ?: ($str('partner_code', 60) ?: null),
+            $extra ? json_encode($extra, JSON_UNESCAPED_UNICODE) : null, $str('page', 300), $str('utm', 500),
+            hash('sha256', $ip . env('APP_SALT', 'change-me')),
+        ]);
+        $id = (int)db()->lastInsertId();
+        Mailer::notifyLead($id);
+        json_out(['ok' => true, 'id' => $id], 201);
+    }
+
+    /** GET /api/availability?checkin=YYYY-MM-DD&checkout=…&adults=2&children=0&lang=tr&room=jacuzzi&promo=… */
+    public static function availability(): never
+    {
+        header('Access-Control-Allow-Origin: ' . env('SITE_URL', 'https://www.theboldhotel.com'));
+        if (!rate_limit('avail:' . client_ip(), 40, 300)) json_out(['error' => 'rate_limited'], 429);
+        $d = fn(string $k) => preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($_GET[$k] ?? '')) ? $_GET[$k] : null;
+        $ci = $d('checkin'); $co = $d('checkout');
+        $today = date('Y-m-d');
+        if (!$ci || !$co || $ci < $today || $co <= $ci || (strtotime($co) - strtotime($ci)) / 86400 > 60) json_out(['error' => 'dates'], 422);
+        $adults = max(1, min(6, (int)($_GET['adults'] ?? 2)));
+        $children = max(0, min(4, (int)($_GET['children'] ?? 0)));
+        $lang = (string)($_GET['lang'] ?? 'tr');
+        if (!preg_match('/^[a-z-]{2,10}$/', $lang)) $lang = 'tr';
+        $promo = mb_substr(trim((string)($_GET['promo'] ?? '')), 0, 60) ?: null;
+        $room = (string)($_GET['room'] ?? '');
+        if (!preg_match('/^[a-z0-9_-]{1,30}$/', $room)) $room = null;
+        header('Cache-Control: private, max-age=60');
+        // Kısa sunucu önbelleği: aynı tarih/kişi sorgusu 60 sn içinde HMS'e tekrar gitmez (hızlı rezervasyon çubuğu anlık sorgular).
+        $key = sys_get_temp_dir() . '/tbh-avail-' . md5(implode('|', [$ci, $co, $adults, $children, $lang, (string)$promo, (string)$room]));
+        if (is_file($key) && time() - filemtime($key) < 60 && ($hit = file_get_contents($key)) !== false) {
+            header('X-Availability-Cache: hit');
+            json_out(json_decode($hit, true));
+        }
+        $res = \TBH\Availability\Service::search($ci, $co, $adults, $children, $lang, $promo, $room);
+        if (($res['mode'] ?? '') === 'live') @file_put_contents($key, json_encode($res, JSON_UNESCAPED_UNICODE), LOCK_EX);
+        json_out($res);
+    }
+
+    /** CI içerik dışa aktarımı: Bearer token + (opsiyonel) IP kısıtı. */
+    public static function export(): never
+    {
+        self::requireToken('EXPORT_TOKEN');
+        $what = $_GET['what'] ?? 'site';
+        json_out(match ($what) {
+            'media' => SiteRepository::exportMedia(),
+            'redirects' => Redirects::all(),
+            'posts' => SiteRepository::exportPosts(),
+            default => SiteRepository::export(),
+        });
+    }
+
+    public static function buildCallback(): never
+    {
+        self::requireToken('BUILD_CALLBACK_TOKEN');
+        $in = json_decode(file_get_contents('php://input') ?: '[]', true) ?: [];
+        $status = in_array($in['status'] ?? '', ['running', 'success', 'failed'], true) ? $in['status'] : 'failed';
+        q('UPDATE tbh_build_jobs SET status = ?, commit_sha = ?, log_url = ?, message = ?, finished_at = IF(? IN ("success","failed"), NOW(), NULL) WHERE id = ?',
+            [$status, $in['sha'] ?? null, $in['log_url'] ?? null, mb_substr((string)($in['message'] ?? ''), 0, 500), $status, (int)($in['job_id'] ?? 0)]);
+        if ($status === 'success' && !empty($in['changed_urls']) && is_array($in['changed_urls'])) IndexNow::submit($in['changed_urls']);
+        json_out(['ok' => true]);
+    }
+
+    /**
+     * GET /api/go?room=&checkin=&checkout=&adults=&children=&lang=&channel=
+     * HMS arızasında misafiri yedek kanalın (Booking.com, Expedia …) otel sayfasına, tarihler dolu olarak yönlendirir.
+     * Hedef adres yalnızca panelde tanımlı şablondan sunucuda üretilir (açık yönlendirme yok); yönlendirme kaydı tutulur.
+     */
+    public static function go(): never
+    {
+        if (!rate_limit('go:' . client_ip(), 60, 300)) json_out(['error' => 'rate_limited'], 429);
+        $d = fn(string $k) => preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($_GET[$k] ?? '')) ? $_GET[$k] : null;
+        $ci = $d('checkin'); $co = $d('checkout');
+        $room = (string)($_GET['room'] ?? ''); $channel = (string)($_GET['channel'] ?? ''); $lang = (string)($_GET['lang'] ?? 'tr');
+        if (!$ci || !$co || $ci < date('Y-m-d') || $co <= $ci || !preg_match('/^[a-z0-9_-]{1,30}$/', $room) || !preg_match('/^[a-z0-9_]{1,30}$/', $channel)) json_out(['error' => 'params'], 422);
+        if (!preg_match('/^[a-z-]{2,10}$/', $lang)) $lang = 'tr';
+        $adults = max(1, min(6, (int)($_GET['adults'] ?? 2))); $children = max(0, min(4, (int)($_GET['children'] ?? 0)));
+        if (!q('SELECT 1 FROM tbh_rooms WHERE id = ?', [$room])->fetchColumn()) json_out(['error' => 'room'], 404);
+        $t = \TBH\Channels\Registry::failoverTarget($room, $ci, $co, $adults, $children, $lang, $channel);
+        if (!$t) json_out(['error' => 'channel_unavailable'], 404);
+        $idem = sha1(implode('|', [$room, $ci, $co, $adults, $children, $channel, date('Y-m-d H'), client_ip()]));
+        q('INSERT IGNORE INTO tbh_route_log (idem_key, channel_code, room_id, checkin, checkout, adults, children, mode) VALUES (?,?,?,?,?,?,?,?)',
+            [$idem, $channel, $room, $ci, $co, $adults, $children, 'failover']);
+        header('Cache-Control: no-store');
+        header('Referrer-Policy: no-referrer');
+        header('Location: ' . $t['url'], true, 302);
+        exit;
+    }
+
+    /** POST /api/channel-webhook?channel=<kod> — imzalı ARI güncellemeleri (bkz. Channels\Webhook). */
+    public static function channelWebhook(): never
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_out(['error' => 'method'], 405);
+        $channel = (string)($_GET['channel'] ?? '');
+        if (!preg_match('/^[a-z0-9_]{1,30}$/', $channel)) json_out(['error' => 'channel'], 422);
+        if (!rate_limit('wh:' . $channel . ':' . client_ip(), 120, 60)) json_out(['error' => 'rate_limited'], 429);
+        $body = file_get_contents('php://input', false, null, 0, 1048577) ?: '';
+        if (strlen($body) > 1048576) json_out(['error' => 'too_large'], 413);
+        [$code, $out] = \TBH\Channels\Webhook::handle($channel, $body, (string)($_SERVER['HTTP_X_SIGNATURE'] ?? ''));
+        json_out($out, $code);
+    }
+
+    public static function health(): never
+    {
+        try { q('SELECT 1'); $dbOk = true; } catch (\Throwable) { $dbOk = false; }
+        json_out(['ok' => $dbOk, 'db' => $dbOk, 'php' => PHP_VERSION, 'time' => date('c')], $dbOk ? 200 : 503);
+    }
+
+    /** Apache ErrorDocument 404 → buraya. Önce DB'deki redirect'ler, sonra kayıt + statik 404 sayfası. */
+    public static function notFound(): never
+    {
+        $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+        if ($hit = Redirects::match($path)) {
+            if ($hit['code'] == 410) { http_response_code(410); self::staticPage('410'); }
+            header('Location: ' . $hit['target'], true, (int)$hit['code']);
+            exit;
+        }
+        if (!preg_match('#\.(map|ico|php)$#', $path) && mb_strlen($path) < 500) {
+            q('INSERT INTO tbh_not_found_log (path, referrer, user_agent) VALUES (?,?,?) ON DUPLICATE KEY UPDATE hits = hits + 1, last_seen = NOW(), referrer = VALUES(referrer)',
+                [$path, mb_substr($_SERVER['HTTP_REFERER'] ?? '', 0, 500) ?: null, mb_substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 255)]);
+        }
+        http_response_code(404);
+        self::staticPage('404');
+    }
+
+    private static function staticPage(string $name): never
+    {
+        header('Content-Type: text/html; charset=utf-8');
+        $f = rtrim(env('PUBLIC_DIR', TBH_ROOT . '/../public_html'), '/') . "/$name.html";
+        echo is_file($f) ? file_get_contents($f) : "<!doctype html><title>$name</title><h1>$name</h1><a href=\"/\">The Bold Hotel Şişli</a>";
+        exit;
+    }
+
+    private static function requireToken(string $envKey): void
+    {
+        $expected = env($envKey);
+        $hdr = $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
+        if ($hdr === '' && function_exists('getallheaders')) $hdr = array_change_key_case(getallheaders())['authorization'] ?? '';
+        $got = preg_replace('/^Bearer\s+/i', '', $hdr);
+        if (!$expected || strlen($expected) < 32 || !hash_equals($expected, $got)) json_out(['error' => 'unauthorized'], 401);
+        $allow = array_filter(array_map('trim', explode(',', env('EXPORT_IP_ALLOWLIST', ''))));
+        if ($allow && !in_array(client_ip(), $allow, true)) json_out(['error' => 'forbidden'], 403);
+    }
+}

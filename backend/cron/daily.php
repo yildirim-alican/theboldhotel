@@ -1,0 +1,32 @@
+<?php
+// Günlük cron (cPanel > Cron Jobs):  15 4 * * *  php /home/<user>/tbh-backend/cron/daily.php
+// 1) GSC senkronu  2) MySQL yedeği  3) KVKK anonimleştirme  4) eski rate-limit kayıtları
+declare(strict_types=1);
+require __DIR__ . '/../src/bootstrap.php';
+
+$log = fn(string $m) => print(date('c') . " $m\n");
+
+// 1) Search Console (GSC verisi ~3 gün gecikmeli; son 5 günü yeniden çek)
+try {
+    if (env('GSC_SERVICE_ACCOUNT_FILE')) $log('GSC satır: ' . TBH\Gsc::sync(date('Y-m-d', strtotime('-5 days')), date('Y-m-d', strtotime('-2 days'))));
+} catch (Throwable $e) { $log('GSC hata: ' . $e->getMessage()); }
+
+// 2) Yedek: mysqldump (hosting'de mevcutsa) → BACKUP_DIR, 30 gün saklama
+$dir = env('BACKUP_DIR', TBH_ROOT . '/../tbh-backups');
+if (!is_dir($dir)) @mkdir($dir, 0750, true);
+$file = "$dir/db-" . date('Ymd-His') . '.sql.gz';
+$cmd = sprintf('mysqldump --single-transaction --default-character-set=utf8mb4 -h%s -P%s -u%s %s | gzip > %s',
+    escapeshellarg(env('DB_HOST', '127.0.0.1')), escapeshellarg(env('DB_PORT', '3306')), escapeshellarg(env('DB_USER', 'root')), escapeshellarg(env('DB_NAME', 'theboldhotel')), escapeshellarg($file));
+putenv('MYSQL_PWD=' . env('DB_PASS', ''));
+exec($cmd, $o, $code);
+$log($code === 0 ? "Yedek: $file" : "Yedek alınamadı (kod $code) — hosting panelinin yedek özelliğini kullanın.");
+foreach (glob("$dir/db-*.sql.gz") as $old) if (filemtime($old) < strtotime('-30 days')) unlink($old);
+
+// 3) KVKK: 2 yıldan eski talepleri anonimleştir
+$n = q("UPDATE tbh_leads SET name = 'Anonim', contact = '-', email = NULL, company = NULL, payload = NULL, notes = NULL, ip_hash = NULL, anonymized_at = NOW()
+        WHERE anonymized_at IS NULL AND created_at < NOW() - INTERVAL 2 YEAR")->rowCount();
+$log("Anonimleştirilen talep: $n");
+
+// 4) Temizlik
+q('DELETE FROM tbh_rate_limits WHERE window_start < NOW() - INTERVAL 1 DAY');
+q('DELETE FROM tbh_not_found_log WHERE last_seen < NOW() - INTERVAL 180 DAY AND hits < 3');

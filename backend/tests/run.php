@@ -1,0 +1,91 @@
+<?php
+// Bağımsız birim testleri (DB gerektirmez): php backend/tests/run.php
+declare(strict_types=1);
+require __DIR__ . '/../src/bootstrap.php';
+
+use TBH\{Integrations, Secrets};
+use TBH\Channels\{Ari, CircuitBreaker, Registry, Webhook, Worker};
+
+$fail = 0;
+function check(string $name, bool $ok): void { global $fail; echo ($ok ? '  ok   ' : '  FAIL ') . $name . "\n"; if (!$ok) $fail++; }
+
+$key = base64_encode(random_bytes(32));
+$blob = Secrets::encrypt(['api_key' => 'sır-123'], $key);
+check('şifreleme gidiş-dönüş', Secrets::decrypt($blob, $key) === ['api_key' => 'sır-123']);
+check('şifreli çıktı düz metin içermez', !str_contains(base64_decode($blob), 'sır-123'));
+check('iki şifreleme farklı (rastgele IV)', Secrets::encrypt(['a' => 1], $key) !== Secrets::encrypt(['a' => 1], $key));
+$bad = false; try { Secrets::decrypt($blob, base64_encode(random_bytes(32))); } catch (\RuntimeException) { $bad = true; }
+check('yanlış anahtarla çözülemez', $bad);
+$tampered = base64_decode($blob); $tampered[strlen($tampered) - 1] = $tampered[strlen($tampered) - 1] ^ "\x01";
+$bad = false; try { Secrets::decrypt(base64_encode($tampered), $key); } catch (\RuntimeException) { $bad = true; }
+check('değiştirilmiş veri reddedilir (GCM etiketi)', $bad);
+$bad = false; try { Secrets::encrypt(['a' => 1], 'kisa'); } catch (\RuntimeException) { $bad = true; }
+check('geçersiz APP_KEY reddedilir', $bad);
+
+[$pub, $sec, $err] = Integrations::validate('gtm', ['container_id' => 'GTM-K6CF5D3J']);
+check('GTM geçerli', $pub === ['container_id' => 'GTM-K6CF5D3J'] && !$err);
+[, , $err] = Integrations::validate('gtm', ['container_id' => 'UA-123']);
+check('GTM geçersiz biçim', count($err) === 1);
+[, , $err] = Integrations::validate('gtm', []);
+check('GTM zorunlu alan', count($err) === 1);
+[$pub, $sec, $err] = Integrations::validate('meta_pixel', ['pixel_id' => '123456789012345', 'capi_token' => 'EAAB_token_value_1234567890']);
+check('Pixel: kimlik açık, token gizli alanda', $pub === ['pixel_id' => '123456789012345'] && isset($sec['capi_token']) && !$err);
+[$pub, $sec, $err] = Integrations::validate('meta_pixel', ['pixel_id' => '123456789012345', 'capi_token' => ''], ['capi_token' => 'eski_token_degeri_123456']);
+check('boş gizli alan mevcut değeri korur', ($sec['capi_token'] ?? '') === 'eski_token_degeri_123456');
+[, , $err] = Integrations::validate('adsense', ['publisher_id' => 'ca-pub-123']);
+check('AdSense geçersiz', count($err) === 1);
+[, , $err] = Integrations::validate('openseo', ['base_url' => 'http://insecure.example', 'api_key' => 'abcdefghijklmnop']);
+check('harici araç yalnızca https', count($err) === 1);
+[, , $err] = Integrations::validate('yok', []);
+check('bilinmeyen sağlayıcı', count($err) === 1);
+check('ads.txt satırı', Integrations::adsTxtLine('ca-pub-1234567890123456') === 'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0');
+check('ads.txt geçersiz kimlik', Integrations::adsTxtLine('x') === null);
+
+// --- Kanal yönetimi (saf mantık) ---
+$s = CircuitBreaker::fresh();
+[$ok] = CircuitBreaker::allow($s, 1000); check('devre kesici: kapalıyken izin var', $ok);
+$s = CircuitBreaker::failure($s, 1000); $s = CircuitBreaker::failure($s, 1001);
+check('devre kesici: eşik altında kapalı', $s['state'] === 'closed');
+$s = CircuitBreaker::failure($s, 1002);
+check('devre kesici: 3. hatada açılır', $s['state'] === 'open' && $s['opened_at'] === 1002);
+[$ok, $s2] = CircuitBreaker::allow($s, 1010); check('devre kesici: açıkken bekleme süresinde izin yok', !$ok && $s2['state'] === 'open');
+[$ok, $s3] = CircuitBreaker::allow($s, 1002 + CircuitBreaker::COOLDOWN); check('devre kesici: süre dolunca half_open deneme', $ok && $s3['state'] === 'half_open');
+$f = CircuitBreaker::failure($s3, 2000); check('devre kesici: half_open hatada hemen açılır', $f['state'] === 'open' && $f['opened_at'] === 2000);
+check('devre kesici: half_open başarıda kapanır', CircuitBreaker::success($s3) === CircuitBreaker::fresh());
+
+$nights = Ari::nights('2030-05-01', '2030-05-04');
+check('geceler checkout hariç', $nights === ['2030-05-01', '2030-05-02', '2030-05-03']);
+$now = 1_900_000_000;
+$row = fn($d, $a, $rate, $ago) => ['day' => $d, 'available' => $a, 'rate' => $rate, 'currency' => 'TRY', 'fetched_at' => $now - $ago];
+$r = Ari::reduce([$row('2030-05-01', 3, 1000.0, 60), $row('2030-05-02', 1, 1100.0, 60), $row('2030-05-03', 2, 900.0, 120)], $nights, $now, 3600);
+check('ARI: en küçük müsaitlik (konservatif)', $r['available'] === 1);
+check('ARI: toplam fiyat', $r['total'] === 3000.0 && $r['currency'] === 'TRY');
+check('ARI: as_of en eski kayıt', $r['as_of'] === $now - 120);
+check('ARI: eksik gece → önbellek yok', Ari::reduce([$row('2030-05-01', 3, null, 60), $row('2030-05-02', 1, null, 60)], $nights, $now, 3600) === null);
+check('ARI: eski kayıt kullanılmaz', Ari::reduce([$row('2030-05-01', 3, null, 9999), $row('2030-05-02', 1, null, 9999), $row('2030-05-03', 1, null, 9999)], $nights, $now, 3600) === null);
+$r = Ari::reduce([$row('2030-05-01', 0, null, 500), $row('2030-05-01', 5, null, 10), $row('2030-05-02', 2, null, 10), $row('2030-05-03', 2, null, 10)], $nights, $now, 3600);
+check('ARI: gece başına en taze kayıt kazanır', $r['available'] === 2 && $r['total'] === null);
+
+check('şablon: geçerli', Registry::validateTemplate('https://ornek.com/otel?ci={checkin}&co={checkout}&a={adults}') === []);
+check('şablon: http reddedilir', count(Registry::validateTemplate('http://ornek.com/{checkin}')) >= 1);
+check('şablon: bilinmeyen yer tutucu', count(Registry::validateTemplate('https://ornek.com/{evil}')) === 1);
+check('şablon: javascript: reddedilir', count(Registry::validateTemplate('javascript:alert(1)')) >= 1);
+check('şablon: boş = geçerli (devre dışı)', Registry::validateTemplate('') === []);
+check('derin link doldurma ve kodlama', Registry::buildLink('https://x.com/h?ci={checkin}&r={room}', ['checkin' => '2030-05-01', 'room' => 'a b&c']) === 'https://x.com/h?ci=2030-05-01&r=a%20b%26c');
+check('geçersiz şablonda link yok', Registry::buildLink('http://x.com/{checkin}', ['checkin' => 'x']) === null);
+
+$body = '{"event_id":"e1"}';
+$sig = hash_hmac('sha256', $body, 'sir-sir-sir-sir-sir-sir-1234');
+check('webhook imza doğru', Webhook::verify('sir-sir-sir-sir-sir-sir-1234', $body, $sig));
+check('webhook imza sha256= öneki', Webhook::verify('sir-sir-sir-sir-sir-sir-1234', $body, 'sha256=' . strtoupper($sig)));
+check('webhook imza yanlış', !Webhook::verify('baska-sir-baska-sir-baska', $body, $sig));
+check('webhook imza boş', !Webhook::verify('sir', $body, ''));
+$ok = ['event_id' => 'ev-1', 'type' => 'ari.update', 'ts' => $now, 'items' => [['room' => 'BB1', 'day' => '2030-05-01', 'available' => 2, 'rate' => 1500, 'currency' => 'TRY']]];
+[$items, $errs] = Webhook::parse($ok, $now); check('webhook ayrıştırma geçerli', count($items) === 1 && !$errs);
+[, $errs] = Webhook::parse(['ts' => $now - 5000] + $ok, $now); check('webhook eski zaman damgası reddedilir', (bool)$errs);
+[, $errs] = Webhook::parse(['type' => 'x'] + $ok, $now); check('webhook bilinmeyen tür', (bool)$errs);
+[$items] = Webhook::parse(['items' => [['room' => 'A', 'day' => '2030-05-01', 'available' => -1]]] + $ok, $now); check('webhook negatif müsaitlik reddedilir', $items === []);
+[$items] = Webhook::parse(['items' => [['room' => 'A', 'day' => '2030-13-45', 'available' => 1]]] + $ok, $now); check('webhook geçersiz tarih reddedilir', $items === []);
+check('kuyruk geri çekilme üstel ve sınırlı', Worker::backoff(1) === 60 && Worker::backoff(2) === 120 && Worker::backoff(3) === 240 && Worker::backoff(20) === 3600);
+
+exit($fail ? 1 : 0);
