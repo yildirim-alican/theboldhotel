@@ -4,7 +4,7 @@
       "staticDistDir": "./dist",
       "url": ["http://localhost/", "http://localhost/en/", "http://localhost/lux-suit-oda/", "http://localhost/konum/"],
       "numberOfRuns": 2,
-      "settings": { "preset": "perf", "formFactor": "mobile", "screenEmulation": { "mobile": true, "width": 390, "height": 844, "deviceScaleFactor": 3 } }
+      "settings": { "formFactor": "mobile", "screenEmulation": { "mobile": true, "width": 390, "height": 844, "deviceScaleFactor": 3 } }
     },
     "assert": {
       "assertions": {
