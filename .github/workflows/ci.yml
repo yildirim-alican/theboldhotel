@@ -1,0 +1,50 @@
+# Her push/PR: derleme + SEO/hreflang/llms kontrolleri + PHP lint + Lighthouse bütçesi.
+name: CI
+on:
+  push: { branches: [main, develop] }
+  pull_request:
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npx astro check || true   # tip uyarıları raporlanır; build'i düşüren kontroller aşağıda
+      - run: npm run build             # astro build + check-seo + check-hreflang + check-llms
+      - name: Link kontrolü (iç linkler)
+        uses: lycheeverse/lychee-action@v2
+        with: { args: "--offline --no-progress --root-dir frontend/dist 'frontend/dist/**/*.html'", fail: true }
+      - name: Lighthouse CI
+        run: npx --yes @lhci/cli@0.14.x autorun --config=../ops/lighthouse/lighthouserc.json
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: frontend/dist, retention-days: 7 }
+
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env: { MYSQL_DATABASE: theboldhotel, MYSQL_ROOT_PASSWORD: ci }
+        ports: ["3306:3306"]
+        options: --health-cmd="mysqladmin ping -pci" --health-interval=5s --health-retries=20
+    env: { DB_HOST: 127.0.0.1, DB_USER: root, DB_PASS: ci, DB_NAME: theboldhotel }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: pdo_mysql, coverage: none }
+      - name: PHP lint
+        run: find backend -name '*.php' -print0 | xargs -0 -n1 php -l >/dev/null
+      - name: PHP birim testleri
+        run: php backend/tests/run.php
+      - name: Migration + seed round-trip (DB export == seed)
+        run: |
+          php backend/bin/migrate.php
+          php backend/bin/import-seed.php frontend/src/data/seed
+          php -r 'require "backend/src/bootstrap.php"; echo json_encode(TBH\SiteRepository::export());' > /tmp/export.json
+          node ops/deploy/compare-export.mjs /tmp/export.json frontend/src/data/seed/site.json
+      - name: Kanal yönetimi entegrasyon testleri (DB)
+        run: php backend/tests/db.php
