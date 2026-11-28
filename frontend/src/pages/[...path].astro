@@ -23,7 +23,7 @@ export function getStaticPaths() {
 const { routeKey, lang, template, room } = Astro.props;
 const T: Record<string, any> = { home: Home, rooms: Rooms, room: Room, location: Location, medical: Medical, agents: Agents, contact: Contact, gallery: Gallery, blog: Blog, corporate: Corporate };
 const Tpl = T[template];
-const HERO = 'dis-cephe-gece-isiklandirma-01';
+const HERO = 'lobi-resepsiyon-altin-isik-01';
 ---
 <Base routeKey={routeKey} lang={lang} preloadImage={template === 'home' ? HERO : undefined}>
   <Tpl routeKey={routeKey} lang={lang} room={room} />
