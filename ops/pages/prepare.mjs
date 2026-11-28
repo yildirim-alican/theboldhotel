@@ -17,10 +17,11 @@ const walk = (dir) => readdirSync(dir).flatMap((n) => {
 // Kök göreli ("/x") yolları base ile öne ekler; "//cdn" ve zaten önekli olanları atlar.
 if (base && !/^\/[\w.-]+$/.test(base)) { console.error('base "/ad" biçiminde olmalı'); process.exit(1); }
 const skip = base ? `(?!${base.slice(1)}/)` : '';
+const fixCandidate = (u) => { const t = u.trimStart(); const pad = u.slice(0, u.length - t.length); return t.startsWith('/') && !t.startsWith('//') && !(base && t.startsWith(base + '/')) ? pad + base + t : u; };
 const prefix = (s) => s
   .replace(new RegExp('(=\\s*["\'])/(?!/)' + skip, 'g'), `$1${base}/`)
   .replace(new RegExp('url\\(\\s*(["\']?)/(?!/)' + skip, 'g'), `url($1${base}/`)
-  .replace(new RegExp('(srcset=["\'][^"\']*?)(,\\s*)/(?!/)' + skip, 'g'), `$1$2${base}/`);
+  .replace(/((?:image)?srcset=")([^"]*)"/g, (_, k, v) => k + v.split(',').map(fixCandidate).join(',') + '"');
 
 let changed = 0;
 for (const file of walk(dist)) {
