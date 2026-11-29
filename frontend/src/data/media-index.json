@@ -1213,5 +1213,29 @@
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Levent_Business_Center_from_Zincirlikuyu_Cemetery.jpg"
     }
+  },
+  "ist-kanyon": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-kanyon.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-kanyon",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "Kanyon alışveriş merkezinin gece aydınlatmalı iç avlusu ve katları – Levent, İstanbul",
+      "en": "Night-lit courtyard and levels of Kanyon shopping mall – Levent, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Mattilehto",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Kanyon_Shopping_Mall,_Istanbul_-_night_shot.jpg"
+    }
   }
 }
