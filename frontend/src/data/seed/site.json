@@ -358,10 +358,10 @@
         "towels"
       ],
       "images": [
+        "single-oda-yatak-01",
         "single-oda-yatak-02",
         "single-oda-banyo-gorunum-01",
         "single-oda-kose-01",
-        "single-oda-yatak-01",
         "single-oda-banyo-01"
       ],
       "i18n": {
@@ -401,11 +401,11 @@
         "tv"
       ],
       "images": [
+        "standart-oda-calisma-masasi-01",
         "standart-oda-yatak-minibar-01",
         "standart-oda-yatak-genis-01",
         "standart-oda-yatak-detay-01",
         "standart-oda-kose-01",
-        "standart-oda-calisma-masasi-01",
         "standart-oda-minibar-01",
         "standart-oda-banyo-01"
       ],
@@ -563,8 +563,8 @@
         "towels"
       ],
       "images": [
-        "king-oda-oturma-01",
         "king-oda-genis-01",
+        "king-oda-oturma-01",
         "king-oda-yatak-01",
         "king-oda-banyo-01"
       ],
@@ -603,9 +603,9 @@
         "jacuzzi"
       ],
       "images": [
+        "jakuzili-lux-suit-yatak-ve-jakuzi-01",
         "jakuzili-lux-suit-romantik-jakuzi-02",
         "jakuzili-lux-suit-oturma-alani-01",
-        "jakuzili-lux-suit-yatak-ve-jakuzi-01",
         "jakuzili-lux-suit-jakuzi-oturma-alani-01",
         "jakuzili-lux-suit-jakuzi-01"
       ],
@@ -967,22 +967,6 @@
         "note": "The square, the nostalgic tram and the pedestrian avenue."
       },
       "media": "ist-taksim-istiklal"
-    },
-    {
-      "id": "astoria",
-      "art": "zorlu",
-      "collection": "business",
-      "verified": true,
-      "tr": {
-        "name": "Astoria",
-        "district": "Şişli",
-        "note": "Büyükdere Caddesi hattında alışveriş ve ofis kuleleri."
-      },
-      "en": {
-        "name": "Astoria",
-        "district": "Şişli",
-        "note": "Shopping and office towers along Büyükdere Avenue."
-      }
     },
     {
       "id": "trump-towers",
