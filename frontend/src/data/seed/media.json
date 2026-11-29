@@ -612,5 +612,47 @@
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Sehir_Hatlari_ferry_Kadikoy_on_the_Bosphorus,_Istanbul_-_Tarik_Kaan_Muslu.jpg"
     }
+  },
+  {
+    "id": "ist-trump-towers",
+    "folder": "city",
+    "source": "city/trump-towers.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-trump-towers",
+    "focus": "50% 45%",
+    "tr": "Şişli’de Trump Towers kuleleri ve önündeki ana cadde – Mecidiyeköy, İstanbul",
+    "en": "The Trump Towers in Şişli with the main avenue in front – Mecidiyeköy, Istanbul",
+    "credit": {
+      "author": "Mister No",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%9Ei%C5%9Fli_-_panoramio.jpg"
+    }
+  },
+  {
+    "id": "ist-metrocity",
+    "folder": "city",
+    "source": "city/metrocity.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-metrocity",
+    "focus": "50% 40%",
+    "tr": "MetroCity kulesinin mavi camlı gövdesi ve Büyükdere Caddesi – Şişli, İstanbul",
+    "en": "The blue-glass MetroCity tower on Büyükdere Avenue – Şişli, Istanbul",
+    "credit": {
+      "author": "CeeGee",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:MetroCityTower.JPG"
+    }
+  },
+  {
+    "id": "ist-levent",
+    "folder": "city",
+    "source": "city/levent.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-levent",
+    "focus": "45% 40%",
+    "tr": "Levent iş merkezlerinin beyaz ve camlı kuleleri – İstanbul",
+    "en": "The white and glass towers of the Levent business district – Istanbul",
+    "credit": {
+      "author": "Maurice Flesier",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Levent_Business_Center_from_Zincirlikuyu_Cemetery.jpg"
+    }
   }
 ]

@@ -8,7 +8,7 @@ final class Landmarks
     /** Ön yüzde çizimi bulunan anahtarlar (frontend LandmarkArt). Yeni anahtar için önce çizim eklenmeli. */
     public const ARTS = ['hagia' => 'Ayasofya', 'galata' => 'Galata Kulesi', 'maiden' => 'Kız Kulesi', 'bridge' => 'Boğaz Köprüsü', 'dolmabahce' => 'Dolmabahçe Sarayı', 'cistern' => 'Yerebatan Sarnıcı',
         'topkapi' => 'Topkapı Sarayı', 'bazaar' => 'Kapalıçarşı', 'taksim' => 'Taksim ve İstiklal', 'ortakoy' => 'Ortaköy', 'ferry' => 'Vapur / Kadıköy', 'mall' => 'Alışveriş merkezi', 'zorlu' => 'Zorlu Center', 'boulevard' => 'Nişantaşı'];
-    public const COLLECTIONS = ['near' => 'Yakın çevre', 'icon' => 'Şehrin ikonları', 'smart' => 'Akıllı tercihler'];
+    public const COLLECTIONS = ['near' => 'Yakın çevre', 'business' => 'İş merkezleri', 'icon' => 'Şehrin ikonları', 'smart' => 'Akıllı tercihler'];
     public const CATEGORIES = ['monument' => 'Anıt', 'palace' => 'Saray', 'tower' => 'Kule', 'bridge' => 'Köprü', 'museum' => 'Müze', 'mosque' => 'Cami', 'nature' => 'Doğa', 'shopping' => 'Alışveriş', 'district' => 'Semt', 'market' => 'Çarşı', 'waterfront' => 'Sahil', 'other' => 'Diğer'];
 
     public static function screen(bool $post): never
