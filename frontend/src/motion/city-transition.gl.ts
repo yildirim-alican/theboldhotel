@@ -9,7 +9,7 @@ void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 const FRAG = /* glsl */ `
 precision highp float;
 varying vec2 vUv;
-uniform float u_p; uniform float u_t; uniform vec2 u_res;
+uniform float u_p; uniform float u_t; uniform float u_k; uniform vec2 u_res; uniform vec3 u_ink;
 uniform vec3 u_low; uniform vec3 u_mid; uniform vec3 u_gold;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) {
@@ -28,9 +28,11 @@ void main() {
   float body = smoothstep(0.30, 0.86, n * 0.68 + n2 * 0.32 + (0.5 - abs(vUv.y - 0.5)) * 0.9);
   vec3 col = mix(u_low, u_mid, clamp(vUv.y * -1.0 + 1.0 + (n - 0.5) * 0.35, 0.0, 1.0));
   float band = exp(-pow((vUv.y - (1.0 - p)) * 4.2, 2.0)) * (0.35 + 0.65 * n2);  // yukarıdan aşağı süpüren ışık şeridi
-  col = mix(col, u_gold, clamp(band * 0.32, 0.0, 0.4));
-  float alpha = clamp(body * dens * 0.86 + band * 0.3 * dens, 0.0, 0.9);
-  gl_FragColor = vec4(col, alpha);
+  col = mix(col, u_ink, 0.22 * body);                 // mermer yeşili sis gövdesi: açık zeminde de görünür
+  col = mix(col, u_gold, clamp(band * 0.55, 0.0, 0.7));
+  float alpha = clamp((body * dens * 0.95 + band * 0.45 * dens) * u_k, 0.0, 0.95);
+  float feather = smoothstep(0.0, 0.28, vUv.y) * smoothstep(0.0, 0.28, 1.0 - vUv.y);   // üst ve alt kenarlar yumuşak sönümlenir (sert çizgi yok)
+  gl_FragColor = vec4(col, alpha * feather);
 }`;
 
 const cssColor = (name: string, fallback: string): Color => {
@@ -39,7 +41,7 @@ const cssColor = (name: string, fallback: string): Color => {
 };
 const asVec = (c: Color) => new Vector3(c.r, c.g, c.b);
 
-export function mountCityTransition(host: HTMLElement, blog: HTMLElement | null, dprMax: number): void {
+export function mountCityTransition(host: HTMLElement, blog: HTMLElement | null, dprMax: number, calm = false): void {
   const canvas = host.querySelector('canvas');
   if (!canvas) { blog?.setAttribute('data-seen', ''); return; }
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
@@ -47,7 +49,7 @@ export function mountCityTransition(host: HTMLElement, blog: HTMLElement | null,
   const scene = new Scene();
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const uniforms = {
-    u_p: { value: 0 }, u_t: { value: 0 }, u_res: { value: new Vector2(1, 1) },
+    u_p: { value: 0 }, u_t: { value: 0 }, u_k: { value: 1 }, u_ink: { value: asVec(cssColor('--marble', '#1e3530')) }, u_res: { value: new Vector2(1, 1) },
     u_low: { value: asVec(cssColor('--surface-low', '#efe9de')) },
     u_mid: { value: asVec(cssColor('--surface', '#f6f2ea')) },
     u_gold: { value: asVec(cssColor('--gold', '#c9a24a')) },
@@ -78,7 +80,8 @@ export function mountCityTransition(host: HTMLElement, blog: HTMLElement | null,
     if (frames === 30) { if (slow > 18 && scale > 0.6) { scale *= 0.85; resize(); } frames = 0; slow = 0; }
     const r = host.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
-    uniforms.u_p.value = p; uniforms.u_t.value = now / 1000;
+    uniforms.u_p.value = p; uniforms.u_t.value = calm ? 0 : now / 1000;
+    uniforms.u_k.value = calm ? 0.55 : 1;
     if (blog && p > 0.45 && !blog.hasAttribute('data-seen')) blog.setAttribute('data-seen', '');
     renderer.render(scene, camera);
   };
