@@ -1,6 +1,6 @@
 # Blog içerik ve reklam stratejisi
 
-Durum tarihi: 2026-11-29. Kapsam: 37 blog yazısı ve bunların bağlandığı oda sayfaları. Amaç: organik arama ve doğrudan rezervasyon. **Ücretli reklam harcaması önerilmez**; bu belge yalnızca organik görünürlüğü, güveni ve doğrudan iletişimi hedefler. Rol ve kurallar için [blog-ekip-gorev-tanimi.md](blog-ekip-gorev-tanimi.md), teknik SEO için [blog-seo-stratejisi.md](blog-seo-stratejisi.md).
+Durum tarihi: 2026-11-29. Kapsam: 40 blog yazısı ve bunların bağlandığı oda sayfaları. Amaç: organik arama ve doğrudan rezervasyon. **Ücretli reklam harcaması önerilmez**; bu belge yalnızca organik görünürlüğü, güveni ve doğrudan iletişimi hedefler. Rol ve kurallar için [blog-ekip-gorev-tanimi.md](blog-ekip-gorev-tanimi.md), teknik SEO için [blog-seo-stratejisi.md](blog-seo-stratejisi.md).
 
 ## 1. Hedef kitle segmentleri
 
@@ -52,7 +52,7 @@ Her kümede bir köşe taşı yazı (hub) ve ona bağlanan destek yazıları (sp
 | Rezervasyon | Kontrol listesi (5) | Doğrudan rezervasyon (26); konfor ve donanım (27) |
 | İş seyahati | Toplantı sabahı (4) | Ekip ve uzun görev (25) |
 | Apart / pansiyon / uzun kalış | Apart mı otel mi (11) | Pansiyon mu otel mi (14); ev gibi bir hafta (16) |
-| Yerel rehberler | Konaklama rehberi (6) | Vize (33); hastane (34); akşam planı (35); ilk kez gelenler (36) |
+| Yerel rehberler | Konaklama rehberi (6) | Vize (33); hastane (34); akşam planı (35); ilk kez gelenler (36); nerede yenir (37); market, eczane, banka, ATM (38); müzeler ve tarihî yerler (39) |
 
 **Kanibalizasyon kuralı:** Aynı arama niyetine cevap veren iki yazı arasında başlık ve H2’ler farklı anahtar kelime çiftine odaklanır; birbirlerine bağlanırlar. Bir yazı kümede aynı niyeti hâlâ paylaşıyorsa 301 ile birleştirilir (`blog-redirects.json`).
 
@@ -63,7 +63,7 @@ Aşağıdakiler yeni URL’ler; her biri doğrulama bekleyen bir bilgiye bağlı
 | Zaman | Rehber | Beklenen doğrulama |
 |---|---|---|
 | Hafta 1–2 | (Yok, ölçüm) Search Console temel çizgisi, yorum ve profil işleri | — |
-| Hafta 3 | “Mecidiyeköy’de nerede yenir”: çevredeki restoran ve marketler | Otelin adını anabileceği 5–8 yer ve mesafeleri |
+| Yayında | Nerede yenir, günlük ihtiyaçlar, müzeler (tarama: [blog-cevre-tarama.md](blog-cevre-tarama.md)) | Zincir şubelerin ve Mapitaly’nin mesafesi, Google puanları |
 | Hafta 5 | “Vize randevusu kontrol listesi” (ülkeye göre) | Merkezlerin hangi ülkeye ait olduğu ve güncel adres bilgisi |
 | Hafta 7 | “Hastane ve refakatçi: ikinci bir hastane” | Çevredeki diğer özel hastanelerin yürüme süresi |
 | Hafta 9 | “Haftalık ve uzun süreli konaklama: nasıl işler?” | Haftalık konaklama koşulları, çamaşır ücretleri |
