@@ -1411,6 +1411,23 @@
         "note": "A historic bazaar known for spices, Turkish delight and nuts."
       },
       "media": "ist-misir-carsisi"
+    },
+    {
+      "id": "balat",
+      "art": "galata",
+      "collection": "icon",
+      "verified": true,
+      "tr": {
+        "name": "Balat",
+        "district": "Fatih",
+        "note": "Renkli, cumbalı tarihî evleri ve dar sokaklarıyla Haliç kıyısı semti."
+      },
+      "en": {
+        "name": "Balat",
+        "district": "Fatih",
+        "note": "A Golden Horn quarter of colourful, bay-windowed historic houses and narrow streets."
+      },
+      "media": "ist-balat"
     }
   ]
 }
