@@ -40,7 +40,7 @@ export function initHeroClips() {
       v.classList.add('is-on'); setCredit(v);
       root.classList.add('is-live');
       warm(next);                                   // sıradaki klip arka planda hazırlanır
-      if (prev && prev !== v) { const p = prev; p.classList.remove('is-on'); p.classList.add('is-out'); setTimeout(() => { p.pause(); }, 1700); }
+      if (prev && prev !== v) { const p = prev; p.classList.remove('is-on'); p.classList.add('is-out'); setTimeout(() => { p.pause(); p.removeAttribute('src'); p.load(); }, 1900); }   // oynayan klip sönünce bellek boşaltılır
       prev = v;
       await wait(Number(v.dataset.hold) || 6000);
     }

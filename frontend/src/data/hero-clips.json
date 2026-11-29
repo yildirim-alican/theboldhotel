@@ -1,11 +1,87 @@
 [
-  { "file": "the-bold-hotel-istanbul-bogaz-kiz-kulesi-dron", "pexels": 12481665, "hold": 6300 },
-  { "file": "the-bold-hotel-istanbul-ayasofya-gun-dogumu-dron", "pexels": 7304300, "hold": 6800 },
-  { "file": "the-bold-hotel-istanbul-halic-galata-dron", "pexels": 13781574, "hold": 6800 },
-  { "file": "the-bold-hotel-istanbul-halic-tarihi-yapi-dron", "pexels": 13806283, "hold": 6300 },
-  { "file": "the-bold-hotel-istanbul-beyoglu-cati-ustu-dron", "pexels": 13550043, "hold": 6800 },
-  { "file": "the-bold-hotel-istanbul-suleymaniye-gun-batimi", "pexels": 13917534, "hold": 4600 },
-  { "file": "the-bold-hotel-istanbul-vapur-martilar-aksam", "pexels": 10476099, "hold": 5800 },
-  { "file": "the-bold-hotel-istanbul-vapur-dolmabahce-siluet", "pexels": 15092703, "hold": 5800 },
-  { "file": "the-bold-hotel-istanbul-sehir-gece-trafigi", "pexels": 13062477, "hold": 5800 }
+  {
+    "file": "the-bold-hotel-istanbul-bogaz-kiz-kulesi-dron",
+    "pexels": 12481665,
+    "hold": 6300
+  },
+  {
+    "file": "the-bold-hotel-istanbul-ayasofya-gun-dogumu-dron",
+    "pexels": 7304300,
+    "hold": 6800
+  },
+  {
+    "file": "the-bold-hotel-istanbul-halic-galata-dron",
+    "pexels": 13781574,
+    "hold": 6800
+  },
+  {
+    "file": "the-bold-hotel-istanbul-halic-tarihi-yapi-dron",
+    "pexels": 13806283,
+    "hold": 6300
+  },
+  {
+    "file": "the-bold-hotel-istanbul-beyoglu-cati-ustu-dron",
+    "pexels": 13550043,
+    "hold": 6800
+  },
+  {
+    "file": "the-bold-hotel-istanbul-suleymaniye-gun-batimi",
+    "pexels": 13917534,
+    "hold": 4600
+  },
+  {
+    "file": "the-bold-hotel-istanbul-balikcilar-altin-saat",
+    "pexels": 14695650,
+    "hold": 4700
+  },
+  {
+    "file": "the-bold-hotel-istanbul-martilar-gun-batimi-kiz-kulesi",
+    "pexels": 17571922,
+    "hold": 4700
+  },
+  {
+    "file": "the-bold-hotel-istanbul-vapur-martilar-aksam",
+    "pexels": 10476099,
+    "hold": 5800
+  },
+  {
+    "file": "the-bold-hotel-istanbul-vapur-dolmabahce-siluet",
+    "pexels": 15092703,
+    "hold": 5800
+  },
+  {
+    "file": "the-bold-hotel-istanbul-dolmabahce-saat-kulesi",
+    "pexels": 15774748,
+    "hold": 4700
+  },
+  {
+    "file": "the-bold-hotel-istanbul-ayasofya-cesme",
+    "pexels": 6350082,
+    "hold": 4700
+  },
+  {
+    "file": "the-bold-hotel-istanbul-rumeli-hisari-bogaz",
+    "pexels": 14181188,
+    "hold": 4700
+  },
+  {
+    "file": "the-bold-hotel-istanbul-sokak-gun-isigi",
+    "pexels": 14571326,
+    "hold": 4700
+  },
+  {
+    "file": "the-bold-hotel-istanbul-dar-sokak-siluet",
+    "pexels": 16895799,
+    "hold": 4700
+  },
+  {
+    "file": "the-bold-hotel-istanbul-tarihi-kemerler",
+    "pexels": 16954365,
+    "hold": 4700
+  },
+  {
+    "file": "the-bold-hotel-istanbul-sehir-gece-trafigi",
+    "pexels": 13062477,
+    "hold": 5800
+  }
 ]
