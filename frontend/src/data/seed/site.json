@@ -1445,6 +1445,125 @@
         "note": "Tree-lined walking roads and shaded paths: a calm escape inside the city."
       },
       "media": "ist-yildiz-parki"
+    },
+    {
+      "id": "yedikule-hisari",
+      "art": "topkapi",
+      "collection": "icon",
+      "verified": true,
+      "tr": {
+        "name": "Yedikule Hisarı",
+        "district": "Fatih",
+        "note": "Yedikule semtinde, kara surlarına bağlı tarihî hisar."
+      },
+      "en": {
+        "name": "Yedikule Fortress",
+        "district": "Fatih",
+        "note": "A historic fortress in the Yedikule neighbourhood, set into the land walls."
+      },
+      "media": "ist-yedikule-hisari"
+    },
+    {
+      "id": "gulhane-parki",
+      "art": "boulevard",
+      "collection": "icon",
+      "verified": true,
+      "tr": {
+        "name": "Gülhane Parkı",
+        "district": "Fatih",
+        "note": "Topkapı Sarayı’nın yanında, İstanbul’un en eski halk parklarından biri."
+      },
+      "en": {
+        "name": "Gülhane Park",
+        "district": "Fatih",
+        "note": "Next to Topkapı Palace, one of the oldest public parks in Istanbul."
+      },
+      "media": "ist-gulhane-parki"
+    },
+    {
+      "id": "moda-sahili",
+      "art": "ferry",
+      "collection": "smart",
+      "verified": true,
+      "tr": {
+        "name": "Moda Sahili",
+        "district": "Kadıköy",
+        "note": "Kadıköy’de deniz kıyısı, Moda İskelesi ve günbatımı yürüyüşü."
+      },
+      "en": {
+        "name": "Moda Shore",
+        "district": "Kadıköy",
+        "note": "Kadıköy’s seafront with the Moda pier, made for a sunset walk."
+      },
+      "media": "ist-moda-sahili"
+    },
+    {
+      "id": "istanbul-akvaryum",
+      "art": "zorlu",
+      "collection": "smart",
+      "verified": true,
+      "tr": {
+        "name": "İstanbul Akvaryum",
+        "district": "Bakırköy (Florya)",
+        "note": "Florya’da 2011’de açılan akvaryum."
+      },
+      "en": {
+        "name": "Istanbul Aquarium",
+        "district": "Bakırköy (Florya)",
+        "note": "An aquarium in Florya, open since 2011."
+      },
+      "media": "ist-istanbul-akvaryum"
+    },
+    {
+      "id": "miniaturk",
+      "art": "topkapi",
+      "collection": "smart",
+      "verified": true,
+      "tr": {
+        "name": "Miniatürk",
+        "district": "Beyoğlu (Sütlüce)",
+        "note": "Haliç kıyısında, Türkiye ve çevresinden yapıların maketleri."
+      },
+      "en": {
+        "name": "Miniatürk",
+        "district": "Beyoğlu (Sütlüce)",
+        "note": "On the Golden Horn shore, scale models of buildings from Turkey and nearby lands."
+      },
+      "media": "ist-miniaturk"
+    },
+    {
+      "id": "pierre-loti",
+      "art": "galata",
+      "collection": "smart",
+      "verified": true,
+      "tr": {
+        "name": "Pierre Loti Tepesi",
+        "district": "Eyüpsultan",
+        "note": "Haliç manzaralı tepe."
+      },
+      "en": {
+        "name": "Pierre Loti Hill",
+        "district": "Eyüpsultan",
+        "note": "A hilltop with a view over the Golden Horn."
+      },
+      "media": "ist-pierre-loti"
+    },
+    {
+      "id": "camlica-tepesi",
+      "art": "boulevard",
+      "collection": "smart",
+      "verified": true,
+      "tr": {
+        "name": "Çamlıca Tepesi",
+        "district": "Üsküdar",
+        "note": "288 metre yüksekliğinde; Boğaz’ın güneyi ve Haliç ağzı görünür."
+      },
+      "en": {
+        "name": "Çamlıca Hill",
+        "district": "Üsküdar",
+        "note": "At 288 m, with views of the southern Bosphorus and the mouth of the Golden Horn."
+      },
+      "media": "ist-camlica-tepesi"
     }
   ]
 }

@@ -796,5 +796,103 @@
       "license": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yildiz_Park_02.jpg"
     }
+  },
+  {
+    "id": "ist-yedikule-hisari",
+    "folder": "city",
+    "source": "city/yedikule-hisari.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-yedikule-hisari",
+    "focus": "50% 50%",
+    "tr": "Yedikule Hisarı’nın taş surları ve arkada Marmara Denizi – Fatih, İstanbul",
+    "en": "Stone walls of Yedikule Fortress with the Sea of Marmara behind – Fatih, Istanbul",
+    "credit": {
+      "author": "Richard Nevell",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Yedikule_Fortress,_September_2025_10.jpg"
+    }
+  },
+  {
+    "id": "ist-gulhane-parki",
+    "folder": "city",
+    "source": "city/gulhane-parki.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-gulhane-parki",
+    "focus": "50% 60%",
+    "tr": "Gülhane Parkı’nda ağaçların altında yürüyüş alanı ve laleler – Fatih, İstanbul",
+    "en": "Walking area under trees and tulips in Gülhane Park – Fatih, Istanbul",
+    "credit": {
+      "author": "Maurice Flesier",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:G%C3%BClhane_Park,_Istanbul.jpg"
+    }
+  },
+  {
+    "id": "ist-moda-sahili",
+    "folder": "city",
+    "source": "city/moda-sahili.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-moda-sahili",
+    "focus": "50% 50%",
+    "tr": "Moda Sahili’nde gün batımında deniz ve Moda İskelesi – Kadıköy, İstanbul",
+    "en": "Sea and the Moda pier at sunset on the Moda shore – Kadıköy, Istanbul",
+    "credit": {
+      "author": "Vikimedyahesap",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Moda_%C4%B0skelesi_2019-08.jpg"
+    }
+  },
+  {
+    "id": "ist-istanbul-akvaryum",
+    "folder": "city",
+    "source": "city/istanbul-akvaryum.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-istanbul-akvaryum",
+    "focus": "50% 55%",
+    "tr": "İstanbul Akvaryum’da büyük bir tankta yüzen balıklar – Florya, Bakırköy, İstanbul",
+    "en": "Fish swimming in a large tank at Istanbul Aquarium – Florya, Bakırköy, Istanbul",
+    "credit": {
+      "author": "Mostafameraji",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Istanbul_Aquarium_01.jpg"
+    }
+  },
+  {
+    "id": "ist-miniaturk",
+    "folder": "city",
+    "source": "city/miniaturk.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-miniaturk",
+    "focus": "50% 55%",
+    "tr": "Miniatürk’te sarı cepheli tarihî bir yapının maketi ve çevresindeki bahçe – Beyoğlu, İstanbul",
+    "en": "Scale model of a pale historic building and its garden at Miniatürk – Beyoğlu, Istanbul",
+    "credit": {
+      "author": "Alexxx1979",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Istanbul_Miniat%C3%BCrk_IMG_8341_1920.jpg"
+    }
+  },
+  {
+    "id": "ist-pierre-loti",
+    "folder": "city",
+    "source": "city/pierre-loti.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-pierre-loti",
+    "focus": "50% 45%",
+    "tr": "Pierre Loti Tepesi’nden Haliç ve karşı kıyıdaki yerleşim – Eyüpsultan, İstanbul",
+    "en": "The Golden Horn and the opposite shore seen from Pierre Loti Hill – Eyüpsultan, Istanbul",
+    "credit": {
+      "author": "Joseolgon",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:View_from_Pierre_Loti_Hill_1.jpg"
+    }
+  },
+  {
+    "id": "ist-camlica-tepesi",
+    "folder": "city",
+    "source": "city/camlica-tepesi.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-camlica-tepesi",
+    "focus": "50% 40%",
+    "tr": "Çamlıca Tepesi’ndeki Büyük Çamlıca Camii akşam ışığında – Üsküdar, İstanbul",
+    "en": "Büyük Çamlıca Mosque lit up in the evening on Çamlıca Hill – Üsküdar, Istanbul",
+    "credit": {
+      "author": "Ufukart",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%C3%87aml%C4%B1ca_Camii.jpg"
+    }
   }
 ]
