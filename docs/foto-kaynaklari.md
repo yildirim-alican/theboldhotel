@@ -29,3 +29,16 @@ Görseller `frontend/media-source/city/` altındadır (depoya girmez); `src/data
 Not: Astoria için Commons'ta kullanılabilir bir fotoğraf bulunamadı; karoda marka illüstrasyonu kullanılır. Kanyon aranmış, ilgili fotoğraf bulunamadığı için eklenmemiştir.
 
 - **Astoria** (`ist-astoria`): otel tarafından sağlanan fotoğraf; fotoğrafçı adı bilinmediği için kutuda etiket gösterilmez. Etiketlerde yalnızca fotoğrafçı adı yazılır (lisans türü yazılmaz).
+
+## Hero video klipleri (Wikimedia Commons, CC BY-SA 4.0)
+
+Ana sayfa hero'sunda otelin lobi fotoğrafı her zaman altta kalır; 3,5 sn sonra İstanbul klipleri sırayla çapraz geçişle oynar (`src/motion/hero-clips.ts`, veri: `src/data/hero-clips.json`). Azaltılmış hareket, veri tasarrufu ve 2G bağlantıda klip hiç indirilmez.
+
+| Klip | Kaynak dosya | Telif sahibi | Kesit |
+|---|---|---|---|
+| Ayasofya (havadan) | Die Hagia Sophia in Istanbul.webm | ZDF/Terra X | 29–37 sn; sol üst kanal logosu kırpıldı |
+| Kız Kulesi | Maiden's tower Kız Kulesi Istanbul.webm | Jwslubbock | 0,5–8,5 sn |
+| Boğaz, vapur (gün) | Istanbul 02.ogv | Mostafameraji | 1,5–9,5 sn |
+| Boğaz, vapur (akşam) | Istanbul 03.ogv | Mostafameraji | 3–11 sn |
+
+Dönüştürme (ffmpeg): 15 kare/sn, 1024×576, sessiz, 8 sn; WebM (VP9, ~300–430 KB) ve MP4 (H.264, ~270–780 KB) yedek. Ham videolar `frontend/media-source/video/` altında, depoya girmez. Klibin sağ üstündeki etiket yalnızca telif sahibinin adını gösterir ve Commons sayfasına bağlanır.
