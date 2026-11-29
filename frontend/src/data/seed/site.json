@@ -689,6 +689,12 @@
       "schema": "24-hour front desk"
     },
     {
+      "id": "restaurant",
+      "tr": "Restoran",
+      "en": "Restaurant",
+      "schema": "Restaurant"
+    },
+    {
       "id": "hot_drinks",
       "tr": "Sıcak içecek servisi",
       "en": "Hot beverage service",
@@ -705,6 +711,24 @@
       "tr": "Kontinental kahvaltı (oda fiyatına dahil değil)",
       "en": "Continental breakfast (not included in the room rate)",
       "schema": "Breakfast available"
+    },
+    {
+      "id": "parking",
+      "tr": "Kapalı otopark",
+      "en": "Covered parking",
+      "schema": "Parking"
+    },
+    {
+      "id": "safe",
+      "tr": "Odada çelik kasa",
+      "en": "In-room safe",
+      "schema": "In-room safe"
+    },
+    {
+      "id": "laundry",
+      "tr": "Çamaşır, ütü ve kuru temizleme",
+      "en": "Laundry, ironing and dry cleaning",
+      "schema": "Laundry service"
     },
     {
       "id": "airport_transfer",
@@ -828,12 +852,26 @@
         "rooms"
       ],
       "tr": {
+        "q": "Otelde otopark, çamaşır ve ütü hizmeti var mı?",
+        "a": "Evet. Kapalı otoparkımız var; ayrıca çamaşır yıkama, ütü ve kuru temizleme hizmeti sunuyoruz. Odalarda çelik kasa ve dikiş kiti de bulunur."
+      },
+      "en": {
+        "q": "Does the hotel have parking, laundry and ironing?",
+        "a": "Yes. We have covered parking, and we offer laundry, ironing and dry-cleaning services. Rooms also have an in-room safe and a sewing kit."
+      }
+    },
+    {
+      "pages": [
+        "home",
+        "rooms"
+      ],
+      "tr": {
         "q": "Kahvaltı oda fiyatına dahil mi?",
-        "a": "Konaklamalarımız yalnızca oda olarak fiyatlandırılır; kontinental kahvaltıyı dilediğiniz sabah ayrıca tercih edebilirsiniz. Kahvaltı için öncesinde bize haber vermeniz gerekir. Kahvaltıda bal, reçel, tereyağı, çikolata, beyaz peynir, örgü peynir, siyah ve yeşil zeytin, taze sebze, haşlanmış yumurta ve sıcak içecek bulunur. Otelde ana yemek ya da akşam yemeği servisi yoktur; isterseniz online yemek siparişi uygulamalarından otele sipariş verebilirsiniz."
+        "a": "Konaklamalarımız yalnızca oda olarak fiyatlandırılır; kontinental kahvaltıyı dilediğiniz sabah ayrıca tercih edebilirsiniz. Kahvaltı için öncesinde bize haber vermeniz gerekir; isterseniz odanıza servis edilir. Kahvaltıda bal, reçel, tereyağı, çikolata, beyaz peynir, örgü peynir, siyah ve yeşil zeytin, taze sebze, haşlanmış yumurta ve sıcak içecek bulunur. Otelde ana yemek ya da akşam yemeği servisi yoktur; isterseniz online yemek siparişi uygulamalarından otele sipariş verebilirsiniz."
       },
       "en": {
         "q": "Is breakfast included in the room rate?",
-        "a": "Stays are priced room only, so you can add continental breakfast on the mornings you choose. Please let us know in advance. Breakfast includes honey, jam, butter, chocolate spread, white cheese, braided cheese, black and green olives, fresh vegetables, boiled eggs and a hot drink. The hotel does not serve main meals or dinner, but you can order in through online food-delivery apps."
+        "a": "Stays are priced room only, so you can add continental breakfast on the mornings you choose. Please let us know in advance; it can also be served in your room. Breakfast includes honey, jam, butter, chocolate spread, white cheese, braided cheese, black and green olives, fresh vegetables, boiled eggs and a hot drink. The hotel does not serve main meals or dinner, but you can order in through online food-delivery apps."
       }
     },
     {
