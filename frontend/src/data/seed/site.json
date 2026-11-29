@@ -1549,21 +1549,38 @@
       "media": "ist-pierre-loti"
     },
     {
-      "id": "camlica-tepesi",
-      "art": "boulevard",
+      "id": "camlica-kulesi",
+      "art": "galata",
       "collection": "smart",
       "verified": true,
       "tr": {
-        "name": "Çamlıca Tepesi",
+        "name": "Çamlıca Kulesi",
         "district": "Üsküdar",
-        "note": "288 metre yüksekliğinde; Boğaz’ın güneyi ve Haliç ağzı görünür."
+        "note": "Küçük Çamlıca Tepesi’nde, gözlem terasları ve restoranları olan iletişim kulesi."
       },
       "en": {
-        "name": "Çamlıca Hill",
+        "name": "Çamlıca Tower",
         "district": "Üsküdar",
-        "note": "At 288 m, with views of the southern Bosphorus and the mouth of the Golden Horn."
+        "note": "A telecommunications tower on Little Çamlıca Hill, with observation decks and restaurants."
       },
-      "media": "ist-camlica-tepesi"
+      "media": "ist-camlica-kulesi"
+    },
+    {
+      "id": "galata-koprusu",
+      "art": "bridge",
+      "collection": "icon",
+      "verified": true,
+      "tr": {
+        "name": "Galata Köprüsü",
+        "district": "Beyoğlu – Fatih",
+        "note": "Haliç üzerinde Karaköy ile Eminönü’nü bağlayan köprü."
+      },
+      "en": {
+        "name": "Galata Bridge",
+        "district": "Beyoğlu – Fatih",
+        "note": "The bridge over the Golden Horn linking Karaköy and Eminönü."
+      },
+      "media": "ist-galata-koprusu"
     }
   ]
 }

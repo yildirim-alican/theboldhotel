@@ -882,17 +882,31 @@
     }
   },
   {
-    "id": "ist-camlica-tepesi",
+    "id": "ist-camlica-kulesi",
     "folder": "city",
-    "source": "city/camlica-tepesi.jpg",
-    "slug": "the-bold-hotel-istanbul-rehber-camlica-tepesi",
-    "focus": "50% 40%",
-    "tr": "Çamlıca Tepesi’ndeki Büyük Çamlıca Camii akşam ışığında – Üsküdar, İstanbul",
-    "en": "Büyük Çamlıca Mosque lit up in the evening on Çamlıca Hill – Üsküdar, Istanbul",
+    "source": "city/camlica-kulesi.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-camlica-kulesi",
+    "focus": "50% 70%",
+    "tr": "Çamlıca Kulesi, ormanlık tepenin üzerinde yükselen beyaz kule – Üsküdar, İstanbul",
+    "en": "Çamlıca Tower rising above a wooded hill – Üsküdar, Istanbul",
     "credit": {
-      "author": "Ufukart",
+      "author": "Diego Delso",
       "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:%C3%87aml%C4%B1ca_Camii.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Torre_%C3%87aml%C4%B1ca,_Estambul,_Turqu%C3%ADa,_2024-09-29,_DD_25.jpg"
+    }
+  },
+  {
+    "id": "ist-galata-koprusu",
+    "folder": "city",
+    "source": "city/galata-koprusu.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-galata-koprusu",
+    "focus": "50% 50%",
+    "tr": "Galata Köprüsü’nde olta atan balıkçılar ve arkada Yeni Cami – Beyoğlu, Fatih, İstanbul",
+    "en": "Fishermen casting lines on Galata Bridge with the New Mosque behind – Beyoğlu and Fatih, Istanbul",
+    "credit": {
+      "author": "Martin Falbisoner",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fishermen_on_Galata_Bridge.JPG"
     }
   }
 ]

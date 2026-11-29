@@ -27,7 +27,8 @@
 | İstanbul Akvaryum | Mostafameraji | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Istanbul_Aquarium_01.jpg) |
 | Miniatürk | Alexxx1979 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Istanbul_Miniat%C3%BCrk_IMG_8341_1920.jpg) |
 | Pierre Loti Tepesi | Joseolgon | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:View_from_Pierre_Loti_Hill_1.jpg) |
-| Çamlıca Tepesi | Ufukart | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%C3%87aml%C4%B1ca_Camii.jpg) |
+| Çamlıca Kulesi | Diego Delso | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Torre_%C3%87aml%C4%B1ca,_Estambul,_Turqu%C3%ADa,_2024-09-29,_DD_25.jpg) |
+| Galata Köprüsü | Martin Falbisoner | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Fishermen_on_Galata_Bridge.JPG) |
 
 ## Yenileme
 Görseller `frontend/media-source/city/` altındadır (depoya girmez); `src/data/seed/media.json` kayıtlarındaki `credit` alanı kaynaktır. Yeni görsel eklerken yalnızca CC0 / PD ya da atıfla kullanılabilen lisansları seçin, `credit` alanını doldurun ve `npm run media:build` çalıştırın.
