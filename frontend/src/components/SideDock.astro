@@ -1,5 +1,5 @@
 ---
-// Sağ ortada sabit hızlı iletişim: telefon, WhatsApp, Instagram. Kaydırırken ekranda kalır; yalnızca panelde tanımlı olanlar.
+// Sağ ortada sabit hızlı iletişim: telefon, WhatsApp, Instagram, yol tarifi. Kaydırırken ekranda kalır; yalnızca panelde tanımlı olanlar.
 import { settings as S } from '../lib/data';
 import BrandIcon from './BrandIcon.astro';
 const { lang } = Astro.props as { lang: string };
@@ -9,12 +9,13 @@ const items = [
   S.phone && { k: 'phone', href: `tel:${S.phone}`, label: tr ? 'Hemen ara' : 'Call now', track: 'click_call', ext: false },
   wa && { k: 'whatsapp', href: wa, label: 'WhatsApp', track: 'click_whatsapp', ext: true },
   S.instagram && { k: 'instagram', href: S.instagram, label: 'Instagram', track: 'click_instagram', ext: true },
+  (S.lat && S.lng) && { k: 'location', href: `https://www.google.com/maps/dir/?api=1&destination=${S.lat},${S.lng}`, label: tr ? 'Yol tarifi al' : 'Get directions', track: 'click_directions', ext: true },
 ].filter(Boolean) as { k: string; href: string; label: string; track: string; ext: boolean }[];
 ---
 <nav class="sdock" aria-label={tr ? 'Hızlı iletişim' : 'Quick contact'}>
   {items.map((i) => (
     <a href={i.href} aria-label={i.label} title={i.label} data-track={i.track} data-loc="side-dock" target={i.ext ? '_blank' : undefined} rel={i.ext ? (i.k === 'instagram' ? 'noopener me' : 'noopener') : undefined}>
-      <BrandIcon name={i.k as 'phone' | 'whatsapp' | 'instagram'} />
+      <BrandIcon name={i.k as 'phone' | 'whatsapp' | 'instagram' | 'location'} />
     </a>
   ))}
 </nav>
