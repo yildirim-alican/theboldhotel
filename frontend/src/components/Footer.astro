@@ -1,15 +1,17 @@
 ---
-import { settings as S, pathFor, pathIn, routes, pageText, languages } from '../lib/data';
+import { settings as S, pathFor, pathIn, routes, pageText } from '../lib/data';
 import { t } from '../i18n/ui';
 import SocialLinks from './SocialLinks.astro';
 interface Props { lang: string; routeKey: string; alternates: Record<string, string>; }
 const { lang, alternates } = Astro.props;
 const year = new Date().getFullYear();
 const tr = lang === 'tr';
-const linkName = (key: string) => key === 'home' ? (tr ? 'Anasayfa' : 'Home') : (pageText(key, lang)?.name ?? pageText(key, lang)?.h1);
+// Kurumsal bağlantılar altbilgide kısa ve kurumsal adlarla gösterilir
+const SHORT: Record<string, [string, string]> = { corporate: ['Kurumsal Konaklama', 'Business stays'], medical: ['Sağlık Turizmi', 'Medical stays'], agents: ['Acenteler', 'Travel agents'] };
+const linkName = (key: string) => key === 'home' ? (tr ? 'Anasayfa' : 'Home') : SHORT[key] ? SHORT[key][tr ? 0 : 1] : (pageText(key, lang)?.name ?? pageText(key, lang)?.h1);
 const groups = [
   [tr ? 'Odalar' : 'Rooms', routes.filter((r) => r.key === 'rooms' || r.key.startsWith('room-'))],
-  [tr ? 'Otel' : 'Hotel', routes.filter((r) => ['location', 'gallery', 'blog', 'contact'].includes(r.key))],
+  [tr ? 'Otel' : 'Hotel', routes.filter((r) => ['gallery', 'blog', 'contact'].includes(r.key))],
   [tr ? 'Kurumsal' : 'Corporate', routes.filter((r) => ['corporate', 'medical', 'agents'].includes(r.key))],
 ] as const;
 ---
@@ -28,16 +30,14 @@ const groups = [
       {groups.map(([title, list]) => (
         <div><span class="eyebrow">{title}</span><ul role="list">{list.filter((r) => pathIn(r.key, lang)).map((r) => <li><a href={pathFor(r.key, lang)}>{linkName(r.key)}</a></li>)}</ul></div>
       ))}
-      <div><span class="eyebrow">{t(lang, 'nav.lang')}</span>
-        <ul role="list">{languages.map((l) => <li><a href={alternates[l.code] ?? pathFor('home', l.code)} hreflang={l.hreflang} lang={l.hreflang}>{l.name}</a></li>)}</ul>
-      </div>
-      <address><span class="eyebrow">{t(lang, 'footer.address')}</span>
-        <ul role="list"><li>{S.hotel_name}</li><li>{S.street}</li><li>{S.postal_code} {S.district}, {S.city}</li>
-          <li><a href={S.maps_link} rel="noopener" target="_blank" data-track="click_directions" data-loc="footer">{t(lang, 'cta.directions')}</a></li></ul>
-      </address>
     </nav>
     <div class="ft__brand">
       <img class="ft__logo" src="/media/brand/logo/the-bold-hotel-logo-gold.webp" width="810" height="185" alt={S.hotel_name} loading="lazy" decoding="async" />
+      <address class="ft__addr">
+        <span>{S.street}</span>
+        <span>{S.postal_code} {S.district}, {S.city}</span>
+        <a href={S.maps_link} rel="noopener" target="_blank" data-track="click_directions" data-loc="footer">{t(lang, 'cta.directions')}</a>
+      </address>
       <small>© {year} {S.hotel_name}. {t(lang, 'footer.rights')}</small>
     </div>
   </div>
@@ -53,5 +53,7 @@ const groups = [
   .ft__nav a:hover { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); text-underline-offset: 0.3em; }
   .ft__brand { display: grid; gap: var(--space-5); justify-items: center; text-align: center; padding-block-end: calc(var(--space-6) + 4.5rem); color: var(--fg-muted); }
   .ft__logo { inline-size: min(100%, 22rem); block-size: auto; }
+  .ft__addr { font-style: normal; display: grid; gap: var(--space-1); justify-items: center; color: var(--on-marble-muted); font-size: var(--t-2); line-height: 1.5; }
+  .ft__addr a { margin-block-start: var(--space-2); color: var(--on-marble); font-weight: 500; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--gold-bright) 70%, transparent); text-underline-offset: 0.3em; }
   @media (min-width: 900px) { .ft__brand { padding-block-end: var(--space-6); } }
 </style>
