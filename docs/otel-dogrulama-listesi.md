@@ -136,3 +136,6 @@ Eski sitedeki "metroya 1 dk, Cevahir 6 dk" iddiaları gerçek yürüme rotaları
 
 - Selahattin Pınar Caddesi'nin metro girişine **en yakın** noktasından bile rota 4 dk sürüyor; yani "1 dk" hiçbir bina numarası için doğru değil. Gerçek bina caddenin neresindeyse süre 4–7 dk arasındadır.
 - **Otel doğrulamalı:** (1) Koordinat doğru mu (OSM'de "No:28" adres kaydı yok), (2) kapıdan metro girişine gerçek süre. Düzeltme gerekirse `site.json` → `places[].walk_min` ve meta/SSS metinleri güncellenir; haritayı yenilemek için `npm run map:build`.
+
+## Oda metrekareleri (otelden, 2026-11-30)
+Single 12 m² · Double Standart 20 m² · Twin 28 m² · Triple 28 m² · King 34 m² · Deluxe 34 m² · Deluxe Jacuzzi Suit 34 m². Eski değerler (14 / 18 / 22 m²) canlı siteden kalmaydı; geçersizdir.
