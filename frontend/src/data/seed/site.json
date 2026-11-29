@@ -771,13 +771,6 @@
       "en": "Zorlu Center"
     },
     {
-      "id": "kent-fasil",
-      "type": "Place",
-      "walk_min": null,
-      "tr": "Kent Fasıl",
-      "en": "Kent Fasıl"
-    },
-    {
       "id": "buyuk-sahne",
       "type": "PerformingArtsTheater",
       "walk_min": null,
