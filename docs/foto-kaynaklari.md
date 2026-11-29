@@ -34,7 +34,7 @@ Not: Astoria için Commons'ta kullanılabilir bir fotoğraf bulunamadı; karoda 
 
 Ana sayfa hero'su yalnızca İstanbul klipleriyle çalışır (`src/motion/hero-clips.ts`, veri: `src/data/hero-clips.json`). İlk klibin posteri anında görünür; klipler sırayla, yavaş geri çekilen çapraz geçişle oynar, sıradaki klip önceden ısıtılır. Azaltılmış hareket, veri tasarrufu ve 2G bağlantıda klip hiç indirilmez, yalnızca poster kalır.
 
-Kaynak: Pexels (ücretsiz kullanım lisansı, atıf zorunlu değil); dosyalar sitenin sahibi tarafından indirilip sağlandı. Pexels sayfaları otomatik erişime kapalı olduğundan çekim sahiplerinin adları bilinmiyor; etiket sağ altta "© Pexels" yazar ve klibin Pexels sayfasına bağlanır. Adı öğrenilen çekim sahibi `hero-clips.json` içine `author` alanıyla eklenip etikete yansıtılabilir.
+Kaynak: Pexels (ücretsiz kullanım lisansı, atıf zorunlu değil); dosyalar sitenin sahibi tarafından indirilip sağlandı. Pexels sayfaları otomatik erişime kapalı olduğundan çekim sahiplerinin adları bilinmiyor; hero üzerinde etiket gösterilmez (Pexels lisansı atıf istemez).
 
 | Sıra | Klip | Pexels kimliği |
 |---|---|---|

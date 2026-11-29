@@ -9,7 +9,6 @@ export function initHeroClips() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || nav.connection?.saveData || /(^|-)2g$/.test(nav.connection?.effectiveType ?? '')) return;
   const clips = [...root.querySelectorAll<HTMLVideoElement>('video[data-webm]')];
   if (clips.length < 2) return;
-  const credit = document.querySelector<HTMLAnchorElement>('[data-hero-credit]');
   const canWebm = !!document.createElement('video').canPlayType('video/webm; codecs="vp9"');
   let visible = true;
   new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(root);
@@ -17,11 +16,6 @@ export function initHeroClips() {
 
   const warm = (v: HTMLVideoElement) => { if (!v.src) { v.preload = 'auto'; v.src = canWebm ? v.dataset.webm! : v.dataset.mp4!; v.load(); } };
   const ready = async (v: HTMLVideoElement) => { for (let i = 0; i < 40 && v.readyState < 3; i++) await wait(250); return v.readyState >= 3; };
-  const setCredit = (v: HTMLVideoElement) => {
-    if (!credit) return;
-    credit.hidden = false; credit.href = v.dataset.href!;
-    const s = credit.querySelector('span'); if (s) s.textContent = `© ${v.dataset.by}`;
-  };
   const reset = (v: HTMLVideoElement) => {      // yeniden oynatmadan önce başlangıç ölçeğine ani dönüş (geçişsiz)
     v.style.transition = 'none'; v.classList.remove('is-on', 'is-out'); void v.offsetWidth; v.style.transition = '';
   };
@@ -37,7 +31,7 @@ export function initHeroClips() {
       if (!(await ready(v))) { await wait(1000); continue; }
       reset(v); v.currentTime = 0;
       try { await v.play(); } catch { continue; }
-      v.classList.add('is-on'); setCredit(v);
+      v.classList.add('is-on');
       root.classList.add('is-live');
       warm(next);                                   // sıradaki klip arka planda hazırlanır
       if (prev && prev !== v) { const p = prev; p.classList.remove('is-on'); p.classList.add('is-out'); setTimeout(() => { p.pause(); p.removeAttribute('src'); p.load(); }, 1900); }   // oynayan klip sönünce bellek boşaltılır

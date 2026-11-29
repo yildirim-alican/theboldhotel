@@ -1,6 +1,7 @@
 ---
 // Sağ ortada sabit hızlı iletişim: telefon, WhatsApp, Instagram. Kaydırırken ekranda kalır; yalnızca panelde tanımlı olanlar.
 import { settings as S } from '../lib/data';
+import BrandIcon from './BrandIcon.astro';
 const { lang } = Astro.props as { lang: string };
 const tr = lang === 'tr';
 const wa = S.whatsapp ? `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(tr ? 'Merhaba, The Bold Hotel Şişli hakkında bilgi almak istiyorum.' : 'Hello, I would like some information about The Bold Hotel Şişli.')}` : null;
@@ -13,17 +14,18 @@ const items = [
 <nav class="sdock" aria-label={tr ? 'Hızlı iletişim' : 'Quick contact'}>
   {items.map((i) => (
     <a href={i.href} aria-label={i.label} title={i.label} data-track={i.track} data-loc="side-dock" target={i.ext ? '_blank' : undefined} rel={i.ext ? (i.k === 'instagram' ? 'noopener me' : 'noopener') : undefined}>
-      {i.k === 'phone' && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.500l1.800 4.500-2.200 1.400a11 11 0 0 0 5 5l1.400-2.200L19 14.500V18a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg>}
-      {i.k === 'whatsapp' && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.9 7L4 20l1.4-4A8 8 0 1 1 20 11.6Z" /><path d="M9.2 8.6c.2 2.4 2.8 5 5.2 5.2l1.200-1.200-1.900-1-.9.7c-.9-.4-1.900-1.400-2.300-2.300l.7-.9-1-1.900Z" /></svg>}
-      {i.k === 'instagram' && <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.200" cy="6.800" r="0.900" fill="currentColor" stroke="none" /></svg>}
+      <BrandIcon name={i.k as 'phone' | 'whatsapp' | 'instagram'} />
     </a>
   ))}
 </nav>
 <style>
   .sdock { position: fixed; z-index: 38; inset-inline-end: 0; inset-block-start: 50%; translate: 0 -50%; display: grid; gap: 1px; padding: var(--space-1); border-radius: var(--r-card) 0 0 var(--r-card); background: var(--glass-dark); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow-dark); border: 1px solid var(--line-on-marble); border-inline-end: 0; }
   .sdock a { display: grid; place-items: center; inline-size: 3.5rem; block-size: 3.5rem; border-radius: var(--r-field); color: var(--on-marble); transition: background var(--d-1), color var(--d-1); }
+  .sdock a { --bi: 1.7rem; }
   .sdock a:hover { background: color-mix(in srgb, var(--on-marble) 12%, transparent); color: var(--gold-bright); }
-  .sdock svg { inline-size: 1.75rem; block-size: 1.75rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  /* Marka renkleri yalnızca üzerine gelince */
+  .sdock a[href*='wa.me']:hover { color: var(--brand-whatsapp); }
+  .sdock a[href*='instagram']:hover { color: var(--brand-instagram); }
   /* Telefon ve mobilde alttaki hızlı eylem çubuğu (Ara, WhatsApp) aynı işi görür; form alanlarını kapatmaması için gizlenir */
   @media (max-width: 899px) { .sdock { display: none; } }
 </style>

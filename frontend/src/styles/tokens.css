@@ -25,6 +25,8 @@
     --gold-press: #b78f3b;
     --on-gold: #1c2127;
     --gold-bright: #ddbd6c;         /* mermer üstünde küçük altın metin (AA) */
+    --brand-whatsapp: #25d366;      /* yalnızca WhatsApp ikonunun üzerine gelme rengi */
+    --brand-instagram: #ff5d8f;     /* yalnızca Instagram ikonunun üzerine gelme rengi */
 
     /* --- mermer üstünde metin */
     --on-marble: #f3eee2;
