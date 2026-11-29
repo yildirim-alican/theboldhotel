@@ -33,7 +33,7 @@ const streets = geo.roadLabels.filter((l: any) => !/viyad/i.test(l.t)).slice(0, 
 ---
 <div class="mf" data-map data-src={embed} data-title={t(lang, 'map.title')}>
   <div class="mf-frame">
-    <div class="mf-map">
+    <div class="mf-map" style={`aspect-ratio:${vw} / ${vh}`}>
     <svg class="mf-art" viewBox={`${vx} ${vy} ${vw} ${vh}`} preserveAspectRatio="xMidYMid slice" style={`--u:${u}`} role="img" aria-label={tr ? `${S.hotel_name} ve yakın noktaların haritası` : `Map of ${S.hotel_name} and nearby places`}>
       <g class="b">{geo.buildings.map((d: string) => <path d={d} />)}</g>
       <g class="r r--minor">{geo.roads.filter((r: any) => r.c === 'minor').map((r: any) => <path d={r.d} />)}</g>
@@ -82,7 +82,7 @@ const streets = geo.roadLabels.filter((l: any) => !/viyad/i.test(l.t)).slice(0, 
 </div>
 <style>
   .mf-frame { border-radius: var(--r-panel); overflow: clip; background: var(--marble); color: var(--on-marble); }
-  .mf-map { position: relative; aspect-ratio: 1.6 / 1; overflow: clip; }
+  .mf-map { position: relative; overflow: clip; }
   .mf-art { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
 
   /* Katmanlar: binalar → yollar (küçükten büyüğe) → metro → otel → noktalar. Sokak vurgusu yok; kalınlıklar --u ile ölçeklenir. */

@@ -69,7 +69,7 @@ const EXTRA = ['zorlu-center'];
 const pts = [[0, 0], ...Object.entries(found).filter(([k]) => !EXTRA.includes(k)).map(([, f]) => [f.x, f.y])];
 const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
 let w = (Math.max(...xs) - Math.min(...xs)) * 1.25 + 700, h = (Math.max(...ys) - Math.min(...ys)) * 1.25 + 300;
-if (w / h < 1.6) w = h * 1.6; else h = w / 1.6;
+h = w / 2.3;   // geniş ve alçak pencere: noktaların dışında ölü alan bırakılmaz (genişlik noktaların yatay yayılımından gelir)
 const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
 const view = [Math.round(cx - w / 2), Math.round(cy - h / 2), Math.round(w), Math.round(h)];
 const inView = ([x, y], pad = 0) => x >= view[0] - pad && x <= view[0] + view[2] + pad && y >= view[1] - pad && y <= view[1] + view[3] + pad;
