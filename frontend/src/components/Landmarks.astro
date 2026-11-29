@@ -8,10 +8,10 @@ const { lang } = Astro.props as { lang: string };
 const tr = lang === 'tr';
 const all = landmarks.filter((l) => l.verified !== false && l[lang]);
 const groups = [
-  { key: 'near', title: tr ? 'Yakın çevre' : 'Around the hotel', lead: tr ? 'Alışveriş, sahne ve semt rotaları.' : 'Shopping, stage and neighbourhood routes.', spans: [7, 5, 5, 7] },
+  { key: 'near', title: tr ? 'Yakın çevre' : 'Around the hotel', lead: tr ? 'Alışveriş, sahne ve semt rotaları.' : 'Shopping, stage and neighbourhood routes.', spans: [7, 5, 5, 7, 12] },
   { key: 'business', title: tr ? 'İş merkezleri' : 'Business centres', lead: tr ? 'Şişli ve Büyükdere hattındaki kuleler ve alışveriş merkezleri.' : 'Towers and shopping centres along Şişli and Büyükdere.', spans: [7, 5, 4, 4, 4] },
-  { key: 'icon', title: tr ? 'Şehrin ikonları' : 'City icons', lead: tr ? 'İlk kez gelenlerin ilk rotası.' : 'The first route for first-time visitors.', spans: [4, 4, 4, 3, 5, 4, 6, 6] },
-  { key: 'smart', title: tr ? 'Akıllı tercihler' : 'Smart picks', lead: tr ? 'Kısa bir geçişle ulaşılan keyifli duraklar.' : 'Easy, rewarding stops a short ride away.', spans: [7, 5] },
+  { key: 'icon', title: tr ? 'Şehrin ikonları' : 'City icons', lead: tr ? 'İlk kez gelenlerin ilk rotası.' : 'The first route for first-time visitors.', spans: [4, 4, 4, 3, 5, 4, 6, 6, 4, 4, 4] },
+  { key: 'smart', title: tr ? 'Akıllı tercihler' : 'Smart picks', lead: tr ? 'Kısa bir geçişle ulaşılan keyifli duraklar.' : 'Easy, rewarding stops a short ride away.', spans: [7, 5, 6, 6] },
 ].map((g) => ({ ...g, items: all.filter((l) => (l.collection ?? 'icon') === g.key) })).filter((g) => g.items.length);
 const tones = ['marble', 'sand', 'ink', 'gold'];
 let n = 0;

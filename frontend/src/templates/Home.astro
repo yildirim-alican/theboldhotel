@@ -16,7 +16,7 @@ import { orderedPosts } from '../lib/posts';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('home', lang);
 const tr = lang === 'tr';
-const walk = places.filter((p) => p.walk_min);
+const walk = places.filter((p) => p.walk_min && p.walk_min < 20);   // ana sayfada yalnızca 20 dakikadan yakın noktalar; tamamı konum sayfasında
 const journal = pathIn('blog', lang) ? orderedPosts().slice(0, 3) : [];
 // Fotoğrafı olan odalar önce (yer tutucular sonda)
 const showcase = rooms.slice().sort((a, b) => (b.images?.length ? 1 : 0) - (a.images?.length ? 1 : 0));

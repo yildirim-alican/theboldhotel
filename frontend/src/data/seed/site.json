@@ -726,8 +726,8 @@
     },
     {
       "id": "laundry",
-      "tr": "Çamaşır, ütü ve kuru temizleme",
-      "en": "Laundry, ironing and dry cleaning",
+      "tr": "Çamaşır, ütü ve ücretli kuru temizleme",
+      "en": "Laundry, ironing and paid dry cleaning",
       "schema": "Laundry service"
     },
     {
@@ -881,11 +881,11 @@
       ],
       "tr": {
         "q": "Otelde otopark, çamaşır ve ütü hizmeti var mı?",
-        "a": "Evet. Kapalı otoparkımız var; ayrıca çamaşır yıkama, ütü ve kuru temizleme hizmeti sunuyoruz. Odalarda çelik kasa ve dikiş kiti de bulunur."
+        "a": "Evet. Kapalı otoparkımız var; ayrıca çamaşır yıkama, ütü ve ücretli kuru temizleme hizmeti sunuyoruz. Odalarda çelik kasa ve dikiş kiti de bulunur."
       },
       "en": {
         "q": "Does the hotel have parking, laundry and ironing?",
-        "a": "Yes. We have covered parking, and we offer laundry, ironing and dry-cleaning services. Rooms also have an in-room safe and a sewing kit."
+        "a": "Yes. We have covered parking, and we offer laundry, ironing and paid dry-cleaning services. Rooms also have an in-room safe and a sewing kit."
       }
     },
     {
@@ -1309,6 +1309,91 @@
         "note": "A ferry ride to the Asian side: market, cafés and the shore."
       },
       "media": "ist-kadikoy"
+    },
+    {
+      "id": "sisli-camii",
+      "art": "boulevard",
+      "collection": "near",
+      "verified": true,
+      "tr": {
+        "name": "Şişli Camii ve Meydanı",
+        "district": "Şişli",
+        "note": "Semtin simgesi; meydan gün boyu hareketli bir buluşma noktası."
+      },
+      "en": {
+        "name": "Şişli Mosque and Square",
+        "district": "Şişli",
+        "note": "The district’s landmark; the square is a busy meeting point all day."
+      },
+      "media": "ist-sisli-camii"
+    },
+    {
+      "id": "sultanahmet-camii",
+      "art": "hagia",
+      "collection": "icon",
+      "verified": true,
+      "tr": {
+        "name": "Sultanahmet Camii",
+        "district": "Fatih",
+        "note": "Mavi Cami olarak da bilinen, altı minareli tarihî cami."
+      },
+      "en": {
+        "name": "Sultan Ahmed Mosque (Blue Mosque)",
+        "district": "Fatih",
+        "note": "The historic mosque with six minarets, also known as the Blue Mosque."
+      },
+      "media": "ist-sultanahmet-camii"
+    },
+    {
+      "id": "rumeli-hisari",
+      "art": "topkapi",
+      "collection": "smart",
+      "verified": true,
+      "tr": {
+        "name": "Rumeli Hisarı",
+        "district": "Sarıyer",
+        "note": "Boğaz kıyısında, 15. yüzyıldan kalma kale."
+      },
+      "en": {
+        "name": "Rumeli Fortress",
+        "district": "Sarıyer",
+        "note": "A 15th-century fortress on the Bosphorus shore."
+      },
+      "media": "ist-rumeli-hisari"
+    },
+    {
+      "id": "emirgan",
+      "art": "boulevard",
+      "collection": "smart",
+      "verified": true,
+      "tr": {
+        "name": "Emirgan Korusu",
+        "district": "Sarıyer",
+        "note": "Lale festivali ve yeşil yürüyüş yollarıyla bilinen koru."
+      },
+      "en": {
+        "name": "Emirgan Park",
+        "district": "Sarıyer",
+        "note": "A park known for its tulip festival and green walking paths."
+      },
+      "media": "ist-emirgan"
+    },
+    {
+      "id": "suleymaniye",
+      "art": "hagia",
+      "collection": "icon",
+      "verified": true,
+      "tr": {
+        "name": "Süleymaniye Camii",
+        "district": "Fatih",
+        "note": "Haliç’e bakan tepede, Mimar Sinan’ın eseri."
+      },
+      "en": {
+        "name": "Süleymaniye Mosque",
+        "district": "Fatih",
+        "note": "On a hill above the Golden Horn, a work of the architect Sinan."
+      },
+      "media": "ist-suleymaniye"
     }
   ]
 }

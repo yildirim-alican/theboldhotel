@@ -684,5 +684,75 @@
     "focus": "50% 45%",
     "tr": "Astoria ikiz kuleleri akşam ışıklarıyla, Büyükdere Caddesi – Esentepe, Şişli, İstanbul",
     "en": "The Astoria twin towers lit at dusk on Büyükdere Avenue – Esentepe, Şişli, Istanbul"
+  },
+  {
+    "id": "ist-sisli-camii",
+    "folder": "city",
+    "source": "city/sisli-camii.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-sisli-camii",
+    "focus": "50% 50%",
+    "tr": "Şişli Camii’nin cephesi – Şişli Meydanı, İstanbul",
+    "en": "Facade of the Şişli Mosque – Şişli Square, Istanbul",
+    "credit": {
+      "author": "Elmacenderesi",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%9Ei%C5%9Fli_Mosque_Facade.jpg"
+    }
+  },
+  {
+    "id": "ist-sultanahmet-camii",
+    "folder": "city",
+    "source": "city/sultanahmet-camii.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-sultanahmet-camii",
+    "focus": "50% 50%",
+    "tr": "Sultanahmet Camii’nin dış cephesi – Fatih, İstanbul",
+    "en": "Exterior of the Sultan Ahmed Mosque – Fatih, Istanbul",
+    "credit": {
+      "author": "Moonik",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Exterior_of_Sultan_Ahmed_I_Mosque_in_Istanbul,_Turkey_002.jpg"
+    }
+  },
+  {
+    "id": "ist-rumeli-hisari",
+    "folder": "city",
+    "source": "city/rumeli-hisari.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-rumeli-hisari",
+    "focus": "50% 50%",
+    "tr": "Rumeli Hisarı’nın surları ve kuleleri – Sarıyer, İstanbul",
+    "en": "Walls and towers of Rumeli Fortress – Sarıyer, Istanbul",
+    "credit": {
+      "author": "Jwslubbock",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rumelihisar%C4%B1,_Kale,_Istanbul.jpg"
+    }
+  },
+  {
+    "id": "ist-emirgan",
+    "folder": "city",
+    "source": "city/emirgan.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-emirgan",
+    "focus": "50% 50%",
+    "tr": "Emirgan Korusu’nda lale festivali – Sarıyer, İstanbul",
+    "en": "Tulip festival in Emirgan Park – Sarıyer, Istanbul",
+    "credit": {
+      "author": "Husain007",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tulip_Festival_Emirgan_2018.jpg"
+    }
+  },
+  {
+    "id": "ist-suleymaniye",
+    "folder": "city",
+    "source": "city/suleymaniye.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-suleymaniye",
+    "focus": "50% 50%",
+    "tr": "Süleymaniye Camii’nin iç kubbesi ve hat panoları – Fatih, İstanbul",
+    "en": "The inner dome and calligraphic panels of the Süleymaniye Mosque – Fatih, Istanbul",
+    "credit": {
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:S%C3%BCleymaniye_Mosque_February_2013_01.jpg"
+    }
   }
 ]
