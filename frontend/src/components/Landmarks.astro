@@ -99,7 +99,7 @@ const credits = all.filter((l) => l.media && media[l.media]?.credit).map((l) => 
     }
   }
   /* 3B akış tuvali: görünüm alanını kaplar, yalnızca bölüm görünürken çizer; karolar (DOM) üstte kalır, düzlemler altlarında çizilir */
-  .city-gl { position: fixed; inset: 0; inline-size: 100vw; block-size: 100vh; pointer-events: none; z-index: 0; visibility: hidden; }
+  .city-gl { position: fixed; inset: 0; inline-size: 100%; block-size: 100%; pointer-events: none; z-index: 0; visibility: hidden; }
   :global(html.is-city-gl) .lm__tile { animation: none; }
   :global(html.is-city-gl) .lm__tile :global(.lm-art), :global(html.is-city-gl) .lm__tile :global(.lm__media), :global(html.is-city-gl) .lm__video { visibility: hidden; }
   @media (max-width: 899px) {
