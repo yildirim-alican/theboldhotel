@@ -780,14 +780,14 @@
     {
       "id": "arti-sahne",
       "type": "PerformingArtsTheater",
-      "walk_min": null,
+      "walk_min": 5,
       "tr": "Artı Sahne",
       "en": "Artı Sahne"
     },
     {
       "id": "mayadroom",
-      "type": "Place",
-      "walk_min": null,
+      "type": "Organization",
+      "walk_min": 7,
       "tr": "Mayadroom",
       "en": "Mayadroom"
     }
