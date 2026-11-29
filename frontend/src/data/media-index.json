@@ -1398,5 +1398,29 @@
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:S%C3%BCleymaniye_Mosque_February_2013_01.jpg"
     }
+  },
+  "ist-misir-carsisi": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-misir-carsisi.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-misir-carsisi",
+    "width": 1600,
+    "height": 2400,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 45%",
+    "alt": {
+      "tr": "Mısır Çarşısı’nın kemerli, tezgâhlı ana koridoru – Eminönü, İstanbul",
+      "en": "The vaulted main aisle of the Spice Bazaar with its shops – Eminönü, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Tarikkaanmuslu",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Interior_of_Spice_Bazaar_(Misir_Carsisi),_Istanbul_-_Tarik_Kaan_Muslu.jpg"
+    }
   }
 }
