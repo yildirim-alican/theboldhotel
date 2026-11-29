@@ -22,7 +22,7 @@
     "instagram": "https://www.instagram.com/theboldotel/",
     "number_of_rooms": 36,
     "checkin_time": "14:00",
-    "checkout_time": "11:00",
+    "checkout_time": "12:00",
     "price_range": "",
     "gtm_id": "GTM-K6CF5D3J",
     "hms_booking_url": "",
@@ -603,10 +603,10 @@
         "jacuzzi"
       ],
       "images": [
+        "jakuzili-lux-suit-romantik-jakuzi-02",
         "jakuzili-lux-suit-oturma-alani-01",
         "jakuzili-lux-suit-yatak-ve-jakuzi-01",
         "jakuzili-lux-suit-jakuzi-oturma-alani-01",
-        "jakuzili-lux-suit-romantik-jakuzi-02",
         "jakuzili-lux-suit-jakuzi-01"
       ],
       "i18n": {
@@ -794,11 +794,11 @@
       ],
       "tr": {
         "q": "Giriş ve çıkış saatleri nedir?",
-        "a": "The Bold Hotel Şişli'de girişler 14:00'te, çıkışlar 11:00'de yapılır."
+        "a": "The Bold Hotel Şişli'de girişler 14:00'te, çıkışlar 12:00'de yapılır."
       },
       "en": {
         "q": "What are the check-in and check-out times?",
-        "a": "Check-in at The Bold Hotel Şişli is at 14:00 and check-out is at 11:00."
+        "a": "Check-in at The Bold Hotel Şişli is at 14:00 and check-out is at 12:00."
       }
     },
     {
@@ -1017,6 +1017,23 @@
         "note": "An office tower and shopping mall on Büyükdere Avenue."
       },
       "media": "ist-metrocity"
+    },
+    {
+      "id": "kanyon",
+      "art": "mall",
+      "collection": "business",
+      "verified": true,
+      "media": "ist-kanyon",
+      "tr": {
+        "name": "Kanyon",
+        "district": "Levent",
+        "note": "Ofis ve alışveriş merkezi; açık avlulu, katlı tasarımıyla bilinir."
+      },
+      "en": {
+        "name": "Kanyon",
+        "district": "Levent",
+        "note": "An office and shopping complex known for its open-air, multi-level design."
+      }
     },
     {
       "id": "levent-is-merkezleri",

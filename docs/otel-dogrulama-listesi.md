@@ -27,7 +27,7 @@ Canlı sitede yalnızca Standart (14 m²), Suit (18 m²) ve Jakuzili Lüx Suit (
 - Single, Twin, King ve Triple için profesyonel fotoğraf çekimi gerekiyor (canlı sitede bu tiplerin fotoğrafı yok). O zamana kadar sitede "Fotoğraf yakında" marka görseli duruyor; başka odanın fotoğrafı gösterilmiyor.
 
 ## 0b. Canlı siteden doğrulandı (işlendi)
-Giriş 14:00 / çıkış 11:00 · kahvaltı oda fiyatına dahil değil · kablosuz internet, klima, TV, özel banyo (Standart/Suit sayfaları) · 7/24 resepsiyon ve 7/24 restoran-kafe · havalimanı transferi · büyük ve küçük havlular · günlük, haftalık ve uzun süreli konaklama.
+Giriş 14:00 / çıkış 12:00 · kahvaltı oda fiyatına dahil değil · kablosuz internet, klima, TV, özel banyo (Standart/Suit sayfaları) · 7/24 resepsiyon ve 7/24 restoran-kafe · havalimanı transferi · büyük ve küçük havlular · günlük, haftalık ve uzun süreli konaklama.
 
 ## A. Blog yazılarından çıkarılan iddialar
 Toplam 26 cümle, 8 konu altında toplandı. Parantez içindeki sayı, iddianın kaç cümlede geçtiğini gösterir.
@@ -64,7 +64,7 @@ Toplam 26 cümle, 8 konu altında toplandı. Parantez içindeki sayı, iddianın
 
 | # | Soru | Cevap |
 |---|---|---|
-| C1–C2 | Giriş 14:00 / çıkış 11:00 (canlı sitede yazıyor). Hâlâ geçerli mi? | ☐ E ☐ H → ___ |
+| C1–C2 | Giriş 14:00 / çıkış 12:00 (otel tarafından 12:00 olarak bildirildi). Doğrulandı mı? | ☐ E ☐ H → ___ |
 | C3 | Erken giriş / geç çıkış mümkün mü, ücreti nedir? | |
 | C4 | Gecelik fiyat aralığı (en düşük – en yüksek, TL veya EUR) | ___ – ___ |
 | C5 | İptal politikası (kısa özet) | |
