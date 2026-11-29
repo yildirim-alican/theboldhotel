@@ -71,3 +71,16 @@ Kaynak: Pexels (ücretsiz kullanım lisansı, atıf zorunlu değil); dosyalar si
 | 31 | Şehirde gece trafiği | 13062477 |
 
 Dönüştürme (ffmpeg): 1280×720, 25–30 kare/sn, sessiz, 4,6–8 sn; WebM (VP9, 650 KB–1,1 MB) ve MP4 (H.264, 0,7–1,3 MB) yedek. 4K ve 60 kare/sn kaynaklar 30 kare/sn'ye tam bölümle indirildi (takılma yok). Sağlanan klibin tamamı kullanıldı (31 klip). Ham dosyalar depoya girmez.
+
+## İstanbul rehberi: sonradan eklenen görseller (2026-11-29)
+Kaynak: Wikimedia Commons. Siteye yalnızca fotoğrafçı adı yazılır; lisans bilgisi bu tabloda tutulur.
+
+| Yer | Fotoğrafçı | Lisans | Kaynak |
+|---|---|---|---|
+| Şişli Camii | Elmacenderesi | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Şişli_Mosque_Facade.jpg |
+| Sultanahmet Camii | Moonik | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Exterior_of_Sultan_Ahmed_I_Mosque_in_Istanbul,_Turkey_002.jpg |
+| Süleymaniye Camii | Arild Vågen | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Süleymaniye_Mosque_February_2013_01.jpg |
+| Rumeli Hisarı | Jwslubbock | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Rumelihisarı,_Kale,_Istanbul.jpg |
+| Emirgan Korusu | Husain007 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Tulip_Festival_Emirgan_2018.jpg |
+
+Elenenler: Maçka Demokrasi Parkı ve Harbiye Askerî Müzesi (görsel yalnızca tabela/kapı), Mısır Çarşısı (indirilen kare balık tezgâhıydı).
