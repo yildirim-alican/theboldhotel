@@ -916,7 +916,8 @@
         "name": "Zorlu Center",
         "district": "Beşiktaş",
         "note": "Shopping, performing arts and dining at one address."
-      }
+      },
+      "media": "ist-zorlu-center"
     },
     {
       "id": "cevahir-avm",
@@ -932,7 +933,8 @@
         "name": "Cevahir Mall",
         "district": "Şişli",
         "note": "One of the best-known shopping addresses on the Mecidiyeköy–Şişli line."
-      }
+      },
+      "media": "ist-cevahir-avm"
     },
     {
       "id": "nisantasi",
@@ -948,7 +950,8 @@
         "name": "Nişantaşı",
         "district": "Şişli",
         "note": "The city's elegant quarter of boutiques, cafés and galleries."
-      }
+      },
+      "media": "ist-nisantasi"
     },
     {
       "id": "taksim-istiklal",
@@ -964,7 +967,8 @@
         "name": "Taksim and İstiklal",
         "district": "Beyoğlu",
         "note": "The square, the nostalgic tram and the pedestrian avenue."
-      }
+      },
+      "media": "ist-taksim-istiklal"
     },
     {
       "id": "ayasofya",
@@ -980,7 +984,8 @@
         "name": "Hagia Sophia",
         "district": "Fatih",
         "note": "The great dome and minarets that mark the historic peninsula."
-      }
+      },
+      "media": "ist-ayasofya"
     },
     {
       "id": "topkapi-sarayi",
@@ -996,7 +1001,8 @@
         "name": "Topkapı Palace",
         "district": "Fatih",
         "note": "The courtyards and towers of the Ottoman palace."
-      }
+      },
+      "media": "ist-topkapi-sarayi"
     },
     {
       "id": "kapalicarsi",
@@ -1012,7 +1018,8 @@
         "name": "Grand Bazaar",
         "district": "Fatih",
         "note": "The historic covered market of arched streets."
-      }
+      },
+      "media": "ist-kapalicarsi"
     },
     {
       "id": "yerebatan-sarnici",
@@ -1028,7 +1035,8 @@
         "name": "Basilica Cistern",
         "district": "Fatih",
         "note": "An underground reservoir of columns in long rows."
-      }
+      },
+      "media": "ist-yerebatan-sarnici"
     },
     {
       "id": "galata-kulesi",
@@ -1044,7 +1052,8 @@
         "name": "Galata Tower",
         "district": "Beyoğlu",
         "note": "Its stone silhouette is among the most familiar lines of the skyline."
-      }
+      },
+      "media": "ist-galata-kulesi"
     },
     {
       "id": "dolmabahce-sarayi",
@@ -1054,13 +1063,14 @@
       "tr": {
         "name": "Dolmabahçe Sarayı",
         "district": "Beşiktaş",
-        "note": "Boğaz kıyısında uzanan uzun, simetrik bir cephe."
+        "note": "Boğaz kıyısında, altın bezemeli salonlarıyla ünlü saray."
       },
       "en": {
         "name": "Dolmabahçe Palace",
         "district": "Beşiktaş",
-        "note": "A long, symmetrical facade along the Bosphorus shore."
-      }
+        "note": "A Bosphorus-side palace known for its gilded halls."
+      },
+      "media": "ist-dolmabahce-sarayi"
     },
     {
       "id": "kiz-kulesi",
@@ -1076,7 +1086,8 @@
         "name": "Maiden's Tower",
         "district": "Üsküdar",
         "note": "A small tower standing in the water at the mouth of the Bosphorus."
-      }
+      },
+      "media": "ist-kiz-kulesi"
     },
     {
       "id": "bogaz-koprusu",
@@ -1092,7 +1103,8 @@
         "name": "Bosphorus Bridge",
         "district": "Beşiktaş · Üsküdar",
         "note": "The suspension bridge that joins two continents."
-      }
+      },
+      "media": "ist-bogaz-koprusu"
     },
     {
       "id": "ortakoy",
@@ -1108,7 +1120,8 @@
         "name": "Ortaköy",
         "district": "Beşiktaş",
         "note": "A mosque, a bridge view and a waterfront walk on the Bosphorus."
-      }
+      },
+      "media": "ist-ortakoy"
     },
     {
       "id": "kadikoy",
@@ -1124,7 +1137,8 @@
         "name": "Kadıköy and Moda",
         "district": "Kadıköy",
         "note": "A ferry ride to the Asian side: market, cafés and the shore."
-      }
+      },
+      "media": "ist-kadikoy"
     }
   ]
 }

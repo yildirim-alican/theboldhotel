@@ -88,7 +88,7 @@ for (const item of manifest) {
   outs.forEach((f) => expected.add(f));
   index[item.id] = {
     src: `/media/${item.folder}/${base}.jpg`, base: `/media/${item.folder}/${base}`, width: canonW, height: canonH, variants: widths,
-    focus: item.focus || '50% 50%', alt: { tr: item.tr, en: item.en }, featured: !!item.featured, folder: item.folder, score: item.score ?? null,
+    focus: item.focus || '50% 50%', alt: { tr: item.tr, en: item.en }, featured: !!item.featured, folder: item.folder, score: item.score ?? null, credit: item.credit ?? null,
   };
   const srcTime = fs.statSync(file).mtimeMs;
   const need = (f) => FORCE || !fs.existsSync(path.join(dir, f)) || fs.statSync(path.join(dir, f)).size === 0 || fs.statSync(path.join(dir, f)).mtimeMs < srcTime;

@@ -35,7 +35,8 @@
     },
     "featured": true,
     "folder": "hotel/lobby",
-    "score": 84.6
+    "score": 84.6,
+    "credit": null
   },
   "lobi-merdiven-01": {
     "src": "/media/hotel/lobby/the-bold-hotel-istanbul-avrupa-yakasi-sisli-lobi-merdiven-01.jpg",
@@ -55,7 +56,8 @@
     },
     "featured": false,
     "folder": "hotel/lobby",
-    "score": 83.2
+    "score": 83.2,
+    "credit": null
   },
   "lobi-resepsiyon-02": {
     "src": "/media/hotel/lobby/the-bold-hotel-istanbul-avrupa-yakasi-sisli-lobi-resepsiyon-02.jpg",
@@ -75,7 +77,8 @@
     },
     "featured": false,
     "folder": "hotel/lobby",
-    "score": 78.6
+    "score": 78.6,
+    "credit": null
   },
   "lobi-resepsiyon-03": {
     "src": "/media/hotel/reception/the-bold-hotel-istanbul-avrupa-yakasi-sisli-lobi-resepsiyon-03.jpg",
@@ -95,7 +98,8 @@
     },
     "featured": false,
     "folder": "hotel/reception",
-    "score": 82.9
+    "score": 82.9,
+    "credit": null
   },
   "lobi-oturma-salonu-02": {
     "src": "/media/hotel/lounge/the-bold-hotel-istanbul-avrupa-yakasi-sisli-lobi-oturma-salonu-02.jpg",
@@ -115,7 +119,8 @@
     },
     "featured": false,
     "folder": "hotel/lounge",
-    "score": 73.3
+    "score": 73.3,
+    "credit": null
   },
   "koridor-01": {
     "src": "/media/hotel/corridors/the-bold-hotel-istanbul-avrupa-yakasi-sisli-koridor-01.jpg",
@@ -135,7 +140,8 @@
     },
     "featured": false,
     "folder": "hotel/corridors",
-    "score": 46.8
+    "score": 46.8,
+    "credit": null
   },
   "single-oda-yatak-01": {
     "src": "/media/rooms/single-oda/the-bold-hotel-istanbul-sisli-mecidiyekoy-single-oda-yatak-01.jpg",
@@ -155,7 +161,8 @@
     },
     "featured": true,
     "folder": "rooms/single-oda",
-    "score": 51.3
+    "score": 51.3,
+    "credit": null
   },
   "single-oda-yatak-02": {
     "src": "/media/rooms/single-oda/the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-single-oda-yatak-02.jpg",
@@ -175,7 +182,8 @@
     },
     "featured": false,
     "folder": "rooms/single-oda",
-    "score": 50.9
+    "score": 50.9,
+    "credit": null
   },
   "single-oda-kose-01": {
     "src": "/media/rooms/single-oda/the-bold-hotel-istanbul-sisli-mecidiyekoy-single-oda-kose-01.jpg",
@@ -195,7 +203,8 @@
     },
     "featured": false,
     "folder": "rooms/single-oda",
-    "score": 54.3
+    "score": 54.3,
+    "credit": null
   },
   "single-oda-banyo-gorunum-01": {
     "src": "/media/rooms/single-oda/the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-single-oda-banyo-gorunum-01.jpg",
@@ -215,7 +224,8 @@
     },
     "featured": false,
     "folder": "rooms/single-oda",
-    "score": 62.5
+    "score": 62.5,
+    "credit": null
   },
   "single-oda-banyo-01": {
     "src": "/media/rooms/single-oda/the-bold-hotel-istanbul-sisli-mecidiyekoy-single-oda-banyo-01.jpg",
@@ -234,7 +244,8 @@
     },
     "featured": false,
     "folder": "rooms/single-oda",
-    "score": 53.2
+    "score": 53.2,
+    "credit": null
   },
   "standart-oda-yatak-genis-01": {
     "src": "/media/rooms/standart-oda/the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-standart-oda-yatak-genis-01.jpg",
@@ -254,7 +265,8 @@
     },
     "featured": true,
     "folder": "rooms/standart-oda",
-    "score": 52.4
+    "score": 52.4,
+    "credit": null
   },
   "standart-oda-yatak-minibar-01": {
     "src": "/media/rooms/standart-oda/the-bold-hotel-istanbul-sisli-mecidiyekoy-standart-oda-yatak-minibar-01.jpg",
@@ -274,7 +286,8 @@
     },
     "featured": false,
     "folder": "rooms/standart-oda",
-    "score": 53.9
+    "score": 53.9,
+    "credit": null
   },
   "standart-oda-yatak-detay-01": {
     "src": "/media/rooms/standart-oda/the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-standart-oda-yatak-detay-01.jpg",
@@ -294,7 +307,8 @@
     },
     "featured": false,
     "folder": "rooms/standart-oda",
-    "score": 78.7
+    "score": 78.7,
+    "credit": null
   },
   "standart-oda-calisma-masasi-01": {
     "src": "/media/rooms/standart-oda/the-bold-hotel-istanbul-sisli-mecidiyekoy-standart-oda-calisma-masasi-01.jpg",
@@ -314,7 +328,8 @@
     },
     "featured": false,
     "folder": "rooms/standart-oda",
-    "score": 58.9
+    "score": 58.9,
+    "credit": null
   },
   "standart-oda-kose-01": {
     "src": "/media/rooms/standart-oda/the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-standart-oda-kose-01.jpg",
@@ -334,7 +349,8 @@
     },
     "featured": false,
     "folder": "rooms/standart-oda",
-    "score": 62.4
+    "score": 62.4,
+    "credit": null
   },
   "standart-oda-minibar-01": {
     "src": "/media/rooms/standart-oda/the-bold-hotel-istanbul-sisli-mecidiyekoy-standart-oda-minibar-01.jpg",
@@ -354,7 +370,8 @@
     },
     "featured": false,
     "folder": "rooms/standart-oda",
-    "score": 58.5
+    "score": 58.5,
+    "credit": null
   },
   "standart-oda-banyo-01": {
     "src": "/media/rooms/standart-oda/the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-standart-oda-banyo-01.jpg",
@@ -373,7 +390,8 @@
     },
     "featured": false,
     "folder": "rooms/standart-oda",
-    "score": 53.7
+    "score": 53.7,
+    "credit": null
   },
   "twin-oda-yataklar-01": {
     "src": "/media/rooms/twin-oda/the-bold-hotel-istanbul-sisli-mecidiyekoy-twin-oda-yataklar-01.jpg",
@@ -393,7 +411,8 @@
     },
     "featured": true,
     "folder": "rooms/twin-oda",
-    "score": 53.5
+    "score": 53.5,
+    "credit": null
   },
   "twin-oda-panorama-01": {
     "src": "/media/rooms/twin-oda/the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-twin-oda-panorama-01.jpg",
@@ -413,7 +432,8 @@
     },
     "featured": false,
     "folder": "rooms/twin-oda",
-    "score": 64.4
+    "score": 64.4,
+    "credit": null
   },
   "twin-oda-yatak-bas-01": {
     "src": "/media/rooms/twin-oda/the-bold-hotel-istanbul-sisli-mecidiyekoy-twin-oda-yatak-bas-01.jpg",
@@ -433,7 +453,8 @@
     },
     "featured": false,
     "folder": "rooms/twin-oda",
-    "score": 53.7
+    "score": 53.7,
+    "credit": null
   },
   "twin-oda-yatak-01": {
     "src": "/media/rooms/twin-oda/the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-twin-oda-yatak-01.jpg",
@@ -453,7 +474,8 @@
     },
     "featured": false,
     "folder": "rooms/twin-oda",
-    "score": 62.5
+    "score": 62.5,
+    "credit": null
   },
   "twin-oda-banyo-01": {
     "src": "/media/rooms/twin-oda/the-bold-hotel-istanbul-sisli-mecidiyekoy-twin-oda-banyo-01.jpg",
@@ -473,7 +495,8 @@
     },
     "featured": false,
     "folder": "rooms/twin-oda",
-    "score": 50.7
+    "score": 50.7,
+    "credit": null
   },
   "deluxe-oda-kadife-koltuklar-01": {
     "src": "/media/rooms/deluxe-oda/the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-deluxe-oda-kadife-koltuklar-01.jpg",
@@ -493,7 +516,8 @@
     },
     "featured": true,
     "folder": "rooms/deluxe-oda",
-    "score": 69.6
+    "score": 69.6,
+    "credit": null
   },
   "deluxe-oda-sehir-manzarali-yatak-01": {
     "src": "/media/rooms/deluxe-oda/the-bold-hotel-istanbul-sisli-mecidiyekoy-deluxe-oda-sehir-manzarali-yatak-01.jpg",
@@ -513,7 +537,8 @@
     },
     "featured": false,
     "folder": "rooms/deluxe-oda",
-    "score": 71.4
+    "score": 71.4,
+    "credit": null
   },
   "deluxe-oda-okuma-koltuklari-01": {
     "src": "/media/rooms/deluxe-oda/the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-deluxe-oda-okuma-koltuklari-01.jpg",
@@ -533,7 +558,8 @@
     },
     "featured": false,
     "folder": "rooms/deluxe-oda",
-    "score": 62.8
+    "score": 62.8,
+    "credit": null
   },
   "deluxe-oda-banyo-01": {
     "src": "/media/rooms/deluxe-oda/the-bold-hotel-istanbul-sisli-mecidiyekoy-deluxe-oda-banyo-01.jpg",
@@ -553,7 +579,8 @@
     },
     "featured": false,
     "folder": "rooms/deluxe-oda",
-    "score": 63.3
+    "score": 63.3,
+    "credit": null
   },
   "king-oda-yatak-01": {
     "src": "/media/rooms/king-oda/the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-king-oda-yatak-01.jpg",
@@ -573,7 +600,8 @@
     },
     "featured": true,
     "folder": "rooms/king-oda",
-    "score": 58.1
+    "score": 58.1,
+    "credit": null
   },
   "king-oda-oturma-01": {
     "src": "/media/rooms/king-oda/the-bold-hotel-istanbul-sisli-mecidiyekoy-king-oda-oturma-01.jpg",
@@ -592,7 +620,8 @@
     },
     "featured": false,
     "folder": "rooms/king-oda",
-    "score": 70.1
+    "score": 70.1,
+    "credit": null
   },
   "king-oda-genis-01": {
     "src": "/media/rooms/king-oda/the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-king-oda-genis-01.jpg",
@@ -611,7 +640,8 @@
     },
     "featured": false,
     "folder": "rooms/king-oda",
-    "score": 62.4
+    "score": 62.4,
+    "credit": null
   },
   "king-oda-banyo-01": {
     "src": "/media/rooms/king-oda/the-bold-hotel-istanbul-sisli-mecidiyekoy-king-oda-banyo-01.jpg",
@@ -630,7 +660,8 @@
     },
     "featured": false,
     "folder": "rooms/king-oda",
-    "score": 44.4
+    "score": 44.4,
+    "credit": null
   },
   "jakuzili-lux-suit-oturma-alani-01": {
     "src": "/media/rooms/jakuzili-lux-suit/the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-jakuzili-lux-suit-oturma-alani-01.jpg",
@@ -650,7 +681,8 @@
     },
     "featured": true,
     "folder": "rooms/jakuzili-lux-suit",
-    "score": 70
+    "score": 70,
+    "credit": null
   },
   "jakuzili-lux-suit-yatak-ve-jakuzi-01": {
     "src": "/media/rooms/jakuzili-lux-suit/the-bold-hotel-istanbul-sisli-mecidiyekoy-jakuzili-lux-suit-yatak-ve-jakuzi-01.jpg",
@@ -670,7 +702,8 @@
     },
     "featured": false,
     "folder": "rooms/jakuzili-lux-suit",
-    "score": 72.2
+    "score": 72.2,
+    "credit": null
   },
   "jakuzili-lux-suit-jakuzi-oturma-alani-01": {
     "src": "/media/rooms/jakuzili-lux-suit/the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-jakuzili-lux-suit-jakuzi-oturma-alani-01.jpg",
@@ -690,7 +723,8 @@
     },
     "featured": false,
     "folder": "rooms/jakuzili-lux-suit",
-    "score": 75
+    "score": 75,
+    "credit": null
   },
   "jakuzili-lux-suit-romantik-jakuzi-02": {
     "src": "/media/rooms/jakuzili-lux-suit/the-bold-hotel-istanbul-sisli-mecidiyekoy-jakuzili-lux-suit-romantik-jakuzi-02.jpg",
@@ -710,7 +744,8 @@
     },
     "featured": false,
     "folder": "rooms/jakuzili-lux-suit",
-    "score": 73
+    "score": 73,
+    "credit": null
   },
   "jakuzili-lux-suit-jakuzi-01": {
     "src": "/media/rooms/jakuzili-lux-suit/the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-jakuzili-lux-suit-jakuzi-01.jpg",
@@ -730,7 +765,8 @@
     },
     "featured": false,
     "folder": "rooms/jakuzili-lux-suit",
-    "score": 63.8
+    "score": 63.8,
+    "credit": null
   },
   "triple-oda-yatak-01": {
     "src": "/media/rooms/triple-oda/the-bold-hotel-istanbul-sisli-mecidiyekoy-triple-oda-yatak-01.jpg",
@@ -750,6 +786,357 @@
     },
     "featured": true,
     "folder": "rooms/triple-oda",
-    "score": 60
+    "score": 60,
+    "credit": null
+  },
+  "ist-zorlu-center": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-zorlu-center.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-zorlu-center",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "Zorlu Center'ın gece aydınlatmalı kuleleri ve alışveriş terası – Beşiktaş, İstanbul",
+      "en": "Night-lit towers and shopping terrace of Zorlu Center – Beşiktaş, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Ilya saffarian Tousi",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Zorlu_Center_night.jpg"
+    }
+  },
+  "ist-cevahir-avm": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-cevahir-avm.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-cevahir-avm",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 40%",
+    "alt": {
+      "tr": "Cevahir AVM iç atriyumunda palmiyeler, katlar ve yürüyen merdivenler – Şişli, İstanbul",
+      "en": "Cevahir Mall atrium with palms, galleries and escalators – Şişli, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Jwslubbock",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Istanbul_photos_by_J.Lubbock_2015_497.jpg"
+    }
+  },
+  "ist-nisantasi": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-nisantasi.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-nisantasi",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 55%",
+    "alt": {
+      "tr": "Nişantaşı’nda turuncu tentelerle süslü tarihî apartman cephesi – Şişli, İstanbul",
+      "en": "Historic apartment facade with orange awnings in Nişantaşı – Şişli, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Metuboy",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ni%C5%9Fanta%C5%9F%C4%B1.jpg"
+    }
+  },
+  "ist-taksim-istiklal": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-taksim-istiklal.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-taksim-istiklal",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 70%",
+    "alt": {
+      "tr": "İstiklal Caddesi’nde nostaljik kırmızı tramvay ve yoğun yaya akışı – Beyoğlu, İstanbul",
+      "en": "Nostalgic red tram and busy crowds on İstiklal Avenue – Beyoğlu, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Zumrasha",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Istiklal_busy_afternoon.JPG"
+    }
+  },
+  "ist-ayasofya": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-ayasofya.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-ayasofya",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 60%",
+    "alt": {
+      "tr": "Ayasofya’nın alacakaranlıkta aydınlatılmış kubbesi ve minareleri – Fatih, İstanbul",
+      "en": "Hagia Sophia’s dome and minarets lit at dusk – Fatih, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "دانقولا at Persian Wikinews",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_by_Danghula.JPG"
+    }
+  },
+  "ist-topkapi-sarayi": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-topkapi-sarayi.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-topkapi-sarayi",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "Topkapı Sarayı’nda havuz başındaki kemerli Bağdat Köşkü – Fatih, İstanbul",
+      "en": "The arcaded Baghdad Kiosk beside the pool at Topkapı Palace – Fatih, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Palacio_de_Topkap%C4%B1,_Estambul,_Turqu%C3%ADa,_2024-09-30,_DD_64.jpg"
+    }
+  },
+  "ist-kapalicarsi": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-kapalicarsi.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-kapalicarsi",
+    "width": 1600,
+    "height": 1068,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "Kapalıçarşı’nın kemerli ana yolunda dükkânlar ve gezenler – Fatih, İstanbul",
+      "en": "Shops and visitors along a vaulted street of the Grand Bazaar – Fatih, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Nicolas Vigier",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Grand_Bazaar_(Istanbul).jpg"
+    }
+  },
+  "ist-yerebatan-sarnici": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-yerebatan-sarnici.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-yerebatan-sarnici",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "Yerebatan Sarnıcı’nda ışıkla aydınlanan sütun sıraları ve su yansıması – Fatih, İstanbul",
+      "en": "Lit rows of columns and water reflections in the Basilica Cistern – Fatih, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Joseolgon",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Basilica_Cistern_in_2026_07.jpg"
+    }
+  },
+  "ist-galata-kulesi": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-galata-kulesi.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-galata-kulesi",
+    "width": 1600,
+    "height": 1060,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "65% 45%",
+    "alt": {
+      "tr": "Haliç’ten Galata Kulesi ve vapurlarla Beyoğlu silueti – İstanbul",
+      "en": "Galata Tower and the Beyoğlu skyline with ferries on the Golden Horn – Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "xxoktayxx",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Galata_tower_view.jpg"
+    }
+  },
+  "ist-dolmabahce-sarayi": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-dolmabahce-sarayi.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-dolmabahce-sarayi",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 40%",
+    "alt": {
+      "tr": "Dolmabahçe Sarayı’nda altın bezemeli Kristal Merdiven atriyumu – Beşiktaş, İstanbul",
+      "en": "Gilded Crystal Staircase atrium of Dolmabahçe Palace – Beşiktaş, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Julian Lupyan",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Atrium_of_the_Crystal_Staircase,_Dolmabah%C3%A7e_Palace,_Istanbul.jpg"
+    }
+  },
+  "ist-kiz-kulesi": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-kiz-kulesi.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-kiz-kulesi",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "Gün batımında Kız Kulesi’nin Boğaz’daki silueti – Üsküdar, İstanbul",
+      "en": "Maiden’s Tower silhouetted on the Bosphorus at sunset – Üsküdar, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Hamdigumus",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:G%C3%BCnbat%C4%B1m%C4%B1_ve_K%C4%B1z_Kulesi.jpg"
+    }
+  },
+  "ist-bogaz-koprusu": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-bogaz-koprusu.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-bogaz-koprusu",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 55%",
+    "alt": {
+      "tr": "Alacakaranlıkta kırmızı ışıklı Boğaz Köprüsü ve şehir siluetinin görünümü – İstanbul",
+      "en": "The red-lit Bosphorus Bridge and city skyline at twilight – Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Huseyinakbas63",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:HCA_2764.jpg"
+    }
+  },
+  "ist-ortakoy": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-ortakoy.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-ortakoy",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "45% 55%",
+    "alt": {
+      "tr": "Ortaköy Camii ve arkasında Boğaz Köprüsü – Beşiktaş, İstanbul",
+      "en": "Ortaköy Mosque with the Bosphorus Bridge behind – Beşiktaş, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Moataz1997",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ortak%C3%B6y_Mosque,_Istanbul_2019.jpg"
+    }
+  },
+  "ist-kadikoy": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-kadikoy.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-kadikoy",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 55%",
+    "alt": {
+      "tr": "Kadıköy’de altın ışıkta Şehir Hatları vapuru Boğaz’da – İstanbul",
+      "en": "A Şehir Hatları ferry on the Bosphorus at Kadıköy in golden light – Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Tarikkaanmuslu",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sehir_Hatlari_ferry_Kadikoy_on_the_Bosphorus,_Istanbul_-_Tarik_Kaan_Muslu.jpg"
+    }
   }
 }

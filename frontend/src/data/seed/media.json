@@ -416,5 +416,201 @@
     "featured": true,
     "slug": "the-bold-hotel-istanbul-sisli-mecidiyekoy-triple-oda-yatak-01",
     "score": 60.0
+  },
+  {
+    "id": "ist-zorlu-center",
+    "folder": "city",
+    "source": "city/zorlu-center.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-zorlu-center",
+    "focus": "50% 50%",
+    "tr": "Zorlu Center'ın gece aydınlatmalı kuleleri ve alışveriş terası – Beşiktaş, İstanbul",
+    "en": "Night-lit towers and shopping terrace of Zorlu Center – Beşiktaş, Istanbul",
+    "credit": {
+      "author": "Ilya saffarian Tousi",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Zorlu_Center_night.jpg"
+    }
+  },
+  {
+    "id": "ist-cevahir-avm",
+    "folder": "city",
+    "source": "city/cevahir-avm.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-cevahir-avm",
+    "focus": "50% 40%",
+    "tr": "Cevahir AVM iç atriyumunda palmiyeler, katlar ve yürüyen merdivenler – Şişli, İstanbul",
+    "en": "Cevahir Mall atrium with palms, galleries and escalators – Şişli, Istanbul",
+    "credit": {
+      "author": "Jwslubbock",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Istanbul_photos_by_J.Lubbock_2015_497.jpg"
+    }
+  },
+  {
+    "id": "ist-nisantasi",
+    "folder": "city",
+    "source": "city/nisantasi.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-nisantasi",
+    "focus": "50% 55%",
+    "tr": "Nişantaşı’nda turuncu tentelerle süslü tarihî apartman cephesi – Şişli, İstanbul",
+    "en": "Historic apartment facade with orange awnings in Nişantaşı – Şişli, Istanbul",
+    "credit": {
+      "author": "Metuboy",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ni%C5%9Fanta%C5%9F%C4%B1.jpg"
+    }
+  },
+  {
+    "id": "ist-taksim-istiklal",
+    "folder": "city",
+    "source": "city/taksim-istiklal.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-taksim-istiklal",
+    "focus": "50% 70%",
+    "tr": "İstiklal Caddesi’nde nostaljik kırmızı tramvay ve yoğun yaya akışı – Beyoğlu, İstanbul",
+    "en": "Nostalgic red tram and busy crowds on İstiklal Avenue – Beyoğlu, Istanbul",
+    "credit": {
+      "author": "Zumrasha",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Istiklal_busy_afternoon.JPG"
+    }
+  },
+  {
+    "id": "ist-ayasofya",
+    "folder": "city",
+    "source": "city/ayasofya.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-ayasofya",
+    "focus": "50% 60%",
+    "tr": "Ayasofya’nın alacakaranlıkta aydınlatılmış kubbesi ve minareleri – Fatih, İstanbul",
+    "en": "Hagia Sophia’s dome and minarets lit at dusk – Fatih, Istanbul",
+    "credit": {
+      "author": "دانقولا at Persian Wikinews",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_by_Danghula.JPG"
+    }
+  },
+  {
+    "id": "ist-topkapi-sarayi",
+    "folder": "city",
+    "source": "city/topkapi-sarayi.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-topkapi-sarayi",
+    "focus": "50% 50%",
+    "tr": "Topkapı Sarayı’nda havuz başındaki kemerli Bağdat Köşkü – Fatih, İstanbul",
+    "en": "The arcaded Baghdad Kiosk beside the pool at Topkapı Palace – Fatih, Istanbul",
+    "credit": {
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Palacio_de_Topkap%C4%B1,_Estambul,_Turqu%C3%ADa,_2024-09-30,_DD_64.jpg"
+    }
+  },
+  {
+    "id": "ist-kapalicarsi",
+    "folder": "city",
+    "source": "city/kapalicarsi.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-kapalicarsi",
+    "focus": "50% 50%",
+    "tr": "Kapalıçarşı’nın kemerli ana yolunda dükkânlar ve gezenler – Fatih, İstanbul",
+    "en": "Shops and visitors along a vaulted street of the Grand Bazaar – Fatih, Istanbul",
+    "credit": {
+      "author": "Nicolas Vigier",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Grand_Bazaar_(Istanbul).jpg"
+    }
+  },
+  {
+    "id": "ist-yerebatan-sarnici",
+    "folder": "city",
+    "source": "city/yerebatan-sarnici.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-yerebatan-sarnici",
+    "focus": "50% 50%",
+    "tr": "Yerebatan Sarnıcı’nda ışıkla aydınlanan sütun sıraları ve su yansıması – Fatih, İstanbul",
+    "en": "Lit rows of columns and water reflections in the Basilica Cistern – Fatih, Istanbul",
+    "credit": {
+      "author": "Joseolgon",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Basilica_Cistern_in_2026_07.jpg"
+    }
+  },
+  {
+    "id": "ist-galata-kulesi",
+    "folder": "city",
+    "source": "city/galata-kulesi.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-galata-kulesi",
+    "focus": "65% 45%",
+    "tr": "Haliç’ten Galata Kulesi ve vapurlarla Beyoğlu silueti – İstanbul",
+    "en": "Galata Tower and the Beyoğlu skyline with ferries on the Golden Horn – Istanbul",
+    "credit": {
+      "author": "xxoktayxx",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Galata_tower_view.jpg"
+    }
+  },
+  {
+    "id": "ist-dolmabahce-sarayi",
+    "folder": "city",
+    "source": "city/dolmabahce-sarayi.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-dolmabahce-sarayi",
+    "focus": "50% 40%",
+    "tr": "Dolmabahçe Sarayı’nda altın bezemeli Kristal Merdiven atriyumu – Beşiktaş, İstanbul",
+    "en": "Gilded Crystal Staircase atrium of Dolmabahçe Palace – Beşiktaş, Istanbul",
+    "credit": {
+      "author": "Julian Lupyan",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Atrium_of_the_Crystal_Staircase,_Dolmabah%C3%A7e_Palace,_Istanbul.jpg"
+    }
+  },
+  {
+    "id": "ist-kiz-kulesi",
+    "folder": "city",
+    "source": "city/kiz-kulesi.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-kiz-kulesi",
+    "focus": "50% 50%",
+    "tr": "Gün batımında Kız Kulesi’nin Boğaz’daki silueti – Üsküdar, İstanbul",
+    "en": "Maiden’s Tower silhouetted on the Bosphorus at sunset – Üsküdar, Istanbul",
+    "credit": {
+      "author": "Hamdigumus",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:G%C3%BCnbat%C4%B1m%C4%B1_ve_K%C4%B1z_Kulesi.jpg"
+    }
+  },
+  {
+    "id": "ist-bogaz-koprusu",
+    "folder": "city",
+    "source": "city/bogaz-koprusu.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-bogaz-koprusu",
+    "focus": "50% 55%",
+    "tr": "Alacakaranlıkta kırmızı ışıklı Boğaz Köprüsü ve şehir siluetinin görünümü – İstanbul",
+    "en": "The red-lit Bosphorus Bridge and city skyline at twilight – Istanbul",
+    "credit": {
+      "author": "Huseyinakbas63",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:HCA_2764.jpg"
+    }
+  },
+  {
+    "id": "ist-ortakoy",
+    "folder": "city",
+    "source": "city/ortakoy.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-ortakoy",
+    "focus": "45% 55%",
+    "tr": "Ortaköy Camii ve arkasında Boğaz Köprüsü – Beşiktaş, İstanbul",
+    "en": "Ortaköy Mosque with the Bosphorus Bridge behind – Beşiktaş, Istanbul",
+    "credit": {
+      "author": "Moataz1997",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ortak%C3%B6y_Mosque,_Istanbul_2019.jpg"
+    }
+  },
+  {
+    "id": "ist-kadikoy",
+    "folder": "city",
+    "source": "city/kadikoy.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-kadikoy",
+    "focus": "50% 55%",
+    "tr": "Kadıköy’de altın ışıkta Şehir Hatları vapuru Boğaz’da – İstanbul",
+    "en": "A Şehir Hatları ferry on the Bosphorus at Kadıköy in golden light – Istanbul",
+    "credit": {
+      "author": "Tarikkaanmuslu",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sehir_Hatlari_ferry_Kadikoy_on_the_Bosphorus,_Istanbul_-_Tarik_Kaan_Muslu.jpg"
+    }
   }
 ]

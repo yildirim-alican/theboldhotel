@@ -57,7 +57,8 @@ final class SiteRepository
 
             // 1) Medya (odalar ve simgeler buna bağlanır)
             foreach ($media as $m) {
-                self::upsert('tbh_media', ['id' => $m['id'], 'folder' => $m['folder'], 'legacy_file' => $m['legacy'] ?? null, 'focus' => $m['focus'] ?? '50% 50%', 'featured' => (int)!empty($m['featured'])]);
+                self::upsert('tbh_media', ['id' => $m['id'], 'folder' => $m['folder'], 'legacy_file' => $m['legacy'] ?? null, 'focus' => $m['focus'] ?? '50% 50%', 'featured' => (int)!empty($m['featured']),
+                    'photographer' => isset($m['credit']['author']) ? mb_substr((string)$m['credit']['author'], 0, 120) : null, 'license' => isset($m['credit']['license']) ? mb_substr((string)$m['credit']['license'], 0, 160) : null]);
                 q('DELETE FROM tbh_media_translations WHERE media_id = ?', [$m['id']]);
                 foreach (['tr', 'en'] as $lang) if (!empty($m[$lang])) q('INSERT INTO tbh_media_translations (media_id, lang, alt) VALUES (?,?,?)', [$m['id'], $lang, $m[$lang]]);
             }
