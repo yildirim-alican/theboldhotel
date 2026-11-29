@@ -358,8 +358,8 @@
         "towels"
       ],
       "images": [
-        "single-oda-yatak-01",
         "single-oda-yatak-02",
+        "single-oda-yatak-01",
         "single-oda-banyo-gorunum-01",
         "single-oda-kose-01",
         "single-oda-banyo-01"
@@ -401,9 +401,9 @@
         "tv"
       ],
       "images": [
+        "standart-oda-yatak-genis-01",
         "standart-oda-calisma-masasi-01",
         "standart-oda-yatak-minibar-01",
-        "standart-oda-yatak-genis-01",
         "standart-oda-yatak-detay-01",
         "standart-oda-kose-01",
         "standart-oda-minibar-01",
