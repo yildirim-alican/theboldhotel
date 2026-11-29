@@ -75,7 +75,8 @@ export async function mountCityFlight(canvas: HTMLCanvasElement, tiles: HTMLElem
   const camera = new PerspectiveCamera(FOV, 1, 10, 4000);
   let vw = innerWidth, vh = innerHeight, scale = Math.min(devicePixelRatio || 1, dprMax);
   const resize = () => {
-    vw = innerWidth; vh = innerHeight;
+    // Koordinat uzayı = tuvalin gerçek CSS boyutu (kaydırma çubuğu hariç yerleşim görünümü); DOM kutularla aynı ölçek
+    vw = canvas.clientWidth || innerWidth; vh = canvas.clientHeight || innerHeight;
     renderer.setPixelRatio(scale);
     renderer.setSize(vw, vh, false);
     camera.aspect = vw / vh;
