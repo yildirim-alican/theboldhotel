@@ -51,6 +51,7 @@ const poiRaw = await overpass(`[out:json][timeout:60];(
   nwr["name"~"Mecidiyeköy Metrobüs",i]${A};
   nwr["shop"="mall"]["name"~"Trump",i]${A};
   nwr["name"~"^Astoria",i]${A};
+  nwr["shop"="mall"]["name"~"^Zorlu Center",i](around:2200,${LAT},${LNG});
   nwr["shop"="mall"]["name"~"Cevahir",i]${A};
   nwr["railway"="station"]["name"~"^Gayrettepe"](around:3500,${LAT},${LNG});
   nwr["railway"="subway_entrance"]["name"~"^Gayrettepe"](around:3500,${LAT},${LNG});
@@ -59,11 +60,13 @@ const found = {};
 const dist = (e) => { const [a, b] = centerOf(e); const p = proj(a, b); return Math.hypot(p[0], p[1]); };
 const pick = (pred) => poiRaw.elements.filter(pred).sort((x, y) => dist(x) - dist(y))[0];
 const metroE = pick((e) => e.tags?.railway === 'subway_entrance');
-const sel = { metro: metroE, metrobus: pick((e) => /Metrobüs/i.test(e.tags?.name || '') && (e.tags?.public_transport === 'station' || e.tags?.railway === 'station')) || pick((e) => /Metrobüs/i.test(e.tags?.name || '')), 'trump-avm': pick((e) => /Trump/i.test(e.tags?.name || '') && e.tags?.shop === 'mall'), astoria: pick((e) => /^Astoria/i.test(e.tags?.name || '')), cevahir: pick((e) => /Cevahir/i.test(e.tags?.name || '') && e.tags?.shop === 'mall'), gayrettepe: pick((e) => /Gayrettepe/i.test(e.tags?.name || '') && e.tags?.railway === 'station') || pick((e) => /Gayrettepe/i.test(e.tags?.name || '')) };
+const sel = { metro: metroE, metrobus: pick((e) => /Metrobüs/i.test(e.tags?.name || '') && (e.tags?.public_transport === 'station' || e.tags?.railway === 'station')) || pick((e) => /Metrobüs/i.test(e.tags?.name || '')), 'trump-avm': pick((e) => /Trump/i.test(e.tags?.name || '') && e.tags?.shop === 'mall'), astoria: pick((e) => /^Astoria/i.test(e.tags?.name || '')), cevahir: pick((e) => /Cevahir/i.test(e.tags?.name || '') && e.tags?.shop === 'mall'), 'zorlu-center': pick((e) => /^Zorlu Center/i.test(e.tags?.name || '') && e.tags?.shop === 'mall'), gayrettepe: pick((e) => /Gayrettepe/i.test(e.tags?.name || '') && e.tags?.railway === 'station') || pick((e) => /Gayrettepe/i.test(e.tags?.name || '')) };
 for (const [id, e] of Object.entries(sel)) { if (!e) { console.log(`! ${id}: OSM'de bulunamadı`); continue; } const [a, b] = centerOf(e); const p = proj(a, b); found[id] = { x: Math.round(p[0]), y: Math.round(p[1]), name: e.tags?.name, d: Math.round(Math.hypot(p[0], p[1])) }; }
 
 // ---- 2) pencere: otel + tüm noktalar; 1.6 : 1; altta bilgi paneli için ek pay
-const pts = [[0, 0], ...Object.values(found).map((f) => [f.x, f.y])];
+// Ek noktalar (EXTRA) pencerenin ölçeğini değiştirmez: yalnızca mevcut pencere içindeyse çizilir
+const EXTRA = ['zorlu-center'];
+const pts = [[0, 0], ...Object.entries(found).filter(([k]) => !EXTRA.includes(k)).map(([, f]) => [f.x, f.y])];
 const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
 let w = (Math.max(...xs) - Math.min(...xs)) * 1.25 + 700, h = (Math.max(...ys) - Math.min(...ys)) * 1.25 + 300;
 if (w / h < 1.6) w = h * 1.6; else h = w / 1.6;

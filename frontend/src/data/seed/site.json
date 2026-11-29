@@ -757,6 +757,13 @@
       "en": "Gayrettepe Metro"
     },
     {
+      "id": "zorlu-center",
+      "type": "ShoppingCenter",
+      "walk_min": null,
+      "tr": "Zorlu Center",
+      "en": "Zorlu Center"
+    },
+    {
       "id": "kent-fasil",
       "type": "Place",
       "walk_min": null,
