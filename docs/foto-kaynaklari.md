@@ -41,21 +41,33 @@ Kaynak: Pexels (ücretsiz kullanım lisansı, atıf zorunlu değil); dosyalar si
 | 1 | Boğaz'da Kız Kulesi (dron) | 12481665 |
 | 2 | Ayasofya, gün doğumu (dron) | 7304300 |
 | 3 | Haliç ve Galata (dron) | 13781574 |
-| 4 | Haliç kıyısında tarihî yapı (dron) | 13806283 |
-| 5 | Beyoğlu çatıları (dron) | 13550043 |
-| 6 | Taksim nostaljik tramvayı | 15109180 |
-| 7 | Süleymaniye silueti, gün batımı | 13917534 |
-| 8 | Altın saatte balıkçılar | 14695650 |
-| 9 | Gün batımında martılar ve Kız Kulesi | 17571922 |
-| 10 | Vapur ve martılar, akşam | 10476099 |
-| 11 | Vapurdan Dolmabahçe silueti | 15092703 |
-| 12 | Dolmabahçe saat kulesi | 15774748 |
-| 13 | Ayasofya ve çeşmeler | 6350082 |
-| 14 | Rumeli Hisarı | 14181188 |
-| 15 | Gün ışığında sokak | 14571326 |
-| 16 | Dar sokakta siluetler | 16895799 |
-| 17 | Taş kemerler ve kedi | 16954365 |
-| 18 | Gece sokak manzarası | 17514927 |
-| 19 | Şehirde gece trafiği | 13062477 |
+| 4 | Galata Köprüsü ve martılar | 14485227 |
+| 5 | Haliç kıyısında tarihî yapı (dron) | 13806283 |
+| 6 | Beyoğlu çatıları (dron) | 13550043 |
+| 7 | Uçaktan şehir | 17146946 |
+| 8 | Taksim nostaljik tramvayı | 15109180 |
+| 9 | Yaya caddesinde kalabalık | 14337937 |
+| 10 | Süleymaniye silueti, gün batımı | 13917534 |
+| 11 | Gün batımında vapurlar (dron) | 7307236 |
+| 12 | Altın saatte balıkçılar | 14695650 |
+| 13 | Gün batımında martılar ve Kız Kulesi | 17571922 |
+| 14 | Vapur ve martılar, akşam | 10476099 |
+| 15 | Martı ve deniz | 12168108 |
+| 16 | Vapurdan Dolmabahçe silueti | 15092703 |
+| 17 | Dolmabahçe saat kulesi | 15774748 |
+| 18 | Ayasofya ve çeşmeler | 6350082 |
+| 19 | Rumeli Hisarı | 14181188 |
+| 20 | Köprü ve bayrak | 16737522 |
+| 21 | Bayrak ve kıyı (hava) | 5244295 |
+| 22 | Yelkenli ve marina | 12746439 |
+| 23 | Sonbahar parkı (hava) | 11720399 |
+| 24 | Meydanda güvercinler | 12641381 |
+| 25 | Gün ışığında sokak | 14571326 |
+| 26 | Otoyol (hava) | 17999316 |
+| 27 | Cami kompleksi (hava) | 14770997 |
+| 28 | Dar sokakta siluetler | 16895799 |
+| 29 | Taş kemerler ve kedi | 16954365 |
+| 30 | Gece sokak manzarası | 17514927 |
+| 31 | Şehirde gece trafiği | 13062477 |
 
-Dönüştürme (ffmpeg): 1280×720, 25–30 kare/sn, sessiz, 4,6–8 sn; WebM (VP9, 650 KB–1,1 MB) ve MP4 (H.264, 0,7–1,3 MB) yedek. 4K ve 60 kare/sn kaynaklar 30 kare/sn'ye tam bölümle indirildi (takılma yok). Sağlanan klibin tamamı kullanıldı (19 klip). Ham dosyalar depoya girmez.
+Dönüştürme (ffmpeg): 1280×720, 25–30 kare/sn, sessiz, 4,6–8 sn; WebM (VP9, 650 KB–1,1 MB) ve MP4 (H.264, 0,7–1,3 MB) yedek. 4K ve 60 kare/sn kaynaklar 30 kare/sn'ye tam bölümle indirildi (takılma yok). Sağlanan klibin tamamı kullanıldı (31 klip). Ham dosyalar depoya girmez.
