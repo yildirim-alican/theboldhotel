@@ -446,7 +446,6 @@
         "twin-oda-panorama-01",
         "twin-oda-yatak-01",
         "twin-oda-yatak-bas-01",
-        "twin-oda-yataklar-01",
         "twin-oda-banyo-01"
       ],
       "i18n": {
@@ -484,9 +483,7 @@
       ],
       "images": [
         "twin-oda-yataklar-01",
-        "triple-oda-yatak-01",
-        "twin-oda-yatak-01",
-        "twin-oda-banyo-01"
+        "triple-oda-yatak-01"
       ],
       "i18n": {
         "tr": {
