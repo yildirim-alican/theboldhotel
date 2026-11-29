@@ -781,6 +781,27 @@
       "en": "Astoria visa application centres"
     },
     {
+      "id": "florence-nightingale",
+      "type": "Hospital",
+      "walk_min": 20,
+      "tr": "Florence Nightingale Hastanesi",
+      "en": "Florence Nightingale Hospital"
+    },
+    {
+      "id": "sisli-meydani",
+      "type": "Place",
+      "walk_min": 20,
+      "tr": "Şişli Meydanı",
+      "en": "Şişli Square"
+    },
+    {
+      "id": "kanyon",
+      "type": "ShoppingCenter",
+      "walk_min": 22,
+      "tr": "Kanyon AVM",
+      "en": "Kanyon Mall"
+    },
+    {
       "id": "cevahir",
       "type": "ShoppingCenter",
       "walk_min": 15,
