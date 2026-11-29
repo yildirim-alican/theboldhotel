@@ -43,17 +43,18 @@ Kaynak: Pexels (ücretsiz kullanım lisansı, atıf zorunlu değil); dosyalar si
 | 3 | Haliç ve Galata (dron) | 13781574 |
 | 4 | Haliç kıyısında tarihî yapı (dron) | 13806283 |
 | 5 | Beyoğlu çatıları (dron) | 13550043 |
-| 6 | Süleymaniye silueti, gün batımı | 13917534 |
-| 7 | Altın saatte balıkçılar | 14695650 |
-| 8 | Gün batımında martılar ve Kız Kulesi | 17571922 |
-| 9 | Vapur ve martılar, akşam | 10476099 |
-| 10 | Vapurdan Dolmabahçe silueti | 15092703 |
-| 11 | Dolmabahçe saat kulesi | 15774748 |
-| 12 | Ayasofya ve çeşmeler | 6350082 |
-| 13 | Rumeli Hisarı | 14181188 |
-| 14 | Gün ışığında sokak | 14571326 |
-| 15 | Dar sokakta siluetler | 16895799 |
-| 16 | Taş kemerler ve kedi | 16954365 |
-| 17 | Şehirde gece trafiği | 13062477 |
+| 6 | Taksim nostaljik tramvayı | 15109180 |
+| 7 | Süleymaniye silueti, gün batımı | 13917534 |
+| 8 | Altın saatte balıkçılar | 14695650 |
+| 9 | Gün batımında martılar ve Kız Kulesi | 17571922 |
+| 10 | Vapur ve martılar, akşam | 10476099 |
+| 11 | Vapurdan Dolmabahçe silueti | 15092703 |
+| 12 | Dolmabahçe saat kulesi | 15774748 |
+| 13 | Ayasofya ve çeşmeler | 6350082 |
+| 14 | Rumeli Hisarı | 14181188 |
+| 15 | Gün ışığında sokak | 14571326 |
+| 16 | Dar sokakta siluetler | 16895799 |
+| 17 | Taş kemerler ve kedi | 16954365 |
+| 18 | Şehirde gece trafiği | 13062477 |
 
-Dönüştürme (ffmpeg): 1280×720, 25–30 kare/sn, sessiz, 4,6–8 sn; WebM (VP9, 650 KB–1,1 MB) ve MP4 (H.264, 0,7–1,3 MB) yedek. 4K ve 60 kare/sn kaynaklar 30 kare/sn'ye tam bölümle indirildi (takılma yok). Sağlanan 17 klibin tamamı kullanıldı. Ham dosyalar depoya girmez.
+Dönüştürme (ffmpeg): 1280×720, 25–30 kare/sn, sessiz, 4,6–8 sn; WebM (VP9, 650 KB–1,1 MB) ve MP4 (H.264, 0,7–1,3 MB) yedek. 4K ve 60 kare/sn kaynaklar 30 kare/sn'ye tam bölümle indirildi (takılma yok). Sağlanan klibin tamamı kullanıldı (18 klip). Ham dosyalar depoya girmez.
