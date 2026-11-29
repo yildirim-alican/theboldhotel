@@ -28,9 +28,8 @@ const others = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
     <header class="on-stone post__head">
       <div class="wrap stack" style="--stack: var(--space-4)">
         <p class="post__meta"><span class="chip">{kindLabel(post.kind, lang)}</span>
-          <time datetime={post.modified}>{formatDate(post.modified, lang)}</time> · {readingMinutes(post.words)} {tr ? 'dk okuma' : 'min read'}</p>
+          <span>{tr ? 'The Bold Hotel ekibi' : 'The Bold Hotel team'}</span> · <time datetime={post.modified}>{tr ? 'Güncelleme' : 'Updated'} {formatDate(post.modified, lang)}</time> · {readingMinutes(post.words)} {tr ? 'dk okuma' : 'min read'}</p>
         <h1>{post.title}</h1>
-        <p class="lead">{post.description}</p>
       </div>
     </header>
     <div class="wrap"><div class="post__cover card__media"><Picture id={post.cover} lang={lang} eager sizes="(min-width: 1280px) 1280px, 100vw" /></div></div>
@@ -55,7 +54,12 @@ const others = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
         <p class="panel__title">{relRoom ? relRoom.i18n[lang].name : (tr ? 'Odalarımız' : 'Our rooms')}</p>
         <button type="button" class="btn btn--filled btn--arrow" data-open-booking data-loc="post_aside" data-room={relRoom?.id} data-promo={post.promo_code}>{tr ? 'Rezervasyon' : 'Book now'}</button>
         <a class="btn btn--outline" href={relRoom ? pathFor(relRoom.route, lang) : pathFor('rooms', lang)}>{tr ? 'Odayı incele' : 'View room'}</a>
-        <p class="muted post__note">{S.street}, {S.district} · {tr ? 'Metroya ~7 dk' : '~7 min to metro'}</p>
+        <dl class="post__facts">
+          <div><dt>{tr ? 'Giriş / çıkış' : 'Check-in / out'}</dt><dd>{S.checkin_time} / {S.checkout_time}</dd></div>
+          <div><dt>{tr ? 'Metro' : 'Metro'}</dt><dd>{tr ? 'yaklaşık 7 dk yürüme' : 'about 7 min on foot'}</dd></div>
+          <div><dt>{tr ? 'Resepsiyon' : 'Reception'}</dt><dd>7/24</dd></div>
+          <div><dt>{tr ? 'Adres' : 'Address'}</dt><dd>{S.street}, {S.district}</dd></div>
+        </dl>
       </aside>
     </div>
   </article>
@@ -80,7 +84,9 @@ const others = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
   .camp__terms summary { cursor: pointer; font-weight: 600; }
   .post__layout { display: grid; gap: var(--space-7); padding-block: var(--space-8); grid-template-columns: 1fr; }
   @media (min-width: 1000px) { .post__layout { grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr); align-items: start; } }
-  .post__note { font-size: var(--t-1); }
+  .post__facts { display: grid; gap: var(--space-3); margin: var(--space-2) 0 0; padding-block-start: var(--space-4); border-block-start: 1px solid var(--line-on-marble); font-size: var(--t-2); }
+  .post__facts dt { font-size: var(--t-1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-marble-muted); }
+  .post__facts dd { margin: 0.15rem 0 0; }
   .post__rel { max-inline-size: 32rem; }
   .more { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
   .more a { display: grid; gap: var(--space-2); block-size: 100%; background: var(--paper); border-radius: var(--r-card); padding: var(--space-5); text-decoration: none; font-family: var(--font-display); font-size: var(--t-4); font-weight: 600; line-height: 1.2; }

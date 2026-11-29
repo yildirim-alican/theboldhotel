@@ -224,23 +224,23 @@
     "home": {
       "tr": {
         "title": "The Bold Hotel Şişli | Mecidiyeköy Jakuzili Butik Otel",
-        "description": "Mecidiyeköy, Şişli'de metroya yaklaşık 7 dk yürüme mesafesinde butik otel. Jakuzili suitler, 7/24 restoran ve havalimanı transferi. Direkt rezervasyon.",
-        "h1": "Odanızı şimdi ayırın; İstanbul'a rahat başlayın.",
-        "summary": "The Bold Hotel Şişli, İstanbul'un iş ve yaşam merkezi Mecidiyeköy'de 36 odalı bir şehir otelidir. Metroya yaklaşık yedi dakika yürüme mesafesindeki otel; jakuzili suitleri, 7/24 açık restoranı ve kişisel karşılamasıyla şehre gelişinizi zahmetsiz kılar."
+        "description": "Mecidiyeköy, Şişli’de metroya yaklaşık 7 dk yürüme mesafesinde butik otel. Jakuzili suitler, 7/24 restoran ve havalimanı transferi. Direkt rezervasyon.",
+        "h1": "Odanızı şimdi ayırın; İstanbul’a rahat başlayın.",
+        "summary": "The Bold Hotel Şişli, İstanbul’un iş ve yaşam merkezi Mecidiyeköy’de 36 odalı bir şehir otelidir. Metroya yaklaşık yedi dakika yürüme mesafesindeki otel; jakuzili suit odası, 7/24 açık resepsiyonu ve restoranıyla şehre gelişinizi kolaylaştırır."
       },
       "en": {
         "title": "The Bold Hotel Istanbul | Boutique Hotel in Şişli Center",
         "description": "Boutique hotel in Mecidiyeköy, Şişli: about a 7 min walk to the metro. Jacuzzi suites, a 24/7 restaurant and airport transfers in Istanbul. Book direct.",
         "h1": "Reserve your room today and start Istanbul at ease.",
-        "summary": "The Bold Hotel Şişli is a 36-room city hotel in Mecidiyeköy, Istanbul's business and lifestyle district. About a seven-minute walk from the metro, it makes arriving in the city effortless with jacuzzi suites, a 24/7 restaurant and a personal welcome."
+        "summary": "The Bold Hotel Şişli is a 36-room city hotel in Mecidiyeköy, Istanbul’s business and lifestyle district. About a seven-minute walk from the metro, it makes arriving in the city effortless with jacuzzi suites, a 24/7 restaurant and a personal welcome."
       }
     },
     "rooms": {
       "tr": {
         "title": "Odalar – Single, Double, Twin, Deluxe, King | The Bold Hotel",
-        "description": "The Bold Hotel Şişli'de 7 oda tipi: Single, Standart, Twin, Deluxe, King, Triple ve Deluxe Jacuzzi. Tarih seçin, müsait odaları anında görün.",
+        "description": "The Bold Hotel Şişli’de 7 oda tipi: Single, Standart, Twin, Deluxe, King, Triple ve Deluxe Jacuzzi. Tarih seçin, müsait odaları anında görün.",
         "h1": "Odalar ve Suitler",
-        "summary": "Single'dan Deluxe Jacuzzi'e yedi oda tipi. Her odada çay ve kahve seti ile havlu takımı bulunur."
+        "summary": "Single Oda’dan Deluxe Jacuzzi Suit’e kadar yedi oda tipi. Her odada çay ve kahve seti ile havlu takımı bulunur."
       },
       "en": {
         "title": "Rooms – Single, Twin, King & Jacuzzi Suite | The Bold Hotel",
@@ -252,7 +252,7 @@
     "location": {
       "tr": {
         "title": "Mecidiyeköy Otel – Metroya Yürüme Mesafesi | The Bold Hotel",
-        "description": "The Bold Hotel Şişli, Selahattin Pınar Cd. No:28 Mecidiyeköy'de. Metro yaklaşık 7, metrobüs 11, Cevahir AVM 15 dk yürüme. Havalimanından nasıl gelinir, öğrenin.",
+        "description": "The Bold Hotel Şişli, Selahattin Pınar Cd. No:28 Mecidiyeköy’de. Metro yaklaşık 7, metrobüs 11, Cevahir AVM 15 dk yürüme. Havalimanından nasıl gelinir, öğrenin.",
         "h1": "Şehrin merkezinde, her yere yakın",
         "summary": "The Bold Hotel Şişli, Selahattin Pınar Caddesi No:28, Mecidiyeköy, Şişli/İstanbul adresindedir. Mecidiyeköy metro istasyonu otele yaklaşık 7, Mecidiyeköy metrobüs durağı yaklaşık 11, Cevahir AVM yaklaşık 15 dakika yürüme mesafesindedir."
       },
@@ -266,9 +266,9 @@
     "medical": {
       "tr": {
         "title": "Şişli Hastanelerine Yakın Otel | The Bold Hotel Şişli",
-        "description": "Şişli'deki hastane ve kliniklere yakın, transferli ve 7/24 oda servisli konaklama. Hasta ve refakatçiler için uzun konaklama seçenekleri. Talep gönderin.",
+        "description": "Şişli’deki hastane ve kliniklere yakın, transferli ve 7/24 oda servisli konaklama. Hasta ve refakatçiler için uzun konaklama seçenekleri. Talep gönderin.",
         "h1": "Sağlık yolculuğunuzda huzurlu bir konaklama",
-        "summary": "The Bold Hotel Şişli, Şişli'deki hastane ve kliniklere kısa mesafede, hasta ve refakatçiler için konaklama sunar. Havalimanı-otel-hastane transferi, 7/24 restoran ve uzun konaklama seçenekleri mevcuttur. Otel tıbbi hizmet vermez; yalnızca konaklama ve ulaşım desteği sağlar."
+        "summary": "The Bold Hotel Şişli, Şişli’deki hastane ve kliniklere kısa mesafede, hasta ve refakatçiler için konaklama sunar. Havalimanı-otel-hastane transferi, 7/24 restoran ve uzun konaklama seçenekleri mevcuttur. Otel tıbbi hizmet vermez; yalnızca konaklama ve ulaşım desteği sağlar."
       },
       "en": {
         "title": "Hotel near Şişli Hospitals, Istanbul | The Bold Hotel",
@@ -280,9 +280,9 @@
     "agents": {
       "tr": {
         "title": "Acentalar ve Grup Rezervasyonu | The Bold Hotel Şişli",
-        "description": "Acenta, tur operatörü ve kurumsal firmalar için fact sheet, medya kiti, kontrat ve grup rezervasyonu talebi. The Bold Hotel Şişli, Mecidiyeköy, İstanbul.",
+        "description": "Acenta, tur operatörü ve kurumsal firmalar için fact sheet, medya kiti, sözleşme ve grup rezervasyonu talebi. The Bold Hotel Şişli, Mecidiyeköy, İstanbul.",
         "h1": "İş ortaklarımız için",
-        "summary": "The Bold Hotel Şişli, acenta, tur operatörü ve kurumsal firmalarla kontratlı çalışır. Bu sayfada otel bilgi formu (fact sheet), medya kiti ve kontrat, grup (10+ oda) ve kurumsal fiyat talep formu yer alır."
+        "summary": "The Bold Hotel Şişli, acenta, tur operatörü ve kurumsal firmalarla sözleşmeli çalışır. Bu sayfada otel bilgi formu (fact sheet), medya kiti ve sözleşme, grup (10 ve üzeri oda) ve kurumsal fiyat talep formu yer alır."
       },
       "en": {
         "title": "Travel Agents & Group Bookings | The Bold Hotel Şişli",
@@ -296,7 +296,7 @@
         "title": "İletişim ve Rezervasyon | The Bold Hotel Şişli, İstanbul",
         "description": "The Bold Hotel Şişli iletişim: +90 542 174 34 34, WhatsApp ve info@theboldhotel.com. Adres: Selahattin Pınar Cd. No:28, Mecidiyeköy, Şişli/İstanbul.",
         "h1": "Bize ulaşın",
-        "summary": "The Bold Hotel Şişli'ye 7/24 telefon ve WhatsApp (+90 542 174 34 34) veya info@theboldhotel.com üzerinden ulaşabilirsiniz. Adres: Selahattin Pınar Cd. No:28, 34394 Mecidiyeköy, Şişli/İstanbul."
+        "summary": "The Bold Hotel Şişli’ye 7/24 telefon ve WhatsApp (+90 542 174 34 34) veya info@theboldhotel.com üzerinden ulaşabilirsiniz. Adres: Selahattin Pınar Cd. No:28, 34394 Mecidiyeköy, Şişli/İstanbul."
       },
       "en": {
         "title": "Contact & Reservations | The Bold Hotel Şişli, Istanbul",
@@ -310,7 +310,7 @@
         "title": "Galeri – Şişli Otel Odaları ve Lobi | The Bold Hotel Şişli",
         "description": "The Bold Hotel Şişli fotoğraf galerisi: Single, Double Standart, King, Deluxe Jacuzzi, altın ışıklı lobi, resepsiyon ve banyolar. Mecidiyeköy, İstanbul.",
         "h1": "Galeri",
-        "summary": "The Bold Hotel Şişli galerisi; odaları, jakuzili suitleri, lobi ve resepsiyonu gösteren otele ait profesyonel fotoğraflardan oluşur. Tüm fotoğraflar Mecidiyeköy, Şişli'deki otelde çekilmiştir."
+        "summary": "The Bold Hotel Şişli galerisi; odaları, jakuzili suitleri, lobi ve resepsiyonu gösteren otele ait profesyonel fotoğraflardan oluşur. Tüm fotoğraflar Mecidiyeköy, Şişli’deki otelde çekilmiştir."
       },
       "en": {
         "title": "Photo Gallery – Rooms and Lobby | The Bold Hotel Şişli",
@@ -324,7 +324,7 @@
         "title": "Blog – Şişli Rehberi ve Kampanyalar | The Bold Hotel",
         "description": "The Bold Hotel Şişli kampanyaları, yılbaşı ve balayı paketleri, özel gün fırsatları ve Mecidiyeköy konaklama rehberleri. Güncel duyuruları buradan takip edin.",
         "h1": "Blog",
-        "summary": "The Bold Hotel Şişli'nin güncel kampanyaları, özel gün paketleri ve duyuruları ile Şişli ve Mecidiyeköy'de konaklama planlayanlar için rehber yazılar."
+        "summary": "The Bold Hotel Şişli’nin güncel kampanyaları, özel gün paketleri ve duyuruları ile Şişli ve Mecidiyeköy’de konaklama planlayanlar için rehber yazılar."
       }
     },
     "corporate": {
@@ -489,7 +489,7 @@
         "tr": {
           "name": "Triple Oda",
           "title": "Triple Oda Şişli – Üç Kişilik Aile Odası | The Bold Hotel",
-          "description": "The Bold Hotel Şişli Triple Oda: üç kişilik konaklama, aileler ve küçük gruplar için. Cevahir AVM'ye yaklaşık 15 dk yürüme, her gün dezenfeksiyon ve temizlik.",
+          "description": "The Bold Hotel Şişli Triple Oda: üç kişilik konaklama, aileler ve küçük gruplar için. Cevahir AVM’ye yaklaşık 15 dk yürüme, her gün dezenfeksiyon ve temizlik.",
           "summary": "Triple Oda, üç kişilik konaklama için tasarlanmış bir odadır. Aileler ve birlikte seyahat eden küçük gruplar için uygundur.",
           "highlight": "Üç kişilik aile ve grup konaklaması",
           "view": null
@@ -785,7 +785,7 @@
         "contact"
       ],
       "tr": {
-        "q": "The Bold Hotel Şişli'de nasıl rezervasyon yapabilirim?",
+        "q": "The Bold Hotel Şişli’de nasıl rezervasyon yapabilirim?",
         "a": "Sitedeki Rezervasyon butonundan tarih ve kişi sayısını seçerek talep gönderebilir veya 7/24 +90 542 174 34 34 numarasından telefon ya da WhatsApp ile rezervasyon yapabilirsiniz."
       },
       "en": {
@@ -801,7 +801,7 @@
       ],
       "tr": {
         "q": "Giriş ve çıkış saatleri nedir?",
-        "a": "The Bold Hotel Şişli'de girişler 14:00'te, çıkışlar 12:00'de yapılır."
+        "a": "The Bold Hotel Şişli’de girişler 14:00’te, çıkışlar 12:00’de yapılır."
       },
       "en": {
         "q": "What are the check-in and check-out times?",
@@ -819,7 +819,7 @@
       },
       "en": {
         "q": "Is breakfast included in the room rate?",
-        "a": "Stays are priced room only, so you can add breakfast on the mornings you choose. The hotel's restaurant and café are open 24/7."
+        "a": "Stays are priced room only, so you can add breakfast on the mornings you choose. The hotel’s restaurant and café are open 24/7."
       }
     },
     {
@@ -856,8 +856,8 @@
         "location"
       ],
       "tr": {
-        "q": "Otelden Cevahir AVM'ye kaç dakika?",
-        "a": "Cevahir AVM, The Bold Hotel Şişli'ye yaklaşık 15 dakika yürüme mesafesindedir. Trump AVM yaklaşık 12, Astoria yaklaşık 12 dakikadır."
+        "q": "Otelden Cevahir AVM’ye kaç dakika?",
+        "a": "Cevahir AVM, The Bold Hotel Şişli’ye yaklaşık 15 dakika yürüme mesafesindedir. Trump AVM yaklaşık 12, Astoria yaklaşık 12 dakikadır."
       },
       "en": {
         "q": "How far is Cevahir Mall from the hotel?",
@@ -871,11 +871,11 @@
       ],
       "tr": {
         "q": "Havalimanından otele nasıl gelinir?",
-        "a": "Otelin havalimanı transfer hizmeti için önceden rezervasyon yapabilirsiniz. Toplu taşımada İstanbul Havalimanı'ndan M11 ve M2 metro hatlarıyla Şişli-Mecidiyeköy istasyonuna gelebilirsiniz."
+        "a": "Otelin havalimanı transfer hizmeti için önceden rezervasyon yapabilirsiniz. Toplu taşımada İstanbul Havalimanı’ndan M11 ve M2 metro hatlarıyla Şişli-Mecidiyeköy istasyonuna gelebilirsiniz."
       },
       "en": {
         "q": "How do I get to the hotel from the airport?",
-        "a": "You can pre-book the hotel's airport transfer. By public transport from Istanbul Airport, take the M11 and then the M2 metro line to Şişli-Mecidiyeköy station."
+        "a": "You can pre-book the hotel’s airport transfer. By public transport from Istanbul Airport, take the M11 and then the M2 metro line to Şişli-Mecidiyeköy station."
       }
     },
     {
@@ -905,7 +905,7 @@
       }
     }
   ],
-  "_todo": "Otelden/HMS'den doğrulanacak: Single/Twin/King/Triple için m², yatak düzeni (Triple), oda fotoğrafları ve tüm tiplerin hms_code değeri. Deluxe = eski Suit (kullanıcı onayı 2026-11-24).",
+  "_todo": "Otelden/HMS’den doğrulanacak: Single/Twin/King/Triple için m², yatak düzeni (Triple), oda fotoğrafları ve tüm tiplerin hms_code değeri. Deluxe = eski Suit (kullanıcı onayı 2026-11-24).",
   "landmarks": [
     {
       "id": "zorlu-center",
@@ -954,7 +954,7 @@
       "en": {
         "name": "Nişantaşı",
         "district": "Şişli",
-        "note": "The city's elegant quarter of boutiques, cafés and galleries."
+        "note": "The city’s elegant quarter of boutiques, cafés and galleries."
       },
       "media": "ist-nisantasi"
     },
@@ -1170,10 +1170,10 @@
       "tr": {
         "name": "Kız Kulesi",
         "district": "Üsküdar",
-        "note": "Boğaz'ın girişinde, suyun ortasında küçük bir kule."
+        "note": "Boğaz’ın girişinde, suyun ortasında küçük bir kule."
       },
       "en": {
-        "name": "Maiden's Tower",
+        "name": "Maiden’s Tower",
         "district": "Üsküdar",
         "note": "A small tower standing in the water at the mouth of the Bosphorus."
       },

@@ -58,8 +58,8 @@ let n = 0;
   .lm__head { display: grid; justify-items: center; text-align: center; gap: var(--space-3); margin-block-end: var(--space-8); }
   .lm__head .lead { max-inline-size: 36em; margin: 0; }
   .lm__group[data-k='near'], .lm__group[data-k='business'], .lm__group[data-k='smart'] { --h: 21rem; }
-  /* Fotoğrafçı adı: sağ üstte küçük etiket (karoyla birlikte hareket eder); yalnızca ad; lisans türü yazılmaz, bağlantı kaynağa gider */
-  .lm__by { position: absolute; z-index: 3; inset-block-start: var(--space-3); inset-inline-end: var(--space-3); max-inline-size: 46%; display: flex; gap: var(--space-2); align-items: baseline; padding: 0.2rem 0.6rem; border-radius: var(--r-pill); background: color-mix(in srgb, var(--marble) 55%, transparent); color: var(--on-marble); font-size: 0.6875rem; line-height: 1.3; text-decoration: none; white-space: nowrap; pointer-events: auto; }
+  /* Fotoğrafçı adı: sağ altta küçük etiket (karoyla birlikte hareket eder); yalnızca ad; lisans türü yazılmaz, bağlantı kaynağa gider */
+  .lm__by { position: absolute; z-index: 3; inset-block-end: var(--space-3); inset-inline-end: var(--space-3); max-inline-size: 46%; display: flex; gap: var(--space-2); align-items: baseline; padding: 0.2rem 0.6rem; border-radius: var(--r-pill); background: color-mix(in srgb, var(--marble) 55%, transparent); color: var(--on-marble); font-size: 0.6875rem; line-height: 1.3; text-decoration: none; white-space: nowrap; pointer-events: auto; }
   .lm__tile .lm__by span { overflow: hidden; text-overflow: ellipsis; text-transform: none; letter-spacing: 0; color: inherit; font-size: inherit; }
   .lm__by:hover { background: color-mix(in srgb, var(--marble) 80%, transparent); }
   .lm__group + .lm__group { margin-block-start: var(--space-9); }
