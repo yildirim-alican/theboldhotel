@@ -1,5 +1,5 @@
 // Sayfa sitemap'i: her URL için yalnızca gerçekten var olan dil alternatifleri + x-default (saf XML, XSLT yok).
-import { routes, languages, pathIn, absUrl, xDefaultLang, defaultLang, posts, policies } from '../lib/data';
+import { routes, languages, pathIn, absUrl, xDefaultLang, defaultLang, posts, postsEn, enOfTr, policies } from '../lib/data';
 import { textResponse } from '../lib/llms';
 
 const entry = (loc: string, lastmod: string, alts: Record<string, string>) => {
@@ -20,7 +20,8 @@ export const GET = () => {
       out.push(entry(alts[l.code], lastmod, alts));
     }
   }
-  for (const p of posts) out.push(entry(p.url, p.modified, { tr: p.url }));
+  for (const p of posts) { const e = enOfTr(p.slug); out.push(entry(p.url, p.modified, e ? { tr: p.url, en: e.url } : { tr: p.url })); }
+  for (const p of postsEn) { const t = posts.find((x) => x.slug === p.tr_slug); out.push(entry(p.url, p.modified, t ? { tr: t.url, en: p.url } : { en: p.url })); }
   for (const p of policies) out.push(entry(p.url, p.modified ?? today, { tr: p.url }));
   return textResponse(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
