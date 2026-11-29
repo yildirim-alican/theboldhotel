@@ -1,6 +1,11 @@
 [
-  { "id": "ayasofya", "file": "the-bold-hotel-istanbul-ayasofya-hava-gorunumu", "credit": { "author": "ZDF/Terra X", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Die_Hagia_Sophia_in_Istanbul.webm" } },
-  { "id": "kiz-kulesi", "file": "the-bold-hotel-istanbul-kiz-kulesi-bogaz", "credit": { "author": "Jwslubbock", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Maiden%27s_tower_K%C4%B1z_Kulesi_Istanbul.webm" } },
-  { "id": "bogaz-gun", "file": "the-bold-hotel-istanbul-bogaz-vapur-gun-isigi", "credit": { "author": "Mostafameraji", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Istanbul_02.ogv" } },
-  { "id": "bogaz-aksam", "file": "the-bold-hotel-istanbul-bogaz-vapur-aksam", "credit": { "author": "Mostafameraji", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Istanbul_03.ogv" } }
+  { "file": "the-bold-hotel-istanbul-bogaz-kiz-kulesi-dron", "pexels": 12481665, "hold": 6300 },
+  { "file": "the-bold-hotel-istanbul-ayasofya-gun-dogumu-dron", "pexels": 7304300, "hold": 6800 },
+  { "file": "the-bold-hotel-istanbul-halic-galata-dron", "pexels": 13781574, "hold": 6800 },
+  { "file": "the-bold-hotel-istanbul-halic-tarihi-yapi-dron", "pexels": 13806283, "hold": 6300 },
+  { "file": "the-bold-hotel-istanbul-beyoglu-cati-ustu-dron", "pexels": 13550043, "hold": 6800 },
+  { "file": "the-bold-hotel-istanbul-suleymaniye-gun-batimi", "pexels": 13917534, "hold": 4600 },
+  { "file": "the-bold-hotel-istanbul-vapur-martilar-aksam", "pexels": 10476099, "hold": 5800 },
+  { "file": "the-bold-hotel-istanbul-vapur-dolmabahce-siluet", "pexels": 15092703, "hold": 5800 },
+  { "file": "the-bold-hotel-istanbul-sehir-gece-trafigi", "pexels": 13062477, "hold": 5800 }
 ]
