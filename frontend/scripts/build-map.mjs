@@ -52,13 +52,14 @@ const poiRaw = await overpass(`[out:json][timeout:60];(
   nwr["shop"="mall"]["name"~"Trump",i]${A};
   nwr["name"~"^Astoria",i]${A};
   nwr["shop"="mall"]["name"~"Cevahir",i]${A};
-  nwr["name"="Zorlu Center"](around:6000,${LAT},${LNG});
+  nwr["railway"="station"]["name"~"^Gülbağ"](around:3500,${LAT},${LNG});
+  nwr["railway"="subway_entrance"]["name"~"^Gülbağ"](around:3500,${LAT},${LNG});
 );out center tags;`, 'yakın noktalar');
 const found = {};
 const dist = (e) => { const [a, b] = centerOf(e); const p = proj(a, b); return Math.hypot(p[0], p[1]); };
 const pick = (pred) => poiRaw.elements.filter(pred).sort((x, y) => dist(x) - dist(y))[0];
 const metroE = pick((e) => e.tags?.railway === 'subway_entrance');
-const sel = { metro: metroE, metrobus: pick((e) => /Metrobüs/i.test(e.tags?.name || '') && (e.tags?.public_transport === 'station' || e.tags?.railway === 'station')) || pick((e) => /Metrobüs/i.test(e.tags?.name || '')), 'trump-avm': pick((e) => /Trump/i.test(e.tags?.name || '') && e.tags?.shop === 'mall'), astoria: pick((e) => /^Astoria/i.test(e.tags?.name || '')), cevahir: pick((e) => /Cevahir/i.test(e.tags?.name || '') && e.tags?.shop === 'mall'), zorlu: pick((e) => /Zorlu Center/i.test(e.tags?.name || '')) };
+const sel = { metro: metroE, metrobus: pick((e) => /Metrobüs/i.test(e.tags?.name || '') && (e.tags?.public_transport === 'station' || e.tags?.railway === 'station')) || pick((e) => /Metrobüs/i.test(e.tags?.name || '')), 'trump-avm': pick((e) => /Trump/i.test(e.tags?.name || '') && e.tags?.shop === 'mall'), astoria: pick((e) => /^Astoria/i.test(e.tags?.name || '')), cevahir: pick((e) => /Cevahir/i.test(e.tags?.name || '') && e.tags?.shop === 'mall'), gulbag: pick((e) => /Gülbağ/i.test(e.tags?.name || '') && e.tags?.railway === 'station') || pick((e) => /Gülbağ/i.test(e.tags?.name || '')) };
 for (const [id, e] of Object.entries(sel)) { if (!e) { console.log(`! ${id}: OSM'de bulunamadı`); continue; } const [a, b] = centerOf(e); const p = proj(a, b); found[id] = { x: Math.round(p[0]), y: Math.round(p[1]), name: e.tags?.name, d: Math.round(Math.hypot(p[0], p[1])) }; }
 
 // ---- 2) pencere: otel + tüm noktalar; 1.6 : 1; altta bilgi paneli için ek pay
@@ -73,7 +74,7 @@ const R = Math.ceil(Math.hypot(Math.max(Math.abs(view[0]), Math.abs(view[0] + vi
 console.log('pencere:', view.join(' '), ' yarıçap:', R);
 
 // ---- 3) yollar, metro, binalar
-const Z = sel.zorlu ? centerOf(sel.zorlu) : null;
+const Z = null;   // ek yakın nokta çevresi yok: veri yalnızca otel çevresi + pencere
 // Büyük/orta yollar tüm pencerede, küçük sokaklar yalnızca otel ve Zorlu çevresinde (veri boyutu ve okunurluk)
 const majorRaw = await overpass(`[out:json][timeout:90];(way["highway"~"^(motorway|trunk|primary|secondary|tertiary|primary_link|secondary_link|tertiary_link|motorway_link|trunk_link)$"](around:${R},${LAT},${LNG});way["railway"="subway"](around:${R},${LAT},${LNG}););out geom tags;`, 'ana yollar ve metro');
 const minorRaw = await overpass(`[out:json][timeout:90];(way["highway"~"^(residential|unclassified|living_street|pedestrian)$"](around:1500,${LAT},${LNG});${Z ? `way["highway"~"^(residential|unclassified|living_street|pedestrian)$"](around:650,${Z[0]},${Z[1]});` : ''});out geom tags;`, 'sokaklar');

@@ -132,7 +132,6 @@ Eski sitedeki "metroya 1 dk, Cevahir 6 dk" iddiaları gerçek yürüme rotaları
 | Trump AVM | ≈ 900 m | 12 dk |
 | Astoria | ≈ 930 m | 12 dk |
 | Cevahir AVM | ≈ 1160 m | 15 dk |
-| Zorlu Center | ≈ 1740 m | 23 dk |
 
 - Selahattin Pınar Caddesi'nin metro girişine **en yakın** noktasından bile rota 4 dk sürüyor; yani "1 dk" hiçbir bina numarası için doğru değil. Gerçek bina caddenin neresindeyse süre 4–7 dk arasındadır.
 - **Otel doğrulamalı:** (1) Koordinat doğru mu (OSM'de "No:28" adres kaydı yok), (2) kapıdan metro girişine gerçek süre. Düzeltme gerekirse `site.json` → `places[].walk_min` ve meta/SSS metinleri güncellenir; haritayı yenilemek için `npm run map:build`.

@@ -752,13 +752,6 @@
       "en": "Cevahir Mall"
     },
     {
-      "id": "zorlu",
-      "type": "ShoppingCenter",
-      "walk_min": 23,
-      "tr": "Zorlu Center",
-      "en": "Zorlu Center"
-    },
-    {
       "id": "kent-fasil",
       "type": "Place",
       "walk_min": null,
