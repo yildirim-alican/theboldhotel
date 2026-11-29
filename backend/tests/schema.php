@@ -71,9 +71,10 @@ try {
     q("INSERT INTO tbh_users (email, name, password_hash, role, must_change_password) VALUES ('test.kullanici@example.test','Test','$hash','editor',1)");
     $uid = (int)db()->lastInsertId();
     $tok = bin2hex(random_bytes(32));
-    q('INSERT INTO tbh_user_sessions (token_hash, user_id, ip) VALUES (?,?,?)', [hash('sha256', $tok), $uid, '203.0.113.7']);
+    q('INSERT INTO tbh_user_sessions (token_hash, user_id, ip, last_seen_at) VALUES (?,?,?, NOW() - INTERVAL 5 MINUTE)', [hash('sha256', $tok), $uid, '203.0.113.7']);
     $_SESSION = ['uid' => $uid, 'mfa' => true, 'stoken' => $tok];
     check('oturumlu kullanıcı çözümlenir ve geçici parola bayrağı görünür', (Auth::user()['id'] ?? 0) === $uid && (int)Auth::user()['must_change_password'] === 1);
+    check('5 dk hareketsiz oturum geçerli kalır ve son hareket güncellenir (60 sn kuralı)', (int)q('SELECT TIMESTAMPDIFF(SECOND, last_seen_at, NOW()) FROM tbh_user_sessions WHERE token_hash = ?', [hash('sha256', $tok)])->fetchColumn() < 5);
     check('editör "pages" modülüne girer, "users" modülüne giremez', Auth::can('pages') && !Auth::can('users'));
     check('yanlış mevcut parola reddedilir', Auth::changePassword($uid, 'yanlis', 'yeni-guvenli-parola-9') === 'Mevcut parola hatalı.');
     q('INSERT INTO tbh_user_sessions (token_hash, user_id) VALUES (?,?)', [hash('sha256', 'baska-cihaz'), $uid]);
