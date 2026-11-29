@@ -36,7 +36,7 @@ const others = rooms.filter((x) => x.id !== roomId).sort((a, b) => (b.images.len
               {bedLabel(r.bed, lang) && <tr><th scope="row">{t(lang, 'bed')}</th><td>{bedLabel(r.bed, lang)}</td></tr>}
               {tx.view && <tr><th scope="row">{t(lang, 'view')}</th><td>{tx.view}</td></tr>}
               <tr><th scope="row">{tr ? 'Giriş / çıkış' : 'Check-in / out'}</th><td>{S.checkin_time} / {S.checkout_time}</td></tr>
-              <tr><th scope="row">{tr ? 'Kahvaltı' : 'Breakfast'}</th><td>{tr ? 'Kontinental; oda fiyatına dahil değil (ayrıca ücretlendirilir)' : 'Continental; not included in the rate (charged separately)'}</td></tr>
+              <tr><th scope="row">{tr ? 'Kahvaltı' : 'Breakfast'}</th><td>{tr ? 'Kontinental; oda fiyatına dahil değil (ayrıca ücretlendirilir), önceden bildirilmesi gerekir' : 'Continental; not included in the rate (charged separately), please tell us in advance'}</td></tr>
             </tbody>
           </table>
         </div>
