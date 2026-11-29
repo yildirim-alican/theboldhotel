@@ -1,4 +1,4 @@
-// Arayüz metinleri. Yeni dil eklerken aynı anahtarları doldurun; eksik anahtar EN'e düşer.
+// Arayüz metinleri. Yeni dil eklerken aynı anahtarları doldurun; eksik anahtar EN’e düşer.
 const ui: Record<string, Record<string, string>> = {
   tr: {
     'nav.rooms': 'Odalar', 'nav.location': 'Konum', 'nav.medical': 'Sağlık Turizmi', 'nav.agents': 'Acentalar',
@@ -12,7 +12,7 @@ const ui: Record<string, Record<string, string>> = {
     'booking.title': 'Rezervasyon', 'booking.checkin': 'Giriş', 'booking.checkout': 'Çıkış', 'booking.adults': 'Yetişkin',
     'booking.children': 'Çocuk', 'booking.room': 'Oda tipi', 'booking.any': 'Fark etmez', 'booking.promo': 'Promosyon / partner kodu',
     'booking.submit': 'Müsaitliği gör', 'booking.request': 'Talep gönder', 'booking.whyDirect': 'Neden direkt rezervasyon?',
-    'booking.why1': 'En iyi fiyat, aracı komisyonu yok', 'booking.why2': 'Ekibimizle doğrudan iletişim', 'booking.why3': 'Özel istekleriniz önceden hazırlanır',
+    'booking.why1': 'Aracısız, doğrudan otelden', 'booking.why2': 'Ekibimizle doğrudan iletişim', 'booking.why3': 'Özel istekleriniz önceden hazırlanır',
     'booking.name': 'Ad soyad', 'booking.phone': 'Telefon / WhatsApp', 'booking.email': 'E-posta',
     'booking.consent': 'KVKK aydınlatma metnini okudum; talebim için iletişime geçilmesini kabul ediyorum.',
     'booking.sent': 'Talebiniz alındı. En kısa sürede dönüş yapacağız.', 'booking.error': 'Gönderilemedi. Lütfen WhatsApp veya telefonla ulaşın.',
@@ -20,12 +20,12 @@ const ui: Record<string, Record<string, string>> = {
     'carousel.pause': 'Slaytı duraklat', 'carousel.play': 'Slaytı oynat', 'carousel.slide': 'Slayt',
     'footer.address': 'Adres', 'footer.rights': 'Tüm hakları saklıdır.', 'footer.glance': 'Otel bir bakışta',
     'stat.rooms': 'oda', 'stat.open': 'resepsiyon ve restoran', 'stat.metro': 'dk metroya', 'stat.cevahir': 'dk Cevahir AVM',
-    'home.roomsTitle': 'Odalar ve Suitler', 'home.locationTitle': 'Şişli\'nin tam kalbinde', 'home.medicalTitle': 'Şişli hastanelerine dakikalar içinde',
+    'home.roomsTitle': 'Odalar ve Suitler', 'home.locationTitle': 'Şişli\'nin tam kalbinde', 'home.medicalTitle': 'Şişli’deki hastanelere kısa mesafede',
     'home.medicalText': 'Hasta ve refakatçiler için transferli, uzun konaklamaya uygun odalar.', 'home.agentsTitle': 'Acentalar ve kurumsal',
-    'home.agentsText': 'Fact sheet, medya kiti ve kontrat talepleri tek sayfada.', 'home.services': 'Misafir hizmetleri',
-    'agents.factsheet': 'Otel bilgi formu (fact sheet)', 'agents.form': 'Kontrat, grup ve kurumsal talep', 'agents.company': 'Firma adı',
+    'home.agentsText': 'Otel bilgi formu, medya kiti ve sözleşme talepleri tek sayfada.', 'home.services': 'Misafir hizmetleri',
+    'agents.factsheet': 'Otel bilgi formu (fact sheet)', 'agents.form': 'Sözleşme, grup ve kurumsal talep', 'agents.company': 'Firma adı',
     'agents.license': 'TÜRSAB / IATA no', 'agents.country': 'Ülke', 'agents.nights': 'Tahmini oda × gece', 'agents.type': 'Talep türü',
-    'agents.contract': 'Kontrat / allotment', 'agents.group': 'Grup (10+ oda)', 'agents.corporate': 'Kurumsal anlaşma',
+    'agents.contract': 'Sözleşme / allotment', 'agents.group': 'Grup (10 ve üzeri oda)', 'agents.corporate': 'Kurumsal anlaşma',
     'medical.hospital': 'Hastane / klinik (opsiyonel)', 'medical.transfer': 'Transfer ihtiyacı var', 'medical.note': 'Sağlık bilgisi paylaşmanıza gerek yoktur; yalnızca konaklama ve ulaşım bilgisi isteriz.',
     'lastUpdated': 'Son güncelleme',
   },

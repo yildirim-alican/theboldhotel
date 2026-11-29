@@ -38,7 +38,10 @@
   .steps p { color: var(--fg-muted); }
 
   /* Uzun metin (yazı, politika) */
-  .prose { font-size: var(--t-3); line-height: 1.8; max-inline-size: 44em; }
+  .prose { font-size: var(--t-3); line-height: 1.75; max-inline-size: 40em; text-wrap: pretty; hyphens: manual; }
+  .prose > p:first-child { font-size: var(--t-4); line-height: 1.6; }   /* yazının girişi: biraz daha iri, editoryal açılış */
+  .prose strong { font-weight: 600; }
+  .prose h2 { text-wrap: balance; }
   .prose h2 { font-size: var(--t-6); margin-block: var(--space-7) var(--space-3); }
   .prose h3 { font-size: var(--t-5); margin-block: var(--space-6) var(--space-2); }
   .prose p, .prose ul, .prose ol { margin-block-end: var(--space-4); }
