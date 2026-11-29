@@ -969,6 +969,23 @@
       "media": "ist-taksim-istiklal"
     },
     {
+      "id": "astoria",
+      "art": "zorlu",
+      "collection": "business",
+      "verified": true,
+      "media": "ist-astoria",
+      "tr": {
+        "name": "Astoria",
+        "district": "Şişli",
+        "note": "Büyükdere Caddesi hattında alışveriş ve ofis kuleleri."
+      },
+      "en": {
+        "name": "Astoria",
+        "district": "Şişli",
+        "note": "Shopping and office towers along Büyükdere Avenue."
+      }
+    },
+    {
       "id": "trump-towers",
       "art": "zorlu",
       "collection": "business",

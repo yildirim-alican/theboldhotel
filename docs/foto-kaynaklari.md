@@ -27,3 +27,5 @@ Görseller `frontend/media-source/city/` altındadır (depoya girmez); `src/data
 
 
 Not: Astoria için Commons'ta kullanılabilir bir fotoğraf bulunamadı; karoda marka illüstrasyonu kullanılır. Kanyon aranmış, ilgili fotoğraf bulunamadığı için eklenmemiştir.
+
+- **Astoria** (`ist-astoria`): otel tarafından sağlanan fotoğraf; fotoğrafçı adı bilinmediği için kutuda etiket gösterilmez. Etiketlerde yalnızca fotoğrafçı adı yazılır (lisans türü yazılmaz).
