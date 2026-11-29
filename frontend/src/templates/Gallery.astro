@@ -8,10 +8,12 @@ const tx = pageText('gallery', lang);
 const tr = lang === 'tr';
 const groups: [string, string, string[]][] = [
   ['hotel', tr ? 'Lobi, resepsiyon ve giriş' : 'Lobby, reception and entrance', ['hotel/']],
-  ['standart', tr ? 'Standart Oda' : 'Standard Room', ['rooms/standart-oda']],
-  ['deluxe', tr ? 'Deluxe Oda' : 'Deluxe Room', ['rooms/deluxe-oda']],
-  ['jakuzi', tr ? 'Jakuzili Lüx Suit' : 'Jacuzzi Lux Suite', ['rooms/jakuzili-lux-suit']],
-  ['banyo', tr ? 'Banyolar ve detaylar' : 'Bathrooms & details', ['rooms/banyo', 'rooms/genel']],
+  ['single', 'Single', ['rooms/single-oda']],
+  ['standart', tr ? 'Double Standart' : 'Double Standard', ['rooms/standart-oda']],
+  ['twin', 'Twin', ['rooms/twin-oda']],
+  ['deluxe', 'Deluxe', ['rooms/deluxe-oda']],
+  ['king', 'King', ['rooms/king-oda']],
+  ['jakuzi', 'Deluxe Jacuzzi', ['rooms/jakuzili-lux-suit']],
 ];
 const all = Object.entries(media);
 ---
