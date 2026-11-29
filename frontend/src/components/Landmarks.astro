@@ -3,7 +3,7 @@
 // dört renk dünyası, alt kenarda ad + semt + not. Pencere/kemer kalıbı yok; hareket yalnızca CSS (belirme + hafif yaklaşma).
 import LandmarkArt from './LandmarkArt.astro';
 import Picture from './Picture.astro';
-import { landmarks, media } from '../lib/data';
+import { landmarks, media, settings as S } from '../lib/data';
 const { lang } = Astro.props as { lang: string };
 const tr = lang === 'tr';
 const all = landmarks.filter((l) => l.verified !== false && l[lang]);
@@ -15,6 +15,10 @@ const groups = [
 ].map((g) => ({ ...g, items: all.filter((l) => (l.collection ?? 'icon') === g.key) })).filter((g) => g.items.length);
 const tones = ['marble', 'sand', 'ink', 'gold'];
 let n = 0;
+// Yol tarifi: başlangıç otelin konumu, hedef yerin adı + semti (Google Haritalar bağlantısı; yeni sekmede açılır)
+const from = `${S.lat},${S.lng}`;
+const dirUrl = (l: any) => `https://www.google.com/maps/dir/?api=1&origin=${from}&destination=${encodeURIComponent(`${l[lang].name}, ${l[lang].district}, İstanbul`)}&travelmode=transit`;
+const imgOf = (l: any) => { const m = l.media && media[l.media]; return m ? { srcset: m.variants.map((w: number) => `${m.base}-${w}.webp ${w}w`).join(', '), src: m.src, alt: m.alt[lang] ?? m.alt.en } : null; };
 ---
 {groups.length > 0 && (
   <section class="on-stone-low sec" aria-labelledby="lm-title">
@@ -44,6 +48,9 @@ let n = 0;
                     {l.media && media[l.media]?.credit && (() => { const c = media[l.media].credit!; return (
                       <a class="lm__by" href={c.source} target="_blank" rel="noopener" title={c.author}><span>© {c.author.replace(/ at .*$/, '')}</span></a>
                     ); })()}
+                    <button type="button" class="lm__open" data-lm-open aria-haspopup="dialog" aria-label={tr ? `${l[lang].name}: ayrıntılar ve yol tarifi` : `${l[lang].name}: details and directions`}
+                      data-name={l[lang].name} data-district={l[lang].district} data-note={l[lang].note ?? ''} data-dir={dirUrl(l)}
+                      data-src={imgOf(l)?.src} data-srcset={imgOf(l)?.srcset} data-alt={imgOf(l)?.alt}></button>
                   </figure>
                 </li>
               );
@@ -52,6 +59,20 @@ let n = 0;
         </div>
       ))}
     </div>
+    <dialog class="lmd" data-lm-dialog aria-modal="true" aria-labelledby="lmd-title" aria-describedby="lmd-note">
+      <div class="lmd__grip" aria-hidden="true"></div>
+      <button type="button" class="lmd__x" data-lm-close aria-label={tr ? 'Kapat' : 'Close'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+      <div class="lmd__media" data-lm-media hidden><img alt="" width="640" height="480" decoding="async" /></div>
+      <div class="lmd__body">
+        <p class="lmd__district" data-lm-district></p>
+        <h3 id="lmd-title" data-lm-title></h3>
+        <p id="lmd-note" class="lmd__note" data-lm-note></p>
+        <a class="btn btn--filled lmd__go" data-lm-go href="#" target="_blank" rel="noopener noreferrer">
+          <span>{tr ? 'Yol tarifi al' : 'Get directions'}</span><span class="visually-hidden">{tr ? ' (Google Haritalar, yeni sekmede açılır)' : ' (Google Maps, opens in a new tab)'}</span>
+        </a>
+        <p class="lmd__from">{tr ? 'Başlangıç noktası: ' : 'Starting from '}{S.hotel_name}</p>
+      </div>
+    </dialog>
   </section>
 )}
 <style>
@@ -105,6 +126,53 @@ let n = 0;
     .lm__grid > .lm__tile:first-child:nth-last-child(odd) { grid-column: span 12; }
   }
   @media (max-width: 539px) { .lm__tile { grid-column: span 12; } }
+  /* Tık yüzeyi: karonun tamamı; fotoğrafçı bağlantısı (z 3) bunun üstünde kalır */
+  .lm__open { position: absolute; inset: 0; z-index: 2; inline-size: 100%; block-size: 100%; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: inherit; }
+  .lm__open:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: -6px; }
+  /* Pop-up: mobilde alttan sayfa, tablette orta modal, masaüstünde yan panel */
+  .lmd { position: fixed; margin: 0; padding: 0; border: 0; overflow: auto; overscroll-behavior: contain; background: var(--paper); color: var(--ink); box-shadow: var(--lift); max-inline-size: none; max-block-size: none; }
+  .lmd:not([open]) { display: none; }
+  .lmd::backdrop { background: var(--scrim); }
+  .lmd__grip { position: absolute; inset-inline: 0; inset-block-start: var(--space-2); z-index: 2; inline-size: 2.5rem; block-size: 4px; margin-inline: auto; border-radius: var(--r-pill); background: var(--line-strong); }
+  .lmd__x { position: absolute; z-index: 3; inset-block-start: var(--space-3); inset-inline-end: var(--space-3); inline-size: var(--tap); block-size: var(--tap); display: grid; place-items: center; border: 1px solid var(--line-on-marble); border-radius: 50%; background: var(--glass-dark); color: var(--on-marble); cursor: pointer; }
+  .lmd__x:hover { background: var(--marble-high); }
+  .lmd__x svg { inline-size: 1.25rem; block-size: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .lmd__x:focus-visible, .lmd__go:focus-visible { outline: 3px solid var(--gold-press); outline-offset: 2px; }
+  .lmd__media { aspect-ratio: 4 / 3; background: var(--surface-high); overflow: clip; }
+  .lmd__media img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+  .lmd__body { display: grid; gap: var(--space-3); padding: var(--space-5) var(--space-5) calc(var(--space-6) + env(safe-area-inset-bottom)); justify-items: start; }
+  .lmd__body h3 { font-size: var(--t-6); line-height: 1.1; margin: 0; }
+  .lmd__district { margin: 0; font-size: var(--t-1); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); }
+  .lmd__note { margin: 0; color: var(--ink-muted); max-inline-size: 38ch; }
+  .lmd__note:empty { display: none; }
+  .lmd__go { margin-block-start: var(--space-3); }
+  .lmd__from { margin: 0; font-size: var(--t-1); color: var(--ink-muted); }
+  .lmd:not(:has(.lmd__media:not([hidden]))) .lmd__body { padding-block-start: var(--space-9); }
+  :global(html:has(.lmd[open])) { overflow: hidden; }
+  /* Mobil: alttan açılan sayfa */
+  @media (max-width: 639px) {
+    .lmd { inset: auto 0 0 0; inline-size: 100%; max-block-size: 88svh; border-radius: var(--r-panel) var(--r-panel) 0 0; }
+    .lmd[open] { animation: lmd-up var(--d-2) var(--ease-out); }
+    .lmd__media { aspect-ratio: 16 / 10; }
+  }
+  /* Tablet: orta boy modal */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .lmd { inset: 0; margin: auto; inline-size: min(34rem, calc(100vw - var(--space-6))); block-size: fit-content; max-block-size: 90svh; border-radius: var(--r-card); }
+    .lmd[open] { animation: lmd-pop var(--d-2) var(--ease-out); }
+  }
+  /* Masaüstü: yan panel */
+  @media (min-width: 1024px) {
+    .lmd { inset-block: 0; inset-inline: auto 0; inline-size: min(28rem, 90vw); block-size: 100svh; border-radius: var(--r-card) 0 0 var(--r-card); }
+    [dir='rtl'] .lmd { inset-inline: 0 auto; border-radius: 0 var(--r-card) var(--r-card) 0; }
+    .lmd[open] { animation: lmd-side var(--d-2) var(--ease-out); }
+    [dir='rtl'] .lmd[open] { animation-name: lmd-side-rtl; }
+  }
+  @media (min-width: 640px) { .lmd__grip { display: none; } }
+  @keyframes lmd-up { from { translate: 0 100%; } }
+  @keyframes lmd-pop { from { opacity: 0; scale: 0.96; } }
+  @keyframes lmd-side { from { translate: 100% 0; } }
+  @keyframes lmd-side-rtl { from { translate: -100% 0; } }
+  @media (prefers-reduced-motion: reduce) { .lmd[open] { animation: none; } }
   @media (prefers-reduced-motion: reduce) { .lm__tile :global(.lm-art) { transition: none; } .lm__tile:hover :global(.lm-art) { scale: 1; } }
 </style>
 <script>
@@ -118,5 +186,35 @@ let n = 0;
       if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src!; v.play().catch(() => {}); } else v.pause();
     }), { rootMargin: '200px 0px' });
     vids.forEach((v) => io.observe(v));
+  }
+  // Yer pop-up'ı: yerel <dialog> (showModal) = odak tuzağı, Esc, arka plan etkisiz; ✕ ve karartma tıklaması kapatır, odak tetikleyiciye döner
+  const dlg = document.querySelector<HTMLDialogElement>('[data-lm-dialog]');
+  if (dlg) {
+    const q = (k: string) => dlg.querySelector<HTMLElement>(`[data-lm-${k}]`)!;
+    const media = q('media'), img = media.querySelector('img')!, go = q('go') as HTMLAnchorElement;
+    document.querySelectorAll<HTMLButtonElement>('[data-lm-open]').forEach((b) => b.addEventListener('click', () => {
+      const d = b.dataset;
+      q('title').textContent = d.name ?? '';
+      q('district').textContent = d.district ?? '';
+      q('note').textContent = d.note ?? '';
+      go.href = d.dir ?? '#';
+      media.hidden = !d.src;
+      if (d.src) { img.src = d.src; img.srcset = d.srcset ?? ''; img.sizes = '(min-width: 1024px) 28rem, (min-width: 640px) 34rem, 100vw'; img.alt = d.alt ?? ''; }
+      else { img.removeAttribute('src'); img.removeAttribute('srcset'); }
+      dlg.showModal();
+      dlg.scrollTop = 0;
+      (window as any).dataLayer?.push({ event: 'landmark_open', landmark: d.name });
+    }));
+    q('close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    // Tab döngüsü pop-up içinde kalır (showModal arka planı zaten etkisiz kılar; güvence)
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const f = [...dlg.querySelectorAll<HTMLElement>('button, a[href]')].filter((x) => x.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
   }
 </script>

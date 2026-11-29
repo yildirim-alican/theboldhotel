@@ -34,6 +34,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <h1 id="hero-title">{tx.h1}</h1>
     <div class="hero__dock"><AvailabilityBar lang={lang} variant="dock" /></div>
   </div>
+  <button type="button" class="hero__cue" data-hero-cue aria-label={tr ? 'Siteyi keşfetmek için aşağı kaydır' : 'Scroll down to explore the site'}>
+    <span class="hero__cue-text" aria-hidden="true">{tr ? 'Keşfet' : 'Explore'}</span>
+    <span class="hero__cue-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 9.5 12 16l6.500-6.500" /></svg></span>
+  </button>
 </section>
 
 <!-- 2 · OTEL: dev rakam + bindirmeli fotoğraf kolajı + oda tipi dizini -->
@@ -123,11 +127,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .hero__inner { position: relative; display: grid; justify-items: center; align-content: center; text-align: center; gap: var(--space-7); padding-block: var(--header-h) 0; }
   .hero h1 { font-size: var(--t-9); max-inline-size: 14em; line-height: 1.04; letter-spacing: -0.015em; text-wrap: balance; text-shadow: 0 2px 28px color-mix(in srgb, var(--marble) 55%, transparent); }
   .hero__dock { inline-size: min(100%, 60rem); }
+  /* Kaydır işareti: hero altında ortada; tıklanınca sonraki bölüme iner, ok yumuşakça zıplar (hareket azaltmada durağan) */
+  .hero__cue { position: absolute; z-index: 2; inset-inline: 0; inset-block-end: var(--space-4); margin-inline: auto; inline-size: fit-content; display: grid; justify-items: center; gap: var(--space-1); padding: var(--space-2) var(--space-4); border: 0; border-radius: var(--r-pill); background: transparent; color: var(--on-marble); cursor: pointer; }
+  .hero__cue-text { font-size: var(--t-1); letter-spacing: 0.16em; text-transform: uppercase; text-shadow: 0 1px 12px color-mix(in srgb, var(--marble) 70%, transparent); }
+  .hero__cue-ico { inline-size: var(--tap); block-size: var(--tap); display: grid; place-items: center; border: 1px solid var(--line-on-marble); border-radius: 50%; background: var(--glass-dark); box-shadow: var(--glass-shadow-dark); transition: background var(--d-1); }
+  .hero__cue:hover .hero__cue-ico { background: var(--marble-high); }
+  .hero__cue:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+  .hero__cue svg { inline-size: 1.4rem; block-size: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  @media (prefers-reduced-motion: no-preference) { .hero__cue svg { animation: cue-bob 1.8s ease-in-out infinite; } }
+  @keyframes cue-bob { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 4px; } }
+  @media (max-width: 899px) { .hero__cue { inset-block-end: calc(5.5rem + env(safe-area-inset-bottom)); } }
   .hero :global(.hero__img img) { animation: hero-settle 2.4s var(--ease-out) both; }
   @keyframes hero-settle { from { scale: 1.07; } to { scale: 1; } }
   @media (prefers-reduced-motion: reduce) { .hero :global(.hero__img img) { animation: none; } }
   /* Alt çubukta Rezervasyon olduğundan telefon/tablette hero'daki rezervasyon şeridi gizlenir */
-  @media (max-width: 899px) { .hero__dock { display: none; } .hero__inner { padding-block-end: calc(5.5rem + env(safe-area-inset-bottom)); } }
+  @media (max-width: 899px) { .hero__dock { display: none; } .hero__inner { padding-block-end: calc(9.5rem + env(safe-area-inset-bottom)); } }
 
   /* Three.js geçişi çalışırken Blog kartları sisten belirir (yalnızca html.is-city-gl; yoksa varsayılan CSS belirme) */
   :global(html.is-city-gl) [data-city-seen] :global([data-reveal]) { animation: none; }
@@ -187,6 +201,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <script>
   import { initHeroClips } from '../motion/hero-clips';
   initHeroClips();
+  // Kaydır işareti: hero'dan sonraki bölüme iner; hareket azaltmada anlık
+  document.querySelector<HTMLElement>('[data-hero-cue]')?.addEventListener('click', (e) => {
+    const next = (e.currentTarget as HTMLElement).closest('section')?.nextElementSibling;
+    next?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
   // Oda şeridi: aşağı kaydırma ilerlemesi → yatay kayma. Ölçüm: şerit genişliği − görünür genişlik.
   const hs = document.querySelector<HTMLElement>('[data-hscroll]');
   if (hs) {
