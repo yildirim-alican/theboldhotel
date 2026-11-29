@@ -14,15 +14,15 @@ const PAD = 1.09;
 const vw = gw * PAD, vh = gh * PAD, vx = gx - (vw - gw) / 2, vy = gy - (vh - gh) / 2;
 const u = vw / 1300; // etiket ve çizgi kalınlıkları pencere genişliğiyle ölçeklenir
 const short = (s: string) => s.replace(/Caddesi/, 'Cd.').replace(/Sokağı/, 'Sk.');
-const kinds: Record<string, string> = { metro: 'm', metrobus: 'b', 'trump-avm': 'a', astoria: 'a', cevahir: 'a', gayrettepe: 'm' };
+const kinds: Record<string, string> = { metro: 'm', metrobus: 'b', 'trump-avm': 'a', astoria: 'a', cevahir: 'a', gayrettepe: 'm', 'zorlu-center': 'a' };
 const pois = Object.entries(geo.pois as Record<string, any>).map(([id, g]) => {
   const pl: any = places.find((p: any) => p.id === id);
-  return pl ? { id, x: g.x, y: g.y, k: kinds[id] ?? 'a', name: String(pl[lang]).replace(/^Mecidiyeköy (Metrobüs).*$/, '$1').replace(/ (AVM|Mall)$/, ''), min: pl.walk_min } : null;
+  return pl ? { id, x: g.x, y: g.y, k: kinds[id] ?? 'a', name: String(pl[lang]).replace(/^Mecidiyeköy (Metrobüs).*$/, '$1').replace(/ (AVM|Mall)$/, ''), min: pl.walk_min ?? Math.max(1, Math.round((g.d * 1.25) / 80)) } : null;
 }).filter(Boolean) as { id: string; x: number; y: number; k: string; name: string; min: number }[];
 // Etiket çakışması: aynı yandaki noktaların etiketleri en az 78 birim (iki satır) arayla dizilir
 const labelShift: Record<string, number> = {};
 // Etiket yönü: batıdakiler sola, doğudakiler sağa; pencerenin kenarına (%72+) yakın olanlar işaretin altında ortalanır (taşma ve çakışma olmaz)
-const mode = (p: { x: number }): 'r' | 'l' | 'b' => (p.x < 0 ? 'l' : (p.x - vx) / vw < 0.72 ? 'r' : 'b');
+const mode = (p: { x: number }): 'r' | 'l' | 'b' | 'e' => (p.x < 0 ? 'l' : (p.x - vx) / vw < 0.72 ? 'r' : (p.x - vx) / vw > 0.88 ? 'e' : 'b');   // 'e': sağ kenara çok yakın, etiket işaretin soluna (sıralamaya girmez)
 for (const side of ['r', 'l']) {
   let last = -1e9;
   for (const p of pois.filter((q) => mode(q) === side).sort((a, b) => a.y - b.y)) {
