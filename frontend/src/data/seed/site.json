@@ -1394,6 +1394,23 @@
         "note": "On a hill above the Golden Horn, a work of the architect Sinan."
       },
       "media": "ist-suleymaniye"
+    },
+    {
+      "id": "misir-carsisi",
+      "art": "bazaar",
+      "collection": "icon",
+      "verified": true,
+      "tr": {
+        "name": "Mısır Çarşısı",
+        "district": "Fatih",
+        "note": "Baharat, lokum ve kuruyemişle bilinen tarihî çarşı."
+      },
+      "en": {
+        "name": "Spice Bazaar",
+        "district": "Fatih",
+        "note": "A historic bazaar known for spices, Turkish delight and nuts."
+      },
+      "media": "ist-misir-carsisi"
     }
   ]
 }
