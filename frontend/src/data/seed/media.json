@@ -405,5 +405,16 @@
     "legacy": "1HNpjZbBM1V6.jpeg",
     "score": 63.8,
     "slug": "the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-jakuzili-lux-suit-jakuzi-01"
+  },
+  {
+    "id": "triple-oda-yatak-01",
+    "folder": "rooms/triple-oda",
+    "source": "twin odalar 102-103,202,203,302,303,402,403/402,.jpg",
+    "focus": "50% 65%",
+    "tr": "Triple odada geniş yatak, kadife koltuk, yuvarlak sehpa ve perdeli pencere – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Triple room with a wide bed, velvet armchair, round side table and curtained window – Mecidiyeköy, Şişli, Istanbul",
+    "featured": true,
+    "slug": "the-bold-hotel-istanbul-sisli-mecidiyekoy-triple-oda-yatak-01",
+    "score": 60.0
   }
 ]
