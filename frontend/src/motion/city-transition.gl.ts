@@ -2,7 +2,7 @@
 // çıkarken derinliğe çekilip solar. İçerik (metin, bağlantı, düzen) DOM'da kalır: düzlemler karoların DOM konumunu her karede izler.
 // Doku kaynağı: karoda fotoğraf (`.lm__media`) varsa fotoğraf, video varsa video karesi, yoksa illüstrasyonun (SVG) rasterlenmiş hâli.
 // Yalnızca dinamik import ile yüklenir; plan: docs/anim-istanbul-gecisi.md
-import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, PlaneGeometry, ShaderMaterial, CanvasTexture, LinearFilter, Vector3 } from 'three';
+import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, PlaneGeometry, ShaderMaterial, CanvasTexture, LinearFilter, Vector3, Color } from 'three';
 
 const VERT = /* glsl */ `
 varying vec2 vUv;
@@ -10,14 +10,18 @@ void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(
 const FRAG = /* glsl */ `
 precision highp float;
 varying vec2 vUv;
-uniform sampler2D u_map; uniform float u_a; uniform vec2 u_size; uniform float u_r;
+uniform sampler2D u_map; uniform float u_a; uniform vec2 u_size; uniform float u_r; uniform vec3 u_tint;
 void main() {
   vec2 p = (vUv - 0.5) * u_size;
   vec2 q = abs(p) - (u_size * 0.5 - vec2(u_r));
   float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - u_r;       // yuvarlatılmış dikdörtgen maskesi (CSS --r-card ile aynı)
   float m = 1.0 - smoothstep(-1.0, 1.0, d);
   vec4 c = texture2D(u_map, vUv);
-  gl_FragColor = vec4(c.rgb, u_a * m * c.a);
+  // Başlık okunurluğu için üstten mermer yeşili örtü: fotoğrafla aynı düzlemde çizilir (DOM katmanı değil), bu yüzden kenarları fotoğrafla birebir örtüşür
+  float t = 1.0 - vUv.y;                                              // 0: üst kenar · 1: alt kenar
+  float tint = t < 0.30 ? mix(0.92, 0.80, t / 0.30) : mix(0.80, 0.0, clamp((t - 0.30) / 0.36, 0.0, 1.0));
+  vec3 rgb = mix(c.rgb, u_tint, tint);
+  gl_FragColor = vec4(rgb, u_a * m * c.a);
 }`;
 
 interface Item { el: HTMLElement; mesh: Mesh; mat: ShaderMaterial; tex: CanvasTexture | null; cv: HTMLCanvasElement; video: HTMLVideoElement | null; w: number; h: number; }
@@ -87,6 +91,9 @@ export async function mountCityFlight(canvas: HTMLCanvasElement, tiles: HTMLElem
   resize();
   addEventListener('resize', resize);
 
+  const css = getComputedStyle(document.documentElement);
+  const tint = (() => { try { const c = new Color(css.getPropertyValue('--marble').trim() || '#1e3530'); return [c.r, c.g, c.b]; } catch { return [0.12, 0.21, 0.19]; } })();
+  const radius = parseFloat(getComputedStyle(tiles[0]).borderTopLeftRadius) || 24;   // CSS köşe yarıçapıyla aynı
   const geo = new PlaneGeometry(1, 1);
   const items: Item[] = [];
   for (const el of tiles) {
@@ -95,7 +102,7 @@ export async function mountCityFlight(canvas: HTMLCanvasElement, tiles: HTMLElem
     const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
     const mat = new ShaderMaterial({
       vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false,
-      uniforms: { u_map: { value: null }, u_a: { value: 0 }, u_size: { value: [r.width, r.height] }, u_r: { value: 24 } },
+      uniforms: { u_map: { value: null }, u_a: { value: 0 }, u_size: { value: [r.width, r.height] }, u_r: { value: radius }, u_tint: { value: tint } },
     });
     const mesh = new Mesh(geo, mat); mesh.visible = false; scene.add(mesh);
     items.push({ el, mesh, mat, tex: null, cv, video: null, w, h });
@@ -132,12 +139,16 @@ export async function mountCityFlight(canvas: HTMLCanvasElement, tiles: HTMLElem
     }
   }
 
-  let raf = 0, last = performance.now(), frames = 0, slow = 0, vtick = 0;
+  let raf = 0, last = performance.now(), frames = 0, slow = 0, vtick = 0, lastY = -1, lastW = 0, lastH = 0;
   const frame = (now: number) => {
     raf = requestAnimationFrame(frame);
     const dt = now - last; last = now; frames++; if (dt > 24) slow++;
     if (frames === 40) { if (slow > 24 && scale > 0.7) { scale *= 0.85; resize(); } frames = 0; slow = 0; }
     vtick++;
+    // Kaydırma/yeniden boyutlama yoksa ve video oynamıyorsa işi atla (pil ve CPU tasarrufu)
+    const hasVideo = items.some((it) => it.video && !it.video.paused);
+    if (scrollY === lastY && vw === lastW && vh === lastH && !hasVideo) return;
+    lastY = scrollY; lastW = vw; lastH = vh;
     // 1) DOM dönüşümleri sıfırlanır, 2) özgün (dönüşümsüz) kutular okunur, 3) düzlem hesaplanır ve DOM karo aynı izdüşüme matrix3d ile oturtulur
     // (başlık, degrade ve köşeler düzlemle birebir hareket eder; boyut/boşluk uyumsuzluğu olmaz)
     for (const it of items) it.el.style.transform = 'none';
