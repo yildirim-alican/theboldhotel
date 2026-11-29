@@ -46,10 +46,10 @@ const T = tr
 
   /* Dar ekran: iki sütunlu yumuşak panel, düğme tam genişlik */
   @media (max-width: 760px) {
-    .ab__row { display: grid; grid-template-columns: 1fr 1fr; border-radius: var(--r-card); padding: var(--space-2); gap: var(--space-1); }
-    .ab__f { border-radius: var(--r-media); background: color-mix(in srgb, var(--ink) 5%, transparent); }
-    .ab__f--nights { flex: none; }
-    .ab__go { grid-column: 1 / -1; margin: var(--space-1) 0 0; }
+    .ab__row { display: grid; grid-template-columns: 1fr; border-radius: var(--r-card); padding: var(--space-2); gap: var(--space-1); }
+    /* Her alan bir satır: etiket başta, değer yanında */
+    .ab__f, .ab__f--nights { flex: none; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; gap: var(--space-3); border-radius: var(--r-media); background: color-mix(in srgb, var(--ink) 5%, transparent); padding-block: var(--space-1); }
+    .ab__go { margin: var(--space-1) 0 0; }
   }
 </style>
 <script>

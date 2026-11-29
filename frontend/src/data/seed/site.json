@@ -225,13 +225,13 @@
       "tr": {
         "title": "The Bold Hotel Şişli | Mecidiyeköy Jakuzili Butik Otel",
         "description": "Mecidiyeköy, Şişli'de metroya yaklaşık 7 dk yürüme mesafesinde butik otel. Jakuzili suitler, 7/24 restoran ve havalimanı transferi. Direkt rezervasyon.",
-        "h1": "The Bold Hotel Şişli — Mecidiyeköy'de şehir oteli",
+        "h1": "Odanızı şimdi ayırın; İstanbul'a rahat başlayın.",
         "summary": "The Bold Hotel Şişli, İstanbul'un iş ve yaşam merkezi Mecidiyeköy'de 36 odalı bir şehir otelidir. Metroya yaklaşık yedi dakika yürüme mesafesindeki otel; jakuzili suitleri, 7/24 açık restoranı ve kişisel karşılamasıyla şehre gelişinizi zahmetsiz kılar."
       },
       "en": {
         "title": "The Bold Hotel Istanbul | Boutique Hotel in Şişli Center",
         "description": "Boutique hotel in Mecidiyeköy, Şişli: about a 7 min walk to the metro. Jacuzzi suites, a 24/7 restaurant and airport transfers in Istanbul. Book direct.",
-        "h1": "The Bold Hotel Şişli — a city hotel in Mecidiyeköy",
+        "h1": "Reserve your room today and start Istanbul at ease.",
         "summary": "The Bold Hotel Şişli is a 36-room city hotel in Mecidiyeköy, Istanbul's business and lifestyle district. About a seven-minute walk from the metro, it makes arriving in the city effortless with jacuzzi suites, a 24/7 restaurant and a personal welcome."
       }
     },
@@ -752,6 +752,13 @@
       "en": "Cevahir Mall"
     },
     {
+      "id": "zorlu",
+      "type": "ShoppingCenter",
+      "walk_min": 23,
+      "tr": "Zorlu Center",
+      "en": "Zorlu Center"
+    },
+    {
       "id": "kent-fasil",
       "type": "Place",
       "walk_min": null,
@@ -896,8 +903,73 @@
   "_todo": "Otelden/HMS'den doğrulanacak: Single/Twin/King/Triple için m², yatak düzeni (Triple), oda fotoğrafları ve tüm tiplerin hms_code değeri. Deluxe = eski Suit (kullanıcı onayı 2026-11-24).",
   "landmarks": [
     {
+      "id": "zorlu-center",
+      "art": "zorlu",
+      "collection": "near",
+      "verified": true,
+      "tr": {
+        "name": "Zorlu Center",
+        "district": "Beşiktaş",
+        "note": "Alışveriş, sahne sanatları ve yeme-içme tek adreste."
+      },
+      "en": {
+        "name": "Zorlu Center",
+        "district": "Beşiktaş",
+        "note": "Shopping, performing arts and dining at one address."
+      }
+    },
+    {
+      "id": "cevahir-avm",
+      "art": "mall",
+      "collection": "near",
+      "verified": true,
+      "tr": {
+        "name": "Cevahir AVM",
+        "district": "Şişli",
+        "note": "Mecidiyeköy–Şişli hattının en bilinen alışveriş adreslerinden biri."
+      },
+      "en": {
+        "name": "Cevahir Mall",
+        "district": "Şişli",
+        "note": "One of the best-known shopping addresses on the Mecidiyeköy–Şişli line."
+      }
+    },
+    {
+      "id": "nisantasi",
+      "art": "boulevard",
+      "collection": "near",
+      "verified": true,
+      "tr": {
+        "name": "Nişantaşı",
+        "district": "Şişli",
+        "note": "Butikler, kafeler ve galerilerle şehrin şık semti."
+      },
+      "en": {
+        "name": "Nişantaşı",
+        "district": "Şişli",
+        "note": "The city's elegant quarter of boutiques, cafés and galleries."
+      }
+    },
+    {
+      "id": "taksim-istiklal",
+      "art": "taksim",
+      "collection": "near",
+      "verified": true,
+      "tr": {
+        "name": "Taksim ve İstiklal",
+        "district": "Beyoğlu",
+        "note": "Meydan, nostaljik tramvay ve yaya caddesi."
+      },
+      "en": {
+        "name": "Taksim and İstiklal",
+        "district": "Beyoğlu",
+        "note": "The square, the nostalgic tram and the pedestrian avenue."
+      }
+    },
+    {
       "id": "ayasofya",
       "art": "hagia",
+      "collection": "icon",
       "verified": true,
       "tr": {
         "name": "Ayasofya",
@@ -911,8 +983,57 @@
       }
     },
     {
+      "id": "topkapi-sarayi",
+      "art": "topkapi",
+      "collection": "icon",
+      "verified": true,
+      "tr": {
+        "name": "Topkapı Sarayı",
+        "district": "Fatih",
+        "note": "Avlulu, kuleli Osmanlı sarayı."
+      },
+      "en": {
+        "name": "Topkapı Palace",
+        "district": "Fatih",
+        "note": "The courtyards and towers of the Ottoman palace."
+      }
+    },
+    {
+      "id": "kapalicarsi",
+      "art": "bazaar",
+      "collection": "icon",
+      "verified": true,
+      "tr": {
+        "name": "Kapalıçarşı",
+        "district": "Fatih",
+        "note": "Kemerli sokaklarıyla tarihî kapalı çarşı."
+      },
+      "en": {
+        "name": "Grand Bazaar",
+        "district": "Fatih",
+        "note": "The historic covered market of arched streets."
+      }
+    },
+    {
+      "id": "yerebatan-sarnici",
+      "art": "cistern",
+      "collection": "icon",
+      "verified": true,
+      "tr": {
+        "name": "Yerebatan Sarnıcı",
+        "district": "Fatih",
+        "note": "Sıra sıra sütunlarla yer altında bir su deposu."
+      },
+      "en": {
+        "name": "Basilica Cistern",
+        "district": "Fatih",
+        "note": "An underground reservoir of columns in long rows."
+      }
+    },
+    {
       "id": "galata-kulesi",
       "art": "galata",
+      "collection": "icon",
       "verified": true,
       "tr": {
         "name": "Galata Kulesi",
@@ -926,8 +1047,25 @@
       }
     },
     {
+      "id": "dolmabahce-sarayi",
+      "art": "dolmabahce",
+      "collection": "icon",
+      "verified": true,
+      "tr": {
+        "name": "Dolmabahçe Sarayı",
+        "district": "Beşiktaş",
+        "note": "Boğaz kıyısında uzanan uzun, simetrik bir cephe."
+      },
+      "en": {
+        "name": "Dolmabahçe Palace",
+        "district": "Beşiktaş",
+        "note": "A long, symmetrical facade along the Bosphorus shore."
+      }
+    },
+    {
       "id": "kiz-kulesi",
       "art": "maiden",
+      "collection": "icon",
       "verified": true,
       "tr": {
         "name": "Kız Kulesi",
@@ -943,6 +1081,7 @@
     {
       "id": "bogaz-koprusu",
       "art": "bridge",
+      "collection": "icon",
       "verified": true,
       "tr": {
         "name": "Boğaz Köprüsü",
@@ -956,33 +1095,35 @@
       }
     },
     {
-      "id": "dolmabahce-sarayi",
-      "art": "dolmabahce",
+      "id": "ortakoy",
+      "art": "ortakoy",
+      "collection": "smart",
       "verified": true,
       "tr": {
-        "name": "Dolmabahçe Sarayı",
+        "name": "Ortaköy",
         "district": "Beşiktaş",
-        "note": "Boğaz kıyısında uzanan uzun, simetrik bir cephe."
+        "note": "Boğaz kıyısında cami, köprü manzarası ve sahil yürüyüşü."
       },
       "en": {
-        "name": "Dolmabahçe Palace",
+        "name": "Ortaköy",
         "district": "Beşiktaş",
-        "note": "A long, symmetrical facade stretching along the Bosphorus shore."
+        "note": "A mosque, a bridge view and a waterfront walk on the Bosphorus."
       }
     },
     {
-      "id": "yerebatan-sarnici",
-      "art": "cistern",
+      "id": "kadikoy",
+      "art": "ferry",
+      "collection": "smart",
       "verified": true,
       "tr": {
-        "name": "Yerebatan Sarnıcı",
-        "district": "Fatih",
-        "note": "Sıra sıra sütunlarla yer altında bir su deposu."
+        "name": "Kadıköy ve Moda",
+        "district": "Kadıköy",
+        "note": "Vapurla Asya yakasına geçiş; çarşı, kafe ve sahil."
       },
       "en": {
-        "name": "Basilica Cistern",
-        "district": "Fatih",
-        "note": "An underground water reservoir of columns in long rows."
+        "name": "Kadıköy and Moda",
+        "district": "Kadıköy",
+        "note": "A ferry ride to the Asian side: market, cafés and the shore."
       }
     }
   ]

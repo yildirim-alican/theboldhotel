@@ -31,17 +31,24 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </div>
 </section>
 
-<!-- 2 · OTEL -->
+<!-- 2 · OTEL: dev rakam + bindirmeli fotoğraf kolajı + oda tipi dizini -->
 <section class="sec on-stone" aria-labelledby="about-title">
-  <div class="wrap split split--rev">
-    <div class="about__text stack" style="--stack: var(--space-5)" data-reveal>
-      <h2 id="about-title" class="visually-hidden">{tr ? 'Otel' : 'The hotel'}</h2>
-      <p class="about__lead">{tr
-        ? `${S.number_of_rooms} odalı küçük bir otel. Tek kişilik odadan jakuzili suite ${rooms.length} oda tipi; resepsiyon her saat açık.`
-        : `A small hotel of ${S.number_of_rooms} rooms. ${rooms.length} room types, from single rooms to jacuzzi suites; reception is open at every hour.`}</p>
+  <div class="wrap about__grid">
+    <div class="about__copy" data-reveal>
+      <p class="about__num" aria-hidden="true"><b>{S.number_of_rooms}</b><span>{tr ? 'oda' : 'rooms'}</span></p>
+      <h2 id="about-title" class="about__lead">{tr
+        ? `Küçük bir otel. Tek kişilik odadan jakuzili suite ${rooms.length} oda tipi; resepsiyon her saat açık.`
+        : `A small hotel. ${rooms.length} room types, from single rooms to jacuzzi suites; reception is open at every hour.`}</h2>
       <a class="link" href={pathFor('rooms', lang)}><span>{tr ? 'Odaları gör' : 'See the rooms'}</span></a>
     </div>
-    <div class="about__media drift" data-reveal><Picture id="lobi-merdiven-01" lang={lang} sizes="(min-width: 960px) 34vw, 90vw" /></div>
+    <div class="about__collage" data-reveal>
+      <div class="about__main"><Picture id="lobi-merdiven-01" lang={lang} sizes="(min-width: 960px) 36vw, 90vw" /></div>
+      <div class="about__inset"><Picture id="deluxe-oda-kadife-koltuklar-01" lang={lang} sizes="(min-width: 960px) 18vw, 45vw" /></div>
+      <p class="about__tag"><b>7/24</b><span>{tr ? 'Resepsiyon' : 'Reception'}</span></p>
+    </div>
+    <ol class="about__types" role="list" aria-label={tr ? 'Oda tipleri' : 'Room types'}>
+      {rooms.map((r, i) => <li><a href={pathFor(r.route, lang)}><i>{pad(i + 1)}</i><span>{r.i18n[lang].name}</span></a></li>)}
+    </ol>
   </div>
 </section>
 
@@ -68,12 +75,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <!-- 5 · KONUM -->
 <section class="sec on-stone" aria-labelledby="loc-title">
   <div class="wrap">
-    <SectionHead id="loc-title" title={tr ? 'Konum' : 'Location'}>
-      <a class="link" href={pathFor('location', lang)}><span>{tr ? 'Konum ve ulaşım' : 'Location & getting here'}</span></a>
-    </SectionHead>
+    <SectionHead id="loc-title" title={tr ? 'Konum' : 'Location'} />
     <div class="split">
       <MapFacade lang={lang} compact />
-      <ol class="walk" role="list">{walk.map((p) => <li><strong>~{p.walk_min}<small>{tr ? 'dk' : 'min'}</small></strong><span>{p[lang]}</span></li>)}</ol>
+      <div class="loc__side">
+        <ol class="walk" role="list">{walk.map((p) => <li><strong>~{p.walk_min}<small>{tr ? 'dk' : 'min'}</small></strong><span>{p[lang]}</span></li>)}</ol>
+        <a class="link" href={pathFor('location', lang)}><span>{tr ? 'Konum ve ulaşım' : 'Location & getting here'}</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -106,9 +114,27 @@ const pad = (n: number) => String(n).padStart(2, '0');
   @media (prefers-reduced-motion: reduce) { .hero :global(.hero__img img) { animation: none; } }
   @media (max-width: 599px) { .hero { min-block-size: 0; } .hero__inner { padding-block: calc(var(--header-h) + var(--space-7)) var(--space-5); } }
 
-  .about__lead { font-family: var(--font-display); font-size: var(--t-6); font-weight: 500; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance; }
-  .about__media { aspect-ratio: 4 / 5; border-radius: var(--r-media); background: var(--surface-high); inline-size: min(100%, 28rem); justify-self: center; }
-  .about__media :global(picture), .about__media :global(img) { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .loc__side { display: grid; gap: var(--space-6); justify-items: start; }
+  .about__grid { display: grid; gap: var(--space-8) var(--space-7); grid-template-columns: minmax(0, 1fr); align-items: center; }
+  @media (min-width: 900px) { .about__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); } .about__types { grid-column: 1 / -1; } }
+  .about__copy { display: grid; gap: var(--space-5); justify-items: start; }
+  .about__num { margin: 0; display: flex; align-items: baseline; gap: var(--space-3); line-height: 0.8; }
+  .about__num b { font-family: var(--font-display); font-weight: 650; font-size: clamp(7rem, 18vw, 15rem); letter-spacing: -0.05em; color: var(--marble); font-variant-numeric: lining-nums; }
+  .about__num span { font-family: var(--font-display); font-size: var(--t-7); font-weight: 500; font-style: italic; color: var(--ink-muted); }
+  .about__lead { font-family: var(--font-display); font-size: var(--t-6); font-weight: 500; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance; max-inline-size: 22em; }
+  /* Kolaj: büyük kare görsel + sol alta binen küçük görsel + sağ üstte anahtar kartı */
+  .about__collage { position: relative; padding: 0 0 var(--space-8) var(--space-7); inline-size: min(100%, 32rem); justify-self: center; }
+  .about__main { aspect-ratio: 4 / 5; border-radius: var(--r-media); overflow: clip; background: var(--surface-high); }
+  .about__inset { position: absolute; inset-inline-start: 0; inset-block-end: 0; inline-size: 46%; aspect-ratio: 1; border-radius: var(--r-media); overflow: clip; border: 0.5rem solid var(--surface); box-shadow: var(--shade); }
+  .about__main :global(picture), .about__main :global(img), .about__inset :global(picture), .about__inset :global(img) { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+  .about__tag { position: absolute; inset-inline-end: calc(var(--space-4) * -1); inset-block-start: var(--space-6); margin: 0; display: grid; gap: 0; padding: var(--space-3) var(--space-5); border-radius: var(--r-media); background: var(--marble); color: var(--on-marble); box-shadow: var(--lift); }
+  .about__tag b { font-family: var(--font-display); font-size: var(--t-6); font-weight: 650; line-height: 1; color: var(--gold-bright); }
+  .about__tag span { font-size: var(--t-1); letter-spacing: 0.1em; text-transform: uppercase; }
+  /* Oda tipi dizini: numaralı, çizgisiz, sakin */
+  .about__types { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: var(--space-2) var(--space-5); }
+  .about__types a { display: flex; align-items: baseline; gap: var(--space-3); padding: var(--space-3) 0; text-decoration: none; font-family: var(--font-display); font-size: var(--t-4); font-weight: 550; }
+  .about__types i { font-family: var(--font-body); font-style: normal; font-size: var(--t-1); letter-spacing: 0.1em; color: var(--ink-muted); }
+  .about__types a:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
 
   /* Oda şeridi: bölüm ekran yüksekliğindedir (100svh); kartlar boyutunu ekrandan alır. Varsayılan: kaydırılabilir şerit */
   .hs { --hs-media: clamp(15rem, calc(100svh - 22rem), 42rem); min-block-size: 100svh; display: flex; align-items: center; padding-block: var(--header-h) var(--space-6); }

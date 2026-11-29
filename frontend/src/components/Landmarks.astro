@@ -1,48 +1,78 @@
 ---
-// İstanbul'un simge yapıları: kemer kadrajında özgün çizimler, altında ad ve semt. Galeri duvarı gibi dengeli kayık yerleşim.
-// Sanatsal hava: kemer şekli (marka imza şekli), altın ince çizgi, film tanesi; hareket yalnızca CSS (belirme).
+// İstanbul rehberi: yakın çevre, şehrin ikonları ve akıllı tercihler. Dengesiz boyutlu bir mozaik (kolaj): tam kadraj illüstrasyon karoları,
+// dört renk dünyası, alt kenarda ad + semt + not. Pencere/kemer kalıbı yok; hareket yalnızca CSS (belirme + hafif yaklaşma).
 import LandmarkArt from './LandmarkArt.astro';
 import { landmarks } from '../lib/data';
 const { lang } = Astro.props as { lang: string };
 const tr = lang === 'tr';
-const items = landmarks.filter((l) => l.verified !== false && l[lang]);
+const all = landmarks.filter((l) => l.verified !== false && l[lang]);
+const groups = [
+  { key: 'near', title: tr ? 'Yakın çevre' : 'Around the hotel', lead: tr ? 'Alışveriş, sahne ve semt rotaları.' : 'Shopping, stage and neighbourhood routes.', spans: [7, 5, 5, 7] },
+  { key: 'icon', title: tr ? 'Şehrin ikonları' : 'City icons', lead: tr ? 'İlk kez gelenlerin ilk rotası.' : 'The first route for first-time visitors.', spans: [4, 4, 4, 3, 5, 4, 6, 6] },
+  { key: 'smart', title: tr ? 'Akıllı tercihler' : 'Smart picks', lead: tr ? 'Kısa bir geçişle ulaşılan keyifli duraklar.' : 'Easy, rewarding stops a short ride away.', spans: [7, 5] },
+].map((g) => ({ ...g, items: all.filter((l) => (l.collection ?? 'icon') === g.key) })).filter((g) => g.items.length);
+const tones = ['marble', 'sand', 'ink', 'gold'];
+let n = 0;
 ---
-{items.length > 0 && (
+{groups.length > 0 && (
   <section class="on-stone-low sec" aria-labelledby="lm-title">
     <div class="wrap">
       <header class="lm__head">
-        <h2 id="lm-title">{tr ? 'İstanbul\'dan altı kare' : 'Six frames of Istanbul'}</h2>
-        <p class="lead">{tr ? 'Şehrin simge yapıları; keşif rotanıza buradan başlayın.' : 'The city\'s landmarks; start your route here.'}</p>
+        <h2 id="lm-title">{tr ? 'İstanbul\'da nereye?' : 'Where to in Istanbul?'}</h2>
+        <p class="lead">{tr ? 'Konaklamanıza eşlik edecek yakın çevre, simge yapılar ve akıllı tercihler.' : 'Nearby spots, landmarks and smart choices to go with your stay.'}</p>
       </header>
-      <ul class="lm__row" role="list">
-        {items.map((l, i) => (
-          <li class="lm__item" style={`--i:${i}`} data-reveal>
-            <figure>
-              <LandmarkArt art={l.art} label={l[lang].name} uid={l.id} />
-              <figcaption><b>{l[lang].name}</b><span>{l[lang].district}</span></figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
+      {groups.map((g) => (
+        <div class="lm__group" data-k={g.key}>
+          <div class="lm__gh"><h3>{g.title}</h3><p>{g.lead}</p></div>
+          <ul class="lm__grid" role="list">
+            {g.items.map((l, i) => {
+              const tone = tones[(n++) % tones.length];
+              return (
+                <li class={`lm__tile lm__tile--${tone}`} style={`--span:${g.spans[i] ?? 4}`} data-reveal>
+                  <figure>
+                    <LandmarkArt art={l.art} label={l[lang].name} uid={l.id} />
+                    <figcaption>
+                      <b>{l[lang].name}</b>
+                      <span>{l[lang].district}</span>
+                      {l[lang].note && <em>{l[lang].note}</em>}
+                    </figcaption>
+                  </figure>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
     </div>
   </section>
 )}
 <style>
   .lm__head { display: grid; justify-items: center; text-align: center; gap: var(--space-3); margin-block-end: var(--space-8); }
-  .lm__head .lead { max-inline-size: 34em; margin: 0; }
-  .lm__row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-5); align-items: start; padding: 0; margin: 0; list-style: none; }
-  /* Galeri duvarı: tek-çift sütunlar küçük bir dikey kayıkla asılır */
-  .lm__item:nth-child(even) { margin-block-start: var(--space-7); }
-  .lm__item figure { margin: 0; display: grid; gap: var(--space-3); }
-  .lm__item :global(.lm-art) { transition: translate var(--d-3) var(--ease-out); }
-  .lm__item:hover :global(.lm-art) { translate: 0 -0.35rem; }
-  .lm__item figcaption { display: grid; gap: 0.1rem; text-align: center; }
-  .lm__item b { font-family: var(--font-display); font-weight: 600; font-size: var(--t-4); letter-spacing: -0.01em; }
-  .lm__item span { font-size: var(--t-1); letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); }
-  @media (max-width: 1099px) { .lm__row { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-7); } .lm__item:nth-child(even) { margin-block-start: 0; } .lm__item:nth-child(3n + 2) { margin-block-start: var(--space-7); } }
-  @media (max-width: 639px) {
-    .lm__row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: var(--space-4); padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); scrollbar-width: none; }
-    .lm__item { flex: 0 0 62%; scroll-snap-align: center; }
-    .lm__row > .lm__item:nth-child(n) { margin: 0; }
+  .lm__head .lead { max-inline-size: 36em; margin: 0; }
+  .lm__group[data-k='near'], .lm__group[data-k='smart'] { --h: 21rem; }
+  .lm__group + .lm__group { margin-block-start: var(--space-9); }
+  .lm__gh { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-5); margin-block-end: var(--space-5); }
+  .lm__gh h3 { font-size: var(--t-6); }
+  .lm__gh p { margin: 0; color: var(--fg-muted); }
+  .lm__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-4); }
+  .lm__tile { grid-column: span var(--span, 4); min-block-size: var(--h, 18rem); position: relative; border-radius: var(--r-card); overflow: clip; isolation: isolate; }
+  .lm__tile figure { margin: 0; position: absolute; inset: 0; }
+  .lm__tile :global(.lm-art) { position: absolute; inset: 0; transition: scale var(--d-3) var(--ease-out); }
+  .lm__tile:hover :global(.lm-art) { scale: 1.04; }
+  .lm__tile::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, color-mix(in srgb, var(--marble) 86%, transparent), color-mix(in srgb, var(--marble) 0%, transparent) 52%); pointer-events: none; }
+  .lm__tile figcaption { position: absolute; inset-inline: 0; inset-block-start: 0; z-index: 2; padding: var(--space-5); display: grid; gap: 0.15rem; color: var(--on-marble); }
+  .lm__tile b { font-family: var(--font-display); font-weight: 600; font-size: var(--t-5); letter-spacing: -0.01em; line-height: 1.1; }
+  .lm__tile span { font-size: var(--t-1); letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-bright); }
+  .lm__tile em { font-style: normal; font-size: var(--t-2); color: var(--on-marble-muted); max-inline-size: 30ch; margin-block-start: var(--space-1); }
+  /* Dört renk dünyası: sahne renkleri kapsayıcıdan */
+  .lm__tile--marble { --a-sky0: var(--marble); --a-sky1: var(--marble-high); --a-fg: var(--on-marble); --a-gold: var(--gold); }
+  .lm__tile--ink { --a-sky0: var(--ink); --a-sky1: color-mix(in srgb, var(--ink) 80%, var(--marble)); --a-fg: var(--on-marble); --a-gold: var(--gold-bright); }
+  .lm__tile--sand { --a-sky0: var(--surface-high); --a-sky1: var(--surface-low); --a-fg: var(--marble); --a-gold: var(--gold); }
+  .lm__tile--gold { --a-sky0: var(--gold); --a-sky1: var(--gold-bright); --a-fg: var(--marble); --a-gold: var(--paper); }
+  @media (max-width: 899px) {
+    .lm__tile { grid-column: span 6; min-block-size: 14rem; }
+    .lm__grid > .lm__tile:first-child:nth-last-child(odd) { grid-column: span 12; }
   }
+  @media (max-width: 539px) { .lm__tile { grid-column: span 12; } }
+  @media (prefers-reduced-motion: reduce) { .lm__tile :global(.lm-art) { transition: none; } .lm__tile:hover :global(.lm-art) { scale: 1; } }
 </style>

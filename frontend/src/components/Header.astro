@@ -67,7 +67,7 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
   .hdr__book { margin-inline-start: var(--space-2); }
   .lang { position: relative; }
   .lang summary { list-style: none; cursor: pointer; display: grid; place-items: center; inline-size: var(--tap); block-size: var(--tap); border-radius: var(--r-pill); font-size: var(--t-1); font-weight: 600; letter-spacing: 0.08em; }
-  .lang summary { inline-size: auto; padding-inline: var(--space-3); font-weight: 600; letter-spacing: 0.08em; opacity: 0.9; transition: background var(--d-1), opacity var(--d-1); }
+    .lang summary { inline-size: auto; block-size: auto; padding: var(--space-2) var(--space-4); border-radius: var(--r-pill); font-size: var(--t-2); font-weight: 500; letter-spacing: 0; opacity: 1; transition: background var(--d-1); }
   .lang summary:hover, .lang[open] summary { background: color-mix(in srgb, currentColor 8%, transparent); opacity: 1; }
   .lang summary::-webkit-details-marker { display: none; }
   .lang ul { position: absolute; inset-inline-end: 0; top: calc(100% + var(--space-2)); min-inline-size: 11rem; padding: var(--space-2); background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--ink); border-radius: var(--r-card); box-shadow: var(--glass-shadow); }
@@ -85,8 +85,8 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
   .mnav a { display: block; padding: var(--space-3) 0; font-family: var(--font-display); font-size: var(--t-6); font-weight: 600; text-decoration: none; }
   .mnav__contact { margin-block-start: var(--space-5); color: var(--fg-muted); font-size: var(--t-2); }
   .hdr__social { gap: 0; }
-  .hdr__social :global(.social__btn) { border: 0; inline-size: 2.5rem; block-size: 2.5rem; border-radius: var(--r-field); opacity: 0.85; }
-  .hdr__social :global(.social__btn svg) { inline-size: 1.15rem; block-size: 1.15rem; }
+  .hdr__social :global(.social__btn) { border: 0; inline-size: 2.25rem; block-size: 2.25rem; border-radius: var(--r-pill); opacity: 1; }
+  .hdr__social :global(.social__btn svg) { inline-size: 1.1rem; block-size: 1.1rem; stroke-width: 1.5; }
   .hdr__social :global(.social__btn:hover) { background: color-mix(in srgb, currentColor 8%, transparent); opacity: 1; }
   .mnav__social { margin-block-start: var(--space-5); }
   @media (max-width: 1280px) { .hdr__social { display: none; } }

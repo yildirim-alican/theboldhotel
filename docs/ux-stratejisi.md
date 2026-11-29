@@ -80,3 +80,11 @@ hero (tam ekran görsel + müsaitlik çubuğu) → konak (kemerli görsel, 3 olg
 - **Rezervasyon çubuğu:** gece sayısı seçilen tarihlerden ayrı bir sütunda gösterilir.
 - **Slider:** görünüm yüksekliği (svh) kadar, sayfa bloğu gibi; oda kartlarında renk topu/olgu satırı yok, "Odayı incele" sağa hizalı.
 - **Adlandırma:** "Kampanyalar" → "Blog" (site, panel `/yonetim/blog`; eski `/yonetim/kampanyalar` takma ad olarak çalışır).
+
+## Güncelleme: İstanbul bölümü, hero, tanıtım alanı, harita
+- **İstanbul'da nereye?** Üç koleksiyon: *Yakın çevre* (Zorlu Center, Cevahir, Nişantaşı, Taksim–İstiklal), *Şehrin ikonları* (8 yapı), *Akıllı tercihler* (Ortaköy, Kadıköy). 14 özgün illüstrasyon (`LandmarkArt`), dengesiz boyutlu 12 sütunluk mozaik, dört renk dünyası (mermer, mürekkep, kum, altın); ad ve semt üstte, sahne altta. Pencere/kemer kalıbı yok. Süre/mesafe yazılmaz (doğrulanmadı). Panelde `/yonetim/mekanlar`: koleksiyon, çizim, metin, sıra.
+- **Hero:** başlık markadan çok eyleme çağırır ("Odanızı şimdi ayırın; İstanbul'a rahat başlayın."); marka başlıkta ve logoda.
+- **Otel tanıtımı:** dev "36 oda" rakamı, bindirmeli iki fotoğraflı kolaj, "7/24 Resepsiyon" kartı ve numaralı oda tipi dizini.
+- **Rezervasyon çubuğu (dar ekran):** her alan bir satır; etiket başta, değer yanında.
+- **Harita:** Zorlu Center dahil tüm işaretli noktalara sığacak ölçek; aynı yolun parçaları zincirlenip tek çizgi çizilir, yol renkleri opaktır (üst üste binme yok).
+- **Navbar:** dil ve sosyal simgeler menü bağlantılarıyla aynı yazı boyutu/ağırlığı ve dolgu ritmini taşır. Footer'da giriş/çıkış saati yok.
