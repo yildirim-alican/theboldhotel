@@ -30,7 +30,6 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
         <summary aria-label={t(lang, 'nav.lang')}>{lang.toUpperCase()}</summary>
         <ul role="list">{languages.map((l) => <li><a href={alternates[l.code] ?? pathFor('home', l.code)} hreflang={l.hreflang} lang={l.hreflang} aria-current={l.code === lang ? 'true' : undefined} data-lang-switch={l.code}>{l.name}</a></li>)}</ul>
       </details>
-      <button class="btn btn--filled hdr__book" type="button" data-open-booking data-loc="header">{t(lang, 'cta.book')}</button>
       <button class="hdr__menu" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
         <span class="visually-hidden">{t(lang, 'nav.menu')}</span><span class="bars" aria-hidden="true"></span>
       </button>
@@ -57,8 +56,6 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
   .hdr--overlay { position: fixed; inset-inline: 0; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--on-marble); }
   .hdr--overlay.is-scrolled { background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--ink); box-shadow: var(--shade); }
   .hdr.is-scrolled:not(.hdr--overlay) { box-shadow: var(--shade); }
-  /* Hero üstünde tek birincil eylem dock'taki; başlıktaki düğme sakin kalır */
-  .hdr--overlay:not(.is-scrolled) .hdr__book { --_bg: transparent; --_fg: currentColor; --_bd: currentColor; }
   .hdr.is-hidden { translate: 0 -100%; }
   @media (prefers-reduced-motion: reduce) { .hdr.is-hidden { translate: none; } }
   .hdr__bar { width: min(100% - 2 * var(--gutter), 92rem); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-5); min-block-size: var(--header-h); }
@@ -72,7 +69,6 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
   .hdr__nav a:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
   .hdr__nav a[aria-current='page'] span { background: linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 2px no-repeat; padding-block-end: var(--space-1); }
   .hdr__actions { display: flex; align-items: center; gap: var(--space-2); }
-  .hdr__book { margin-inline-start: var(--space-2); }
   .lang { position: relative; }
   .lang summary { list-style: none; cursor: pointer; display: grid; place-items: center; inline-size: var(--tap); block-size: var(--tap); border-radius: var(--r-pill); font-size: var(--t-1); font-weight: 600; letter-spacing: 0.08em; }
     .lang summary { inline-size: auto; block-size: auto; padding: var(--space-2) var(--space-4); border-radius: var(--r-pill); font-size: var(--t-2); font-weight: 500; letter-spacing: 0; opacity: 1; transition: background var(--d-1); }
@@ -105,7 +101,7 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
   /* Hızlı arama: iletişim bloğu gizlendiğinde (dar ekran) tek dokunuşla ara */
   @media (max-width: 1360px) { .hdr__contact { display: none; } }
   @media (max-width: 1100px) { .hdr__nav { display: none; } .hdr__menu { display: block; } .hdr__bar { grid-template-columns: 1fr auto; } }
-  @media (max-width: 899px) { .hdr__book { display: none; } }
+  @media (max-width: 899px) { }
   @media (max-width: 599px) { .hdr__logo { inline-size: 7.5rem; } }
 </style>
 
