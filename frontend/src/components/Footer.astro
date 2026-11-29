@@ -1,7 +1,6 @@
 ---
 import { settings as S, pathFor, pathIn, routes, pageText } from '../lib/data';
 import { t } from '../i18n/ui';
-import SocialLinks from './SocialLinks.astro';
 interface Props { lang: string; routeKey: string; alternates: Record<string, string>; }
 const { lang, alternates } = Astro.props;
 const year = new Date().getFullYear();
@@ -24,7 +23,6 @@ const groups = [
         <button type="button" class="btn btn--filled" data-open-booking data-loc="footer">{t(lang, 'cta.check')}</button>
         <a class="link" href={`mailto:${S.email}`} data-track="click_email" data-loc="footer"><span>{S.email}</span></a>
       </div>
-      <SocialLinks lang={lang} />
     </div>
     <nav class="ft__nav" aria-label={t(lang, 'footer.glance')}>
       {groups.map(([title, list]) => (
