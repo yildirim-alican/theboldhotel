@@ -74,7 +74,7 @@ Aşağıdakiler yeni URL’ler; her biri doğrulama bekleyen bir bilgiye bağlı
 
 - **Kategori ve ad:** Ana kategori “Otel”; adres Selahattin Pınar Caddesi No:28, Mecidiyeköy, Şişli. Ad, tabela ve site ile birebir aynı olmalı.
 - **Fotoğraflar:** Lobi, giriş, her oda tipi için en az iki kare; blogdaki kapak fotoğraflarıyla tutarlı. Çekim için hazırlanmış kareler (mum, köpük) profilde gerçek oda olarak etiketlenmez.
-- **Hizmet listesi:** Yalnızca doğrulananlar: 7/24 resepsiyon, kapalı otopark, havalimanı transferi, çamaşır, ütü, ücretli kuru temizleme, kontinental kahvaltı (ücretli). “Akşam yemeği”, “spa”, “fitness”, “evcil hayvan” yazılmaz.
+- **Hizmet listesi:** Yalnızca doğrulananlar: 7/24 resepsiyon, ücretsiz kapalı otopark, ücretli havalimanı transferi, çamaşır, ütü, ücretli kuru temizleme, kontinental kahvaltı (ücretli). “Akşam yemeği”, “spa”, “fitness”, “evcil hayvan” yazılmaz.
 - **Soru-cevap:** Resepsiyona en çok gelen beş soruyu (saat, kahvaltı, otopark, havalimanı, vize merkezi mesafesi) profilde kendimiz sorup cevaplarız.
 - **Gönderiler:** İki haftada bir kısa, olgusal güncelleme (yeni rehber, çevreyle ilgili pratik bilgi). Kampanya ve fiyat içermez.
 - **Yorum isteme:** Çıkıştan sonra, memnuniyeti sorduktan sonra, bağlantıyı paylaşarak. Karşılığında bir şey vaat edilmez; olumlu yorum şartı yoktur.
@@ -94,7 +94,7 @@ Aşağıdakiler yeni URL’ler; her biri doğrulama bekleyen bir bilgiye bağlı
 
 - Genel övgü ve klişe: “unutulmaz”, “eşsiz”, “ayrıcalıklı”, “lüks”, “her şey düşünüldü”.
 - Yapay faydacılık: “şuna yarar” cümleleri; odadaki eşyayı duygudan bağımsız öne çıkarmak (kasa, dikiş kiti, çay seti vb.).
-- Doğrulanmamış vaatler: güvenlik kamerası, kartlı giriş, ses yalıtımı, engelli erişimi, sınırsız çay-kahve, açık büfe, kahvaltının fiyata dahil olması, 24 saat oda servisi, spa/fitness, evcil hayvan, fiyat ve indirim rakamı, valiz bırakma, evrak yardımı, oda mutfağı.
+- Doğrulanmamış vaatler: güvenlik kamerası, kartlı giriş, ses yalıtımı, engelli erişimi, sınırsız çay-kahve, açık büfe, kahvaltının fiyata dahil olması, 24 saat oda servisi, spa/fitness, evcil hayvan, fiyat ve indirim rakamı, valiz bırakma, evrak yardımı.
 - Üstünlük iddiası: “en iyi”, “en merkezi”, “şehrin kalbi”.
 - Okuru tedirgin eden varsayımlar: vize reddi, hastalık, kaçırılmış randevu.
 - Baskı: “son oda”, “bugün ayırtın”, geri sayım.
