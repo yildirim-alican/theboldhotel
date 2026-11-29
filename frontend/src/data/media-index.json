@@ -1422,5 +1422,30 @@
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Interior_of_Spice_Bazaar_(Misir_Carsisi),_Istanbul_-_Tarik_Kaan_Muslu.jpg"
     }
+  },
+  "ist-balat": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-balat-renkli-evler.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-balat-renkli-evler",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "Balat’ın renkli, cumbalı tarihî evleri – Fatih, İstanbul",
+      "en": "The colourful historic bay-windowed houses of Balat – Fatih, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Antoloji",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Balat_houses.jpg"
+    }
   }
 }
