@@ -16,7 +16,7 @@ const T = tr
     <label class="ab__f"><span>{tr ? 'Misafir' : 'Guests'}</span>
       <select name="adults">{[1, 2, 3].map((n) => <option value={n} selected={n === 2}>{n} {tr ? 'yetişkin' : n === 1 ? 'adult' : 'adults'}</option>)}</select>
     </label>
-    <button class="btn btn--filled btn--arrow ab__go" type="submit">{tr ? 'Müsaitlik' : 'Availability'}</button>
+    <button class="btn btn--filled btn--arrow ab__go" type="submit">{tr ? 'Rezervasyon' : 'Book now'}</button>
   </div>
   <p class="ab-live" data-live aria-live="polite" hidden></p>
 </form>
@@ -26,16 +26,16 @@ const T = tr
   .ab { container-type: inline-size; display: grid; gap: var(--space-3); justify-items: center; inline-size: 100%; text-align: start; }
   .ab__row { --h: 3.25rem; --hair: color-mix(in srgb, var(--ink) 14%, transparent); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1.3fr) auto; align-items: stretch; inline-size: min(100%, 60rem); padding: 4px; border: 1px solid var(--hair); border-radius: var(--r-field); background: var(--paper); color: var(--ink); }
   .ab--dock .ab__row { background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); border-color: color-mix(in srgb, var(--paper) 55%, transparent); --hair: color-mix(in srgb, var(--ink) 20%, transparent); }
-  .ab__f { position: relative; display: flex; align-items: center; gap: var(--space-3); min-inline-size: 0; min-block-size: var(--h); padding-inline: var(--space-3); border-radius: var(--r-inner); cursor: pointer; transition: background var(--d-1); }
+  .ab__f { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--space-3); min-inline-size: 0; min-block-size: var(--h); padding-inline: var(--space-3); border-radius: var(--r-inner); cursor: pointer; transition: background var(--d-1); }
   .ab__f + .ab__f::before { content: ''; position: absolute; inset-inline-start: 0; inset-block: 28%; inline-size: 1px; background: var(--hair); }
   .ab__f:hover, .ab__f:focus-within { background: color-mix(in srgb, var(--ink) 6%, transparent); }
-  .ab__f > span { flex: none; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); white-space: nowrap; }
-  .ab input, .ab select { flex: 1 1 auto; min-inline-size: 0; inline-size: 100%; border: 0; background-color: transparent; color: inherit; font: inherit; font-size: var(--t-2); font-weight: 500; line-height: 1.2; padding: 0; min-block-size: 1.75rem; }
+  .ab__f > span { flex: none; line-height: 1; line-height: 1; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); white-space: nowrap; }
+  .ab input, .ab select { flex: 0 1 auto; min-inline-size: 0; inline-size: auto; border: 0; background-color: transparent; color: inherit; font: inherit; font-size: var(--t-2); font-weight: 500; line-height: 1.2; padding: 0; min-block-size: 1.75rem; }
   .ab select { background-position: right 0 center; padding-inline-end: var(--space-5); }
   [dir='rtl'] .ab select { background-position: left 0 center; }
   .ab__f--nights { cursor: default; }
   .ab__f--nights:hover { background: none; }
-  .ab__n { flex: 1 1 auto; font-size: var(--t-2); font-weight: 600; font-variant-numeric: lining-nums tabular-nums; min-block-size: 1.75rem; display: flex; align-items: center; }
+  .ab__n { flex: 0 0 auto; line-height: 1; font-size: var(--t-2); font-weight: 600; font-variant-numeric: lining-nums tabular-nums; min-block-size: 1.75rem; display: flex; align-items: center; }
   .ab__go { min-block-size: var(--h); padding-inline: var(--space-6); font-size: var(--t-2); margin-inline-start: var(--space-2); border-radius: var(--r-inner); }
 
   .ab-live { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-1) var(--space-4); padding: var(--space-2) var(--space-4); border-radius: var(--r-pill); background: var(--paper); font-size: var(--t-2); color: var(--ink-muted); }
@@ -51,6 +51,10 @@ const T = tr
     .ab__f { background: color-mix(in srgb, var(--ink) 5%, transparent); }
     .ab__f + .ab__f::before { display: none; }
     .ab__go { grid-column: 1 / -1; margin: 0; justify-content: center; }
+    /* Dar düzenlerde etiket solda, değer satırı doldurur */
+    .ab__f { justify-content: flex-start; }
+    .ab input, .ab select { flex: 1 1 auto; inline-size: 100%; }
+    .ab__n { flex: 0 0 auto; line-height: 1.2; }
   }
   @container (max-width: 31rem) { .ab__row { grid-template-columns: minmax(0, 1fr); } }
 </style>
