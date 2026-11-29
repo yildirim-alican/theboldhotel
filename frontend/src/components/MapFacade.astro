@@ -14,7 +14,7 @@ const PAD = 1.09;
 const vw = gw * PAD, vh = gh * PAD, vx = gx - (vw - gw) / 2, vy = gy - (vh - gh) / 2;
 const u = vw / 1300; // etiket ve çizgi kalınlıkları pencere genişliğiyle ölçeklenir
 const short = (s: string) => s.replace(/Caddesi/, 'Cd.').replace(/Sokağı/, 'Sk.');
-const kinds: Record<string, string> = { metro: 'm', metrobus: 'b', 'trump-avm': 'a', astoria: 'a', cevahir: 'a', zorlu: 'a' };
+const kinds: Record<string, string> = { metro: 'm', metrobus: 'b', 'trump-avm': 'a', astoria: 'a', cevahir: 'a', gulbag: 'm' };
 const pois = Object.entries(geo.pois as Record<string, any>).map(([id, g]) => {
   const pl: any = places.find((p: any) => p.id === id);
   return pl ? { id, x: g.x, y: g.y, k: kinds[id] ?? 'a', name: String(pl[lang]).replace(/^Mecidiyeköy (Metrobüs).*$/, '$1'), min: pl.walk_min } : null;
