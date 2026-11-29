@@ -362,7 +362,7 @@
     "tr": "Jakuzili lüks suitte yatak, kadife koltuklar ve yeşil mermer duvarlı jakuzi – Mecidiyeköy, Şişli, İstanbul",
     "en": "Jacuzzi luxury suite with bed, velvet armchairs and a jacuzzi against a green marble wall – Mecidiyeköy, Şişli, Istanbul",
     "featured": true,
-    "score": 70.0,
+    "score": 70,
     "slug": "the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-jakuzili-lux-suit-oturma-alani-01"
   },
   {
@@ -384,7 +384,7 @@
     "tr": "Suitte kadife koltuklar, perde ve yeşil mermer duvarlı jakuzi – Mecidiyeköy, Şişli, İstanbul",
     "en": "Suite with velvet armchairs, curtains and the jacuzzi by a green marble wall – Mecidiyeköy, Şişli, Istanbul",
     "legacy": "beHyCi7j59fW.jpeg",
-    "score": 75.0,
+    "score": 75,
     "slug": "the-bold-hotel-avrupa-yakasi-istanbul-mecidiyekoy-jakuzili-lux-suit-jakuzi-oturma-alani-01"
   },
   {
@@ -399,7 +399,7 @@
       "KUHYlEI0PRzA.jpg",
       "1R3A0780.jpg"
     ],
-    "score": 73.0,
+    "score": 73,
     "slug": "the-bold-hotel-istanbul-sisli-mecidiyekoy-jakuzili-lux-suit-romantik-jakuzi-02"
   },
   {
@@ -422,20 +422,20 @@
     "en": "Triple room with a wide bed, velvet armchair, round side table and curtained window – Mecidiyeköy, Şişli, Istanbul",
     "featured": true,
     "slug": "the-bold-hotel-istanbul-sisli-mecidiyekoy-triple-oda-yatak-01",
-    "score": 60.0
+    "score": 60
   },
   {
     "id": "ist-zorlu-center",
     "folder": "city",
     "source": "city/zorlu-center.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-zorlu-center",
-    "focus": "50% 50%",
-    "tr": "Zorlu Center'ın gece aydınlatmalı kuleleri ve alışveriş terası – Beşiktaş, İstanbul",
-    "en": "Night-lit towers and shopping terrace of Zorlu Center – Beşiktaş, Istanbul",
+    "focus": "50% 40%",
+    "tr": "Zorlu Center'ın gündüz görünümü: dört modern konut ve ofis kulesi, önünde terasları – Beşiktaş, İstanbul",
+    "en": "Daytime view of Zorlu Center: four modern residential and office towers above its terraces – Beşiktaş, Istanbul",
     "credit": {
-      "author": "Ilya saffarian Tousi",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Zorlu_Center_night.jpg"
+      "author": "CeeGee",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:ZorluCanterTowers.JPG"
     }
   },
   {

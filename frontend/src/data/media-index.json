@@ -811,25 +811,25 @@
     "src": "/media/city/the-bold-hotel-istanbul-rehber-zorlu-center.jpg",
     "base": "/media/city/the-bold-hotel-istanbul-rehber-zorlu-center",
     "width": 1600,
-    "height": 1200,
+    "height": 1017,
     "variants": [
       480,
       960,
       1600,
       2400
     ],
-    "focus": "50% 50%",
+    "focus": "50% 40%",
     "alt": {
-      "tr": "Zorlu Center'ın gece aydınlatmalı kuleleri ve alışveriş terası – Beşiktaş, İstanbul",
-      "en": "Night-lit towers and shopping terrace of Zorlu Center – Beşiktaş, Istanbul"
+      "tr": "Zorlu Center'ın gündüz görünümü: dört modern konut ve ofis kulesi, önünde terasları – Beşiktaş, İstanbul",
+      "en": "Daytime view of Zorlu Center: four modern residential and office towers above its terraces – Beşiktaş, Istanbul"
     },
     "featured": false,
     "folder": "city",
     "score": null,
     "credit": {
-      "author": "Ilya saffarian Tousi",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Zorlu_Center_night.jpg"
+      "author": "CeeGee",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:ZorluCanterTowers.JPG"
     }
   },
   "ist-cevahir-avm": {
