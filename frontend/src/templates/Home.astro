@@ -134,6 +134,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   :global(html.is-city-gl) [data-city-seen] :global(.grid-cards > :nth-child(3)) { transition-delay: 0.24s; }
   /* Tek sütunda yazılar üstte, harita altta; yan yana düzende harita solda kalır */
   @media (max-width: 959px) { .loc__split { display: flex; flex-direction: column-reverse; align-items: stretch; } }
+  /* Harita sütunu geniş, liste dar: geniş ekranda harita mümkün olduğunca uzanır */
+  @media (min-width: 960px) { .loc__split { grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); gap: var(--space-7); } }
   .loc__side { display: grid; gap: var(--space-6); justify-items: end; }
   .loc__side .walk { justify-self: stretch; }
   .about__grid { display: grid; gap: var(--space-8) var(--space-7); grid-template-columns: minmax(0, 1fr); align-items: center; }
