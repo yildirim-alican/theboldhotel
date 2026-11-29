@@ -668,5 +668,14 @@
       "license": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Kanyon_Shopping_Mall,_Istanbul_-_night_shot.jpg"
     }
+  },
+  {
+    "id": "ist-astoria",
+    "folder": "city",
+    "source": "city/astoria.jpg",
+    "slug": "the-bold-hotel-istanbul-rehber-astoria-kuleleri-sisli",
+    "focus": "50% 45%",
+    "tr": "Astoria ikiz kuleleri akşam ışıklarıyla, Büyükdere Caddesi – Esentepe, Şişli, İstanbul",
+    "en": "The Astoria twin towers lit at dusk on Büyükdere Avenue – Esentepe, Şişli, Istanbul"
   }
 ]
