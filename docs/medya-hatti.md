@@ -17,6 +17,8 @@ Oda tipi klasörleri oda numaralarını taşır: `Standart-Double-Room 104,106,�
 ## Oda ↔ görsel
 `src/data/seed/site.json → rooms[].images` (ilk görsel kapak). Fotoğrafı olmayan oda (şu an Triple) tipografik yer tutucu gösterir. Dikey kareler (banyolar) listenin sonunda tutulur.
 
+**Kapak seçim kuralı:** kapak, yatağın çapraz/açılı göründüğü ve odanın (kapı, pencere, oturma/çalışma alanı) en çok göründüğü geniş kadrajdır; banyo ve yakın plan kareler kapak olmaz. Deluxe, Triple ve Twin kapakları elle sabitlenmiştir, kural onlara uygulanmaz.
+
 ## Kalite kuralı
 Kaynak uzun kenarı < 2000 px, bulanık, dağınık ya da tekrar eden kareler yayına alınmaz. Aynı kareden kopyalar (`… - Kopya`) tek kayıtla temsil edilir.
 
