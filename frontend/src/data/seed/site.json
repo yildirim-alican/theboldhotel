@@ -1428,6 +1428,23 @@
         "note": "A Golden Horn quarter of colourful, bay-windowed historic houses and narrow streets."
       },
       "media": "ist-balat"
+    },
+    {
+      "id": "yildiz-parki",
+      "art": "boulevard",
+      "collection": "near",
+      "verified": true,
+      "tr": {
+        "name": "Yıldız Parkı",
+        "district": "Beşiktaş",
+        "note": "Ağaçlı yürüyüş yolları ve gölgeli patikalarıyla şehrin içinde sakin bir kaçış."
+      },
+      "en": {
+        "name": "Yıldız Park",
+        "district": "Beşiktaş",
+        "note": "Tree-lined walking roads and shaded paths: a calm escape inside the city."
+      },
+      "media": "ist-yildiz-parki"
     }
   ]
 }
