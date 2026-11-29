@@ -1138,5 +1138,80 @@
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Sehir_Hatlari_ferry_Kadikoy_on_the_Bosphorus,_Istanbul_-_Tarik_Kaan_Muslu.jpg"
     }
+  },
+  "ist-trump-towers": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-trump-towers.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-trump-towers",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 45%",
+    "alt": {
+      "tr": "Şişli’de Trump Towers kuleleri ve önündeki ana cadde – Mecidiyeköy, İstanbul",
+      "en": "The Trump Towers in Şişli with the main avenue in front – Mecidiyeköy, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Mister No",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%9Ei%C5%9Fli_-_panoramio.jpg"
+    }
+  },
+  "ist-metrocity": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-metrocity.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-metrocity",
+    "width": 1600,
+    "height": 1013,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 40%",
+    "alt": {
+      "tr": "MetroCity kulesinin mavi camlı gövdesi ve Büyükdere Caddesi – Şişli, İstanbul",
+      "en": "The blue-glass MetroCity tower on Büyükdere Avenue – Şişli, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "CeeGee",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:MetroCityTower.JPG"
+    }
+  },
+  "ist-levent": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-levent.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-levent",
+    "width": 1600,
+    "height": 1064,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "45% 40%",
+    "alt": {
+      "tr": "Levent iş merkezlerinin beyaz ve camlı kuleleri – İstanbul",
+      "en": "The white and glass towers of the Levent business district – Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Maurice Flesier",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Levent_Business_Center_from_Zincirlikuyu_Cemetery.jpg"
+    }
   }
 }

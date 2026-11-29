@@ -9,6 +9,7 @@ const tr = lang === 'tr';
 const all = landmarks.filter((l) => l.verified !== false && l[lang]);
 const groups = [
   { key: 'near', title: tr ? 'Yakın çevre' : 'Around the hotel', lead: tr ? 'Alışveriş, sahne ve semt rotaları.' : 'Shopping, stage and neighbourhood routes.', spans: [7, 5, 5, 7] },
+  { key: 'business', title: tr ? 'İş merkezleri' : 'Business centres', lead: tr ? 'Şişli ve Büyükdere hattındaki kuleler ve alışveriş merkezleri.' : 'Towers and shopping centres along Şişli and Büyükdere.', spans: [7, 5, 5, 7] },
   { key: 'icon', title: tr ? 'Şehrin ikonları' : 'City icons', lead: tr ? 'İlk kez gelenlerin ilk rotası.' : 'The first route for first-time visitors.', spans: [4, 4, 4, 3, 5, 4, 6, 6] },
   { key: 'smart', title: tr ? 'Akıllı tercihler' : 'Smart picks', lead: tr ? 'Kısa bir geçişle ulaşılan keyifli duraklar.' : 'Easy, rewarding stops a short ride away.', spans: [7, 5] },
 ].map((g) => ({ ...g, items: all.filter((l) => (l.collection ?? 'icon') === g.key) })).filter((g) => g.items.length);
@@ -60,7 +61,7 @@ const credits = all.filter((l) => l.media && media[l.media]?.credit).map((l) => 
 <style>
   .lm__head { display: grid; justify-items: center; text-align: center; gap: var(--space-3); margin-block-end: var(--space-8); }
   .lm__head .lead { max-inline-size: 36em; margin: 0; }
-  .lm__group[data-k='near'], .lm__group[data-k='smart'] { --h: 21rem; }
+  .lm__group[data-k='near'], .lm__group[data-k='business'], .lm__group[data-k='smart'] { --h: 21rem; }
   .lm__credits { margin-block-start: var(--space-8); font-size: var(--t-1); color: var(--fg-muted); }
   .lm__credits summary { cursor: pointer; display: inline-block; padding-block: var(--space-2); }
   .lm__credits ul { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-1); }

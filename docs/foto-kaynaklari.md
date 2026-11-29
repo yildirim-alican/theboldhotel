@@ -18,6 +18,12 @@
 | Boğaz Köprüsü | Huseyinakbas63 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:HCA_2764.jpg) |
 | Ortaköy | Moataz1997 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ortak%C3%B6y_Mosque,_Istanbul_2019.jpg) |
 | Kadıköy ve Moda | Tarikkaanmuslu | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Sehir_Hatlari_ferry_Kadikoy_on_the_Bosphorus,_Istanbul_-_Tarik_Kaan_Muslu.jpg) |
+| Trump Towers | Mister No | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:%C5%9Ei%C5%9Fli_-_panoramio.jpg) |
+| MetroCity | CeeGee | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:MetroCityTower.JPG) |
+| Levent iş merkezleri | Maurice Flesier | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Levent_Business_Center_from_Zincirlikuyu_Cemetery.jpg) |
 
 ## Yenileme
 Görseller `frontend/media-source/city/` altındadır (depoya girmez); `src/data/seed/media.json` kayıtlarındaki `credit` alanı kaynaktır. Yeni görsel eklerken yalnızca CC0 / PD ya da atıfla kullanılabilen lisansları seçin, `credit` alanını doldurun ve `npm run media:build` çalıştırın.
+
+
+Not: Astoria için Commons'ta kullanılabilir bir fotoğraf bulunamadı; karoda marka illüstrasyonu kullanılır. Kanyon aranmış, ilgili fotoğraf bulunamadığı için eklenmemiştir.

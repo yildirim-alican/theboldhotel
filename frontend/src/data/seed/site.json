@@ -971,6 +971,73 @@
       "media": "ist-taksim-istiklal"
     },
     {
+      "id": "astoria",
+      "art": "zorlu",
+      "collection": "business",
+      "verified": true,
+      "tr": {
+        "name": "Astoria",
+        "district": "Şişli",
+        "note": "Büyükdere Caddesi hattında alışveriş ve ofis kuleleri."
+      },
+      "en": {
+        "name": "Astoria",
+        "district": "Şişli",
+        "note": "Shopping and office towers along Büyükdere Avenue."
+      }
+    },
+    {
+      "id": "trump-towers",
+      "art": "zorlu",
+      "collection": "business",
+      "verified": true,
+      "tr": {
+        "name": "Trump Towers",
+        "district": "Şişli",
+        "note": "Kuleleri ve alışveriş merkeziyle bilinen karma yapı."
+      },
+      "en": {
+        "name": "Trump Towers",
+        "district": "Şişli",
+        "note": "A mixed-use complex known for its towers and shopping mall."
+      },
+      "media": "ist-trump-towers"
+    },
+    {
+      "id": "metrocity",
+      "art": "mall",
+      "collection": "business",
+      "verified": true,
+      "tr": {
+        "name": "MetroCity",
+        "district": "Şişli",
+        "note": "Büyükdere Caddesi’nde ofis kulesi ve alışveriş merkezi."
+      },
+      "en": {
+        "name": "MetroCity",
+        "district": "Şişli",
+        "note": "An office tower and shopping mall on Büyükdere Avenue."
+      },
+      "media": "ist-metrocity"
+    },
+    {
+      "id": "levent-is-merkezleri",
+      "art": "zorlu",
+      "collection": "business",
+      "verified": true,
+      "tr": {
+        "name": "Levent iş merkezleri",
+        "district": "Levent",
+        "note": "Büyükdere Caddesi boyunca uzanan iş kuleleri."
+      },
+      "en": {
+        "name": "Levent business district",
+        "district": "Levent",
+        "note": "Business towers lined along Büyükdere Avenue."
+      },
+      "media": "ist-levent"
+    },
+    {
       "id": "ayasofya",
       "art": "hagia",
       "collection": "icon",
