@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "url": ["http://localhost/", "http://localhost/en/", "http://localhost/lux-suit-oda/", "http://localhost/konum/"],
+      "url": ["http://localhost/", "http://localhost/en/", "http://localhost/deluxe-jacuzzi-suit/", "http://localhost/konum/"],
       "numberOfRuns": 2,
       "settings": { "formFactor": "mobile", "screenEmulation": { "mobile": true, "width": 390, "height": 844, "deviceScaleFactor": 3 } }
     },
