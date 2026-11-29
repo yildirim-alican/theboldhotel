@@ -41,7 +41,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <div class="about__copy" data-reveal>
       <p class="about__num" aria-hidden="true"><b>{S.number_of_rooms}</b><span>{tr ? 'oda' : 'rooms'}</span></p>
       <h2 id="about-title" class="about__lead">{tr
-        ? `Şehrin ortasında, evinizdeki sıcaklıkta. Tek kişilik odadan jakuzili suite ${rooms.length} oda tipi; resepsiyon 7/24 hizmetinizde.`
+        ? `Şehrin ortasında, evinizdeki sıcaklıkta. Tek kişilik odadan jakuzili suite ${rooms.length} oda tipi; 7/24 hizmetinizdeyiz.`
         : `In the middle of the city, with the warmth of home. ${rooms.length} room types, from single rooms to jacuzzi suites; reception is at your service 24/7.`}</h2>
       <a class="link" href={pathFor('rooms', lang)}><span>{tr ? 'Odaları gör' : 'See the rooms'}</span></a>
     </div>
