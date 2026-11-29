@@ -7,6 +7,9 @@ interface Props { lang: string; routeKey: string; alternates: Record<string, str
 const { lang, routeKey, alternates } = Astro.props;
 const nav = [['rooms', 'nav.rooms'], ['location', 'nav.location'], ['gallery', 'nav.gallery'], ['corporate', 'nav.corporate'], ['blog', 'nav.blog'], ['contact', 'nav.contact']]
   .filter(([k]) => pathIn(k, lang));
+const PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.500l1.800 4.500-2.200 1.400a11 11 0 0 0 5 5l1.400-2.200L19 14.500V18a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg>';
+const MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500" /><path d="m4 7.500 8 6 8-6" /></svg>';
+const tr = lang === 'tr';
 const isHome = routeKey === 'home';
 const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey.startsWith('room-')) || (key === 'corporate' && ['medical', 'agents', 'policy'].includes(routeKey));
 ---
@@ -20,7 +23,12 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
       <ul role="list">{nav.map(([key, label]) => <li><a href={pathFor(key, lang)} aria-current={active(key) ? 'page' : undefined}><span>{t(lang, label)}</span></a></li>)}</ul>
     </nav>
     <div class="hdr__actions">
+      <div class="hdr__contact">
+        <a href={`tel:${S.phone}`} data-track="click_call" data-loc="header" aria-label={`${tr ? 'Ara' : 'Call'}: ${S.phone_display}`}><Fragment set:html={PHONE} /><span>{S.phone_display}</span></a>
+        <a href={`mailto:${S.email}`} data-track="click_email" data-loc="header" aria-label={`${tr ? 'E-posta' : 'Email'}: ${S.email}`}><Fragment set:html={MAIL} /><span>{S.email}</span></a>
+      </div>
       <div class="hdr__social"><SocialLinks lang={lang} /></div>
+      <a class="hdr__call" href={`tel:${S.phone}`} data-track="click_call" data-loc="header-quick" aria-label={`${tr ? 'Hemen ara' : 'Call now'}: ${S.phone_display}`} title={tr ? 'Hemen ara' : 'Call now'}><Fragment set:html={PHONE} /></a>
       <details class="lang">
         <summary aria-label={t(lang, 'nav.lang')}>{lang.toUpperCase()}</summary>
         <ul role="list">{languages.map((l) => <li><a href={alternates[l.code] ?? pathFor('home', l.code)} hreflang={l.hreflang} lang={l.hreflang} aria-current={l.code === lang ? 'true' : undefined} data-lang-switch={l.code}>{l.name}</a></li>)}</ul>
@@ -38,7 +46,11 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
         {nav.map(([key, label]) => <li><a href={pathFor(key, lang)}>{t(lang, label)}</a></li>)}
       </ul>
       <div class="mnav__social"><SocialLinks lang={lang} /></div>
-      <p class="mnav__contact"><a href={`tel:${S.phone}`}>{S.phone_display}</a><br />{S.street}, {S.district}</p>
+      <ul class="mnav__contact" role="list">
+        <li><a href={`tel:${S.phone}`} data-track="click_call" data-loc="menu"><Fragment set:html={PHONE} />{S.phone_display}</a></li>
+        <li><a href={`mailto:${S.email}`} data-track="click_email" data-loc="menu"><Fragment set:html={MAIL} />{S.email}</a></li>
+        <li class="mnav__addr">{S.street}, {S.district}</li>
+      </ul>
     </div>
   </nav>
 </header>
@@ -53,7 +65,7 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
   .hdr--overlay:not(.is-scrolled) .hdr__book { --_bg: transparent; --_fg: currentColor; --_bd: currentColor; }
   .hdr.is-hidden { translate: 0 -100%; }
   @media (prefers-reduced-motion: reduce) { .hdr.is-hidden { translate: none; } }
-  .hdr__bar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-5); min-block-size: var(--header-h); }
+  .hdr__bar { width: min(100% - 2 * var(--gutter), 92rem); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-5); min-block-size: var(--header-h); }
   .hdr__brand { display: flex; align-items: center; text-decoration: none; }
   .hdr__logo { inline-size: 9rem; block-size: auto; }
   .hdr__logo--light { display: none; }
@@ -83,13 +95,26 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
   .mnav { padding-block: var(--space-5) var(--space-6); }
   .mnav ul { display: grid; }
   .mnav a { display: block; padding: var(--space-3) 0; font-family: var(--font-display); font-size: var(--t-6); font-weight: 600; text-decoration: none; }
-  .mnav__contact { margin-block-start: var(--space-5); color: var(--fg-muted); font-size: var(--t-2); }
+  .mnav__contact { margin: var(--space-5) 0 0; padding: 0; list-style: none; display: grid; gap: var(--space-1); color: var(--fg-muted); font-size: var(--t-3); }
+  .mnav .mnav__contact a { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; font-family: inherit; font-size: inherit; font-weight: 500; color: var(--on-marble); }
+  .mnav__contact :global(svg), .hdr__contact :global(svg), .hdr__call :global(svg) { flex: none; inline-size: 1.25rem; block-size: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .mnav__addr { font-size: var(--t-2); padding-block-start: var(--space-2); }
+  /* Başlıkta telefon ve e-posta: ikonlu, sosyal ikonların solunda */
+  .hdr__contact { display: flex; align-items: center; gap: var(--space-1); margin-inline-end: var(--space-2); padding-inline-end: var(--space-3); border-inline-end: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+  .hdr__contact a { display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 2.75rem; padding-inline: var(--space-3); border-radius: var(--r-pill); text-decoration: none; font-size: var(--t-2); font-weight: 500; white-space: nowrap; }
+  .hdr__contact a:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+  .hdr__contact span { display: none; }
+  .hdr__contact a:first-child span { display: inline; font-variant-numeric: lining-nums; }
+  @media (min-width: 1560px) { .hdr__contact span { display: inline; } }
+  /* Hızlı arama: iletişim bloğu gizlendiğinde (dar ekran) tek dokunuşla ara */
+  .hdr__call { display: none; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border-radius: 50%; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); color: inherit; text-decoration: none; }
+  .hdr__call:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
   .hdr__social { gap: 0; }
   .hdr__social :global(.social__btn) { border: 0; inline-size: 2.75rem; block-size: 2.75rem; border-radius: var(--r-pill); opacity: 1; }
   .hdr__social :global(.social__btn svg) { inline-size: 1.5rem; block-size: 1.5rem; stroke-width: 1.6; }
   .hdr__social :global(.social__btn:hover) { background: color-mix(in srgb, currentColor 8%, transparent); opacity: 1; }
   .mnav__social { margin-block-start: var(--space-5); }
-  @media (max-width: 1280px) { .hdr__social { display: none; } }
+  @media (max-width: 1360px) { .hdr__social, .hdr__contact { display: none; } .hdr__call { display: grid; } }
   @media (max-width: 1100px) { .hdr__nav { display: none; } .hdr__menu { display: block; } .hdr__bar { grid-template-columns: 1fr auto; } }
   @media (max-width: 899px) { .hdr__book { display: none; } }
   @media (max-width: 599px) { .hdr__logo { inline-size: 7.5rem; } }
