@@ -358,9 +358,9 @@
         "towels"
       ],
       "images": [
+        "single-oda-yatak-01",
         "single-oda-banyo-gorunum-01",
         "single-oda-kose-01",
-        "single-oda-yatak-01",
         "single-oda-yatak-02",
         "single-oda-banyo-01"
       ],
@@ -483,6 +483,7 @@
         "towels"
       ],
       "images": [
+        "twin-oda-yataklar-01",
         "triple-oda-yatak-01",
         "twin-oda-yatak-01",
         "twin-oda-banyo-01"
@@ -565,9 +566,9 @@
         "towels"
       ],
       "images": [
+        "king-oda-yatak-01",
         "king-oda-oturma-01",
         "king-oda-genis-01",
-        "king-oda-yatak-01",
         "king-oda-banyo-01"
       ],
       "i18n": {
@@ -605,9 +606,9 @@
         "jacuzzi"
       ],
       "images": [
+        "jakuzili-lux-suit-yatak-ve-jakuzi-01",
         "jakuzili-lux-suit-jakuzi-oturma-alani-01",
         "jakuzili-lux-suit-romantik-jakuzi-02",
-        "jakuzili-lux-suit-yatak-ve-jakuzi-01",
         "jakuzili-lux-suit-oturma-alani-01",
         "jakuzili-lux-suit-jakuzi-01"
       ],
