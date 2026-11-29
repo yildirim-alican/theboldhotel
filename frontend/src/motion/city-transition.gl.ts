@@ -2,7 +2,7 @@
 // çıkarken derinliğe çekilip solar. İçerik (metin, bağlantı, düzen) DOM'da kalır: düzlemler karoların DOM konumunu her karede izler.
 // Doku kaynağı: karoda fotoğraf (`.lm__media`) varsa fotoğraf, video varsa video karesi, yoksa illüstrasyonun (SVG) rasterlenmiş hâli.
 // Yalnızca dinamik import ile yüklenir; plan: docs/anim-istanbul-gecisi.md
-import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, PlaneGeometry, ShaderMaterial, CanvasTexture, LinearFilter } from 'three';
+import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, PlaneGeometry, ShaderMaterial, CanvasTexture, LinearFilter, Vector3 } from 'three';
 
 const VERT = /* glsl */ `
 varying vec2 vUv;
@@ -21,6 +21,24 @@ void main() {
 }`;
 
 interface Item { el: HTMLElement; mesh: Mesh; mat: ShaderMaterial; tex: CanvasTexture | null; cv: HTMLCanvasElement; video: HTMLVideoElement | null; w: number; h: number; }
+
+/** 4 noktalık eşleme (src → dst) için homografi parametreleri h0..h7 (Gauss yok etme). DOM karoyu düzlemin izdüşümüne birebir oturtmak için. */
+function homography(src: number[][], dst: number[][]): number[] {
+  const A: number[][] = [];
+  for (let i = 0; i < 4; i++) {
+    const [x, y] = src[i], [u, v] = dst[i];
+    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y, u]);
+    A.push([0, 0, 0, x, y, 1, -v * x, -v * y, v]);
+  }
+  for (let c = 0; c < 8; c++) {
+    let p = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+    [A[c], A[p]] = [A[p], A[c]];
+    const d = A[c][c] || 1e-9;
+    for (let j = c; j < 9; j++) A[c][j] /= d;
+    for (let r = 0; r < 8; r++) if (r !== c) { const f = A[r][c]; if (f) for (let j = c; j < 9; j++) A[r][j] -= f * A[c][j]; }
+  }
+  return A.map((row) => row[8]);
+}
 
 const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
@@ -63,6 +81,7 @@ export async function mountCityFlight(canvas: HTMLCanvasElement, tiles: HTMLElem
     camera.aspect = vw / vh;
     camera.position.z = vh / 2 / Math.tan((FOV * Math.PI) / 360);          // z=0 düzleminde 1 birim = 1 CSS pikseli
     camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
   };
   resize();
   addEventListener('resize', resize);
@@ -118,24 +137,41 @@ export async function mountCityFlight(canvas: HTMLCanvasElement, tiles: HTMLElem
     const dt = now - last; last = now; frames++; if (dt > 24) slow++;
     if (frames === 40) { if (slow > 24 && scale > 0.7) { scale *= 0.85; resize(); } frames = 0; slow = 0; }
     vtick++;
-    for (const it of items) {
-      const r = it.el.getBoundingClientRect();
+    // 1) DOM dönüşümleri sıfırlanır, 2) özgün (dönüşümsüz) kutular okunur, 3) düzlem hesaplanır ve DOM karo aynı izdüşüme matrix3d ile oturtulur
+    // (başlık, degrade ve köşeler düzlemle birebir hareket eder; boyut/boşluk uyumsuzluğu olmaz)
+    for (const it of items) it.el.style.transform = 'none';
+    const rects = items.map((it) => it.el.getBoundingClientRect());
+    const corner = new Vector3();
+    items.forEach((it, i) => {
+      const r = rects[i];
       const on = r.bottom > -120 && r.top < vh + 120;
       it.mesh.visible = on && !!it.tex;
-      if (!on) continue;
+      if (!on) { it.el.style.transform = ''; it.el.style.opacity = ''; return; }
       const v = (vh - r.top) / (vh + r.height);              // 0: alttan girer · 1: üstten çıkar
       const k = smooth(0, 0.3, v), e = smooth(0.72, 1, v);
       const cx = r.left + r.width / 2 - vw / 2, cy = vh / 2 - (r.top + r.height / 2);
       it.mesh.position.set(cx, cy + (1 - k) * -vh * 0.07 + e * vh * 0.05, -300 * (1 - k) - 220 * e);
       it.mesh.scale.set(r.width, r.height, 1);
       it.mesh.rotation.set((1 - k) * 0.18 - e * 0.1, (cx / vw) * -0.5 * ((1 - k) + e), 0);
-      it.mat.uniforms.u_a.value = Math.max(0, k * (1 - 0.8 * e));
+      it.mesh.updateMatrixWorld();
+      const alpha = Math.max(0, k * (1 - 0.8 * e));
+      it.mat.uniforms.u_a.value = alpha;
       it.mat.uniforms.u_size.value = [r.width, r.height];
+      // Düzlemin dört köşesinin ekran izdüşümü → DOM karonun yerel koordinatlarına (sol-üst orijinli) göre
+      const dst: number[][] = [];
+      for (const [px, py] of [[-0.5, 0.5], [0.5, 0.5], [0.5, -0.5], [-0.5, -0.5]]) {
+        corner.set(px, py, 0).applyMatrix4(it.mesh.matrixWorld).project(camera);
+        dst.push([(corner.x + 1) / 2 * vw - r.left, (1 - corner.y) / 2 * vh - r.top]);
+      }
+      const h = homography([[0, 0], [r.width, 0], [r.width, r.height], [0, r.height]], dst);
+      it.el.style.transformOrigin = '0 0';
+      it.el.style.transform = `matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,1)`;
+      it.el.style.opacity = String(alpha);
       if (it.video && it.video.readyState >= 2 && vtick % 3 === 0) {
         const ctx = it.cv.getContext('2d')!; drawCover(ctx, it.video, it.video.videoWidth, it.video.videoHeight, it.w, it.h);
         if (it.tex) it.tex.needsUpdate = true;
       }
-    }
+    });
     renderer.render(scene, camera);
   };
   const section = tiles[0]?.closest('section') ?? canvas.parentElement!;
@@ -150,6 +186,7 @@ export async function mountCityFlight(canvas: HTMLCanvasElement, tiles: HTMLElem
     cancelAnimationFrame(raf); raf = 0; io.disconnect();
     canvas.style.visibility = 'hidden';
     document.documentElement.classList.remove('is-city-gl');
+    items.forEach((it) => { it.el.style.transform = ''; it.el.style.opacity = ''; it.el.style.transformOrigin = ''; });
     blog?.setAttribute('data-seen', '');
   };
   canvas.addEventListener('webglcontextlost', (ev) => { ev.preventDefault(); fail(); });
