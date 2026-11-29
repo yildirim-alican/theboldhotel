@@ -715,6 +715,13 @@
   ],
   "places": [
     {
+      "id": "mecidiyekoy-avm",
+      "type": "ShoppingCenter",
+      "walk_min": 2,
+      "tr": "Mecidiyeköy Alışveriş Merkezi",
+      "en": "Mecidiyeköy Shopping Mall"
+    },
+    {
       "id": "metro",
       "type": "TrainStation",
       "walk_min": 7,
@@ -776,6 +783,20 @@
       "walk_min": null,
       "tr": "Büyük Sahne",
       "en": "Büyük Sahne"
+    },
+    {
+      "id": "arti-sahne",
+      "type": "PerformingArtsTheater",
+      "walk_min": null,
+      "tr": "Artı Sahne",
+      "en": "Artı Sahne"
+    },
+    {
+      "id": "mayadroom",
+      "type": "Place",
+      "walk_min": null,
+      "tr": "Mayadroom",
+      "en": "Mayadroom"
     }
   ],
   "faqs": [
