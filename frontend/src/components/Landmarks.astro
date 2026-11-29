@@ -17,6 +17,7 @@ let n = 0;
 ---
 {groups.length > 0 && (
   <section class="on-stone-low sec" aria-labelledby="lm-title">
+    <canvas class="city-gl" data-city-gl aria-hidden="true"></canvas>
     <div class="wrap">
       <header class="lm__head">
         <h2 id="lm-title">{tr ? 'İstanbul\'da nereye?' : 'Where to in Istanbul?'}</h2>
@@ -48,7 +49,6 @@ let n = 0;
       ))}
     </div>
   </section>
-  <div class="city-fx" data-city-transition aria-hidden="true"><canvas></canvas></div>
 )}
 <style>
   .lm__head { display: grid; justify-items: center; text-align: center; gap: var(--space-3); margin-block-end: var(--space-8); }
@@ -87,10 +87,10 @@ let n = 0;
       }
     }
   }
-  /* Blog'a geçiş bandı (Three.js tuvali); WebGL yoksa gizlenir ve hiç yer kaplamaz */
-  .city-fx { position: relative; z-index: 3; block-size: 72vh; margin-block: -36vh; pointer-events: none; }
-  .city-fx[hidden] { display: none; }
-  .city-fx canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; display: block; }
+  /* 3B akış tuvali: görünüm alanını kaplar, yalnızca bölüm görünürken çizer; karolar (DOM) üstte kalır, düzlemler altlarında çizilir */
+  .city-gl { position: fixed; inset: 0; inline-size: 100vw; block-size: 100vh; pointer-events: none; z-index: 0; visibility: hidden; }
+  :global(html.is-city-gl) .lm__tile { animation: none; }
+  :global(html.is-city-gl) .lm__tile :global(.lm-art), :global(html.is-city-gl) .lm__tile :global(.lm__media), :global(html.is-city-gl) .lm__video { visibility: hidden; }
   @media (max-width: 899px) {
     .lm__tile { grid-column: span 6; min-block-size: 14rem; }
     .lm__grid > .lm__tile:first-child:nth-last-child(odd) { grid-column: span 12; }

@@ -1,98 +1,150 @@
-// Three.js geçiş sahnesi: tek tam ekran dörtgen + tek fragment shader (ışıklı sis). Yalnızca dinamik import ile yüklenir.
-// Yalnızca gereken sınıflar alınır (ağaç sallama); çizim döngüsü bant görünürken çalışır; kare süresi yükselirse çözünürlük düşer.
-import { WebGLRenderer, Scene, OrthographicCamera, Mesh, PlaneGeometry, ShaderMaterial, Vector2, Vector3, Color } from 'three';
+// "İstanbul'da nereye?" 3B akışı (Three.js): mozaik karoları WebGL düzlemleri olarak çizilir; kaydırdıkça kameraya yaklaşıp yerine oturur,
+// çıkarken derinliğe çekilip solar. İçerik (metin, bağlantı, düzen) DOM'da kalır: düzlemler karoların DOM konumunu her karede izler.
+// Doku kaynağı: karoda fotoğraf (`.lm__media`) varsa fotoğraf, video varsa video karesi, yoksa illüstrasyonun (SVG) rasterlenmiş hâli.
+// Yalnızca dinamik import ile yüklenir; plan: docs/anim-istanbul-gecisi.md
+import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, PlaneGeometry, ShaderMaterial, CanvasTexture, LinearFilter } from 'three';
 
 const VERT = /* glsl */ `
 varying vec2 vUv;
-void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
-
+void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 const FRAG = /* glsl */ `
 precision highp float;
 varying vec2 vUv;
-uniform float u_p; uniform float u_t; uniform float u_k; uniform vec2 u_res; uniform vec3 u_ink;
-uniform vec3 u_low; uniform vec3 u_mid; uniform vec3 u_gold;
-float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float noise(vec2 p) {
-  vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
-}
-float fbm(vec2 p) { float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { v += a * noise(p); p = p * 2.02 + vec2(1.7, 9.2); a *= 0.5; } return v; }
+uniform sampler2D u_map; uniform float u_a; uniform vec2 u_size; uniform float u_r;
 void main() {
-  float asp = u_res.x / u_res.y;
-  vec2 q = vec2(vUv.x * asp, vUv.y);
-  float t = u_t * 0.05;
-  float n = fbm(q * 1.6 + vec2(t, -t * 0.6));
-  float n2 = fbm(q * 3.4 - vec2(t * 0.8, t));
-  float p = clamp(u_p, 0.0, 1.0);
-  float dens = sin(3.14159 * p);                               // yoğunluk: ilerlemeyle artar, sonra söner
-  float body = smoothstep(0.30, 0.86, n * 0.68 + n2 * 0.32 + (0.5 - abs(vUv.y - 0.5)) * 0.9);
-  vec3 col = mix(u_low, u_mid, clamp(vUv.y * -1.0 + 1.0 + (n - 0.5) * 0.35, 0.0, 1.0));
-  float band = exp(-pow((vUv.y - (1.0 - p)) * 4.2, 2.0)) * (0.35 + 0.65 * n2);  // yukarıdan aşağı süpüren ışık şeridi
-  col = mix(col, u_ink, 0.22 * body);                 // mermer yeşili sis gövdesi: açık zeminde de görünür
-  col = mix(col, u_gold, clamp(band * 0.55, 0.0, 0.7));
-  float alpha = clamp((body * dens * 0.95 + band * 0.45 * dens) * u_k, 0.0, 0.95);
-  float feather = smoothstep(0.0, 0.28, vUv.y) * smoothstep(0.0, 0.28, 1.0 - vUv.y);   // üst ve alt kenarlar yumuşak sönümlenir (sert çizgi yok)
-  gl_FragColor = vec4(col, alpha * feather);
+  vec2 p = (vUv - 0.5) * u_size;
+  vec2 q = abs(p) - (u_size * 0.5 - vec2(u_r));
+  float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - u_r;       // yuvarlatılmış dikdörtgen maskesi (CSS --r-card ile aynı)
+  float m = 1.0 - smoothstep(-1.0, 1.0, d);
+  vec4 c = texture2D(u_map, vUv);
+  gl_FragColor = vec4(c.rgb, u_a * m * c.a);
 }`;
 
-const cssColor = (name: string, fallback: string): Color => {
-  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
-  try { return new Color(v); } catch { return new Color(fallback); }
-};
-const asVec = (c: Color) => new Vector3(c.r, c.g, c.b);
+interface Item { el: HTMLElement; mesh: Mesh; mat: ShaderMaterial; tex: CanvasTexture | null; cv: HTMLCanvasElement; video: HTMLVideoElement | null; w: number; h: number; }
 
-export function mountCityTransition(host: HTMLElement, blog: HTMLElement | null, dprMax: number, calm = false): void {
-  const canvas = host.querySelector('canvas');
-  if (!canvas) { blog?.setAttribute('data-seen', ''); return; }
-  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
+const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+/** SVG illüstrasyonu (CSS değişkenleri çözülerek) tuvale çizer. */
+async function drawArt(tile: HTMLElement, ctx: CanvasRenderingContext2D, w: number, h: number): Promise<void> {
+  const svg = tile.querySelector('svg.lm-art');
+  if (!svg) return;
+  const cs = getComputedStyle(tile);
+  let s = new XMLSerializer().serializeToString(svg);
+  for (const v of ['--a-sky0', '--a-sky1', '--a-fg', '--a-gold']) s = s.split(`var(${v})`).join(cs.getPropertyValue(v).trim() || '#888');
+  s = s.replace(/<rect[^>]*var\(--grain\)[^>]*\/>/g, '');                       // film tanesi dokusu 3B'de kullanılmaz
+  s = s.replace('class="fg"', `fill="${cs.getPropertyValue('--a-fg').trim() || '#fff'}" fill-opacity="0.94"`);
+  s = s.replace('<svg ', `<svg width="${w}" height="${h}" `);
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+  await img.decode();
+  ctx.drawImage(img, 0, 0, w, h);
+}
+
+/** Fotoğraf/video karesini "cover" mantığıyla tuvale çizer. */
+function drawCover(ctx: CanvasRenderingContext2D, src: CanvasImageSource, sw: number, sh: number, w: number, h: number): void {
+  if (!sw || !sh) return;
+  const k = Math.max(w / sw, h / sh);
+  const dw = sw * k, dh = sh * k;
+  ctx.drawImage(src, (w - dw) / 2, (h - dh) / 2, dw, dh);
+}
+
+export async function mountCityFlight(canvas: HTMLCanvasElement, tiles: HTMLElement[], blog: HTMLElement | null, dprMax: number): Promise<void> {
+  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
   renderer.setClearColor(0x000000, 0);
   const scene = new Scene();
-  const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  const uniforms = {
-    u_p: { value: 0 }, u_t: { value: 0 }, u_k: { value: 1 }, u_ink: { value: asVec(cssColor('--marble', '#1e3530')) }, u_res: { value: new Vector2(1, 1) },
-    u_low: { value: asVec(cssColor('--surface-low', '#efe9de')) },
-    u_mid: { value: asVec(cssColor('--surface', '#f6f2ea')) },
-    u_gold: { value: asVec(cssColor('--gold', '#c9a24a')) },
-  };
-  const mat = new ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms, transparent: true, depthTest: false, depthWrite: false });
-  scene.add(new Mesh(new PlaneGeometry(2, 2), mat));
-
-  // Blog başlangıçta gizlenir (yalnızca bant henüz görünür değilken); geçiş ilerleyince açılır
-  const hideBlog = !!blog && blog.getBoundingClientRect().top > innerHeight;
-  if (blog) { if (hideBlog) document.documentElement.classList.add('is-city-gl'); else blog.setAttribute('data-seen', ''); }
-
-  let scale = Math.min(devicePixelRatio || 1, dprMax);
+  const FOV = 40;
+  const camera = new PerspectiveCamera(FOV, 1, 10, 4000);
+  let vw = innerWidth, vh = innerHeight, scale = Math.min(devicePixelRatio || 1, dprMax);
   const resize = () => {
-    const r = host.getBoundingClientRect();
+    vw = innerWidth; vh = innerHeight;
     renderer.setPixelRatio(scale);
-    renderer.setSize(Math.max(1, r.width), Math.max(1, r.height), false);
-    uniforms.u_res.value.set(r.width * scale, r.height * scale);
+    renderer.setSize(vw, vh, false);
+    camera.aspect = vw / vh;
+    camera.position.z = vh / 2 / Math.tan((FOV * Math.PI) / 360);          // z=0 düzleminde 1 birim = 1 CSS pikseli
+    camera.updateProjectionMatrix();
   };
   resize();
-  const ro = new ResizeObserver(resize); ro.observe(host);
+  addEventListener('resize', resize);
 
-  let visible = false, raf = 0, last = performance.now(), slow = 0, frames = 0;
+  const geo = new PlaneGeometry(1, 1);
+  const items: Item[] = [];
+  for (const el of tiles) {
+    const r = el.getBoundingClientRect();
+    const w = Math.max(64, Math.min(1024, Math.round(r.width * 1.25))), h = Math.max(64, Math.min(1024, Math.round(r.height * 1.25)));
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const mat = new ShaderMaterial({
+      vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false,
+      uniforms: { u_map: { value: null }, u_a: { value: 0 }, u_size: { value: [r.width, r.height] }, u_r: { value: 24 } },
+    });
+    const mesh = new Mesh(geo, mat); mesh.visible = false; scene.add(mesh);
+    items.push({ el, mesh, mat, tex: null, cv, video: null, w, h });
+  }
+
+  // Dokular: önce illüstrasyon, üstüne varsa fotoğraf/video
+  await Promise.all(items.map(async (it) => {
+    const ctx = it.cv.getContext('2d')!;
+    try { await drawArt(it.el, ctx, it.w, it.h); } catch { ctx.fillStyle = '#1e3530'; ctx.fillRect(0, 0, it.w, it.h); }
+    const ph = it.el.querySelector<HTMLImageElement>('.lm__media img, img.lm__media');
+    if (ph) { try { await ph.decode(); drawCover(ctx, ph, ph.naturalWidth, ph.naturalHeight, it.w, it.h); } catch { /* fotoğraf yüklenemedi: illüstrasyon kalır */ } }
+    it.video = it.el.querySelector<HTMLVideoElement>('video.lm__video');
+    const tex = new CanvasTexture(it.cv); tex.minFilter = LinearFilter; tex.generateMipmaps = false;
+    it.tex = tex; it.mat.uniforms.u_map.value = tex;
+  }));
+
+  // DOM çizimleri gizlenir (düzlemler yerini alır); CSS yedek animasyonu kapanır
+  document.documentElement.classList.add('is-city-gl');
+  canvas.style.visibility = 'visible';
+
+  // Blog: yumuşak geçişle belirir (kartlar kademeli); bölüm ekranın alt %18'ine girince tetiklenir
+  if (blog) {
+    if (blog.getBoundingClientRect().top < innerHeight * 0.85) blog.setAttribute('data-seen', '');
+    else {
+      const bio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { blog.setAttribute('data-seen', ''); bio.disconnect(); } }, { rootMargin: '0px 0px -18% 0px' });
+      bio.observe(blog);
+    }
+  }
+
+  let raf = 0, last = performance.now(), frames = 0, slow = 0, vtick = 0;
   const frame = (now: number) => {
     raf = requestAnimationFrame(frame);
-    const dt = now - last; last = now;
-    // Uyarlanır çözünürlük: ardışık 30 karenin çoğu 24 ms'den yavaşsa ölçek %15 düşer (alt sınır 0.6)
-    frames++; if (dt > 24) slow++;
-    if (frames === 30) { if (slow > 18 && scale > 0.6) { scale *= 0.85; resize(); } frames = 0; slow = 0; }
-    const r = host.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
-    uniforms.u_p.value = p; uniforms.u_t.value = calm ? 0 : now / 1000;
-    uniforms.u_k.value = calm ? 0.55 : 1;
-    if (blog && p > 0.45 && !blog.hasAttribute('data-seen')) blog.setAttribute('data-seen', '');
+    const dt = now - last; last = now; frames++; if (dt > 24) slow++;
+    if (frames === 40) { if (slow > 24 && scale > 0.7) { scale *= 0.85; resize(); } frames = 0; slow = 0; }
+    vtick++;
+    for (const it of items) {
+      const r = it.el.getBoundingClientRect();
+      const on = r.bottom > -120 && r.top < vh + 120;
+      it.mesh.visible = on && !!it.tex;
+      if (!on) continue;
+      const v = (vh - r.top) / (vh + r.height);              // 0: alttan girer · 1: üstten çıkar
+      const k = smooth(0, 0.3, v), e = smooth(0.72, 1, v);
+      const cx = r.left + r.width / 2 - vw / 2, cy = vh / 2 - (r.top + r.height / 2);
+      it.mesh.position.set(cx, cy + (1 - k) * -vh * 0.07 + e * vh * 0.05, -300 * (1 - k) - 220 * e);
+      it.mesh.scale.set(r.width, r.height, 1);
+      it.mesh.rotation.set((1 - k) * 0.18 - e * 0.1, (cx / vw) * -0.5 * ((1 - k) + e), 0);
+      it.mat.uniforms.u_a.value = Math.max(0, k * (1 - 0.8 * e));
+      it.mat.uniforms.u_size.value = [r.width, r.height];
+      if (it.video && it.video.readyState >= 2 && vtick % 3 === 0) {
+        const ctx = it.cv.getContext('2d')!; drawCover(ctx, it.video, it.video.videoWidth, it.video.videoHeight, it.w, it.h);
+        if (it.tex) it.tex.needsUpdate = true;
+      }
+    }
     renderer.render(scene, camera);
   };
-  const io = new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
-    if (!visible && raf) { cancelAnimationFrame(raf); raf = 0; }
-  }, { rootMargin: '80px 0px' });
-  io.observe(host);
+  const section = tiles[0]?.closest('section') ?? canvas.parentElement!;
+  const io = new IntersectionObserver(([en]) => {
+    canvas.style.visibility = en.isIntersecting ? 'visible' : 'hidden';
+    if (en.isIntersecting && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+    if (!en.isIntersecting && raf) { cancelAnimationFrame(raf); raf = 0; }
+  }, { rootMargin: '120px 0px' });
+  io.observe(section);
 
-  const dispose = () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); mat.dispose(); renderer.dispose(); };
-  addEventListener('pagehide', dispose, { once: true });
-  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); host.hidden = true; blog?.setAttribute('data-seen', ''); dispose(); });
+  const fail = () => {
+    cancelAnimationFrame(raf); raf = 0; io.disconnect();
+    canvas.style.visibility = 'hidden';
+    document.documentElement.classList.remove('is-city-gl');
+    blog?.setAttribute('data-seen', '');
+  };
+  canvas.addEventListener('webglcontextlost', (ev) => { ev.preventDefault(); fail(); });
+  addEventListener('pagehide', () => { fail(); geo.dispose(); items.forEach((i) => { i.mat.dispose(); i.tex?.dispose(); }); renderer.dispose(); }, { once: true });
 }

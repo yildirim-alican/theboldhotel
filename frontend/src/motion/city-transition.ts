@@ -9,7 +9,7 @@ function webglOk(): boolean {
   } catch { return false; }
 }
 
-/** Kademeli bozunma nedeni (yoksa null). Hareketi azalt Three.js'i durdurmaz: sakin kipte (zaman donuk, daha hafif sis) çalışır. */
+/** Kademeli bozunma nedeni (yoksa null). */
 function skipReason(): string | null {
   const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
   if (nav.connection?.saveData) return 'saveData';
@@ -45,11 +45,12 @@ function initTileFlyFallback(): void {
 
 export function initCityTransition(): void {
   initTileFlyFallback();
-  const host = document.querySelector<HTMLElement>('[data-city-transition]');
-  if (!host) return;
-  const reason = force() ? null : skipReason();
-  if (reason) { console.info('[city-fx] Three.js geçişi atlandı:', reason); host.hidden = true; return; }
-  const calm = calmMode();
+  const canvas = document.querySelector<HTMLCanvasElement>('canvas[data-city-gl]');
+  const tiles = [...document.querySelectorAll<HTMLElement>('.lm__tile')];
+  if (!canvas || !tiles.length) return;
+  // Hareketi azalt: 3B akış hiç çalışmaz; karolar yerinde, içerik düz görünür (erişilebilirlik)
+  const reason = force() ? null : calmMode() ? 'hareketi azalt' : skipReason();
+  if (reason) { console.info('[city-fx] Three.js akışı atlandı:', reason); return; }
   const blog = document.querySelector<HTMLElement>('[data-city-seen]');
   const io = new IntersectionObserver((entries) => {
     if (!entries.some((e) => e.isIntersecting)) return;
@@ -57,16 +58,16 @@ export function initCityTransition(): void {
     const run = async () => {
       try {
         const gl = await import('./city-transition.gl');
-        gl.mountCityTransition(host, blog, CITY_FX.dprMax, calm);
-        console.info('[city-fx] Three.js geçişi etkin', calm ? '(sakin kip)' : '');
+        await gl.mountCityFlight(canvas, tiles, blog, CITY_FX.dprMax);
+        console.info('[city-fx] Three.js 3B akışı etkin');
       } catch (err) {
         console.info('[city-fx] Three.js yüklenemedi:', err);
-        host.hidden = true;
+        document.documentElement.classList.remove('is-city-gl');
         blog?.setAttribute('data-seen', '');
       }
     };
     // Tarayıcı boştayken; en geç 1,2 sn içinde (boşta olmayan sekmelerde bile çalışsın)
     if ('requestIdleCallback' in window) (window as any).requestIdleCallback(run, { timeout: 1200 }); else setTimeout(run, 200);
   }, { rootMargin: CITY_FX.rootMargin });
-  io.observe(host);
+  io.observe(canvas.closest('section') ?? canvas);
 }
