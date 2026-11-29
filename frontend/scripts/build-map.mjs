@@ -66,7 +66,7 @@ for (const [id, e] of Object.entries(sel)) { if (!e) { console.log(`! ${id}: OSM
 // ---- 2) pencere: otel + tüm noktalar; 1.6 : 1; altta bilgi paneli için ek pay
 // Ek noktalar (EXTRA) pencerenin ölçeğini değiştirmez: yalnızca mevcut pencere içindeyse çizilir
 // Elle verilen koordinatlar (OSM'de kaydı olmayan yerler; adres kaynağı: Bing Haritalar / Nominatim adres araması)
-// Mayadroom (41.0655011, 28.9953165; ~7 dk) metro işaretine çok yakın olduğu ve ziyaretçi noktası olmadığı için haritaya çizilmez, yalnızca listede yer alır.
+// Büyük Sahne (41.066172, 28.998937; ~4 dk) ve Mayadroom (41.0655011, 28.9953165; ~7 dk) Artı Sahne ve metro işaretine çok yakın olduklarından etiketler çakışır; haritaya çizilmez, yalnızca listede yer alır.
 const MANUAL = { 'arti-sahne': [41.065952, 28.997717, 'Artı Sahne'] };
 for (const [id, [la, lo, name]] of Object.entries(MANUAL)) { const p = proj(la, lo); found[id] = { x: Math.round(p[0]), y: Math.round(p[1]), name, d: Math.round(Math.hypot(p[0], p[1])) }; }
 const EXTRA = ['zorlu-center', ...Object.keys(MANUAL)];
