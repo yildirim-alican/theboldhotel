@@ -14,16 +14,18 @@ const PAD = 1.09;
 const vw = gw * PAD, vh = gh * PAD, vx = gx - (vw - gw) / 2, vy = gy - (vh - gh) / 2;
 const u = vw / 1300; // etiket ve çizgi kalınlıkları pencere genişliğiyle ölçeklenir
 const short = (s: string) => s.replace(/Caddesi/, 'Cd.').replace(/Sokağı/, 'Sk.');
-const kinds: Record<string, string> = { metro: 'm', metrobus: 'b', 'trump-avm': 'a', astoria: 'a', cevahir: 'a', gulbag: 'm' };
+const kinds: Record<string, string> = { metro: 'm', metrobus: 'b', 'trump-avm': 'a', astoria: 'a', cevahir: 'a', gayrettepe: 'm' };
 const pois = Object.entries(geo.pois as Record<string, any>).map(([id, g]) => {
   const pl: any = places.find((p: any) => p.id === id);
-  return pl ? { id, x: g.x, y: g.y, k: kinds[id] ?? 'a', name: String(pl[lang]).replace(/^Mecidiyeköy (Metrobüs).*$/, '$1'), min: pl.walk_min } : null;
+  return pl ? { id, x: g.x, y: g.y, k: kinds[id] ?? 'a', name: String(pl[lang]).replace(/^Mecidiyeköy (Metrobüs).*$/, '$1').replace(/ (AVM|Mall)$/, ''), min: pl.walk_min } : null;
 }).filter(Boolean) as { id: string; x: number; y: number; k: string; name: string; min: number }[];
 // Etiket çakışması: aynı yandaki noktaların etiketleri en az 78 birim (iki satır) arayla dizilir
 const labelShift: Record<string, number> = {};
-for (const side of [true, false]) {
+// Etiket yönü: batıdakiler sola, doğudakiler sağa; pencerenin kenarına (%72+) yakın olanlar işaretin altında ortalanır (taşma ve çakışma olmaz)
+const mode = (p: { x: number }): 'r' | 'l' | 'b' => (p.x < 0 ? 'l' : (p.x - vx) / vw < 0.72 ? 'r' : 'b');
+for (const side of ['r', 'l']) {
   let last = -1e9;
-  for (const p of pois.filter((q) => (q.x >= 0) === side).sort((a, b) => a.y - b.y)) {
+  for (const p of pois.filter((q) => mode(q) === side).sort((a, b) => a.y - b.y)) {
     const y = Math.max(p.y, last + 78 * u); labelShift[p.id] = y - p.y; last = y;
   }
 }
@@ -41,16 +43,18 @@ const streets = geo.roadLabels.filter((l: any) => !/viyad/i.test(l.t)).slice(0, 
       {geo.hotel && <path class="h" d={geo.hotel} />}
       <g class="sl">{streets.map((l: any) => <text transform={`translate(${l.x} ${l.y}) rotate(${l.a})`} text-anchor="middle">{short(l.t)}</text>)}</g>
       <g class="pl">{pois.map((p) => {
-        const right = p.x >= 0; const gx = right ? 26 * u : -26 * u;
+        const m = mode(p); const right = m === 'r'; const below = m === 'b';
+        const gx = below ? 0 : right ? 26 * u : -26 * u;
         const ly = labelShift[p.id] ?? 0;
+        const anchor = below ? 'middle' : right ? 'start' : 'end';
         return (
           <g transform={`translate(${p.x} ${p.y})`}>
             <circle r={16 * u} />
             {p.k === 'm' && <text class="g" y={6.5 * u} text-anchor="middle">M</text>}
             {p.k === 'b' && <text class="g" y={6.5 * u} text-anchor="middle">B</text>}
             {p.k === 'a' && <path class="g2" transform={`scale(${u * 1.4})`} d="M-5 -2.5h10l1 8.5h-12zM-2.6 -2.5v-1.4a2.6 2.6 0 0 1 5.2 0v1.4" />}
-            <text class="n" x={gx} y={-4 * u + ly} text-anchor={right ? 'start' : 'end'}>{p.name}</text>
-            <text class="t" x={gx} y={26 * u + ly} text-anchor={right ? 'start' : 'end'}>~{p.min} {tr ? 'dk yürüme' : 'min walk'}</text>
+            <text class="n" x={gx} y={(below ? -56 : -4) * u + ly} text-anchor={anchor}>{p.name}</text>
+            <text class="t" x={gx} y={(below ? -26 : 26) * u + ly} text-anchor={anchor}>~{p.min} {tr ? 'dk yürüme' : 'min walk'}</text>
           </g>
         );
       })}</g>

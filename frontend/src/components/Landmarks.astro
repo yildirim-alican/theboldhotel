@@ -2,7 +2,8 @@
 // İstanbul rehberi: yakın çevre, şehrin ikonları ve akıllı tercihler. Dengesiz boyutlu bir mozaik (kolaj): tam kadraj illüstrasyon karoları,
 // dört renk dünyası, alt kenarda ad + semt + not. Pencere/kemer kalıbı yok; hareket yalnızca CSS (belirme + hafif yaklaşma).
 import LandmarkArt from './LandmarkArt.astro';
-import { landmarks } from '../lib/data';
+import Picture from './Picture.astro';
+import { landmarks, media } from '../lib/data';
 const { lang } = Astro.props as { lang: string };
 const tr = lang === 'tr';
 const all = landmarks.filter((l) => l.verified !== false && l[lang]);
@@ -28,9 +29,11 @@ let n = 0;
             {g.items.map((l, i) => {
               const tone = tones[(n++) % tones.length];
               return (
-                <li class={`lm__tile lm__tile--${tone}`} style={`--span:${g.spans[i] ?? 4}`} data-reveal>
+                <li class={`lm__tile lm__tile--${tone}`} style={`--span:${g.spans[i] ?? 4}`}>
                   <figure>
                     <LandmarkArt art={l.art} label={l[lang].name} uid={l.id} />
+                    {l.media && media[l.media] && <Picture id={l.media} lang={lang} sizes="(min-width: 900px) 40vw, 92vw" class="lm__media" decorative />}
+                    {l.video && <video class="lm__media lm__video" muted loop playsinline preload="none" poster={l.poster} data-src={l.video} aria-hidden="true"></video>}
                     <figcaption>
                       <b>{l[lang].name}</b>
                       <span>{l[lang].district}</span>
@@ -45,6 +48,7 @@ let n = 0;
       ))}
     </div>
   </section>
+  <div class="city-fx" data-city-transition aria-hidden="true"><canvas></canvas></div>
 )}
 <style>
   .lm__head { display: grid; justify-items: center; text-align: center; gap: var(--space-3); margin-block-end: var(--space-8); }
@@ -54,12 +58,12 @@ let n = 0;
   .lm__gh { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-5); margin-block-end: var(--space-5); }
   .lm__gh h3 { font-size: var(--t-6); }
   .lm__gh p { margin: 0; color: var(--fg-muted); }
-  .lm__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-4); }
+  .lm__grid { perspective: 1400px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-4); }
   .lm__tile { grid-column: span var(--span, 4); min-block-size: var(--h, 18rem); position: relative; border-radius: var(--r-card); overflow: clip; isolation: isolate; }
   .lm__tile figure { margin: 0; position: absolute; inset: 0; }
   .lm__tile :global(.lm-art) { position: absolute; inset: 0; transition: scale var(--d-3) var(--ease-out); }
   .lm__tile:hover :global(.lm-art) { scale: 1.04; }
-  .lm__tile::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, color-mix(in srgb, var(--marble) 86%, transparent), color-mix(in srgb, var(--marble) 0%, transparent) 52%); pointer-events: none; }
+  .lm__tile::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, color-mix(in srgb, var(--marble) 92%, transparent), color-mix(in srgb, var(--marble) 80%, transparent) 30%, color-mix(in srgb, var(--marble) 0%, transparent) 66%); pointer-events: none; }
   .lm__tile figcaption { position: absolute; inset-inline: 0; inset-block-start: 0; z-index: 2; padding: var(--space-5); display: grid; gap: 0.15rem; color: var(--on-marble); }
   .lm__tile b { font-family: var(--font-display); font-weight: 600; font-size: var(--t-5); letter-spacing: -0.01em; line-height: 1.1; }
   .lm__tile span { font-size: var(--t-1); letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-bright); }
@@ -69,6 +73,24 @@ let n = 0;
   .lm__tile--ink { --a-sky0: var(--ink); --a-sky1: color-mix(in srgb, var(--ink) 80%, var(--marble)); --a-fg: var(--on-marble); --a-gold: var(--gold-bright); }
   .lm__tile--sand { --a-sky0: var(--surface-high); --a-sky1: var(--surface-low); --a-fg: var(--marble); --a-gold: var(--gold); }
   .lm__tile--gold { --a-sky0: var(--gold); --a-sky1: var(--gold-bright); --a-fg: var(--marble); --a-gold: var(--paper); }
+  /* Gerçek foto/video: çizimin üstüne tam kadraj gelir */
+  .lm__tile :global(.lm__media), .lm__tile :global(.lm__media img), .lm__video { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+  /* Yaklaşıp uzaklaşma: görünüme girerken derinlikten gelir, ortada net kalır, çıkarken geri çekilip solar (yalnızca CSS) */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .lm__tile { animation: lm-fly linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+      @keyframes lm-fly {
+        0% { opacity: 0; transform: translate3d(0, 7%, -240px) scale(0.9); }
+        28% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        72% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        100% { opacity: 0.25; transform: translate3d(0, -5%, -180px) scale(0.94); }
+      }
+    }
+  }
+  /* Blog'a geçiş bandı (Three.js tuvali); WebGL yoksa gizlenir ve hiç yer kaplamaz */
+  .city-fx { position: relative; z-index: 3; block-size: 48vh; margin-block: -24vh; pointer-events: none; }
+  .city-fx[hidden] { display: none; }
+  .city-fx canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; display: block; }
   @media (max-width: 899px) {
     .lm__tile { grid-column: span 6; min-block-size: 14rem; }
     .lm__grid > .lm__tile:first-child:nth-last-child(odd) { grid-column: span 12; }
@@ -76,3 +98,16 @@ let n = 0;
   @media (max-width: 539px) { .lm__tile { grid-column: span 12; } }
   @media (prefers-reduced-motion: reduce) { .lm__tile :global(.lm-art) { transition: none; } .lm__tile:hover :global(.lm-art) { scale: 1; } }
 </style>
+<script>
+  import { initCityTransition } from '../motion/city-transition';
+  initCityTransition();
+  // Video karoları yalnızca görünürken yüklenir ve oynar
+  const vids = document.querySelectorAll<HTMLVideoElement>('video[data-src]');
+  if (vids.length) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src!; v.play().catch(() => {}); } else v.pause();
+    }), { rootMargin: '200px 0px' });
+    vids.forEach((v) => io.observe(v));
+  }
+</script>
