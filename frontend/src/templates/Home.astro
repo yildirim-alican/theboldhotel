@@ -74,7 +74,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <section class="sec on-stone" aria-labelledby="loc-title">
   <div class="wrap">
     <SectionHead id="loc-title" title={tr ? 'Konum' : 'Location'} />
-    <div class="split">
+    <div class="split loc__split">
       <MapFacade lang={lang} compact />
       <div class="loc__side">
         <ol class="walk" role="list">{walk.map((p) => <li><strong>~{p.walk_min}<small>{tr ? 'dk' : 'min'}</small></strong><span>{p[lang]}</span></li>)}</ol>
@@ -118,6 +118,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   :global(html.is-city-gl) [data-city-seen] :global(.grid-cards > *) { transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out), filter 0.9s var(--ease-out); }
   :global(html.is-city-gl) [data-city-seen] :global(.grid-cards > :nth-child(2)) { transition-delay: 0.12s; }
   :global(html.is-city-gl) [data-city-seen] :global(.grid-cards > :nth-child(3)) { transition-delay: 0.24s; }
+  /* Tek sütunda yazılar üstte, harita altta; yan yana düzende harita solda kalır */
+  @media (max-width: 959px) { .loc__split { display: flex; flex-direction: column-reverse; align-items: stretch; } }
   .loc__side { display: grid; gap: var(--space-6); justify-items: end; }
   .loc__side .walk { justify-self: stretch; }
   .about__grid { display: grid; gap: var(--space-8) var(--space-7); grid-template-columns: minmax(0, 1fr); align-items: center; }

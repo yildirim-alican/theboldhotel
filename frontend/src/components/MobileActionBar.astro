@@ -5,13 +5,14 @@ const { lang } = Astro.props as { lang: string };
 const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(lang === 'tr' ? 'Merhaba, The Bold Hotel Şişli için rezervasyon bilgisi almak istiyorum.' : 'Hello, I would like information about booking at The Bold Hotel Şişli.')}`;
 ---
 <nav class="mab on-marble" aria-label={lang === 'tr' ? 'Hızlı iletişim' : 'Quick contact'}>
-  <a href={`tel:${S.phone}`} data-track="click_call" data-loc="sticky">{t(lang, 'cta.call')}</a>
-  <a href={wa} rel="noopener" target="_blank" data-track="click_whatsapp" data-loc="sticky">{t(lang, 'cta.whatsapp')}</a>
+  <a href={`tel:${S.phone}`} data-track="click_call" data-loc="sticky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.500l1.800 4.500-2.200 1.400a11 11 0 0 0 5 5l1.400-2.200L19 14.500V18a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg><span>{t(lang, 'cta.call')}</span></a>
+  <a href={wa} rel="noopener" target="_blank" data-track="click_whatsapp" data-loc="sticky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.9 7L4 20l1.4-4A8 8 0 1 1 20 11.6Z" /><path d="M9.2 8.6c.2 2.4 2.8 5 5.2 5.2l1.200-1.200-1.900-1-.9.7c-.9-.4-1.900-1.400-2.300-2.300l.7-.9-1-1.900Z" /></svg><span>{t(lang, 'cta.whatsapp')}</span></a>
   <button type="button" class="btn btn--filled btn--sm" data-open-booking data-loc="sticky">{t(lang, 'cta.book')}</button>
 </nav>
 <style>
   .mab { position: fixed; z-index: 40; inset-inline: var(--space-3); bottom: calc(var(--space-3) + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: var(--space-1); padding: var(--space-1); border-radius: var(--r-pill); background: var(--glass-dark); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow-dark); }
-  .mab a { min-block-size: var(--tap); display: grid; place-items: center; color: var(--fg); text-decoration: none; font-size: var(--t-2); font-weight: 600; border-radius: var(--r-pill); }
+  .mab a { min-block-size: var(--tap); display: inline-flex; justify-content: center; align-items: center; gap: var(--space-2); color: var(--fg); text-decoration: none; font-size: var(--t-2); font-weight: 600; border-radius: var(--r-pill); }
+  .mab a svg { flex: none; inline-size: 1.15rem; block-size: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .mab .btn { min-block-size: var(--tap); }
   @media (min-width: 900px) { .mab { display: none; } }
 </style>
