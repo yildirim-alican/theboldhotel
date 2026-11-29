@@ -8,20 +8,24 @@ Amaç: bölümün **iskeleti bozulmadan** (üç koleksiyon, mozaik, DOM içeriğ
 - **Kademeli bozunma:** `prefers-reduced-motion`, `saveData`, WebGL yok, düşük güç/zayıf cihaz → Three.js hiç yüklenmez; CSS kaydırma animasyonları (veya hiçbiri) çalışır, içerik her durumda görünür.
 - **Bütçe:** three parçası yalnızca kullanılan sınıflarla (WebGLRenderer, Scene, OrthographicCamera, Mesh, PlaneGeometry, ShaderMaterial, Vector2/3/Color) ≈ 150–180 KB gzip; DPR ≤ 1.5; görünür değilken çizim döngüsü durur; tek tam ekran dörtgen + tek fragment shader.
 
-## 2. Üç katman
+## 2. Mimari: 3B akış + DOM içerik
 | Katman | Teknoloji | Ne yapar |
 |---|---|---|
-| Karolar: yaklaş–uzaklaş | Saf CSS (`animation-timeline: view()`) + `perspective` | Her karo görünüme girerken derinlikten (translateZ −) yaklaşır, ortada net durur, çıkarken hafifçe uzaklaşır ve solar. JS yok. |
-| Medya | `<img>` / `<video muted loop playsinline>` | Karoda gerçek fotoğraf (`media`) veya video (`video`) varsa çizimin üstüne gelir; yoksa çizim kalır. Video yalnızca görünürken oynar (IntersectionObserver), `preload="none"`. |
-| Geçiş sisi | **Three.js** (tek shader) | Bölüm sonu ile Blog başı arasındaki `data-city-transition` bandında ışıklı sis (fbm gürültü + altın parıltı). Yoğunluk `sin(π·p)` ile artıp söner; `p` = bandın görünüm içindeki ilerlemesi. `p > 0.45` olunca Blog `data-seen` alır ve kartlar kademeli belirir. |
+| İçerik | DOM (Landmarks.astro) | Mozaik düzeni, metin, bağlantı, erişilebilirlik. Düzenin tek doğru kaynağı. |
+| 3B akış | **Three.js** (`city-transition.gl.ts`) | Her karo için bir WebGL düzlemi; düzlem, karonun DOM konumunu her karede izler. Kaydırdıkça kameraya **yaklaşır** (derinlikte −300 → 0, hafif eğim), ortada net durur, çıkarken **uzaklaşıp solar**. Yuvarlatılmış köşe shader maskesiyle CSS ile birebir. |
+| Doku | Tuval (canvas) → `CanvasTexture` | Önce illüstrasyon (SVG, CSS değişkenleri çözülerek rasterlenir); karoda **fotoğraf** (`media`) varsa üstüne "cover" çizilir; **video** varsa kare her 3. karede tuvale aktarılır. |
+| Blog | DOM + CSS | Bölüm ekranın alt %18'ine girince `data-seen`; kartlar sisten değil, **blur + yukarı kayma** ile kademeli belirir. |
+| Yedek | CSS `animation-timeline: view()` ya da JS | Three.js çalışmazsa karolar aynı yaklaşıp uzaklaşma hareketini DOM üzerinde yapar. |
 
-## 3. Geçiş shader'ı (özet)
-- Girdi: `u_p` (0–1 kaydırma ilerlemesi), `u_t` (süre), `u_res`, `u_low` / `u_mid` / `u_gold` (CSS özel özelliklerinden okunan renkler: `--surface-low`, `--surface`, `--gold`).
-- Çıktı: yarı saydam sis. Renk, üst bölümün zemininden Blog zeminine kayar; kenarda ince altın parıltı şeridi.
-- Fare/dokunma yok; yalnızca kaydırma ve zaman. 60 fps hedefi; kare süresi > 24 ms olursa çözünürlük ölçeği kademeli düşer.
+Not: Önceki sürümdeki "ışıklı sis" katmanı kaldırıldı; geçiş artık yalnızca karoların kendi derinlik hareketi ve Blog'un yumuşak belirmesidir.
 
-## 4. Blog'un belirmesi
-`html.is-city-gl` varken `.grid-cards > *` başlangıçta `opacity 0; translateY(28px); blur(6px)`; `[data-seen]` gelince 80 ms aralıklı kademeli açılır. Three.js çalışmıyorsa sınıf hiç eklenmez, mevcut CSS belirme animasyonu devreye girer.
+## 3. Kamera ve hareket
+- `PerspectiveCamera(FOV 40)`; kamera z'si, z=0 düzleminde 1 birim = 1 CSS pikseli olacak şekilde hesaplanır (düzlemler DOM karoyla piksel hizalı).
+- İlerleme `v = (vh − top) / (vh + height)`; `k = smoothstep(0, 0.3, v)` yaklaşma, `e = smoothstep(0.72, 1, v)` uzaklaşma. Opaklık `k·(1 − 0.8e)`.
+- Çizim yalnızca bölüm görünürken; ardışık yavaş karelerde çözünürlük ölçeği düşer.
+
+## 4. Kademeli bozunma
+Hareketi azalt → 3B akış hiç yüklenmez, karolar yerinde ve düz görünür. Veri tasarrufu, dar ekran (< 480 px), düşük bellek, WebGL yok → Three.js yüklenmez (CSS/JS yedeği). `?fx=1` koşulları yok sayar (tanılama); konsolda `[city-fx]` satırı nedenini yazar.
 
 ## 5. Gerçek foto/video şartnamesi
 | Alan | Şart |
@@ -33,7 +37,7 @@ Amaç: bölümün **iskeleti bozulmadan** (üç koleksiyon, mozaik, DOM içeriğ
 
 ## 6. Yapılandırma noktaları
 - `src/motion/city-transition.ts` — başlatıcı ve kademeli bozunma kararları (hafif, ana pakette).
-- `src/motion/city-transition.gl.ts` — Three.js sahnesi (yalnızca dinamik import ile).
+- `src/motion/city-transition.gl.ts` — Three.js 3B akışı (yalnızca dinamik import ile).
 - `components/Landmarks.astro` — karo medya kancası, `lm-fly` animasyonu, geçiş bandı.
 - `templates/Home.astro` — Blog bölümüne `data-city-seen` kancası.
 - Ayar: `CITY_FX = { dprMax: 1.5, minViewport: 720, band: '48vh' }` (city-transition.ts).
