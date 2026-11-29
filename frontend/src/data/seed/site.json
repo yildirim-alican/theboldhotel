@@ -774,6 +774,13 @@
       "en": "Astoria Mall"
     },
     {
+      "id": "astoria-vize",
+      "type": "Place",
+      "walk_min": 12,
+      "tr": "Astoria vize başvuru merkezleri",
+      "en": "Astoria visa application centres"
+    },
+    {
       "id": "cevahir",
       "type": "ShoppingCenter",
       "walk_min": 15,
@@ -800,13 +807,6 @@
       "walk_min": 4,
       "tr": "Büyük Sahne",
       "en": "Büyük Sahne"
-    },
-    {
-      "id": "bomontiada",
-      "type": "Place",
-      "walk_min": 30,
-      "tr": "Bomontiada",
-      "en": "Bomontiada"
     },
     {
       "id": "arti-sahne",
