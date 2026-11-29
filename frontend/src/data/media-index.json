@@ -1240,20 +1240,21 @@
     "variants": [
       480,
       960,
-      1600
+      1600,
+      2400
     ],
-    "focus": "50% 50%",
+    "focus": "50% 45%",
     "alt": {
-      "tr": "Kanyon alışveriş merkezinin gece aydınlatmalı iç avlusu ve katları – Levent, İstanbul",
-      "en": "Night-lit courtyard and levels of Kanyon shopping mall – Levent, Istanbul"
+      "tr": "Kanyon alışveriş merkezinin akşam ışıklı girişi ve meydanı – Levent, İstanbul",
+      "en": "Evening-lit entrance and plaza of Kanyon shopping mall – Levent, Istanbul"
     },
     "featured": false,
     "folder": "city",
     "score": null,
     "credit": {
-      "author": "Mattilehto",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Kanyon_Shopping_Mall,_Istanbul_-_night_shot.jpg"
+      "author": "Freedom's Falcon",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kanyon_Mall_Istanbul_51.jpg"
     }
   },
   "ist-astoria": {
@@ -1470,205 +1471,6 @@
       "author": "Chapultepec",
       "license": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yildiz_Park_02.jpg"
-    }
-  },
-  "ist-yedikule-hisari": {
-    "src": "/media/city/the-bold-hotel-istanbul-rehber-yedikule-hisari.jpg",
-    "base": "/media/city/the-bold-hotel-istanbul-rehber-yedikule-hisari",
-    "width": 1600,
-    "height": 1200,
-    "variants": [
-      480,
-      960,
-      1600,
-      2400
-    ],
-    "focus": "50% 50%",
-    "alt": {
-      "tr": "Yedikule Hisarı’nın taş surları ve arkada Marmara Denizi – Fatih, İstanbul",
-      "en": "Stone walls of Yedikule Fortress with the Sea of Marmara behind – Fatih, Istanbul"
-    },
-    "featured": false,
-    "folder": "city",
-    "score": null,
-    "credit": {
-      "author": "Richard Nevell",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Yedikule_Fortress,_September_2025_10.jpg"
-    }
-  },
-  "ist-gulhane-parki": {
-    "src": "/media/city/the-bold-hotel-istanbul-rehber-gulhane-parki.jpg",
-    "base": "/media/city/the-bold-hotel-istanbul-rehber-gulhane-parki",
-    "width": 1600,
-    "height": 900,
-    "variants": [
-      480,
-      960,
-      1600,
-      2400
-    ],
-    "focus": "50% 60%",
-    "alt": {
-      "tr": "Gülhane Parkı’nda ağaçların altında yürüyüş alanı ve laleler – Fatih, İstanbul",
-      "en": "Walking area under trees and tulips in Gülhane Park – Fatih, Istanbul"
-    },
-    "featured": false,
-    "folder": "city",
-    "score": null,
-    "credit": {
-      "author": "Maurice Flesier",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:G%C3%BClhane_Park,_Istanbul.jpg"
-    }
-  },
-  "ist-moda-sahili": {
-    "src": "/media/city/the-bold-hotel-istanbul-rehber-moda-sahili.jpg",
-    "base": "/media/city/the-bold-hotel-istanbul-rehber-moda-sahili",
-    "width": 1600,
-    "height": 1198,
-    "variants": [
-      480,
-      960,
-      1600,
-      2400
-    ],
-    "focus": "50% 50%",
-    "alt": {
-      "tr": "Moda Sahili’nde gün batımında deniz ve Moda İskelesi – Kadıköy, İstanbul",
-      "en": "Sea and the Moda pier at sunset on the Moda shore – Kadıköy, Istanbul"
-    },
-    "featured": false,
-    "folder": "city",
-    "score": null,
-    "credit": {
-      "author": "Vikimedyahesap",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Moda_%C4%B0skelesi_2019-08.jpg"
-    }
-  },
-  "ist-istanbul-akvaryum": {
-    "src": "/media/city/the-bold-hotel-istanbul-rehber-istanbul-akvaryum.jpg",
-    "base": "/media/city/the-bold-hotel-istanbul-rehber-istanbul-akvaryum",
-    "width": 1600,
-    "height": 1067,
-    "variants": [
-      480,
-      960,
-      1600,
-      2400
-    ],
-    "focus": "50% 55%",
-    "alt": {
-      "tr": "İstanbul Akvaryum’da büyük bir tankta yüzen balıklar – Florya, Bakırköy, İstanbul",
-      "en": "Fish swimming in a large tank at Istanbul Aquarium – Florya, Bakırköy, Istanbul"
-    },
-    "featured": false,
-    "folder": "city",
-    "score": null,
-    "credit": {
-      "author": "Mostafameraji",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Istanbul_Aquarium_01.jpg"
-    }
-  },
-  "ist-miniaturk": {
-    "src": "/media/city/the-bold-hotel-istanbul-rehber-miniaturk.jpg",
-    "base": "/media/city/the-bold-hotel-istanbul-rehber-miniaturk",
-    "width": 1600,
-    "height": 1066,
-    "variants": [
-      480,
-      960,
-      1600,
-      2400
-    ],
-    "focus": "50% 55%",
-    "alt": {
-      "tr": "Miniatürk’te sarı cepheli tarihî bir yapının maketi ve çevresindeki bahçe – Beyoğlu, İstanbul",
-      "en": "Scale model of a pale historic building and its garden at Miniatürk – Beyoğlu, Istanbul"
-    },
-    "featured": false,
-    "folder": "city",
-    "score": null,
-    "credit": {
-      "author": "Alexxx1979",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Istanbul_Miniat%C3%BCrk_IMG_8341_1920.jpg"
-    }
-  },
-  "ist-pierre-loti": {
-    "src": "/media/city/the-bold-hotel-istanbul-rehber-pierre-loti.jpg",
-    "base": "/media/city/the-bold-hotel-istanbul-rehber-pierre-loti",
-    "width": 1600,
-    "height": 1067,
-    "variants": [
-      480,
-      960,
-      1600,
-      2400
-    ],
-    "focus": "50% 45%",
-    "alt": {
-      "tr": "Pierre Loti Tepesi’nden Haliç ve karşı kıyıdaki yerleşim – Eyüpsultan, İstanbul",
-      "en": "The Golden Horn and the opposite shore seen from Pierre Loti Hill – Eyüpsultan, Istanbul"
-    },
-    "featured": false,
-    "folder": "city",
-    "score": null,
-    "credit": {
-      "author": "Joseolgon",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:View_from_Pierre_Loti_Hill_1.jpg"
-    }
-  },
-  "ist-camlica-kulesi": {
-    "src": "/media/city/the-bold-hotel-istanbul-rehber-camlica-kulesi.jpg",
-    "base": "/media/city/the-bold-hotel-istanbul-rehber-camlica-kulesi",
-    "width": 1600,
-    "height": 2400,
-    "variants": [
-      480,
-      960,
-      1600
-    ],
-    "focus": "50% 70%",
-    "alt": {
-      "tr": "Çamlıca Kulesi, ormanlık tepenin üzerinde yükselen beyaz kule – Üsküdar, İstanbul",
-      "en": "Çamlıca Tower rising above a wooded hill – Üsküdar, Istanbul"
-    },
-    "featured": false,
-    "folder": "city",
-    "score": null,
-    "credit": {
-      "author": "Diego Delso",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Torre_%C3%87aml%C4%B1ca,_Estambul,_Turqu%C3%ADa,_2024-09-29,_DD_25.jpg"
-    }
-  },
-  "ist-galata-koprusu": {
-    "src": "/media/city/the-bold-hotel-istanbul-rehber-galata-koprusu.jpg",
-    "base": "/media/city/the-bold-hotel-istanbul-rehber-galata-koprusu",
-    "width": 1600,
-    "height": 1054,
-    "variants": [
-      480,
-      960,
-      1600,
-      2400
-    ],
-    "focus": "50% 50%",
-    "alt": {
-      "tr": "Galata Köprüsü’nde olta atan balıkçılar ve arkada Yeni Cami – Beyoğlu, Fatih, İstanbul",
-      "en": "Fishermen casting lines on Galata Bridge with the New Mosque behind – Beyoğlu and Fatih, Istanbul"
-    },
-    "featured": false,
-    "folder": "city",
-    "score": null,
-    "credit": {
-      "author": "Martin Falbisoner",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Fishermen_on_Galata_Bridge.JPG"
     }
   }
 }
