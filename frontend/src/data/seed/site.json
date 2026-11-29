@@ -103,8 +103,8 @@
       "parent": "rooms",
       "room": "standard",
       "slugs": {
-        "tr": "standart-oda",
-        "en": "rooms/standard-room"
+        "tr": "double-standart-oda",
+        "en": "rooms/double-standard-room"
       }
     },
     {
@@ -153,8 +153,8 @@
       "parent": "rooms",
       "room": "jacuzzi",
       "slugs": {
-        "tr": "lux-suit-oda",
-        "en": "rooms/jacuzzi-suite"
+        "tr": "deluxe-jacuzzi-suit",
+        "en": "rooms/deluxe-jacuzzi-suite"
       }
     },
     {
@@ -366,7 +366,7 @@
       ],
       "i18n": {
         "tr": {
-          "name": "Single",
+          "name": "Single Oda",
           "title": "Single Oda Şişli – Tek Kişilik Konaklama | The Bold Hotel",
           "description": "The Bold Hotel Şişli Single Oda: tek kişilik yataklı, iş ve kısa şehir seyahatleri için. Ücretli minibar, odada çay-kahve, her gün dezenfeksiyon ve temizlik.",
           "summary": "Single Oda, tek başına seyahat edenler için tek kişilik yataklı, sade ve odaklı bir oda. Metroya yaklaşık 7 dakika yürüme mesafesinde, iş ve şehir seyahatleri için.",
@@ -374,7 +374,7 @@
           "view": null
         },
         "en": {
-          "name": "Single",
+          "name": "Single Room",
           "title": "Single Room in Şişli, Istanbul | The Bold Hotel Şişli",
           "description": "Single Room at The Bold Hotel Şişli: a single bed for solo business and city trips, with a paid minibar, tea and coffee in the room and daily disinfection.",
           "summary": "The Single Room is a calm, focused room with one single bed for solo travellers, about a seven-minute walk from the metro — for business and city trips.",
@@ -411,7 +411,7 @@
       ],
       "i18n": {
         "tr": {
-          "name": "Double Standart",
+          "name": "Double Standart Oda",
           "title": "Double Standart Oda Şişli – 14 m² Konforlu | The Bold Hotel",
           "description": "The Bold Hotel Şişli Double Standart Oda: 14 m², 1–2 kişilik çift yatak, çay-kahve seti, minibar, günlük temizlik. Metroya ~7 dk yürüme. Direkt rezervasyon.",
           "summary": "Double Standart Oda, 14 m² büyüklüğünde; çift kişilik ya da iki ayrı yatak seçeneğiyle bir veya iki misafir için tasarlandı. Kısa şehir seyahatlerinde ve iş yolculuklarında rahat, sıcak bir üs.",
@@ -419,7 +419,7 @@
           "view": null
         },
         "en": {
-          "name": "Double Standard",
+          "name": "Double Standard Room",
           "title": "Standard Room in Şişli, 14 m² | The Bold Hotel Istanbul",
           "description": "Standard Room at The Bold Hotel Şişli: 14 m², double bed for 1–2 guests, tea and coffee set, minibar and daily cleaning. 7 min to the metro. Book direct.",
           "summary": "The 14 m² Standard Room is designed for one or two guests with a double bed or two separate beds — a warm, comfortable base for city breaks and business trips.",
@@ -451,7 +451,7 @@
       ],
       "i18n": {
         "tr": {
-          "name": "Twin",
+          "name": "Twin Oda",
           "title": "Twin Oda Şişli – İki Ayrı Yataklı Oda | The Bold Hotel",
           "description": "The Bold Hotel Şişli Twin Oda: iki ayrı tek kişilik yatak, arkadaş ve iş arkadaşı konaklamaları için. Metroya ~7 dk yürüme, her gün dezenfeksiyon ve temizlik.",
           "summary": "Twin Oda, iki ayrı tek kişilik yataklı, iki kişilik konaklama için bir odadır. Birlikte seyahat eden arkadaşlar ve iş arkadaşları için uygundur.",
@@ -459,7 +459,7 @@
           "view": null
         },
         "en": {
-          "name": "Twin",
+          "name": "Twin Room",
           "title": "Twin Room with Two Beds in Şişli | The Bold Hotel Şişli",
           "description": "Twin Room at The Bold Hotel Şişli: two single beds for friends and colleagues travelling together, 7 min walk to the metro, daily disinfection and cleaning.",
           "summary": "The Twin Room has two separate single beds for two guests. It suits friends and colleagues travelling together.",
@@ -491,7 +491,7 @@
       ],
       "i18n": {
         "tr": {
-          "name": "Triple",
+          "name": "Triple Oda",
           "title": "Triple Oda Şişli – Üç Kişilik Aile Odası | The Bold Hotel",
           "description": "The Bold Hotel Şişli Triple Oda: üç kişilik konaklama, aileler ve küçük gruplar için. Cevahir AVM'ye yaklaşık 15 dk yürüme, her gün dezenfeksiyon ve temizlik.",
           "summary": "Triple Oda, üç kişilik konaklama için tasarlanmış bir odadır. Aileler ve birlikte seyahat eden küçük gruplar için uygundur.",
@@ -499,7 +499,7 @@
           "view": null
         },
         "en": {
-          "name": "Triple",
+          "name": "Triple Room",
           "title": "Triple Room for Families in Şişli | The Bold Hotel",
           "description": "Triple Room at The Bold Hotel Şişli: for three guests, ideal for families and small groups, 15 min from Cevahir Mall, with daily disinfection and cleaning.",
           "summary": "The Triple Room is designed for three guests. It suits families and small groups travelling together.",
@@ -535,7 +535,7 @@
       ],
       "i18n": {
         "tr": {
-          "name": "Deluxe",
+          "name": "Deluxe Oda",
           "title": "Deluxe Oda Şişli – 18 m² Şehir Manzaralı | The Bold Hotel",
           "description": "The Bold Hotel Şişli Deluxe Oda: 18 m², 2–3 kişilik, şehir manzaralı, oturma alanlı geniş oda. Klima, TV, özel banyo, kablosuz internet. Müsaitliği hemen görün.",
           "summary": "Deluxe Oda, 18 m² büyüklüğünde, şehir manzaralı ve oturma alanlı; iki veya üç misafiri ağırlayacak genişlikte. Uzun konaklamalarda ve aile seyahatlerinde ferah bir hareket alanı sunar.",
@@ -543,7 +543,7 @@
           "view": "Şehir manzarası"
         },
         "en": {
-          "name": "Deluxe",
+          "name": "Deluxe Room",
           "title": "Deluxe City-View Room in Şişli, 18 m² | The Bold Hotel",
           "description": "Deluxe Room at The Bold Hotel Şişli: 18 m² for 2–3 guests with a city view and sitting area, air conditioning, TV, private bathroom and Wi-Fi. Book direct.",
           "summary": "The 18 m² Deluxe Room has a city view and a sitting area, with space for two or three guests — generous room to move for longer stays and family trips.",
@@ -574,7 +574,7 @@
       ],
       "i18n": {
         "tr": {
-          "name": "King",
+          "name": "King Oda",
           "title": "King Oda Şişli – King Size Yataklı Oda | The Bold Hotel",
           "description": "The Bold Hotel Şişli King Oda: king size yataklı, çiftler ve konforu önemseyenler için. Ücretli minibar, odada çay-kahve, her gün dezenfeksiyon ve temizlik.",
           "summary": "King Oda, king size yataklı, çiftler ve geniş yatak tercih eden misafirler için bir odadır.",
@@ -582,7 +582,7 @@
           "view": null
         },
         "en": {
-          "name": "King",
+          "name": "King Room",
           "title": "King Room with King-Size Bed in Şişli | The Bold Hotel",
           "description": "King Room at The Bold Hotel Şişli: a king-size bed for couples and guests who want more space to sleep, with a paid minibar, tea and coffee and daily cleaning.",
           "summary": "The King Room has a king-size bed, for couples and guests who prefer a larger bed.",
@@ -615,16 +615,16 @@
       ],
       "i18n": {
         "tr": {
-          "name": "Deluxe Jacuzzi",
-          "title": "Deluxe Jacuzzi Şişli – Çiftlere Özel | The Bold Hotel",
+          "name": "Deluxe Jacuzzi Suit",
+          "title": "Deluxe Jacuzzi Suit Şişli – Çiftlere Özel | The Bold Hotel",
           "description": "The Bold Hotel Şişli Deluxe Jacuzzi: 22 m², çiftler için özel jakuzi, çift kişilik yatak ve oturma alanı. Balayı ve özel günler için. Direkt rezervasyon.",
           "summary": "Deluxe Jacuzzi, 22 m² büyüklüğünde ve çiftler için tasarlandı: odanın içinde size ait bir jakuzi, kadife koltuklar ve sıcak, loş bir atmosfer. Balayı ve özel günlerin adresi.",
           "highlight": "Odanızın içinde size ait bir jakuzi",
           "view": "Şehir"
         },
         "en": {
-          "name": "Deluxe Jacuzzi",
-          "title": "Jacuzzi Suite for Couples in Şişli | The Bold Hotel",
+          "name": "Deluxe Jacuzzi Suite",
+          "title": "Deluxe Jacuzzi Suite for Couples in Şişli | The Bold Hotel",
           "description": "Deluxe Jacuzzi at The Bold Hotel Şişli: 22 m² for couples with a private in-room jacuzzi, double bed and sitting area. Perfect for honeymoons. Book direct.",
           "summary": "The 22 m² Deluxe Jacuzzi is designed for couples: a private jacuzzi inside the room, velvet armchairs and a warm, softly lit atmosphere. Made for honeymoons and special occasions.",
           "highlight": "A private jacuzzi inside your room",

@@ -28,6 +28,10 @@ foreach ($more as $i => [$code, $hl, $name, $dirn, $og, $wave]) {
 $redirects = [
     ['/?page_id=243', '/iletisim/', 301, 'Eski WP kısa linki (Ulusal Turizm butonu)'],
     ['/suit-oda/', '/deluxe-oda/', 301, 'Eski 18 m² Suit Oda = Deluxe Oda (kullanıcı onayı 2026-11-24)'],
+    ['/standart-oda/', '/double-standart-oda/', 301, 'Oda adı güncellendi (Double Standart)'],
+    ['/lux-suit-oda/', '/deluxe-jacuzzi-suit/', 301, 'Oda adı güncellendi (Deluxe Jacuzzi Suit)'],
+    ['/en/rooms/standard-room/', '/en/rooms/double-standard-room/', 301, 'Room renamed'],
+    ['/en/rooms/jacuzzi-suite/', '/en/rooms/deluxe-jacuzzi-suite/', 301, 'Room renamed'],
     ['/saglik-turizmi/', '/kurumsal/saglik-turizmi/', 301, 'Kurumsal altına taşındı'],
     ['/acentalar/', '/kurumsal/acentalar/', 301, 'Kurumsal altına taşındı'],
     ['/sislide-suit-otel-konforu-the-bold-hotelin-ayricaliklari/', '/the-bold-hotel/sislide-suit-otel-konforu-the-bold-hotelin-ayricaliklari/', 301, 'Kategorisiz yazılmış iç link (kaynak: /the-bold-hotel/sislide-suit-otel/) — crawl 2026-11-24'],
