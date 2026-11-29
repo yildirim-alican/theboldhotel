@@ -55,6 +55,7 @@ Kaynak: Pexels (ücretsiz kullanım lisansı, atıf zorunlu değil); dosyalar si
 | 15 | Gün ışığında sokak | 14571326 |
 | 16 | Dar sokakta siluetler | 16895799 |
 | 17 | Taş kemerler ve kedi | 16954365 |
-| 18 | Şehirde gece trafiği | 13062477 |
+| 18 | Gece sokak manzarası | 17514927 |
+| 19 | Şehirde gece trafiği | 13062477 |
 
-Dönüştürme (ffmpeg): 1280×720, 25–30 kare/sn, sessiz, 4,6–8 sn; WebM (VP9, 650 KB–1,1 MB) ve MP4 (H.264, 0,7–1,3 MB) yedek. 4K ve 60 kare/sn kaynaklar 30 kare/sn'ye tam bölümle indirildi (takılma yok). Sağlanan klibin tamamı kullanıldı (18 klip). Ham dosyalar depoya girmez.
+Dönüştürme (ffmpeg): 1280×720, 25–30 kare/sn, sessiz, 4,6–8 sn; WebM (VP9, 650 KB–1,1 MB) ve MP4 (H.264, 0,7–1,3 MB) yedek. 4K ve 60 kare/sn kaynaklar 30 kare/sn'ye tam bölümle indirildi (takılma yok). Sağlanan klibin tamamı kullanıldı (19 klip). Ham dosyalar depoya girmez.
