@@ -1,5 +1,5 @@
 // Blog: kampanyalar, duyurular ve rehberler tek listede. Kampanya durumu geçerlilik tarihlerinden hesaplanır.
-import { posts } from './data';
+import { postsFor } from './data';
 
 export type Kind = 'campaign' | 'announcement' | 'guide';
 export const kindLabel = (k: Kind, lang: string) => ({
@@ -15,9 +15,9 @@ export function campaignState(p: any, now = new Date()): 'upcoming' | 'active' |
 }
 
 /** Sıra: aktif/yaklaşan kampanyalar → duyurular → rehberler → sona eren kampanyalar; her grupta yeni olan önce. */
-export function orderedPosts() {
+export function orderedPosts(lang = 'tr') {
   const rank = (p: any) => { const s = campaignState(p); return s === 'active' ? 0 : s === 'upcoming' ? 1 : p.kind === 'announcement' ? 2 : p.kind === 'guide' ? 3 : 4; };
-  return posts.slice().sort((a, b) => rank(a) - rank(b) || (a.published < b.published ? 1 : -1));
+  return postsFor(lang).slice().sort((a, b) => rank(a) - rank(b) || (a.published < b.published ? 1 : -1));
 }
 
 export const fmtRange = (p: any, lang: string) => {

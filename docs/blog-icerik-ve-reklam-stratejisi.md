@@ -103,3 +103,9 @@ Aşağıdakiler yeni URL’ler; her biri doğrulama bekleyen bir bilgiye bağlı
 ## 9. Rakipleri kötülemeden güven kurmak
 
 Yazılar “kime uygun değil”i açıkça söyler (akşam yemeği, ortak spa, mutfak, sessiz doğa). Okur uygun olmadığı yerde de dürüstlük görürse uygun olduğu yerde güvenir. Bu, doğrudan rezervasyonun en güçlü argümanıdır.
+
+## 10. İngilizce blog (2026-11-30)
+
+- 42 yazının tamamı İngilizce olarak `frontend/src/data/seed/posts.en.json` içinde; adresler `/en/blog/<ingilizce-slug>/`, liste `/en/blog/`.
+- Her İngilizce yazı Türkçe karşılığına `hreflang` ile bağlı (karşılıklı); sitemap, görsel sitemap ve `llms.txt` iki dili de içerir.
+- Çeviri kuralı: aynı olgular, aynı yasaklar; yeni olgu eklenmez. Yazım: İngiliz İngilizcesi, ’ kesme işareti, 24 saat biçimi (14:00). Türkçe yazıda olgu değişince İngilizce karşılığı da güncellenir (`tr_slug` ile eşlenir).

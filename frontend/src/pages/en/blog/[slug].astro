@@ -1,0 +1,10 @@
+---
+// İngilizce blog yazıları: /en/blog/<slug>/ (Türkçe karşılığına hreflang ile bağlı).
+import PostPage from '../../../templates/PostPage.astro';
+import { postsEn, posts } from '../../../lib/data';
+
+export const getStaticPaths = () => postsEn.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+const { post } = Astro.props;
+const tr = posts.find((x) => x.slug === post.tr_slug);
+---
+<PostPage post={post} alt={tr ? { tr: tr.url } : {}} />

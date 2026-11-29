@@ -1,5 +1,5 @@
 // llms.txt (llmstxt.org) üretici: içerik tek kaynaktan (site verisi) gelir, elle tutulmaz.
-import { settings as S, routes, languages, pathIn, absUrl, pageText, rooms, places, faqs, hotelAmenities, posts, policies } from './data';
+import { settings as S, routes, languages, pathIn, absUrl, pageText, rooms, places, faqs, hotelAmenities, posts, postsEn, policies } from './data';
 
 export function llmsTxt(lang: string, full = false): string {
   const tr = lang === 'tr';
@@ -28,9 +28,10 @@ export function llmsTxt(lang: string, full = false): string {
     const t = pageText(r.key, lang);
     L.push(`- [${t.name ?? t.h1}](${absUrl(p)}): ${t.description}`);
   }
-  if (posts.length) {
-    L.push('', tr ? '## Rehberler (blog, Türkçe)' : '## Guides (blog, in Turkish)');
-    for (const p of posts) L.push(`- [${p.title}](${absUrl(p.url)}): ${p.description}`);
+  const gp = tr ? posts : postsEn;
+  if (gp.length) {
+    L.push('', tr ? '## Rehberler (blog)' : '## Guides (blog)');
+    for (const p of gp) L.push(`- [${p.title}](${absUrl(p.url)}): ${p.description}`);
   }
   if (policies.length) {
     L.push('', tr ? '## Kurumsal politikalar' : '## Corporate policies');

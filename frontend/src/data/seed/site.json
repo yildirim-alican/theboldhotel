@@ -207,7 +207,8 @@
       "template": "blog",
       "parent": "home",
       "slugs": {
-        "tr": "blog"
+        "tr": "blog",
+        "en": "blog"
       }
     },
     {
@@ -325,6 +326,12 @@
         "description": "The Bold Hotel Şişli kampanyaları, yılbaşı ve balayı paketleri, özel gün fırsatları ve Mecidiyeköy konaklama rehberleri. Güncel duyuruları buradan takip edin.",
         "h1": "Blog",
         "summary": "The Bold Hotel Şişli’nin güncel kampanyaları, özel gün paketleri ve duyuruları ile Şişli ve Mecidiyeköy’de konaklama planlayanlar için rehber yazılar."
+      },
+      "en": {
+        "title": "Blog – Şişli Hotel Guides and Offers | The Bold Hotel",
+        "description": "Guides for staying in Şişli and Mecidiyeköy: visa appointments, hospital visits, business trips, evenings out and the hotel’s rooms. By The Bold Hotel Şişli.",
+        "h1": "Blog",
+        "summary": "Practical guides for anyone planning a stay in Şişli and Mecidiyeköy, from The Bold Hotel Şişli, plus announcements and offers when they are published."
       }
     },
     "corporate": {
