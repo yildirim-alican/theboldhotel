@@ -30,15 +30,22 @@ Not: Astoria için Commons'ta kullanılabilir bir fotoğraf bulunamadı; karoda 
 
 - **Astoria** (`ist-astoria`): otel tarafından sağlanan fotoğraf; fotoğrafçı adı bilinmediği için kutuda etiket gösterilmez. Etiketlerde yalnızca fotoğrafçı adı yazılır (lisans türü yazılmaz).
 
-## Hero video klipleri (Wikimedia Commons, CC BY-SA 4.0)
+## Hero video klipleri (Pexels)
 
-Ana sayfa hero'sunda otelin lobi fotoğrafı her zaman altta kalır; 3,5 sn sonra İstanbul klipleri sırayla çapraz geçişle oynar (`src/motion/hero-clips.ts`, veri: `src/data/hero-clips.json`). Azaltılmış hareket, veri tasarrufu ve 2G bağlantıda klip hiç indirilmez.
+Ana sayfa hero'su yalnızca İstanbul klipleriyle çalışır (`src/motion/hero-clips.ts`, veri: `src/data/hero-clips.json`). İlk klibin posteri anında görünür; klipler sırayla, yavaş geri çekilen çapraz geçişle oynar, sıradaki klip önceden ısıtılır. Azaltılmış hareket, veri tasarrufu ve 2G bağlantıda klip hiç indirilmez, yalnızca poster kalır.
 
-| Klip | Kaynak dosya | Telif sahibi | Kesit |
-|---|---|---|---|
-| Ayasofya (havadan) | Die Hagia Sophia in Istanbul.webm | ZDF/Terra X | 29–37 sn; sol üst kanal logosu kırpıldı |
-| Kız Kulesi | Maiden's tower Kız Kulesi Istanbul.webm | Jwslubbock | 0,5–8,5 sn |
-| Boğaz, vapur (gün) | Istanbul 02.ogv | Mostafameraji | 1,5–9,5 sn |
-| Boğaz, vapur (akşam) | Istanbul 03.ogv | Mostafameraji | 3–11 sn |
+Kaynak: Pexels (ücretsiz kullanım lisansı, atıf zorunlu değil); dosyalar sitenin sahibi tarafından indirilip sağlandı. Pexels sayfaları otomatik erişime kapalı olduğundan çekim sahiplerinin adları bilinmiyor; etiket sağ altta "© Pexels" yazar ve klibin Pexels sayfasına bağlanır. Adı öğrenilen çekim sahibi `hero-clips.json` içine `author` alanıyla eklenip etikete yansıtılabilir.
 
-Dönüştürme (ffmpeg): 15 kare/sn, 1024×576, sessiz, 8 sn; WebM (VP9, ~300–430 KB) ve MP4 (H.264, ~270–780 KB) yedek. Ham videolar `frontend/media-source/video/` altında, depoya girmez. Klibin sağ üstündeki etiket yalnızca telif sahibinin adını gösterir ve Commons sayfasına bağlanır.
+| Sıra | Klip | Pexels kimliği |
+|---|---|---|
+| 1 | Boğaz'da Kız Kulesi (dron) | 12481665 |
+| 2 | Ayasofya, gün doğumu (dron) | 7304300 |
+| 3 | Haliç ve Galata (dron) | 13781574 |
+| 4 | Haliç kıyısında tarihî yapı (dron) | 13806283 |
+| 5 | Beyoğlu çatıları (dron) | 13550043 |
+| 6 | Süleymaniye silueti, gün batımı | 13917534 |
+| 7 | Vapur ve martılar, akşam | 10476099 |
+| 8 | Vapurdan Dolmabahçe silueti | 15092703 |
+| 9 | Şehirde gece trafiği | 13062477 |
+
+Dönüştürme (ffmpeg): 1280×720, 25–30 kare/sn, sessiz, 5,8–8 sn; WebM (VP9, 650 KB–1,1 MB) ve MP4 (H.264, 0,7–1,3 MB) yedek. 4K ve 60 kare/sn kaynaklar 30 kare/sn'ye tam bölümle indirildi (takılma yok). Ham dosyalar depoya girmez.
