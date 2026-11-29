@@ -128,6 +128,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .about__third { position: absolute; inset-inline-end: calc(var(--space-5) * -1); inset-block-start: calc(var(--space-6) * -1); inline-size: 34%; aspect-ratio: 3 / 4; border-radius: var(--r-media); overflow: clip; border: 0.5rem solid var(--surface); box-shadow: var(--shade); }
   .about__third :global(picture), .about__third :global(img) { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
   .about__tag { position: absolute; inset-inline-end: calc(var(--space-4) * -1); inset-block-end: var(--space-6); margin: 0; display: grid; gap: 0; padding: var(--space-3) var(--space-5); border-radius: var(--r-media); background: var(--marble); color: var(--on-marble); box-shadow: var(--lift); }
+  @media (max-width: 899px) { .about__third, .about__tag { inset-inline-end: 0; } .about__collage { inline-size: min(100%, 26rem); } }
   .about__tag b { font-family: var(--font-display); font-size: var(--t-6); font-weight: 650; line-height: 1; color: var(--gold-bright); }
   .about__tag span { font-size: var(--t-1); letter-spacing: 0.1em; text-transform: uppercase; }
 

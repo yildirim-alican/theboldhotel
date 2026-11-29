@@ -13,10 +13,10 @@ const T = tr
     <label class="ab__f"><span>{tr ? 'Giriş' : 'Check-in'}</span><input type="date" name="checkin" required /></label>
     <label class="ab__f"><span>{tr ? 'Çıkış' : 'Check-out'}</span><input type="date" name="checkout" required /></label>
     <div class="ab__f ab__f--nights"><span>{tr ? 'Gece' : 'Nights'}</span><output class="ab__n" data-nights>1</output></div>
-    <label class="ab__f"><span>{tr ? 'Misafir' : 'Guests'}</span>
+    <label class="ab__f ab__f--guests"><span>{tr ? 'Misafir' : 'Guests'}</span>
       <select name="adults">{[1, 2, 3].map((n) => <option value={n} selected={n === 2}>{n} {tr ? 'yetişkin' : n === 1 ? 'adult' : 'adults'}</option>)}</select>
     </label>
-    <button class="btn btn--filled btn--arrow ab__go" type="submit">{tr ? 'Müsaitlik' : 'Availability'}</button>
+    <button class="btn btn--filled btn--arrow ab__go" type="submit"><span class="ab__t">{tr ? 'Müsaitlik' : 'Availability'}</span></button>
   </div>
   <p class="ab-live" data-live aria-live="polite" hidden></p>
 </form>
@@ -45,11 +45,20 @@ const T = tr
   .ab-live :global(button) { border: 0; background: none; padding: var(--space-1) 0; font: inherit; font-size: var(--t-2); font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 0.3em; }
 
   /* Dar ekran: iki sütunlu yumuşak panel, düğme tam genişlik */
+  /* Dar ekran: yine tek satır — Giriş · Çıkış · Gece · Misafir · düğme; alanlar sıkışır, düğme yalnızca ok */
   @media (max-width: 760px) {
-    .ab__row { display: grid; grid-template-columns: 1fr; border-radius: var(--r-card); padding: var(--space-2); gap: var(--space-1); }
-    /* Her alan bir satır: etiket başta, değer yanında */
-    .ab__f, .ab__f--nights { flex: none; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; gap: var(--space-3); border-radius: var(--r-media); background: color-mix(in srgb, var(--ink) 5%, transparent); padding-block: var(--space-1); }
-    .ab__go { margin: var(--space-1) 0 0; }
+    .ab__row { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 0; padding: var(--space-1) var(--space-1) var(--space-1) var(--space-2); border-radius: var(--r-pill); inline-size: 100%; }
+    .ab__f { flex: 1 1 0; min-inline-size: 0; padding: var(--space-1) var(--space-2); gap: 0; }
+    .ab__f--nights { flex: 0 0 2.6rem; }
+    .ab__f > span { font-size: 0.625rem; letter-spacing: 0.04em; }
+    .ab input, .ab select { font-size: 0.8125rem; min-block-size: 1.5rem; }
+    .ab input[type='date'] { min-inline-size: 0; font-size: 0.75rem; }
+    .ab input[type='date']::-webkit-calendar-picker-indicator { display: none; }
+    .ab__f--guests { flex: 0.9 1 0; }
+    .ab select { padding-inline-end: 0; background-image: none; }
+    .ab__n { font-size: 0.8125rem; min-block-size: 1.5rem; }
+    .ab__go { flex: 0 0 auto; min-block-size: 2.75rem; padding-inline: var(--space-4); margin: 0 0 0 var(--space-1); }
+    .ab__t { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   }
 </style>
 <script>
