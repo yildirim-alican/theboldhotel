@@ -14,6 +14,7 @@ const groups = [
 ].map((g) => ({ ...g, items: all.filter((l) => (l.collection ?? 'icon') === g.key) })).filter((g) => g.items.length);
 const tones = ['marble', 'sand', 'ink', 'gold'];
 let n = 0;
+const credits = all.filter((l) => l.media && media[l.media]?.credit).map((l) => ({ name: l[lang].name, ...media[l.media].credit! }));
 ---
 {groups.length > 0 && (
   <section class="on-stone-low sec" aria-labelledby="lm-title">
@@ -32,8 +33,8 @@ let n = 0;
               return (
                 <li class={`lm__tile lm__tile--${tone}`} style={`--span:${g.spans[i] ?? 4}`}>
                   <figure>
-                    <LandmarkArt art={l.art} label={l[lang].name} uid={l.id} />
-                    {l.media && media[l.media] && <Picture id={l.media} lang={lang} sizes="(min-width: 900px) 40vw, 92vw" class="lm__media" decorative />}
+                    <LandmarkArt art={l.art} label={l[lang].name} uid={l.id} decorative={!!(l.media && media[l.media])} />
+                    {l.media && media[l.media] && <Picture id={l.media} lang={lang} sizes="(min-width: 900px) 40vw, 92vw" class="lm__media" />}
                     {l.video && <video class="lm__media lm__video" muted loop playsinline preload="none" poster={l.poster} data-src={l.video} aria-hidden="true"></video>}
                     <figcaption>
                       <b>{l[lang].name}</b>
@@ -47,6 +48,12 @@ let n = 0;
           </ul>
         </div>
       ))}
+      {credits.length > 0 && (
+        <details class="lm__credits">
+          <summary>{tr ? 'Fotoğraf kredileri' : 'Photo credits'}</summary>
+          <ul>{credits.map((c) => <li><b>{c.name}</b> — {c.author}, {c.license} · <a href={c.source} target="_blank" rel="noopener">Wikimedia Commons</a></li>)}</ul>
+        </details>
+      )}
     </div>
   </section>
 )}
@@ -54,6 +61,10 @@ let n = 0;
   .lm__head { display: grid; justify-items: center; text-align: center; gap: var(--space-3); margin-block-end: var(--space-8); }
   .lm__head .lead { max-inline-size: 36em; margin: 0; }
   .lm__group[data-k='near'], .lm__group[data-k='smart'] { --h: 21rem; }
+  .lm__credits { margin-block-start: var(--space-8); font-size: var(--t-1); color: var(--fg-muted); }
+  .lm__credits summary { cursor: pointer; display: inline-block; padding-block: var(--space-2); }
+  .lm__credits ul { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-1); }
+  .lm__credits a { color: inherit; }
   .lm__group + .lm__group { margin-block-start: var(--space-9); }
   .lm__gh { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-5); margin-block-end: var(--space-5); }
   .lm__gh h3 { font-size: var(--t-6); }

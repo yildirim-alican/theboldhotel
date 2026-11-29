@@ -9,6 +9,7 @@ const site: any = Object.values(generated)[0] ?? seed;
 export type Lang = string;
 export type Route = { key: string; template: string; parent?: string; room?: string; slugs: Record<string, string> };
 export type Media = {
+  credit?: { author: string; license: string; source: string } | null;
   src: string; base: string; width: number; height: number; variants: number[];
   focus: string; alt: Record<string, string>; featured: boolean; folder: string;
 };

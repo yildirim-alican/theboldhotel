@@ -1,12 +1,12 @@
 ---
 // İstanbul noktalarının özgün illüstrasyonları: tam kadraj (kemer/pencere yok), alta oturan sahne, ton değişkenleriyle 4 renk dünyası.
 // Ton: marble | ink | sand | gold — renkler kapsayıcıdan (--a-*) gelir; lisans sorunu olmayan, markaya ait çizimler.
-interface Props { art: string; label: string; uid: string; }
-const { art, label, uid } = Astro.props;
+interface Props { art: string; label: string; uid: string; decorative?: boolean; }
+const { art, label, uid, decorative = false } = Astro.props;
 const sky = `lm-sky-${uid}`;
 const glow = `lm-glow-${uid}`;
 ---
-<svg class="lm-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label={label} focusable="false">
+<svg class="lm-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : label} aria-hidden={decorative ? 'true' : undefined} focusable="false">
   <defs>
     <linearGradient id={sky} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--a-sky0)" /><stop offset="1" stop-color="var(--a-sky1)" /></linearGradient>
     <radialGradient id={glow}><stop offset="0" stop-color="var(--a-gold)" stop-opacity="0.55" /><stop offset="1" stop-color="var(--a-gold)" stop-opacity="0" /></radialGradient>

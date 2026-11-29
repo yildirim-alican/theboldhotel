@@ -86,7 +86,14 @@ export async function mountCityFlight(canvas: HTMLCanvasElement, tiles: HTMLElem
     const ctx = it.cv.getContext('2d')!;
     try { await drawArt(it.el, ctx, it.w, it.h); } catch { ctx.fillStyle = '#1e3530'; ctx.fillRect(0, 0, it.w, it.h); }
     const ph = it.el.querySelector<HTMLImageElement>('.lm__media img, img.lm__media');
-    if (ph) { try { await ph.decode(); drawCover(ctx, ph, ph.naturalWidth, ph.naturalHeight, it.w, it.h); } catch { /* fotoğraf yüklenemedi: illüstrasyon kalır */ } }
+    if (ph) {
+      // Tembel yüklenen fotoğraf düzlemi bekletmesin: hemen yüklemeye zorla, en çok 6 sn bekle; gelmezse illüstrasyon kalır
+      ph.loading = 'eager';
+      try {
+        await Promise.race([ph.decode(), new Promise((_, rej) => setTimeout(rej, 6000))]);
+        drawCover(ctx, ph, ph.naturalWidth, ph.naturalHeight, it.w, it.h);
+      } catch { /* illüstrasyon kalır */ }
+    }
     it.video = it.el.querySelector<HTMLVideoElement>('video.lm__video');
     const tex = new CanvasTexture(it.cv); tex.minFilter = LinearFilter; tex.generateMipmaps = false;
     it.tex = tex; it.mat.uniforms.u_map.value = tex;
