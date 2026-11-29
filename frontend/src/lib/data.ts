@@ -25,7 +25,7 @@ export const pages: Record<string, Record<string, any>> = site.pages;
 export const rooms: any[] = site.rooms;
 export const amenities: Record<string, any> = site.amenities;
 export const hotelAmenities: any[] = site.hotel_amenities;
-export const places: any[] = site.places;
+export const places: any[] = [...site.places].sort((a: any, b: any) => (a.walk_min ?? 1e9) - (b.walk_min ?? 1e9));   // yürüme süresine göre; süresi olmayanlar sonda
 export const landmarks: any[] = (site as any).landmarks ?? [];
 export const faqs: any[] = site.faqs;
 export const media = mediaIndex as Record<string, Media>;
