@@ -7,11 +7,11 @@ const { lang } = Astro.props as { lang: string };
 const tr = lang === 'tr';
 const slogan = tr ? 'Şehrin ortasında, sakin bir konaklama.' : 'A calm stay in the middle of the city.';
 const about = tr
-  ? 'Yorgun bir yolculuğun ardından kapıdan girdiğiniz an kendinizi evinizde hissedin. Resepsiyon, restoran ve kafe otelin içinde; ihtiyacınız olan her şey bir adım uzağınızda.'
-  : 'After a long journey, feel at home the moment you step through the door. Reception, restaurant and café are all in the hotel, and everything you need is one step away.';
+  ? 'Yorgun bir yolculuğun ardından kapıdan girdiğiniz an kendinizi evinizde hissedin. Resepsiyon her saat yanınızda; sabahları kontinental kahvaltı, sıcak içecek servisi sizi bekler.'
+  : 'After a long journey, feel at home the moment you step through the door. Reception is at your side around the clock, with continental breakfast in the morning and a hot beverage service.';
 const items = tr
-  ? ['Kahvaltı (ayrıca ücretli)', 'Havalimanı transferi', 'Günlük temizlik ve dezenfeksiyon', 'Kablosuz internet']
-  : ['Breakfast (charged separately)', 'Airport transfer', 'Daily cleaning and disinfection', 'Wireless internet'];
+  ? ['Kontinental kahvaltı (ayrıca ücretli)', 'Sıcak içecek servisi', 'Havalimanı transferi', 'Günlük temizlik ve dezenfeksiyon', 'Kablosuz internet']
+  : ['Continental breakfast (charged separately)', 'Hot beverage service', 'Airport transfer', 'Daily cleaning and disinfection', 'Wireless internet'];
 const info = [
   [tr ? 'Giriş' : 'Check-in', S.checkin_time],
   [tr ? 'Çıkış' : 'Check-out', S.checkout_time],

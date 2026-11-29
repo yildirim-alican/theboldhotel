@@ -42,7 +42,7 @@ const models = tr
         <tr><th scope="row">{tr ? 'Kapasite' : 'Capacity'}</th><td>{S.number_of_rooms} {tr ? 'oda' : 'rooms'} · {rooms.length} {tr ? 'oda tipi' : 'room types'}</td></tr>
         {rooms.map((r) => <tr><th scope="row">{r.i18n[lang].name}</th><td>{roomFacts(r, lang).join(' · ')}</td></tr>)}
         <tr><th scope="row">{tr ? 'Giriş / çıkış' : 'Check-in / out'}</th><td>{S.checkin_time} / {S.checkout_time}</td></tr>
-        <tr><th scope="row">{tr ? 'Fiyat esası' : 'Rate basis'}</th><td>{tr ? 'Sadece oda; kahvaltı ayrıca ücretlendirilir' : 'Room only; breakfast charged separately'}</td></tr>
+        <tr><th scope="row">{tr ? 'Fiyat esası' : 'Rate basis'}</th><td>{tr ? 'Sadece oda; kontinental kahvaltı ayrıca ücretlendirilir' : 'Room only; continental breakfast charged separately'}</td></tr>
         <tr><th scope="row">{tr ? 'Hizmetler' : 'Facilities'}</th><td>{hotelAmenities.map((a) => a[lang]).join(' · ')}</td></tr>
         <tr><th scope="row">{tr ? 'Ulaşım' : 'Transport'}</th><td>{places.filter((p) => p.walk_min).map((p) => `${p[lang]} ${p.walk_min}′`).join(' · ')}</td></tr>
       </tbody>

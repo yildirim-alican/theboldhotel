@@ -224,15 +224,15 @@
     "home": {
       "tr": {
         "title": "The Bold Hotel Şişli | Mecidiyeköy Jakuzili Butik Otel",
-        "description": "Mecidiyeköy, Şişli’de metroya yaklaşık 7 dk yürüme mesafesinde butik otel. Jakuzili suitler, 7/24 restoran ve havalimanı transferi. Direkt rezervasyon.",
+        "description": "Mecidiyeköy, Şişli’de metroya yaklaşık 7 dk yürüme mesafesinde butik otel. Jakuzili suitler, 7/24 resepsiyon ve havalimanı transferi. Direkt rezervasyon.",
         "h1": "Odanızı şimdi ayırın; İstanbul’a rahat başlayın.",
-        "summary": "The Bold Hotel Şişli, İstanbul’un iş ve yaşam merkezi Mecidiyeköy’de 36 odalı bir şehir otelidir. Metroya yaklaşık yedi dakika yürüme mesafesindeki otel; jakuzili suit odası, 7/24 açık resepsiyonu ve restoranıyla şehre gelişinizi kolaylaştırır."
+        "summary": "The Bold Hotel Şişli, İstanbul’un iş ve yaşam merkezi Mecidiyeköy’de 36 odalı bir şehir otelidir. Metroya yaklaşık yedi dakika yürüme mesafesindeki otel; jakuzili suit odası, 7/24 açık resepsiyonu ve kontinental kahvaltı seçeneğiyle şehre gelişinizi kolaylaştırır."
       },
       "en": {
         "title": "The Bold Hotel Istanbul | Boutique Hotel in Şişli Center",
-        "description": "Boutique hotel in Mecidiyeköy, Şişli: about a 7 min walk to the metro. Jacuzzi suites, a 24/7 restaurant and airport transfers in Istanbul. Book direct.",
+        "description": "Boutique hotel in Mecidiyeköy, Şişli: about a 7 min walk to the metro. Jacuzzi suites, a 24/7 front desk and airport transfers in Istanbul. Book direct.",
         "h1": "Reserve your room today and start Istanbul at ease.",
-        "summary": "The Bold Hotel Şişli is a 36-room city hotel in Mecidiyeköy, Istanbul’s business and lifestyle district. About a seven-minute walk from the metro, it makes arriving in the city effortless with jacuzzi suites, a 24/7 restaurant and a personal welcome."
+        "summary": "The Bold Hotel Şişli is a 36-room city hotel in Mecidiyeköy, Istanbul’s business and lifestyle district. About a seven-minute walk from the metro, it makes arriving in the city effortless with jacuzzi suites, a 24/7 front desk and a personal welcome."
       }
     },
     "rooms": {
@@ -268,13 +268,13 @@
         "title": "Şişli Hastanelerine Yakın Otel | The Bold Hotel Şişli",
         "description": "Şişli’deki hastane ve kliniklere yakın, transferli ve 7/24 oda servisli konaklama. Hasta ve refakatçiler için uzun konaklama seçenekleri. Talep gönderin.",
         "h1": "Sağlık yolculuğunuzda huzurlu bir konaklama",
-        "summary": "The Bold Hotel Şişli, Şişli’deki hastane ve kliniklere kısa mesafede, hasta ve refakatçiler için konaklama sunar. Havalimanı-otel-hastane transferi, 7/24 restoran ve uzun konaklama seçenekleri mevcuttur. Otel tıbbi hizmet vermez; yalnızca konaklama ve ulaşım desteği sağlar."
+        "summary": "The Bold Hotel Şişli, Şişli’deki hastane ve kliniklere kısa mesafede, hasta ve refakatçiler için konaklama sunar. Havalimanı-otel-hastane transferi, 7/24 resepsiyon ve uzun konaklama seçenekleri mevcuttur. Otel tıbbi hizmet vermez; yalnızca konaklama ve ulaşım desteği sağlar."
       },
       "en": {
         "title": "Hotel near Şişli Hospitals, Istanbul | The Bold Hotel",
-        "description": "Stay close to Şişli hospitals and clinics with transfers, a 24/7 restaurant and long-stay rates for patients and companions. Send a request to The Bold Hotel.",
+        "description": "Stay close to Şişli hospitals and clinics with transfers, a 24/7 front desk and long-stay rates for patients and companions. Send a request to The Bold Hotel.",
         "h1": "A calm stay on your medical journey",
-        "summary": "The Bold Hotel Şişli hosts patients and companions a short drive from the hospitals and clinics of Şişli, Istanbul. Airport-hotel-hospital transfers, a 24/7 restaurant and long-stay options are available. The hotel does not provide medical services; it offers accommodation and transport support only."
+        "summary": "The Bold Hotel Şişli hosts patients and companions a short drive from the hospitals and clinics of Şişli, Istanbul. Airport-hotel-hospital transfers, a 24/7 front desk and long-stay options are available. The hotel does not provide medical services; it offers accommodation and transport support only."
       }
     },
     "agents": {
@@ -689,10 +689,10 @@
       "schema": "24-hour front desk"
     },
     {
-      "id": "restaurant",
-      "tr": "7/24 restoran ve kafe",
-      "en": "24/7 restaurant and café",
-      "schema": "Restaurant"
+      "id": "hot_drinks",
+      "tr": "Sıcak içecek servisi",
+      "en": "Hot beverage service",
+      "schema": "Hot beverage service"
     },
     {
       "id": "wifi",
@@ -702,8 +702,8 @@
     },
     {
       "id": "breakfast",
-      "tr": "Kahvaltı (oda fiyatına dahil değil)",
-      "en": "Breakfast (not included in the room rate)",
+      "tr": "Kontinental kahvaltı (oda fiyatına dahil değil)",
+      "en": "Continental breakfast (not included in the room rate)",
       "schema": "Breakfast available"
     },
     {
@@ -815,11 +815,11 @@
       ],
       "tr": {
         "q": "Kahvaltı oda fiyatına dahil mi?",
-        "a": "Konaklamalarımız yalnızca oda olarak fiyatlandırılır; kahvaltıyı dilediğiniz sabah ayrıca tercih edebilirsiniz. Otelimizin 7/24 açık restoranı ve kafesi bulunur."
+        "a": "Konaklamalarımız yalnızca oda olarak fiyatlandırılır; kontinental kahvaltıyı dilediğiniz sabah ayrıca tercih edebilirsiniz. Otelde ana yemek ya da akşam yemeği servisi yoktur; sıcak içecek servisimiz vardır."
       },
       "en": {
         "q": "Is breakfast included in the room rate?",
-        "a": "Stays are priced room only, so you can add breakfast on the mornings you choose. The hotel’s restaurant and café are open 24/7."
+        "a": "Stays are priced room only, so you can add continental breakfast on the mornings you choose. The hotel does not serve main meals or dinner, but hot beverages are available."
       }
     },
     {
@@ -897,11 +897,11 @@
       ],
       "tr": {
         "q": "Otel tıbbi hizmet veriyor mu?",
-        "a": "Hayır. The Bold Hotel Şişli tıbbi hizmet vermez; konaklama, 7/24 restoran ve havalimanı-otel-hastane transferi ile destek olur."
+        "a": "Hayır. The Bold Hotel Şişli tıbbi hizmet vermez; konaklama, 7/24 resepsiyon ve havalimanı-otel-hastane transferi ile destek olur."
       },
       "en": {
         "q": "Does the hotel provide medical services?",
-        "a": "No. The Bold Hotel Şişli does not provide medical services; it supports guests with accommodation, a 24/7 restaurant and airport-hotel-hospital transfers."
+        "a": "No. The Bold Hotel Şişli does not provide medical services; it supports guests with accommodation, a 24/7 front desk and airport-hotel-hospital transfers."
       }
     }
   ],
