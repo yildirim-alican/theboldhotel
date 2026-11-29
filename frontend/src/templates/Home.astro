@@ -106,7 +106,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <section class="sec on-stone-low"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>
 
 <style>
-  .hero { position: relative; min-block-size: 100vh; min-block-size: 100svh; display: flex; align-items: flex-end; border-radius: 0 0 var(--r-panel) var(--r-panel); overflow: clip; }
+  .hero { position: relative; min-block-size: 100vh; min-block-size: 100svh; display: flex; align-items: center; overflow: clip; }   /* alt köşe yuvarlaması yok; içerik dikey olarak ortalı */
   .hero :global(.hero__img), .hero :global(.hero__img img) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
   /* İstanbul klipleri: fotoğrafın üstünde, gölgenin altında; sırası gelen klip yumuşakça belirir */
   .hero__clips { position: absolute; inset: 0; }
@@ -115,16 +115,18 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .hero__clip { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0; scale: 1.08; transition: opacity 1.5s ease; }
   .hero__clip.is-on { opacity: 1; scale: 1; transition: opacity 1.5s ease, scale 9s cubic-bezier(0.22, 0.61, 0.36, 1); }
   .hero__clip.is-out { opacity: 0; scale: 1; }
-  .hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--marble) 55%, transparent) 0%, color-mix(in srgb, var(--marble) 48%, transparent) 45%, color-mix(in srgb, var(--marble) 90%, transparent) 100%); }
-  .hero__inner { position: relative; display: grid; justify-items: center; text-align: center; gap: var(--space-6); padding-block: calc(var(--header-h) + var(--sec) / var(--phi)) var(--space-7); }
-  .hero h1 { font-size: var(--t-9); max-inline-size: 14em; line-height: 1; }
+  /* Gölge: üstte menü okunurluğu, ortada başlık ve şerit için yumuşak odak, altta bir sonraki bölüme geçiş; klip görüntüsü ortada daha açık kalır */
+  .hero__shade { position: absolute; inset: 0; background:
+    radial-gradient(ellipse 70% 46% at 50% 52%, color-mix(in srgb, var(--marble) 34%, transparent), transparent 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--marble) 58%, transparent) 0%, color-mix(in srgb, var(--marble) 30%, transparent) 30%, color-mix(in srgb, var(--marble) 30%, transparent) 62%, color-mix(in srgb, var(--marble) 72%, transparent) 100%); }
+  .hero__inner { position: relative; display: grid; justify-items: center; align-content: center; text-align: center; gap: var(--space-7); padding-block: var(--header-h) 0; }
+  .hero h1 { font-size: var(--t-9); max-inline-size: 14em; line-height: 1.04; letter-spacing: -0.015em; text-wrap: balance; text-shadow: 0 2px 28px color-mix(in srgb, var(--marble) 55%, transparent); }
   .hero__dock { inline-size: min(100%, 60rem); }
   .hero :global(.hero__img img) { animation: hero-settle 2.4s var(--ease-out) both; }
   @keyframes hero-settle { from { scale: 1.07; } to { scale: 1; } }
   @media (prefers-reduced-motion: reduce) { .hero :global(.hero__img img) { animation: none; } }
   /* Alt çubukta Rezervasyon olduğundan telefon/tablette hero'daki rezervasyon şeridi gizlenir */
-  @media (max-width: 899px) { .hero__dock { display: none; } .hero__inner { padding-block-end: calc(7rem + env(safe-area-inset-bottom)); } }
-  @media (max-width: 599px) { .hero__inner { padding-block-start: calc(var(--header-h) + var(--space-7)); } }
+  @media (max-width: 899px) { .hero__dock { display: none; } .hero__inner { padding-block-end: calc(5.5rem + env(safe-area-inset-bottom)); } }
 
   /* Three.js geçişi çalışırken Blog kartları sisten belirir (yalnızca html.is-city-gl; yoksa varsayılan CSS belirme) */
   :global(html.is-city-gl) [data-city-seen] :global([data-reveal]) { animation: none; }
