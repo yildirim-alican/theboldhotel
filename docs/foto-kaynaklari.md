@@ -21,6 +21,13 @@
 | Trump Towers | Mister No | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:%C5%9Ei%C5%9Fli_-_panoramio.jpg) |
 | MetroCity | CeeGee | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:MetroCityTower.JPG) |
 | Levent iş merkezleri | Maurice Flesier | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Levent_Business_Center_from_Zincirlikuyu_Cemetery.jpg) |
+| Yedikule Hisarı | Richard Nevell | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Yedikule_Fortress,_September_2025_10.jpg) |
+| Gülhane Parkı | Maurice Flesier | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:G%C3%BClhane_Park,_Istanbul.jpg) |
+| Moda Sahili | Vikimedyahesap | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Moda_%C4%B0skelesi_2019-08.jpg) |
+| İstanbul Akvaryum | Mostafameraji | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Istanbul_Aquarium_01.jpg) |
+| Miniatürk | Alexxx1979 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Istanbul_Miniat%C3%BCrk_IMG_8341_1920.jpg) |
+| Pierre Loti Tepesi | Joseolgon | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:View_from_Pierre_Loti_Hill_1.jpg) |
+| Çamlıca Tepesi | Ufukart | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%C3%87aml%C4%B1ca_Camii.jpg) |
 
 ## Yenileme
 Görseller `frontend/media-source/city/` altındadır (depoya girmez); `src/data/seed/media.json` kayıtlarındaki `credit` alanı kaynaktır. Yeni görsel eklerken yalnızca CC0 / PD ya da atıfla kullanılabilen lisansları seçin, `credit` alanını doldurun ve `npm run media:build` çalıştırın.
