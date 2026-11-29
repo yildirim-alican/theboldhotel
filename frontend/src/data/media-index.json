@@ -1447,5 +1447,29 @@
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Balat_houses.jpg"
     }
+  },
+  "ist-yildiz-parki": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-yildiz-parki.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-yildiz-parki",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 55%",
+    "alt": {
+      "tr": "Yıldız Parkı’nda ağaçlıklı yürüyüş yolu – Beşiktaş, İstanbul",
+      "en": "A tree-lined walking road in Yıldız Park – Beşiktaş, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Chapultepec",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yildiz_Park_02.jpg"
+    }
   }
 }

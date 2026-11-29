@@ -86,3 +86,4 @@ Kaynak: Wikimedia Commons. Siteye yalnızca fotoğrafçı adı yazılır; lisans
 Elenenler: Maçka Demokrasi Parkı ve Harbiye Askerî Müzesi (görsel yalnızca tabela/kapı), Mısır Çarşısı (indirilen kare balık tezgâhıydı).
 | Mısır Çarşısı | Tarikkaanmuslu | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Interior_of_Spice_Bazaar_(Misir_Carsisi),_Istanbul_-_Tarik_Kaan_Muslu.jpg |
 | Balat | Antoloji | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Balat_houses.jpg |
+| Yıldız Parkı | Chapultepec | Public domain | https://commons.wikimedia.org/wiki/File:Yildiz_Park_02.jpg |
