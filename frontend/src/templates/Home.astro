@@ -89,7 +89,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <!-- 7 · BLOG, SSS -->
 {journal.length > 0 && (
-  <section class="sec on-stone" aria-labelledby="jr-title">
+  <section class="sec on-stone" aria-labelledby="jr-title" data-city-seen>
     <div class="wrap">
       <SectionHead id="jr-title" title="Blog">
         <a class="link" href={pathFor('blog', lang)}><span>{tr ? 'Tüm yazılar' : 'All articles'}</span></a>
@@ -112,7 +112,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
   @media (prefers-reduced-motion: reduce) { .hero :global(.hero__img img) { animation: none; } }
   @media (max-width: 599px) { .hero { min-block-size: 0; } .hero__inner { padding-block: calc(var(--header-h) + var(--space-7)) var(--space-5); } }
 
-  .loc__side { display: grid; gap: var(--space-6); justify-items: start; }
+  /* Three.js geçişi çalışırken Blog kartları sisten belirir (yalnızca html.is-city-gl; yoksa varsayılan CSS belirme) */
+  :global(html.is-city-gl) [data-city-seen] :global([data-reveal]) { animation: none; }
+  :global(html.is-city-gl) [data-city-seen]:not([data-seen]) :global(.grid-cards > *) { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+  :global(html.is-city-gl) [data-city-seen] :global(.grid-cards > *) { transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out), filter 0.9s var(--ease-out); }
+  :global(html.is-city-gl) [data-city-seen] :global(.grid-cards > :nth-child(2)) { transition-delay: 0.12s; }
+  :global(html.is-city-gl) [data-city-seen] :global(.grid-cards > :nth-child(3)) { transition-delay: 0.24s; }
+  .loc__side { display: grid; gap: var(--space-6); justify-items: end; }
+  .loc__side .walk { justify-self: stretch; }
   .about__grid { display: grid; gap: var(--space-8) var(--space-7); grid-template-columns: minmax(0, 1fr); align-items: center; }
   @media (min-width: 900px) { .about__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); } }
   .about__copy { display: grid; gap: var(--space-5); justify-items: start; }

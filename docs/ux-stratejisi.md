@@ -88,3 +88,6 @@ hero (tam ekran görsel + müsaitlik çubuğu) → konak (kemerli görsel, 3 olg
 - **Rezervasyon çubuğu (dar ekran):** her alan bir satır; etiket başta, değer yanında.
 - **Harita:** Gülbağ metro dahil tüm işaretli noktalara sığacak ölçek; aynı yolun parçaları zincirlenip tek çizgi çizilir, yol renkleri opaktır (üst üste binme yok).
 - **Navbar:** dil ve sosyal simgeler menü bağlantılarıyla aynı yazı boyutu/ağırlığı ve dolgu ritmini taşır. Footer'da giriş/çıkış saati yok.
+
+## Güncelleme: İstanbul akışı ve Blog geçişi
+Karolar kaydırırken derinlikten yaklaşıp yerine oturur, çıkarken geri çekilir (yalnızca CSS, `animation-timeline: view()`). Bölüm bitince Three.js ile ışıklı bir sis katmanı (tek shader, tembel yüklenen ayrı parça) Blog'a yumuşak geçiş yapar ve Blog kartları kademeli belirir. Hareketi azalt / veri tasarrufu / WebGL yok durumlarında Three.js yüklenmez, içerik her zaman görünür. Karolar gerçek foto/video için `media` / `video` alanlarını destekler. Plan ve şartname: [anim-istanbul-gecisi.md](anim-istanbul-gecisi.md).

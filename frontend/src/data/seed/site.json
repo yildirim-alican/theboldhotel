@@ -752,6 +752,13 @@
       "en": "Cevahir Mall"
     },
     {
+      "id": "gayrettepe",
+      "type": "TrainStation",
+      "walk_min": 16,
+      "tr": "Gayrettepe Metro",
+      "en": "Gayrettepe Metro"
+    },
+    {
       "id": "kent-fasil",
       "type": "Place",
       "walk_min": null,
