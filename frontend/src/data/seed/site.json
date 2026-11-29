@@ -510,7 +510,7 @@
       "hms_code": "",
       "size_m2": 34,
       "occupancy_min": 2,
-      "occupancy_max": 3,
+      "occupancy_max": 2,
       "bed": null,
       "amenities": [
         "minibar",
@@ -533,16 +533,16 @@
         "tr": {
           "name": "Deluxe Oda",
           "title": "Deluxe Oda Şişli – 34 m² Şehir Manzaralı | The Bold Hotel",
-          "description": "The Bold Hotel Şişli Deluxe Oda: 34 m², 2–3 kişilik, şehir manzaralı, oturma alanlı geniş oda. Klima, TV, özel banyo, kablosuz internet. Müsaitliği hemen görün.",
-          "summary": "Deluxe Oda, 34 m² büyüklüğünde, şehir manzaralı ve oturma alanlı; iki veya üç misafiri ağırlayacak genişlikte. Uzun konaklamalarda ve aile seyahatlerinde ferah bir hareket alanı sunar.",
+          "description": "The Bold Hotel Şişli Deluxe Oda: 34 m², 2 kişilik (talep üzerine +1 kişi), şehir manzaralı, oturma alanlı. Klima, TV, özel banyo, kablosuz internet.",
+          "summary": "Deluxe Oda, 34 m² büyüklüğünde, şehir manzaralı ve oturma alanlı; iki kişiliktir, talep edilirse bir kişi daha eklenebilir. Uzun konaklamalarda ve aile seyahatlerinde ferah bir hareket alanı sunar.",
           "highlight": "Şehir manzarası ve oturma köşesi",
           "view": "Şehir manzarası"
         },
         "en": {
           "name": "Deluxe Room",
           "title": "Deluxe City-View Room in Şişli, 34 m² | The Bold Hotel",
-          "description": "Deluxe Room at The Bold Hotel Şişli: 34 m² for 2–3 guests with a city view and sitting area, air conditioning, TV, private bathroom and Wi-Fi. Book direct.",
-          "summary": "The 34 m² Deluxe Room has a city view and a sitting area, with space for two or three guests — generous room to move for longer stays and family trips.",
+          "description": "Deluxe Room at The Bold Hotel Şişli: 34 m² for 2 guests (a third can be added on request), city view, sitting area, air conditioning, TV and Wi-Fi. Book direct.",
+          "summary": "The 34 m² Deluxe Room has a city view and a sitting area for two guests; a third guest can be added on request. Generous room to move for longer stays and family trips.",
           "highlight": "City views and a sitting corner",
           "view": "City view"
         }
