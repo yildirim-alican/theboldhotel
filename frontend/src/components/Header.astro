@@ -27,7 +27,6 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
         <a href={`tel:${S.phone}`} data-track="click_call" data-loc="header" aria-label={`${tr ? 'Ara' : 'Call'}: ${S.phone_display}`}><Fragment set:html={PHONE} /><span>{S.phone_display}</span></a>
         <a href={`mailto:${S.email}`} data-track="click_email" data-loc="header" aria-label={`${tr ? 'E-posta' : 'Email'}: ${S.email}`}><Fragment set:html={MAIL} /><span>{S.email}</span></a>
       </div>
-      <div class="hdr__social"><SocialLinks lang={lang} /></div>
       <a class="hdr__call" href={`tel:${S.phone}`} data-track="click_call" data-loc="header-quick" aria-label={`${tr ? 'Hemen ara' : 'Call now'}: ${S.phone_display}`} title={tr ? 'Hemen ara' : 'Call now'}><Fragment set:html={PHONE} /></a>
       <details class="lang">
         <summary aria-label={t(lang, 'nav.lang')}>{lang.toUpperCase()}</summary>
@@ -100,7 +99,7 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
   .mnav__contact :global(svg), .hdr__contact :global(svg), .hdr__call :global(svg) { flex: none; inline-size: 1.25rem; block-size: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .mnav__addr { font-size: var(--t-2); padding-block-start: var(--space-2); }
   /* Başlıkta telefon ve e-posta: ikonlu, sosyal ikonların solunda */
-  .hdr__contact { display: flex; align-items: center; gap: var(--space-1); margin-inline-end: var(--space-2); padding-inline-end: var(--space-3); border-inline-end: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+  .hdr__contact { display: flex; align-items: center; gap: var(--space-1); margin-inline-end: var(--space-2); }
   .hdr__contact a { display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 2.75rem; padding-inline: var(--space-3); border-radius: var(--r-pill); text-decoration: none; font-size: var(--t-2); font-weight: 500; white-space: nowrap; }
   .hdr__contact a:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
   .hdr__contact span { display: none; }
@@ -109,12 +108,8 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
   /* Hızlı arama: iletişim bloğu gizlendiğinde (dar ekran) tek dokunuşla ara */
   .hdr__call { display: none; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border-radius: 50%; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); color: inherit; text-decoration: none; }
   .hdr__call:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
-  .hdr__social { gap: 0; }
-  .hdr__social :global(.social__btn) { border: 0; inline-size: 2.75rem; block-size: 2.75rem; border-radius: var(--r-pill); opacity: 1; }
-  .hdr__social :global(.social__btn svg) { inline-size: 1.5rem; block-size: 1.5rem; stroke-width: 1.6; }
-  .hdr__social :global(.social__btn:hover) { background: color-mix(in srgb, currentColor 8%, transparent); opacity: 1; }
   .mnav__social { margin-block-start: var(--space-5); }
-  @media (max-width: 1360px) { .hdr__social, .hdr__contact { display: none; } .hdr__call { display: grid; } }
+  @media (max-width: 1360px) { .hdr__contact { display: none; } .hdr__call { display: grid; } }
   @media (max-width: 1100px) { .hdr__nav { display: none; } .hdr__menu { display: block; } .hdr__bar { grid-template-columns: 1fr auto; } }
   @media (max-width: 899px) { .hdr__book { display: none; } }
   @media (max-width: 599px) { .hdr__logo { inline-size: 7.5rem; } }

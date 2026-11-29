@@ -26,7 +26,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <Picture id="lobi-resepsiyon-altin-isik-01" lang={lang} eager sizes="(max-width: 700px) 66vw, 100vw" class="hero__img" decorative />
   <div class="hero__shade"></div>
   <div class="wrap hero__inner">
-    <a class="hero__call" href={`tel:${S.phone}`} data-track="click_call" data-loc="hero">{tr ? 'Hemen Arayın!' : 'Call Now!'}</a>
     <h1 id="hero-title">{tx.h1}</h1>
     <div class="hero__dock"><AvailabilityBar lang={lang} variant="dock" /></div>
   </div>
@@ -108,8 +107,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .hero__inner { position: relative; display: grid; justify-items: center; text-align: center; gap: var(--space-6); padding-block: calc(var(--header-h) + var(--sec) / var(--phi)) var(--space-7); }
   .hero h1 { font-size: var(--t-9); max-inline-size: 14em; line-height: 1; }
   .hero__dock { inline-size: min(100%, 60rem); }
-  .hero__call { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-3); min-block-size: var(--tap); padding: var(--space-2) var(--space-6); border-radius: var(--r-pill); border: 1px solid color-mix(in srgb, var(--on-marble) 45%, transparent); background: color-mix(in srgb, var(--marble) 55%, transparent); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--on-marble); text-decoration: none; font-size: var(--t-2); font-weight: 500; transition: background var(--d-1), border-color var(--d-1); }
-  .hero__call:hover { background: color-mix(in srgb, var(--marble) 75%, transparent); border-color: var(--gold-bright); }
   .hero :global(.hero__img img) { animation: hero-settle 2.4s var(--ease-out) both; }
   @keyframes hero-settle { from { scale: 1.07; } to { scale: 1; } }
   @media (prefers-reduced-motion: reduce) { .hero :global(.hero__img img) { animation: none; } }
