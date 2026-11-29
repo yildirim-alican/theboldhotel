@@ -26,10 +26,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <section class="hero on-marble" aria-labelledby="hero-title">
   <img class="hero__poster" src="/media/hero/the-bold-hotel-istanbul-bogaz-kiz-kulesi-dron-poster.jpg" width="1280" height="720" alt="" fetchpriority="high" decoding="async" />
   <div class="hero__clips" data-hero-clips aria-hidden="true">
-    {heroClips.map((c) => <video class="hero__clip" muted playsinline preload="none" tabindex="-1" data-hold={c.hold} data-webm={`/media/hero/${c.file}.webm`} data-mp4={`/media/hero/${c.file}.mp4`} data-by="Pexels" data-href={`https://www.pexels.com/video/${c.pexels}/`}></video>)}
+    {heroClips.map((c) => <video class="hero__clip" muted playsinline preload="none" tabindex="-1" data-hold={c.hold} data-webm={`/media/hero/${c.file}.webm`} data-mp4={`/media/hero/${c.file}.mp4`}></video>)}
   </div>
   <div class="hero__shade"></div>
-  <a class="hero__credit" data-hero-credit href="#" target="_blank" rel="noopener" hidden><span></span></a>
   <div class="wrap hero__inner">
     <h1 id="hero-title">{tx.h1}</h1>
     <div class="hero__dock"><AvailabilityBar lang={lang} variant="dock" /></div>
@@ -116,9 +115,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .hero__clip { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0; scale: 1.08; transition: opacity 1.5s ease; }
   .hero__clip.is-on { opacity: 1; scale: 1; transition: opacity 1.5s ease, scale 9s cubic-bezier(0.22, 0.61, 0.36, 1); }
   .hero__clip.is-out { opacity: 0; scale: 1; }
-  .hero__credit { position: absolute; z-index: 2; inset-block-end: var(--space-3); inset-inline-end: var(--space-4); max-inline-size: 46%; padding: 0.2rem 0.6rem; border-radius: var(--r-pill); background: color-mix(in srgb, var(--marble) 55%, transparent); color: var(--on-marble); font-size: 0.6875rem; line-height: 1.3; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .hero__credit[hidden] { display: none; }
-  .hero__credit:hover { background: color-mix(in srgb, var(--marble) 80%, transparent); }
   .hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--marble) 55%, transparent) 0%, color-mix(in srgb, var(--marble) 48%, transparent) 45%, color-mix(in srgb, var(--marble) 90%, transparent) 100%); }
   .hero__inner { position: relative; display: grid; justify-items: center; text-align: center; gap: var(--space-6); padding-block: calc(var(--header-h) + var(--sec) / var(--phi)) var(--space-7); }
   .hero h1 { font-size: var(--t-9); max-inline-size: 14em; line-height: 1; }
@@ -127,7 +123,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   @keyframes hero-settle { from { scale: 1.07; } to { scale: 1; } }
   @media (prefers-reduced-motion: reduce) { .hero :global(.hero__img img) { animation: none; } }
   /* Alt çubukta Rezervasyon olduğundan telefon/tablette hero'daki rezervasyon şeridi gizlenir */
-  @media (max-width: 899px) { .hero__dock { display: none; } .hero__inner { padding-block-end: calc(7rem + env(safe-area-inset-bottom)); } .hero__credit { inset-block-end: calc(5.25rem + env(safe-area-inset-bottom)); } }
+  @media (max-width: 899px) { .hero__dock { display: none; } .hero__inner { padding-block-end: calc(7rem + env(safe-area-inset-bottom)); } }
   @media (max-width: 599px) { .hero__inner { padding-block-start: calc(var(--header-h) + var(--space-7)); } }
 
   /* Three.js geçişi çalışırken Blog kartları sisten belirir (yalnızca html.is-city-gl; yoksa varsayılan CSS belirme) */

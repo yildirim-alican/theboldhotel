@@ -1,6 +1,7 @@
 ---
 // Sosyal medya düğmeleri (yalnızca panelde tanımlı olanlar): dairesel ikon düğmeleri. Başlık, mobil menü ve footer'da aynı bileşen.
 import { settings as S } from '../lib/data';
+import BrandIcon from './BrandIcon.astro';
 interface Props { lang: string; class?: string; }
 const { lang, class: cls } = Astro.props;
 const tr = lang === 'tr';
@@ -14,8 +15,7 @@ const items = [
   <ul class:list={['social', cls]} role="list">
     {items.map((i) => (
       <li><a class="social__btn" href={i.href} target="_blank" rel={i.rel} aria-label={i.label} title={i.label} data-track={i.track} data-loc="social">
-        {i.k === 'instagram' && <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" /></svg>}
-        {i.k === 'whatsapp' && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.9 7L4 20l1.4-4A8 8 0 1 1 20 11.6Z" /><path d="M9.2 8.6c.2 2.4 2.8 5 5.2 5.2l1.2-1.2-1.9-1-.9.7c-.9-.4-1.9-1.4-2.3-2.3l.7-.9-1-1.9Z" /></svg>}
+        <BrandIcon name={i.k as 'instagram' | 'whatsapp'} />
       </a></li>
     ))}
   </ul>
@@ -24,5 +24,5 @@ const items = [
   .social { display: flex; align-items: center; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
   .social__btn { display: grid; place-items: center; inline-size: var(--tap); block-size: var(--tap); border-radius: 50%; color: inherit; border: 1px solid currentColor; opacity: 0.9; transition: background var(--d-1), color var(--d-1), border-color var(--d-1), opacity var(--d-1); }
   .social__btn:hover { opacity: 1; background: color-mix(in srgb, currentColor 10%, transparent); }
-  .social__btn svg { inline-size: 1.2rem; block-size: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .social__btn { --bi: 1.3rem; }
 </style>
