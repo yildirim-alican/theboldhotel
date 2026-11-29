@@ -52,12 +52,13 @@ const poiRaw = await overpass(`[out:json][timeout:60];(
   nwr["shop"="mall"]["name"~"Trump",i]${A};
   nwr["name"~"^Astoria",i]${A};
   nwr["shop"="mall"]["name"~"Cevahir",i]${A};
+  nwr["name"="Zorlu Center"](around:6000,${LAT},${LNG});
 );out center tags;`, 'yakın noktalar');
 const found = {};
 const dist = (e) => { const [a, b] = centerOf(e); const p = proj(a, b); return Math.hypot(p[0], p[1]); };
 const pick = (pred) => poiRaw.elements.filter(pred).sort((x, y) => dist(x) - dist(y))[0];
 const metroE = pick((e) => e.tags?.railway === 'subway_entrance');
-const sel = { metro: metroE, metrobus: pick((e) => /Metrobüs/i.test(e.tags?.name || '') && (e.tags?.public_transport === 'station' || e.tags?.railway === 'station')) || pick((e) => /Metrobüs/i.test(e.tags?.name || '')), 'trump-avm': pick((e) => /Trump/i.test(e.tags?.name || '') && e.tags?.shop === 'mall'), astoria: pick((e) => /^Astoria/i.test(e.tags?.name || '')), cevahir: pick((e) => /Cevahir/i.test(e.tags?.name || '') && e.tags?.shop === 'mall') };
+const sel = { metro: metroE, metrobus: pick((e) => /Metrobüs/i.test(e.tags?.name || '') && (e.tags?.public_transport === 'station' || e.tags?.railway === 'station')) || pick((e) => /Metrobüs/i.test(e.tags?.name || '')), 'trump-avm': pick((e) => /Trump/i.test(e.tags?.name || '') && e.tags?.shop === 'mall'), astoria: pick((e) => /^Astoria/i.test(e.tags?.name || '')), cevahir: pick((e) => /Cevahir/i.test(e.tags?.name || '') && e.tags?.shop === 'mall'), zorlu: pick((e) => /Zorlu Center/i.test(e.tags?.name || '')) };
 for (const [id, e] of Object.entries(sel)) { if (!e) { console.log(`! ${id}: OSM'de bulunamadı`); continue; } const [a, b] = centerOf(e); const p = proj(a, b); found[id] = { x: Math.round(p[0]), y: Math.round(p[1]), name: e.tags?.name, d: Math.round(Math.hypot(p[0], p[1])) }; }
 
 // ---- 2) pencere: otel + tüm noktalar; 1.6 : 1; altta bilgi paneli için ek pay
@@ -72,23 +73,62 @@ const R = Math.ceil(Math.hypot(Math.max(Math.abs(view[0]), Math.abs(view[0] + vi
 console.log('pencere:', view.join(' '), ' yarıçap:', R);
 
 // ---- 3) yollar, metro, binalar
-const roadsRaw = await overpass(`[out:json][timeout:80];(way["highway"~"^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|living_street|pedestrian|primary_link|secondary_link|tertiary_link)$"](around:${R},${LAT},${LNG});way["railway"="subway"](around:${R},${LAT},${LNG}););out geom tags;`, 'yollar ve metro');
-const bldRaw = await overpass(`[out:json][timeout:80];way["building"](around:${R},${LAT},${LNG});out geom tags;`, 'binalar');
+const Z = sel.zorlu ? centerOf(sel.zorlu) : null;
+// Büyük/orta yollar tüm pencerede, küçük sokaklar yalnızca otel ve Zorlu çevresinde (veri boyutu ve okunurluk)
+const majorRaw = await overpass(`[out:json][timeout:90];(way["highway"~"^(motorway|trunk|primary|secondary|tertiary|primary_link|secondary_link|tertiary_link|motorway_link|trunk_link)$"](around:${R},${LAT},${LNG});way["railway"="subway"](around:${R},${LAT},${LNG}););out geom tags;`, 'ana yollar ve metro');
+const minorRaw = await overpass(`[out:json][timeout:90];(way["highway"~"^(residential|unclassified|living_street|pedestrian)$"](around:1500,${LAT},${LNG});${Z ? `way["highway"~"^(residential|unclassified|living_street|pedestrian)$"](around:650,${Z[0]},${Z[1]});` : ''});out geom tags;`, 'sokaklar');
+const bldRaw = await overpass(`[out:json][timeout:90];(way["building"](around:1500,${LAT},${LNG});${Z ? `way["building"](around:650,${Z[0]},${Z[1]});` : ''});out geom tags;`, 'binalar');
 
-const roads = [], rail = [], named = [];
-for (const wy of roadsRaw.elements) {
-  if (wy.type !== 'way') continue;
+// Aynı sınıf ve aynı adlı yol parçalarını uç düğümlerinden zincirle birleştir: tek, kesintisiz çizgi (parça parça görünüm biter)
+function mergeWays(ways) {
+  const groups = new Map();
+  for (const w of ways) { const k = w.key; (groups.get(k) || groups.set(k, []).get(k)).push(w); }
+  const out = [];
+  for (const list of groups.values()) {
+    const ends = new Map();
+    list.forEach((w, i) => { for (const n of [w.nodes[0], w.nodes[w.nodes.length - 1]]) (ends.get(n) || ends.set(n, []).get(n)).push(i); });
+    const used = new Set();
+    const take = (node) => (ends.get(node) || []).find((i) => !used.has(i));
+    for (let i = 0; i < list.length; i++) {
+      if (used.has(i)) continue;
+      used.add(i);
+      let pts = list[i].pts.slice(), head = list[i].nodes[0], tail = list[i].nodes[list[i].nodes.length - 1];
+      for (let guard = 0; guard < 400; guard++) {
+        const j = take(tail); if (j === undefined) break; used.add(j);
+        const w = list[j]; const fwd = w.nodes[0] === tail;
+        pts = pts.concat((fwd ? w.pts : w.pts.slice().reverse()).slice(1)); tail = fwd ? w.nodes[w.nodes.length - 1] : w.nodes[0];
+      }
+      for (let guard = 0; guard < 400; guard++) {
+        const j = take(head); if (j === undefined) break; used.add(j);
+        const w = list[j]; const fwd = w.nodes[w.nodes.length - 1] === head;
+        pts = (fwd ? w.pts : w.pts.slice().reverse()).slice(0, -1).concat(pts); head = fwd ? w.nodes[0] : w.nodes[w.nodes.length - 1];
+      }
+      out.push({ ...list[i], pts });
+    }
+  }
+  return out;
+}
+
+const roadWays = [], railWays = [];
+for (const wy of [...majorRaw.elements, ...minorRaw.elements]) {
+  if (wy.type !== 'way' || !wy.geometry?.length) continue;
+  const gl = wy.geometry; const nodes = [`${gl[0].lat},${gl[0].lon}`, `${gl[gl.length - 1].lat},${gl[gl.length - 1].lon}`];   // uç koordinatları düğüm kimliği yerine kullanılır
   const g = geom(wy); if (g.length < 2 || !g.some((p) => inView(p, 120))) continue;
   const t = wy.tags || {};
-  if (t.railway === 'subway') { rail.push({ d: dPath(simplify(g, 3)) }); continue; }
+  if (t.railway === 'subway') { railWays.push({ key: 'rail', nodes, pts: g }); continue; }
   const hwy = t.highway;
-  const cls = /^(motorway|trunk|primary|secondary)/.test(hwy) ? 'major' : /^tertiary/.test(hwy) ? 'mid' : 'minor';
-  const s = simplify(g, 2.5);
-  const len = s.reduce((a, p, i) => (i ? a + Math.hypot(p[0] - s[i - 1][0], p[1] - s[i - 1][1]) : 0), 0);
-  if (cls === 'minor' && len < 35) continue;
-  roads.push({ c: cls, d: dPath(s) });
-  if (t.name && cls === 'major') named.push({ name: t.name, pts: s });
+  const c = /^(motorway|trunk|primary|secondary)/.test(hwy) ? 'major' : /^tertiary/.test(hwy) ? 'mid' : 'minor';
+  roadWays.push({ key: `${c}|${t.name || ''}|${/_link$/.test(hwy) ? 'l' : ''}`, c, name: t.name, nodes, pts: g });
 }
+const roads = [], rail = [], named = [];
+for (const w of mergeWays(roadWays)) {
+  const s = simplify(w.pts, 2.5);
+  const len = s.reduce((a, p, i) => (i ? a + Math.hypot(p[0] - s[i - 1][0], p[1] - s[i - 1][1]) : 0), 0);
+  if (w.c === 'minor' && len < 45) continue;
+  roads.push({ c: w.c, d: dPath(s) });
+  if (w.name && w.c === 'major') named.push({ name: w.name, pts: s });
+}
+for (const w of mergeWays(railWays)) rail.push({ d: dPath(simplify(w.pts, 3)) });
 let hotelPoly = null; const bl = [];
 for (const wy of bldRaw.elements) {
   const g = geom(wy); if (g.length < 4 || !g.some((p) => inView(p, 60))) continue;
@@ -115,8 +155,8 @@ for (const [name, segs] of byName) {
 }
 roadLabels.sort((p, q) => q.len - p.len);
 
-const out = { center: { lat: LAT, lng: LNG }, view, roads, rail, buildings: bl.slice(0, 650).map((b) => b.d), hotel: hotelPoly, pois: found, roadLabels: roadLabels.slice(0, 3), attribution: '© OpenStreetMap contributors' };
+const out = { center: { lat: LAT, lng: LNG }, view, roads, rail, buildings: bl.slice(0, 900).map((b) => b.d), hotel: hotelPoly, pois: found, roadLabels: roadLabels.slice(0, 3), attribution: '© OpenStreetMap contributors' };
 fs.writeFileSync(path.join(root, 'src/data/map-geo.json'), JSON.stringify(out));
 const kb = Math.round(fs.statSync(path.join(root, 'src/data/map-geo.json')).size / 1024);
-console.log(`\nyol: ${roads.length}, metro: ${rail.length}, bina: ${Math.min(650, bl.length)}, otel binası: ${hotelPoly ? 'bulundu' : 'YOK'}, boyut: ${kb} KB`);
+console.log(`\nyol: ${roads.length}, metro: ${rail.length}, bina: ${Math.min(900, bl.length)}, otel binası: ${hotelPoly ? 'bulundu' : 'YOK'}, boyut: ${kb} KB`);
 console.log('noktalar:', Object.entries(found).map(([k, f]) => `${k}=${f.name} (${f.d} m)`).join(' | '));

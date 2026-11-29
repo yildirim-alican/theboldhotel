@@ -129,9 +129,9 @@ final class SiteRepository
             $lmIds = array_column($site['landmarks'] ?? [], 'id');
             q('DELETE FROM tbh_landmarks WHERE id NOT IN (' . $keep($lmIds) . ')');
             foreach (($site['landmarks'] ?? []) as $i => $l) {
-                self::upsert('tbh_landmarks', ['id' => $l['id'], 'art' => $l['art'], 'category' => $l['category'] ?? 'monument', 'media_id' => $l['media'] ?? null, 'verified' => (int)($l['verified'] ?? true), 'sort' => $i]);
+                self::upsert('tbh_landmarks', ['id' => $l['id'], 'art' => $l['art'], 'category' => $l['category'] ?? 'monument', 'collection' => $l['collection'] ?? 'icon', 'media_id' => $l['media'] ?? null, 'verified' => (int)($l['verified'] ?? true), 'sort' => $i]);
                 q('DELETE FROM tbh_landmark_translations WHERE landmark_id = ?', [$l['id']]);
-                foreach (array_diff_key($l, ['id' => 1, 'art' => 1, 'category' => 1, 'media' => 1, 'verified' => 1]) as $lang => $t) {
+                foreach (array_diff_key($l, ['id' => 1, 'art' => 1, 'category' => 1, 'collection' => 1, 'media' => 1, 'verified' => 1]) as $lang => $t) {
                     q('INSERT INTO tbh_landmark_translations (landmark_id, lang, name, district, note) VALUES (?,?,?,?,?)', [$l['id'], $lang, $t['name'], $t['district'] ?? null, $t['note'] ?? null]);
                 }
             }
@@ -213,7 +213,7 @@ final class SiteRepository
         foreach (q('SELECT landmark_id, lang, name, district, note FROM tbh_landmark_translations ORDER BY landmark_id, lang') as $x) $lmText[$x['landmark_id']][$x['lang']] = array_filter(['name' => $x['name'], 'district' => $x['district'], 'note' => $x['note']], fn($v) => $v !== null);
         $landmarks = [];
         foreach (q('SELECT * FROM tbh_landmarks WHERE active = 1 ORDER BY sort, id') as $l) {
-            $landmarks[] = array_filter(['id' => $l['id'], 'art' => $l['art'], 'verified' => (bool)$l['verified'], 'media' => $l['media_id']], fn($v) => $v !== null) + ($lmText[$l['id']] ?? []);
+            $landmarks[] = array_filter(['id' => $l['id'], 'art' => $l['art'], 'collection' => $l['collection'], 'verified' => (bool)$l['verified'], 'media' => $l['media_id']], fn($v) => $v !== null) + ($lmText[$l['id']] ?? []);
         }
 
         return [

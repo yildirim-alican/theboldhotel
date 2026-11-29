@@ -30,7 +30,7 @@ foreach (['v_translation_coverage', 'v_lead_pipeline', 'v_room_catalog'] as $v) 
 
 // ── Veri bütünlüğü (sorgulanabilir ilişkiler, yetim kayıt yok) ──
 check('bağlantı tablolarında yetim kayıt yok', (int)q('SELECT (SELECT COUNT(*) FROM tbh_room_media m LEFT JOIN tbh_rooms r ON r.id = m.room_id WHERE r.id IS NULL) + (SELECT COUNT(*) FROM tbh_faq_pages p LEFT JOIN tbh_routes r ON r.route_key = p.route_key WHERE r.route_key IS NULL) + (SELECT COUNT(*) FROM tbh_faq_translations t LEFT JOIN tbh_faqs f ON f.id = t.faq_id WHERE f.id IS NULL)')->fetchColumn() === 0);
-check('simge yapıları ve çevirileri yüklü', (int)q('SELECT COUNT(*) FROM tbh_landmarks')->fetchColumn() >= 6 && (int)q('SELECT COUNT(*) FROM tbh_landmark_translations')->fetchColumn() >= 12);
+check('simge yapıları ve çevirileri yüklü', (int)q('SELECT COUNT(*) FROM tbh_landmarks')->fetchColumn() >= 14 && (int)q("SELECT COUNT(*) FROM tbh_landmark_translations")->fetchColumn() >= 28);
 check('görünüm: oda kataloğu medya sayısını verir', (int)q("SELECT media_count FROM v_room_catalog WHERE id = 'jacuzzi'")->fetchColumn() > 0);
 
 $pdo->beginTransaction();
