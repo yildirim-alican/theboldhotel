@@ -76,6 +76,7 @@
 
     /* --- Şekil (Material 3 Expressive: köşe aileleri) */
     --r-field: 10px;
+    --r-inner: 7px;                 /* --r-field içindeki 4px dolgulu iç öğeler (rezervasyon şeridi) */
     --r-media: 12px;
     --r-card: 24px;
     --r-panel: 32px;
