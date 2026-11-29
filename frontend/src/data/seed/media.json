@@ -4,10 +4,17 @@
     "legacy": "FnW3eLod39Gh.jpeg",
     "folder": "hotel/exterior",
     "tr": "The Bold Hotel Şişli otomatik cam giriş kapısı ve altın ışıklı giriş",
-    "en": "Automatic glass entrance doors and gold-lit entry of The Bold Hotel Şişli",
-    "legacy_aliases": [
-      "theboldhotel-kac-yildiz.jpg"
-    ]
+    "en": "Automatic glass entrance doors and gold-lit entry of The Bold Hotel Şişli"
+  },
+  {
+    "id": "dis-cephe-aksam-01",
+    "folder": "hotel/exterior",
+    "source": "hotel/dis-cephe-aksam.jpg",
+    "slug": "the-bold-hotel-istanbul-avrupa-yakasi-sisli-dis-cephe-aksam-01",
+    "focus": "50% 40%",
+    "legacy": "theboldhotel-kac-yildiz.jpg",
+    "tr": "The Bold Hotel Şişli binasının akşam ışıklı dış cephesi ve giriş katı – Mecidiyeköy, İstanbul Avrupa Yakası",
+    "en": "Evening-lit exterior facade and entrance of The Bold Hotel Şişli – Mecidiyeköy, Istanbul European side"
   },
   {
     "id": "lobi-resepsiyon-altin-isik-01",

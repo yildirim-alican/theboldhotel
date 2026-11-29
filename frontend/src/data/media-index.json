@@ -17,6 +17,24 @@
     "featured": false,
     "folder": "hotel/exterior"
   },
+  "dis-cephe-aksam-01": {
+    "src": "/media/hotel/exterior/the-bold-hotel-istanbul-avrupa-yakasi-sisli-dis-cephe-aksam-01.jpg",
+    "base": "/media/hotel/exterior/the-bold-hotel-istanbul-avrupa-yakasi-sisli-dis-cephe-aksam-01",
+    "width": 870,
+    "height": 847,
+    "variants": [
+      480
+    ],
+    "focus": "50% 40%",
+    "alt": {
+      "tr": "The Bold Hotel Şişli binasının akşam ışıklı dış cephesi ve giriş katı – Mecidiyeköy, İstanbul Avrupa Yakası",
+      "en": "Evening-lit exterior facade and entrance of The Bold Hotel Şişli – Mecidiyeköy, Istanbul European side"
+    },
+    "featured": false,
+    "folder": "hotel/exterior",
+    "score": null,
+    "credit": null
+  },
   "lobi-resepsiyon-altin-isik-01": {
     "src": "/media/hotel/lobby/the-bold-hotel-istanbul-avrupa-yakasi-sisli-lobi-resepsiyon-altin-isik-01.jpg",
     "base": "/media/hotel/lobby/the-bold-hotel-istanbul-avrupa-yakasi-sisli-lobi-resepsiyon-altin-isik-01",
