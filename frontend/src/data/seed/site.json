@@ -358,9 +358,9 @@
         "towels"
       ],
       "images": [
+        "single-oda-kose-01",
         "single-oda-yatak-01",
         "single-oda-banyo-gorunum-01",
-        "single-oda-kose-01",
         "single-oda-yatak-02",
         "single-oda-banyo-01"
       ],
@@ -401,12 +401,12 @@
         "tv"
       ],
       "images": [
+        "standart-oda-yatak-genis-01",
         "standart-oda-yatak-detay-01",
         "standart-oda-kose-01",
         "standart-oda-calisma-masasi-01",
         "standart-oda-minibar-01",
         "standart-oda-yatak-minibar-01",
-        "standart-oda-yatak-genis-01",
         "standart-oda-banyo-01"
       ],
       "i18n": {
@@ -524,8 +524,8 @@
         "city_view"
       ],
       "images": [
-        "deluxe-oda-sehir-manzarali-yatak-01",
         "deluxe-oda-kadife-koltuklar-01",
+        "deluxe-oda-sehir-manzarali-yatak-01",
         "deluxe-oda-okuma-koltuklari-01",
         "deluxe-oda-banyo-01"
       ],
@@ -563,9 +563,9 @@
         "towels"
       ],
       "images": [
+        "king-oda-genis-01",
         "king-oda-yatak-01",
         "king-oda-oturma-01",
-        "king-oda-genis-01",
         "king-oda-banyo-01"
       ],
       "i18n": {
@@ -603,10 +603,10 @@
         "jacuzzi"
       ],
       "images": [
+        "jakuzili-lux-suit-oturma-alani-01",
         "jakuzili-lux-suit-yatak-ve-jakuzi-01",
         "jakuzili-lux-suit-jakuzi-oturma-alani-01",
         "jakuzili-lux-suit-romantik-jakuzi-02",
-        "jakuzili-lux-suit-oturma-alani-01",
         "jakuzili-lux-suit-jakuzi-01"
       ],
       "i18n": {
