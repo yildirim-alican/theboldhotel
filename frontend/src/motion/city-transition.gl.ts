@@ -108,23 +108,34 @@ export async function mountCityFlight(canvas: HTMLCanvasElement, tiles: HTMLElem
     items.push({ el, mesh, mat, tex: null, cv, video: null, w, h });
   }
 
-  // Dokular: önce illüstrasyon, üstüne varsa fotoğraf/video
+  // Dokular: önce illüstrasyon (hızlı; düzlemler hemen hazır), fotoğraflar ardından arka planda gelir ve geldikçe dokuya işlenir.
+  // Eskiden 6 sn'de gelmeyen fotoğraf kalıcı olarak illüstrasyonda kalıyordu (yavaş ağda ve 27 görselin aynı anda indirilmesinde); artık beklemeden geç gelen de çizilir.
+  let dirty = true;
   await Promise.all(items.map(async (it) => {
     const ctx = it.cv.getContext('2d')!;
     try { await drawArt(it.el, ctx, it.w, it.h); } catch { ctx.fillStyle = '#1e3530'; ctx.fillRect(0, 0, it.w, it.h); }
-    const ph = it.el.querySelector<HTMLImageElement>('.lm__media img, img.lm__media');
-    if (ph) {
-      // Tembel yüklenen fotoğraf düzlemi bekletmesin: hemen yüklemeye zorla, en çok 6 sn bekle; gelmezse illüstrasyon kalır
-      ph.loading = 'eager';
-      try {
-        await Promise.race([ph.decode(), new Promise((_, rej) => setTimeout(rej, 6000))]);
-        drawCover(ctx, ph, ph.naturalWidth, ph.naturalHeight, it.w, it.h);
-      } catch { /* illüstrasyon kalır */ }
-    }
     it.video = it.el.querySelector<HTMLVideoElement>('video.lm__video');
     const tex = new CanvasTexture(it.cv); tex.minFilter = LinearFilter; tex.generateMipmaps = false;
     it.tex = tex; it.mat.uniforms.u_map.value = tex;
   }));
+  // Görünüme yakın karolar önce; aynı anda en çok 4 indirme (bant genişliği ilk görünenlere ayrılır); hata olursa bir kez yeniden dener
+  const queue = items.filter((it) => it.el.querySelector('.lm__media img, img.lm__media'))
+    .sort((x, y) => Math.abs(x.el.getBoundingClientRect().top - innerHeight / 2) - Math.abs(y.el.getBoundingClientRect().top - innerHeight / 2));
+  const loadPhoto = async (it: Item) => {
+    const ph = it.el.querySelector<HTMLImageElement>('.lm__media img, img.lm__media')!;
+    ph.loading = 'eager';
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        await ph.decode();
+        drawCover(it.cv.getContext('2d')!, ph, ph.naturalWidth, ph.naturalHeight, it.w, it.h);
+        if (it.tex) it.tex.needsUpdate = true;
+        dirty = true;
+        return;
+      } catch { await new Promise((r) => setTimeout(r, 1500)); }
+    }
+  };
+  const worker = async () => { for (let it = queue.shift(); it; it = queue.shift()) await loadPhoto(it); };
+  void Promise.all([worker(), worker(), worker(), worker()]);
 
   // DOM çizimleri gizlenir (düzlemler yerini alır); CSS yedek animasyonu kapanır
   document.documentElement.classList.add('is-city-gl');
@@ -147,8 +158,8 @@ export async function mountCityFlight(canvas: HTMLCanvasElement, tiles: HTMLElem
     vtick++;
     // Kaydırma/yeniden boyutlama yoksa ve video oynamıyorsa işi atla (pil ve CPU tasarrufu)
     const hasVideo = items.some((it) => it.video && !it.video.paused);
-    if (scrollY === lastY && vw === lastW && vh === lastH && !hasVideo) return;
-    lastY = scrollY; lastW = vw; lastH = vh;
+    if (!dirty && scrollY === lastY && vw === lastW && vh === lastH && !hasVideo) return;
+    dirty = false; lastY = scrollY; lastW = vw; lastH = vh;
     // 1) DOM dönüşümleri sıfırlanır, 2) özgün (dönüşümsüz) kutular okunur, 3) düzlem hesaplanır ve DOM karo aynı izdüşüme matrix3d ile oturtulur
     // (başlık, degrade ve köşeler düzlemle birebir hareket eder; boyut/boşluk uyumsuzluğu olmaz)
     for (const it of items) it.el.style.transform = 'none';
