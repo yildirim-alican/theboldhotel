@@ -12,6 +12,7 @@ import { t } from '../i18n/ui';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileActionBar from '../components/MobileActionBar.astro';
+import ScrollTop from '../components/ScrollTop.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import BookingFlow from '../islands/BookingFlow';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -130,6 +131,7 @@ const roomsForFlow = allRooms.map((r) => ({ id: r.id, name: r.i18n[lang].name, c
   </main>
   <Footer lang={lang} routeKey={routeKey} alternates={alt} />
   <MobileActionBar lang={lang} />
+  <ScrollTop lang={lang} />
   <BookingFlow client:load lang={lang} rooms={roomsForFlow} whatsapp={S.whatsapp} phone={S.phone} />
   <ConsentBanner lang={lang} />
   <script>
