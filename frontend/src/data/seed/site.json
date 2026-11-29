@@ -759,7 +759,7 @@
     {
       "id": "zorlu-center",
       "type": "ShoppingCenter",
-      "walk_min": null,
+      "walk_min": 23,
       "tr": "Zorlu Center",
       "en": "Zorlu Center"
     },
