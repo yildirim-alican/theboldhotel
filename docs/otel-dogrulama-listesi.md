@@ -139,3 +139,5 @@ Eski sitedeki "metroya 1 dk, Cevahir 6 dk" iddiaları gerçek yürüme rotaları
 
 ## Oda metrekareleri (otelden, 2026-11-30)
 Single 12 m² · Double Standart 20 m² · Twin 28 m² · Triple 28 m² · King 34 m² · Deluxe 34 m² · Deluxe Jacuzzi Suit 34 m². Eski değerler (14 / 18 / 22 m²) canlı siteden kalmaydı; geçersizdir.
+
+Deluxe Oda kapasitesi (otelden, 2026-11-30): 2 kişiliktir; talep edilirse +1 kişi eklenebilir. Sitede "2–3 kişilik" yazılmaz.
