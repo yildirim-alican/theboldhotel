@@ -109,3 +109,9 @@ Yazılar “kime uygun değil”i açıkça söyler (akşam yemeği, ortak spa, 
 - 42 yazının tamamı İngilizce olarak `frontend/src/data/seed/posts.en.json` içinde; adresler `/en/blog/<ingilizce-slug>/`, liste `/en/blog/`.
 - Her İngilizce yazı Türkçe karşılığına `hreflang` ile bağlı (karşılıklı); sitemap, görsel sitemap ve `llms.txt` iki dili de içerir.
 - Çeviri kuralı: aynı olgular, aynı yasaklar; yeni olgu eklenmez. Yazım: İngiliz İngilizcesi, ’ kesme işareti, 24 saat biçimi (14:00). Türkçe yazıda olgu değişince İngilizce karşılığı da güncellenir (`tr_slug` ile eşlenir).
+
+## 7. Eğlence ve sosyalleşme yazıları, harita bağlantıları (2026-11-30)
+
+- **Yeni yazılar (TR+EN, “yerel-rehber” kümesi):** escape room ve grup VR (Trump AVM); canlı müzik (Bomonti, Zorlu PSM, caz kulüpleri ve festivaller); kutu oyunu ve oyun kafeleri; tek başına gelenler için tanışma; arkadaşlarla hafta sonu planı. Kaynak: web taraması (yayın listeleri). Fiyat, kesin seans ve işletme saatleri yazılmadı; “programa ve işletmeye sorun” notu var. Otele yakın doğrulanmış oyun kafesi bulunamadı, yazıda bu açıkça söyleniyor.
+- **Mekân bağlantıları:** yazıda geçen işletme ve yer adları otelden Google Haritalar yol tarifine bağlanır (`src/data/venues.json`, `linkVenues` in `src/lib/content.ts`). Yürüme için `walking`, uzak yerler için `transit`. Yeni bir mekân yazıya girerse sözlüğe eklenir; her paragraf/liste öğesinde ilk geçiş bağlanır.
+- **Görsel kuralı:** her yazının kapağı benzersizdir (47/47 TR, 47/47 EN). Gövde görselleri yazı içinde tekrar etmez; oda ve otel fotoğraflarının sınırlı havuzu nedeniyle bazı otel kareleri (dış cephe, lobi, jakuzi) birkaç yazıda geçer. Yeni çekim için bkz. `foto-cekim-brifi.md`.
