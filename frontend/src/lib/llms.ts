@@ -1,5 +1,6 @@
 // llms.txt (llmstxt.org) üretici: içerik tek kaynaktan (site verisi) gelir, elle tutulmaz.
 import { settings as S, routes, languages, pathIn, absUrl, pageText, rooms, places, faqs, hotelAmenities, posts, postsEn, policies } from './data';
+import { occupancyLabel } from './rooms';
 
 export function llmsTxt(lang: string, full = false): string {
   const tr = lang === 'tr';
@@ -12,8 +13,7 @@ export function llmsTxt(lang: string, full = false): string {
   L.push(`- ${tr ? 'Telefon / WhatsApp' : 'Phone / WhatsApp'}: ${S.phone_display} · E-mail: ${S.email}`);
   L.push(`- ${tr ? 'Oda sayısı' : 'Rooms'}: ${S.number_of_rooms}`);
   for (const r of rooms) {
-    const occ = r.occupancy_min === r.occupancy_max ? r.occupancy_max : `${r.occupancy_min}–${r.occupancy_max}`;
-    L.push(`- ${r.i18n[lang].name}: ${r.size_m2} m², ${occ} ${tr ? 'kişi' : 'guests'}`);
+    L.push(`- ${r.i18n[lang].name}: ${r.size_m2} m², ${occupancyLabel(r, lang)}`);
   }
   L.push(`- ${tr ? 'Hizmetler' : 'Services'}: ${hotelAmenities.map((a) => a[lang]).join(', ')}`);
   if (S.checkin_time) L.push(`- Check-in/out: ${S.checkin_time} / ${S.checkout_time}`);

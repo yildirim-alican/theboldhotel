@@ -313,7 +313,7 @@ final class Admin
             q('REPLACE INTO tbh_room_translations (room_id, lang, name, title, description, summary, highlight, view) VALUES (?,?,?,?,?,?,?,?)', [$id, $lang, ...array_values($new)]);
             if ($u['role'] !== 'translator' && isset($_POST['size_m2'])) {
                 $size = trim((string)($_POST['size_m2'] ?? ''));
-                q('UPDATE tbh_rooms SET size_m2 = ?, occupancy_min = ?, occupancy_max = ?, hms_code = ?, bed = ?, verified = ? WHERE id = ?', [$size === '' ? null : (float)$size, (int)$_POST['occupancy_min'], (int)$_POST['occupancy_max'], mb_substr(trim((string)($_POST['hms_code'] ?? '')), 0, 40) ?: null, in_array($_POST['bed'] ?? '', ['single', 'twin', 'double', 'king', 'double_or_twin'], true) ? $_POST['bed'] : null, (int)!empty($_POST['verified']), $id]);
+                q('UPDATE tbh_rooms SET size_m2 = ?, occupancy_min = ?, occupancy_max = ?, occupancy_extra = ?, hms_code = ?, bed = ?, verified = ? WHERE id = ?', [$size === '' ? null : (float)$size, (int)$_POST['occupancy_min'], (int)$_POST['occupancy_max'], max(0, min(3, (int)($_POST['occupancy_extra'] ?? 0))), mb_substr(trim((string)($_POST['hms_code'] ?? '')), 0, 40) ?: null, in_array($_POST['bed'] ?? '', ['single', 'twin', 'double', 'king', 'double_or_twin'], true) ? $_POST['bed'] : null, (int)!empty($_POST['verified']), $id]);
             }
             audit('update', 'room', "$id:$lang", null, $new);
             flash('Oda kaydedildi.');
