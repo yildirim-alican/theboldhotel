@@ -59,13 +59,13 @@ Proje, PMBOK süreç gruplarına (başlatma, planlama, yürütme, izleme ve kont
 
 | İş paketi (WBS) | Çıktı | Durum |
 |---|---|---|
-| WP1 Envanter ve göç | Eski URL envanteri, 301 haritası, blog göçü (63/63 URL çözülüyor) | Tamam |
+| WP1 Envanter ve göç | Eski URL envanteri (`legacy/inventory.json`, 64 URL) ve blog göçü yapıldı; 200/301/410 çözümlemesinin tamamı lansman öncesi `crawl:legacy` ve `curl -I` ile yeniden doğrulanacak | Doğrulama bekliyor |
 | WP2 Marka ve tasarım sistemi | Token'lar, tipografi, bileşenler, ses tonu | Tamam |
 | WP3 Ön yüz | Anasayfa, oda listesi + 7 oda, konum, galeri, kurumsal, sağlık turizmi, acentalar, iletişim, blog | Tamam |
 | WP4 Panel ve API | Giriş + TOTP, içerik, oda, SSS, yer, medya, yönlendirme, talepler, dışa aktarım, yayınla | Tamam |
 | WP5 SEO / GEO | JSON-LD, hreflang, sitemap, llms.txt, blogda Kısaca ve SSS, speakable | Tamam |
 | WP6 Rezervasyon ve HMS | Müsaitlik uç noktası, talep modu, kanal yönetimi (HMS arıza davranışı) | HMS API belgesi bekliyor |
-| WP7 İçerik | 47 TR + 47 EN blog yazısı; sayfa metinleri | Süren (aylık döngü) |
+| WP7 İçerik | 52 TR + 52 EN blog yazısı; sayfa metinleri | Süren (aylık döngü) |
 | WP8 Kalite ve lansman | Kapılar, go-live listesi, GSC/Bing, izleme | Otel doğrulamaları bekliyor |
 | WP9 Diller | Dalga 1 (de, ru, ar), dalga 2, dalga 3 | Planlı; native revizyonsuz indekslenmez |
 
@@ -83,7 +83,7 @@ Lansman: eski WordPress `old.` alt alan adına taşınıp `noindex` yapılır, 9
 
 ### 1.5 Kabul kriterleri (yayına çıkış)
 - **Build ve SEO:** uyarısız derleme; title 50–60, description 140–160 karakter; tek H1; canonical; `og:image`; alt metin; hreflang %100 karşılıklı; llms geçerli.
-- **Performans ve erişilebilirlik:** Lighthouse (mobil) ≥ 0.9 performans, ≥ 0.95 diğerleri; LCP ≤ 2.5 sn; CLS ≤ 0.05; axe'te kritik hata 0; pinch-zoom çalışır; klavye ve ekran okuyucu testi.
+- **Performans ve erişilebilirlik:** Lighthouse (mobil) ≥ 0.9 performans, ≥ 0.95 diğerleri; LCP ≤ 2.5 sn; CLS ≤ 0.05 (CI'da bugün performans/LCP/TBT uyarı, diğerleri hata; bkz. 4.3); axe'te kritik hata 0; pinch-zoom çalışır; klavye ve ekran okuyucu testi.
 - **Şema:** Rich Results Test'te Hotel, FAQ, Breadcrumb hatasız.
 - **Bağlantılar:** 0 kırık iç bağlantı; eski URL envanterinin tamamı 200/301/410; sitemap saf XML.
 - **Rezervasyon:** tarih, kişi, dil ve kampanya kodu HMS'ye doğru taşınıyor; HMS yokken talep modu panelde kayıt oluşturup e-posta gönderiyor.
@@ -158,9 +158,9 @@ Site `http://localhost:8080`, panel `/yonetim` (ilk girişte TOTP), phpMyAdmin `
 
 | İş akışı | Tetik | Amaç |
 |---|---|---|
-| `ci.yml` | push / PR | Derleme + kapılar, PHP lint ve testler, iç bağlantılar, Lighthouse |
-| `pages.yml` | `main`'e push | Herkese açık önizleme (noindex) |
-| `deploy.yml` | panel "Yayınla" / elle | Üretim ve staging (SSH + rsync; sunucu sırları gerekir) |
+| `ci.yml` | `main` ve `develop`'a push / PR | Derleme + kapılar, PHP lint ve testler, iç bağlantılar, Lighthouse |
+| `pages.yml` | `main`'e push (`frontend/`, `ops/pages/` değişince) / elle | Herkese açık önizleme (noindex) |
+| `deploy.yml` | panel "Yayınla" (`repository_dispatch`) / elle | Üretim ve staging (SSH + rsync; sunucu sırları gerekir) |
 
 ---
 
@@ -186,11 +186,11 @@ Site `http://localhost:8080`, panel `/yonetim` (ilk girişte TOTP), phpMyAdmin `
 
 ### 4.3 Kalite kapıları (`npm run build`)
 Sıra: `astro build` → `check-design` → `check-contrast` → `check-seo` → `check-hreflang` → `check-llms`.
-- **check-design:** token dışı renk/boyut/gölge, `!important`, tanımsız sınıf.
+- **check-design:** token dışı renk (hex/rgb/hsl), `!important`, sabit px köşe yarıçapı ve token'sız gölge hatadır; kullanılıp tanımlanmamış sınıf adları yalnızca uyarıdır.
 - **check-contrast:** metin/zemin çiftleri WCAG AA (≥ 4.5:1; büyük metin ve form kenarlığı ≥ 3:1).
 - **check-seo:** title 50–60, description 140–160; tek H1; canonical; `og:image`; `img` için alt/width/height; iframe title; JSON-LD; yasak bağlantılar.
 - **check-hreflang:** dil alternatifleri %100 karşılıklı. **check-llms:** `llms.txt` ve `llms-full.txt` geçerli.
-- CI ayrıca iç bağlantıları (lychee) ve Lighthouse bütçesini denetler (mobil: performans ≥ 0.9; erişilebilirlik, en iyi uygulamalar, SEO ≥ 0.95; LCP ≤ 2.5 sn; CLS ≤ 0.05).
+- CI ayrıca iç bağlantıları (lychee) ve Lighthouse bütçesini denetler: mobil, 4 sayfa (anasayfa TR/EN, Deluxe Jacuzzi Suit, Konum), 2 koşu. **Hata:** erişilebilirlik, en iyi uygulamalar, SEO ≥ 0.95 ve CLS ≤ 0.05. **Uyarı (geçici):** performans ≥ 0.9, LCP ≤ 2.5 sn, TBT ≤ 200 ms.
 
 > `title`/`description` düzenlerken sınırları bozmak build'i düşürür; her metin değişikliğinden sonra `npm run build` çalıştırın.
 
@@ -253,7 +253,7 @@ Her metin sırayla altı katmandan geçer; bir katman diğerinin işini bozamaz 
 **Yazı kontrol listesi:** açı ayrışıyor mu · duygudan mı başlıyor, eşya zorla girmiş mi · her olgu 6.2'de mi · yasak kalıp yok · evre ve tek CTA · title/description/iç bağlantı/SSS · bağlantılar var olan adrese gidiyor · emin olunmayan bilgi çıktı mı.
 
 ### 6.4 Blog mimarisi
-47 TR + 47 EN yazı; her kümede bir köşe taşı ve ona bağlanan destek yazıları. Kümeler: jakuzili/suit, günlük ve kısa konaklama, genel "Şişli otel", rezervasyon, iş seyahati, apart/pansiyon/uzun kalış ve yerel rehberler (vize, hastane, akşam planı, ilk kez gelenler, nerede yenir, günlük ihtiyaçlar, müzeler, sinema, çocuklar, canlı müzik, escape room, oyun kafeleri, tek başına gelenler, hafta sonu, İstiklal, Sultanahmet, çarşılar, Boğaz, AVM günü). Segmentler: vize randevusu, hasta ve refakatçi, iş (tek / ekip), çift ve özel gün, kısa konaklama, uzun konaklama, ilk kez gelenler, gösteri ve alışveriş. Kapak görseli her yazıda benzersizdir. Yazı kaydı alanları `posts.json` / `posts.en.json`'da: `slug, url, kind, cluster, title, seo_title, description, published, modified, cover, related_route, words, summary, body` (EN'de ayrıca `tr_slug`, `lang`).
+52 TR + 52 EN yazı; her kümede bir köşe taşı ve ona bağlanan destek yazıları. Kümeler: jakuzili/suit, günlük ve kısa konaklama, genel "Şişli otel", rezervasyon, iş seyahati, apart/pansiyon/uzun kalış ve yerel rehberler (vize, hastane, akşam planı, ilk kez gelenler, nerede yenir, günlük ihtiyaçlar, müzeler, sinema, çocuklar, canlı müzik, escape room, oyun kafeleri, tek başına gelenler, hafta sonu, İstiklal, Sultanahmet, çarşılar, Boğaz, AVM günü). Segmentler: vize randevusu, hasta ve refakatçi, iş (tek / ekip), çift ve özel gün, kısa konaklama, uzun konaklama, ilk kez gelenler, gösteri ve alışveriş. Kapak görseli her yazıda benzersizdir. Yazı kaydı alanları `posts.json` / `posts.en.json`'da: `slug, url, kind, cluster, title, seo_title, description, published, modified, cover, related_route, words, summary, body` (EN'de ayrıca `tr_slug`, `lang`).
 
 ### 6.5 Blogda mekân bağlantıları
 Yazıda geçen işletme ve yer adları otelden Google Haritalar yol tarifine bağlanır (`frontend/src/data/venues.json` + `linkVenues`, `src/lib/content.ts`). Yürüme için `walking`, uzak yerler için `transit`; her paragraf ve liste öğesinde ilk geçiş bağlanır. Yeni mekân yazıya girerse sözlüğe de eklenir; yanlış işletmeye giden sorgu düzeltilir.
@@ -291,11 +291,11 @@ Yazıda geçen işletme ve yer adları otelden Google Haritalar yol tarifine ba�
 | Önbellek de yok | `request`: talep formu (yedek kanal linki varsa o da) |
 | HMS yapılandırılmamış | Arıza sayılmaz; yönlendirme yok (talep modu) |
 
-Devre kesici: 3 ardışık hata → 60 sn çağrı yok → deneme. ARI önbelleği `tbh_ari_inventory` (en fazla `ARI_MAX_AGE_HOURS`, varsayılan 12); cron ~25 dakikada 30 günü çeker. Yedek kanallar (Booking.com, Expedia) şimdilik okuma + yönlendirme; fiyat/stok yazma sertifikalı channel manager ister. Webhook `POST /api/channel-webhook?channel=<kod>` (`X-Signature` HMAC-SHA256). Üretimde test sağlayıcısı kapalıdır.
+Devre kesici: 3 ardışık hata → 60 sn çağrı yok → deneme. ARI önbelleği `tbh_ari_inventory` (en fazla `ARI_MAX_AGE_HOURS`, varsayılan 12); cron her dakika çalışır, ARI çekimi 25 dakikada bir tetiklenir. Yedek kanallar (Booking.com, Expedia) şimdilik okuma + yönlendirme; fiyat/stok yazma sertifikalı channel manager ister. Webhook `POST /api/channel-webhook?channel=<kod>` (`X-Signature` HMAC-SHA256). Üretimde test sağlayıcısı kapalıdır.
 
-**HMS firmasından istenenler:** API adresi, kimlik doğrulama, test ortamı, otel kimliği; 7 oda tipi kodu (panel → Odalar → HMS oda kodu); örnek yanıt (kalan oda, toplam fiyat, para birimi, rate code); rezervasyon motoru adresi ve derin link parametreleri; kampanya kodu desteği; `purchase` olayı için GA4/GTM; kanal yönetimi ve Google Hotel bağlantı bilgisi; istek sınırı. Belge gelince yalnızca `Availability\HmsProvider::request()/parse()` uyarlanır, `.env` (`AVAILABILITY_PROVIDER=hms`, `HMS_*`) doldurulur, derin link ve kampanya taşıma test edilir; CSP'ye HMS alan adı `render-htaccess.mjs` ile otomatik eklenir. Cron (sunucu): `* * * * * php ~/tbh-backend/cron/channels.php`.
+**HMS firmasından istenenler:** API adresi, kimlik doğrulama, test ortamı, otel kimliği; 7 oda tipi kodu (panel → Odalar → HMS oda kodu); örnek yanıt (kalan oda, toplam fiyat, para birimi, rate code); rezervasyon motoru adresi ve derin link parametreleri; kampanya kodu desteği; `purchase` olayı için GA4/GTM; kanal yönetimi ve Google Hotel bağlantı bilgisi; istek sınırı. Belge gelince yalnızca `Availability\HmsProvider::request()/parse()` uyarlanır, `.env` (`AVAILABILITY_PROVIDER=hms`, `HMS_*`) doldurulur, derin link ve kampanya taşıma test edilir; CSP'ye HMS alan adı `render-htaccess.mjs` ile otomatik eklenir. Cron (sunucu, her dakika): `* * * * * php ~/tbh-backend/cron/channels.php`; iş kuyruğunu çalıştırır, ARI çekimi 25 dakikada bir (10 günlük parçalar, 30 gün ufuk).
 
-**Ölçüm:** GTM `GTM-K6CF5D3J`; Consent Mode (reddedilirse analitik/reklam tetiklenmez). GA4 olayları: `click_call`, `click_whatsapp`, `click_directions`, `booking_panel_open`, `begin_booking`, `generate_lead`, `language_switch`, `map_load`, `faq_open`. Search Console service account ve IndexNow `cron/daily.php` ile çalışır.
+**Ölçüm:** GTM `GTM-K6CF5D3J`; Consent Mode (reddedilirse analitik/reklam tetiklenmez). GA4 olayları (kodda gönderilenler): `click_call`, `click_whatsapp`, `click_email`, `click_directions`, `booking_search`, `booking_panel_open`, `begin_booking`, `availability_peek`, `generate_lead`, `language_switch`, `map_load`, `faq_open`, `landmark_open`, `gallery_open`, `consent_update`. `cron/daily.php`: Search Console senkronu (son 5 gün), MySQL yedeği (30 gün saklama), 2 yıldan eski taleplerin anonimleştirilmesi, eski rate-limit kayıtlarının temizliği. IndexNow günlük cron'da değil, yayın tamamlanınca derleme geri çağrısında değişen URL'ler için gönderilir.
 
 ---
 
