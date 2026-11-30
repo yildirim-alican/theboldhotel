@@ -10,7 +10,7 @@ void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(
 const FRAG = /* glsl */ `
 precision highp float;
 varying vec2 vUv;
-uniform sampler2D u_map; uniform float u_a; uniform vec2 u_size; uniform float u_r; uniform vec3 u_tint;
+uniform sampler2D u_map; uniform float u_a; uniform vec2 u_size; uniform float u_r; uniform vec3 u_tint; uniform float u_boost;
 void main() {
   vec2 p = (vUv - 0.5) * u_size;
   vec2 q = abs(p) - (u_size * 0.5 - vec2(u_r));
@@ -20,6 +20,7 @@ void main() {
   // Başlık okunurluğu için üstten mermer yeşili örtü: fotoğrafla aynı düzlemde çizilir (DOM katmanı değil), bu yüzden kenarları fotoğrafla birebir örtüşür
   float t = 1.0 - vUv.y;                                              // 0: üst kenar · 1: alt kenar
   float tint = t < 0.30 ? mix(0.92, 0.80, t / 0.30) : mix(0.80, 0.0, clamp((t - 0.30) / 0.36, 0.0, 1.0));
+  if (u_boost > 0.5) tint = t < 0.42 ? mix(0.96, 0.90, t / 0.42) : mix(0.90, 0.0, clamp((t - 0.42) / 0.46, 0.0, 1.0));   // güçlü örtü (data-scrim=strong)
   vec3 rgb = mix(c.rgb, u_tint, tint);
   gl_FragColor = vec4(rgb, u_a * m * c.a);
 }`;
@@ -102,7 +103,7 @@ export async function mountCityFlight(canvas: HTMLCanvasElement, tiles: HTMLElem
     const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
     const mat = new ShaderMaterial({
       vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false,
-      uniforms: { u_map: { value: null }, u_a: { value: 0 }, u_size: { value: [r.width, r.height] }, u_r: { value: radius }, u_tint: { value: tint } },
+      uniforms: { u_map: { value: null }, u_a: { value: 0 }, u_size: { value: [r.width, r.height] }, u_r: { value: radius }, u_tint: { value: tint }, u_boost: { value: el.dataset.scrim === 'strong' ? 1 : 0 } },
     });
     const mesh = new Mesh(geo, mat); mesh.visible = false; scene.add(mesh);
     items.push({ el, mesh, mat, tex: null, cv, video: null, w, h });
