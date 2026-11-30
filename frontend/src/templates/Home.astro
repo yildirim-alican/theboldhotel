@@ -6,6 +6,7 @@ import RoomCard from '../components/RoomCard.astro';
 import AvailabilityBar from '../components/AvailabilityBar.astro';
 import Facilities from '../components/Facilities.astro';
 import MapFacade from '../components/MapFacade.astro';
+import Short from '../components/Short.astro';
 import FAQ from '../components/FAQ.astro';
 import SectionHead from '../components/SectionHead.astro';
 import PostCard from '../components/PostCard.astro';
@@ -40,21 +41,23 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </button>
 </section>
 
+<Short text={tx.short} lang={lang} links={[[tr ? 'Odalar' : 'Rooms', pathFor('rooms', lang)], [tr ? 'Konum' : 'Location', pathFor('location', lang)], [tr ? 'İletişim' : 'Contact', pathFor('contact', lang)]]} />
+
 <!-- 2 · OTEL: dev rakam + bindirmeli fotoğraf kolajı + oda tipi dizini -->
 <section class="sec on-stone" aria-labelledby="about-title">
   <div class="wrap about__grid">
     <div class="about__copy" data-reveal>
       <p class="about__num" aria-hidden="true"><b>{S.number_of_rooms}</b><span>{tr ? 'oda' : 'rooms'}</span></p>
       <h2 id="about-title" class="about__lead">{tr
-        ? `Şehrin ortasında, evinizdeki sıcaklıkta. Tek kişilik odadan jakuzili suite ${rooms.length} oda tipi; 7/24 hizmetinizdeyiz.`
-        : `In the middle of the city, with the warmth of home. ${rooms.length} room types, from single rooms to jacuzzi suites; reception is at your service 24/7.`}</h2>
+        ? `Mecidiyeköy’de, metroya yürüyerek yaklaşık 7 dakika. Tek kişilik odadan oda içi jakuzili suite ${rooms.length} oda tipi; resepsiyon 7/24 açık.`
+        : `In Mecidiyeköy, about 7 minutes on foot from the metro. ${rooms.length} room types, from single rooms to in-room jacuzzi suites; the front desk is open 24/7.`}</h2>
       <a class="link" href={pathFor('rooms', lang)}><span>{tr ? 'Odaları gör' : 'See the rooms'}</span></a>
     </div>
     <div class="about__collage" data-reveal>
       <div class="about__main"><Picture id="lobi-merdiven-01" lang={lang} sizes="(min-width: 960px) 34vw, 90vw" /></div>
       <div class="about__inset"><Picture id="jakuzili-lux-suit-jakuzi-oturma-alani-01" lang={lang} sizes="(min-width: 960px) 18vw, 45vw" /></div>
       <div class="about__third"><Picture id="king-oda-oturma-01" lang={lang} sizes="(min-width: 960px) 14vw, 36vw" /></div>
-      <p class="about__tag"><b>7/24</b><span>{tr ? 'Rezervasyon' : 'Booking'}</span></p>
+      <p class="about__tag"><b>7/24</b><span>{tr ? 'Resepsiyon' : 'Front desk'}</span></p>
     </div>
   </div>
 </section>

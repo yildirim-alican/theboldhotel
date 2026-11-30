@@ -1,9 +1,11 @@
 ---
 // Galeri: otele ait fotoğraflar alana göre gruplu. Açıklama alt metninde kalır (erişilebilirlik, Google Görseller).
 import Picture from '../components/Picture.astro';
+import Short from '../components/Short.astro';
+import FAQ from '../components/FAQ.astro';
 import PageHero from '../components/PageHero.astro';
-import { media, pageText } from '../lib/data';
-const { lang } = Astro.props as { lang: string };
+import { media, pageText, pathFor } from '../lib/data';
+const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('gallery', lang);
 const tr = lang === 'tr';
 const groups: [string, string, string[]][] = [
@@ -11,6 +13,7 @@ const groups: [string, string, string[]][] = [
   ['single', 'Single', ['rooms/single-oda']],
   ['standart', tr ? 'Double Standart' : 'Double Standard', ['rooms/standart-oda']],
   ['twin', 'Twin', ['rooms/twin-oda']],
+  ['triple', 'Triple', ['rooms/triple-oda']],
   ['deluxe', 'Deluxe', ['rooms/deluxe-oda']],
   ['king', 'King', ['rooms/king-oda']],
   ['jakuzi', 'Deluxe Jacuzzi', ['rooms/jakuzili-lux-suit']],
@@ -18,6 +21,7 @@ const groups: [string, string, string[]][] = [
 const all = Object.entries(media);
 ---
 <PageHero title={tx.h1} lead={tx.summary} lang={lang} />
+<Short text={tx.short} lang={lang} links={[[tr ? 'Odalar' : 'Rooms', pathFor('rooms', lang)], [tr ? 'Konum' : 'Location', pathFor('location', lang)]]} />
 <nav class="wrap g-nav" aria-label={tr ? 'Galeri bölümleri' : 'Gallery sections'}>
   {groups.map(([id, name]) => <a class="chip" href={`#${id}`}>{name}</a>)}
 </nav>
@@ -40,6 +44,7 @@ const all = Object.entries(media);
   );
 })}
 </div>
+<section class="sec on-stone-low"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>
 <style>
   .g-nav { display: flex; gap: var(--space-2); overflow-x: auto; scrollbar-width: none; padding-block: var(--space-3); position: sticky; top: var(--header-h); z-index: 5; background: var(--surface); }
   .g-nav::-webkit-scrollbar { display: none; }

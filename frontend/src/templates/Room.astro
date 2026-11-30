@@ -3,11 +3,13 @@ import RoomCover from '../components/RoomCover.astro';
 import Picture from '../components/Picture.astro';
 import RoomCard from '../components/RoomCard.astro';
 import PageHero from '../components/PageHero.astro';
+import Short from '../components/Short.astro';
+import FAQ from '../components/FAQ.astro';
 import SectionHead from '../components/SectionHead.astro';
-import { rooms, hotelAmenities, settings as S } from '../lib/data';
+import { rooms, hotelAmenities, pathFor, settings as S } from '../lib/data';
 import { roomFacts, roomAmenities, bedLabel, occupancyLabel } from '../lib/rooms';
 import { t } from '../i18n/ui';
-const { lang, room: roomId } = Astro.props as { lang: string; room: string };
+const { lang, room: roomId, routeKey } = Astro.props as { lang: string; room: string; routeKey: string };
 const r = rooms.find((x) => x.id === roomId)!;
 const tx = r.i18n[lang];
 const tr = lang === 'tr';
@@ -15,6 +17,8 @@ const others = rooms.filter((x) => x.id !== roomId).sort((a, b) => (b.images.len
 ---
 <article>
   <PageHero title={tx.name} lead={tx.summary} lang={lang} />
+
+  <Short text={tx.short} lang={lang} links={[[tr ? 'Tüm odalar' : 'All rooms', pathFor('rooms', lang)], [tr ? 'Konum' : 'Location', pathFor('location', lang)], [tr ? 'Galeri' : 'Gallery', pathFor('gallery', lang)]]} />
 
   <div class="wrap gallery">
     <div class="gallery__main card__media" style={`view-transition-name: room-${r.id}`} data-lightbox={r.images.length ? 'room' : undefined}><RoomCover room={r} lang={lang} eager sizes="(min-width: 900px) 62vw, 100vw" /></div>
@@ -36,7 +40,7 @@ const others = rooms.filter((x) => x.id !== roomId).sort((a, b) => (b.images.len
               {bedLabel(r.bed, lang) && <tr><th scope="row">{t(lang, 'bed')}</th><td>{bedLabel(r.bed, lang)}</td></tr>}
               {tx.view && <tr><th scope="row">{t(lang, 'view')}</th><td>{tx.view}</td></tr>}
               <tr><th scope="row">{tr ? 'Giriş / çıkış' : 'Check-in / out'}</th><td>{S.checkin_time} / {S.checkout_time}</td></tr>
-              <tr><th scope="row">{tr ? 'Kahvaltı' : 'Breakfast'}</th><td>{tr ? 'Kontinental; oda fiyatına dahil değil (ayrıca ücretlendirilir), önceden bildirilmesi gerekir, odaya servis edilebilir' : 'Continental; not included in the rate (charged separately), tell us in advance; room service possible'}</td></tr>
+              <tr><th scope="row">{tr ? 'Kahvaltı' : 'Breakfast'}</th><td>{tr ? 'Kontinental; ücretlidir, önceden haber verilir, odaya servis edilebilir' : 'Continental; paid, tell us in advance; can be served in your room'}</td></tr>
             </tbody>
           </table>
         </div>
@@ -59,7 +63,9 @@ const others = rooms.filter((x) => x.id !== roomId).sort((a, b) => (b.images.len
     </div>
   </section>
 
-  <section class="sec on-stone-low">
+  <section class="sec on-stone-low"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>
+
+  <section class="sec on-stone">
     <div class="wrap">
       <SectionHead title={tr ? 'Diğer odalar' : 'Other rooms'} />
       <div class="grid-cards">{others.map((o) => <RoomCard room={o} lang={lang} />)}</div>
