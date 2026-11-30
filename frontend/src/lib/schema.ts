@@ -108,8 +108,7 @@ export function graphFor(key: string, lang: string) {
     { '@type': 'WebSite', '@id': SITE_ID, url: S.site_url, name: S.hotel_name, inLanguage: languages.map((l) => l.hreflang), publisher: { '@id': ORG_ID } },
     hotelNode(lang),
     { '@type': r.template === 'contact' ? 'ContactPage' : 'WebPage', '@id': url + '#webpage', url, name: tx.title, description: tx.description,
-      inLanguage: lang, isPartOf: { '@id': SITE_ID }, about: { '@id': HOTEL_ID }, breadcrumb: { '@id': url + '#breadcrumb' },
-      ...(tx.short ? { abstract: tx.short, speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.page-short'] } } : {}) },
+      inLanguage: lang, isPartOf: { '@id': SITE_ID }, about: { '@id': HOTEL_ID }, breadcrumb: { '@id': url + '#breadcrumb' } },
     { '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: breadcrumb(key, lang).map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: absUrl(b.url) })) },
   ];
   if (r.template === 'room') g.push(roomNode(r.room!, lang));
