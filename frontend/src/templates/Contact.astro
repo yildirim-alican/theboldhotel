@@ -2,7 +2,6 @@
 import PageHero from '../components/PageHero.astro';
 import MapFacade from '../components/MapFacade.astro';
 import LeadForm from '../components/LeadForm.astro';
-import Short from '../components/Short.astro';
 import FAQ from '../components/FAQ.astro';
 import { pageText, pathFor, settings as S } from '../lib/data';
 import { t } from '../i18n/ui';
@@ -19,7 +18,6 @@ const channels = [
 <PageHero title={tx.h1} lead={tx.summary} lang={lang}>
   <button type="button" class="btn btn--filled btn--arrow" data-open-booking data-loc="contact_hero">{t(lang, 'cta.check')}</button>
 </PageHero>
-<Short text={tx.short} lang={lang} links={[[tr ? 'Konum' : 'Location', pathFor('location', lang)], [tr ? 'Odalar' : 'Rooms', pathFor('rooms', lang)]]} />
 
 <section class="sec sec--tight on-stone">
   <div class="wrap bento">

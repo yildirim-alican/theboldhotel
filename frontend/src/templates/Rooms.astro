@@ -4,7 +4,6 @@ import SectionHead from '../components/SectionHead.astro';
 import RoomCover from '../components/RoomCover.astro';
 import PageHero from '../components/PageHero.astro';
 import AvailabilityBar from '../components/AvailabilityBar.astro';
-import Short from '../components/Short.astro';
 import FAQ from '../components/FAQ.astro';
 import { rooms, pageText, amenities, pathFor, hotelAmenities } from '../lib/data';
 import { bedLabel, occupancyLabel } from '../lib/rooms';
@@ -17,7 +16,6 @@ const dash = '—';
 const ordered = rooms.slice().sort((a, b) => (b.images?.length ? 1 : 0) - (a.images?.length ? 1 : 0));
 ---
 <PageHero title={tx.h1} lead={tx.summary} lang={lang} />
-<Short text={tx.short} lang={lang} links={[[tr ? 'Konum' : 'Location', pathFor('location', lang)], [tr ? 'Galeri' : 'Gallery', pathFor('gallery', lang)]]} />
 <div class="wrap rooms-bar"><AvailabilityBar lang={lang} /></div>
 
 <section class="sec sec--tight on-stone" aria-label={tr ? 'Oda tipleri' : 'Room types'}>

@@ -1,7 +1,6 @@
 ---
 // Galeri: otele ait fotoğraflar alana göre gruplu. Açıklama alt metninde kalır (erişilebilirlik, Google Görseller).
 import Picture from '../components/Picture.astro';
-import Short from '../components/Short.astro';
 import FAQ from '../components/FAQ.astro';
 import PageHero from '../components/PageHero.astro';
 import { media, pageText, pathFor } from '../lib/data';
@@ -21,7 +20,6 @@ const groups: [string, string, string[]][] = [
 const all = Object.entries(media);
 ---
 <PageHero title={tx.h1} lead={tx.summary} lang={lang} />
-<Short text={tx.short} lang={lang} links={[[tr ? 'Odalar' : 'Rooms', pathFor('rooms', lang)], [tr ? 'Konum' : 'Location', pathFor('location', lang)]]} />
 <nav class="wrap g-nav" aria-label={tr ? 'Galeri bölümleri' : 'Gallery sections'}>
   {groups.map(([id, name]) => <a class="chip" href={`#${id}`}>{name}</a>)}
 </nav>

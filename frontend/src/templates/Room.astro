@@ -3,7 +3,6 @@ import RoomCover from '../components/RoomCover.astro';
 import Picture from '../components/Picture.astro';
 import RoomCard from '../components/RoomCard.astro';
 import PageHero from '../components/PageHero.astro';
-import Short from '../components/Short.astro';
 import FAQ from '../components/FAQ.astro';
 import SectionHead from '../components/SectionHead.astro';
 import { rooms, hotelAmenities, pathFor, settings as S } from '../lib/data';
@@ -18,7 +17,6 @@ const others = rooms.filter((x) => x.id !== roomId).sort((a, b) => (b.images.len
 <article>
   <PageHero title={tx.name} lead={tx.summary} lang={lang} />
 
-  <Short text={tx.short} lang={lang} links={[[tr ? 'Tüm odalar' : 'All rooms', pathFor('rooms', lang)], [tr ? 'Konum' : 'Location', pathFor('location', lang)], [tr ? 'Galeri' : 'Gallery', pathFor('gallery', lang)]]} />
 
   <div class="wrap gallery">
     <div class="gallery__main card__media" style={`view-transition-name: room-${r.id}`} data-lightbox={r.images.length ? 'room' : undefined}><RoomCover room={r} lang={lang} eager sizes="(min-width: 900px) 62vw, 100vw" /></div>

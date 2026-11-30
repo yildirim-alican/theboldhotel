@@ -2,7 +2,6 @@
 import SectionHead from '../components/SectionHead.astro';
 import PageHero from '../components/PageHero.astro';
 import MapFacade from '../components/MapFacade.astro';
-import Short from '../components/Short.astro';
 import FAQ from '../components/FAQ.astro';
 import { pageText, places, pathFor, settings as S } from '../lib/data';
 import { t } from '../i18n/ui';
@@ -25,7 +24,6 @@ const steps = tr ? [
 <PageHero title={tx.h1} lead={tx.summary} lang={lang}>
   <a class="btn btn--outline btn--arrow" href={`https://www.google.com/maps/dir/?api=1&destination=${S.lat},${S.lng}`} target="_blank" rel="noopener" data-track="click_directions" data-loc="location_hero">{t(lang, 'cta.directions')}</a>
 </PageHero>
-<Short text={tx.short} lang={lang} links={[[tr ? 'Odalar' : 'Rooms', pathFor('rooms', lang)], [tr ? 'İletişim' : 'Contact', pathFor('contact', lang)]]} />
 
 <section class="sec sec--tight on-stone">
   <div class="wrap loc">

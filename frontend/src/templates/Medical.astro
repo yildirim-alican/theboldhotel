@@ -2,7 +2,6 @@
 // Sağlık turizmi (Kurumsal altında). Yalnızca otelin kendi sitesinde doğrulanan hizmetler; hastane listesi otel onayı bekliyor.
 import SectionHead from '../components/SectionHead.astro';
 import PageHero from '../components/PageHero.astro';
-import Short from '../components/Short.astro';
 import FAQ from '../components/FAQ.astro';
 import LeadForm from '../components/LeadForm.astro';
 import RoomCard from '../components/RoomCard.astro';
@@ -25,7 +24,6 @@ const companionRooms = rooms.filter((r) => ['twin', 'standard', 'triple'].includ
 <PageHero title={tx.h1} lead={tx.summary} image="koridor-01" lang={lang}>
   <a href="#talep" class="btn btn--outline btn--arrow">{tr ? 'Konaklama talebi gönder' : 'Send a stay request'}</a>
 </PageHero>
-<Short text={tx.short} lang={lang} links={[[tr ? 'Kurumsal' : 'Corporate', pathFor('corporate', lang)], [tr ? 'Konum' : 'Location', pathFor('location', lang)], [tr ? 'Odalar' : 'Rooms', pathFor('rooms', lang)]]} />
 
 <section class="sec sec--tight on-stone">
   <div class="wrap bento bento--quad">
