@@ -7,7 +7,7 @@ backend/storage/
 *.log
 .DS_Store
 
-# Yerel editor yapilandirmalari ve eski icerik yansilari (depoya girmez)
+# Yerel editör yapılandırmaları ve eski içerik yansıları (depoya girmez)
 legacy/
 .vscode/
 .idea/
