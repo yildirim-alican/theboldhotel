@@ -14,11 +14,11 @@ final class Admin
         header('X-Robots-Tag: noindex, nofollow');
         $post = $_SERVER['REQUEST_METHOD'] === 'POST';
         if ($post) csrf_check();
-        $p = trim(substr($path, strlen('/yonetim')), '/');
+        $p = trim(substr($path, strlen('/admin')), '/');
         match ($p) {
             'giris' => self::login($post),
             '2fa' => self::mfa($post),
-            'cikis' => (function () { Auth::logout(); redirect('/yonetim/giris'); })(),
+            'cikis' => (function () { Auth::logout(); redirect('/admin/giris'); })(),
             '' => self::dashboard(),
             'ayarlar' => self::settings($post),
             'entegrasyonlar' => self::integrations($post),
@@ -47,19 +47,19 @@ final class Admin
         $error = null;
         if ($post) {
             $error = Auth::attemptPassword((string)($_POST['email'] ?? ''), (string)($_POST['password'] ?? ''));
-            if (!$error) redirect('/yonetim/2fa');
+            if (!$error) redirect('/admin/2fa');
         }
         render('login', ['title' => 'Giriş', 'error' => $error, 'bare' => true]);
     }
 
     private static function mfa(bool $post): never
     {
-        $u = Auth::pendingUser() ?? redirect('/yonetim/giris');
+        $u = Auth::pendingUser() ?? redirect('/admin/giris');
         $setup = !$u['totp_secret'];
         if ($setup) $_SESSION['totp_setup'] ??= Totp::secret();
         $error = null;
         if ($post) {
-            if (Auth::completeMfa($u, (string)($_POST['code'] ?? ''), $setup ? $_SESSION['totp_setup'] : null)) redirect('/yonetim/');
+            if (Auth::completeMfa($u, (string)($_POST['code'] ?? ''), $setup ? $_SESSION['totp_setup'] : null)) redirect('/admin/');
             $error = 'Kod geçersiz. Cihaz saatinizin doğru olduğundan emin olun.';
         }
         render('mfa', ['title' => 'İki adımlı doğrulama', 'bare' => true, 'error' => $error, 'setup' => $setup,
@@ -118,7 +118,7 @@ final class Admin
                 if ($v !== $row['value']) { q('UPDATE tbh_settings SET `value` = ? WHERE `key` = ?', [$v, $k]); audit('update', 'setting', $k, $row['value'], $v); }
             }
             flash('Ayarlar kaydedildi. Siteye yansıması için Yayınla.');
-            redirect('/yonetim/ayarlar');
+            redirect('/admin/ayarlar');
         }
         $rows = q('SELECT * FROM tbh_settings ORDER BY `group`, `key`')->fetchAll();
         $groups = [];
@@ -133,9 +133,9 @@ final class Admin
         if ($post) {
             $provider = (string)($_POST['provider'] ?? '');
             $action = (string)($_POST['action'] ?? '');
-            if (!isset($providers[$provider])) { flash('Bilinmeyen sağlayıcı.', 'err'); redirect('/yonetim/entegrasyonlar'); }
+            if (!isset($providers[$provider])) { flash('Bilinmeyen sağlayıcı.', 'err'); redirect('/admin/entegrasyonlar'); }
             if ($action === 'google_start' && $provider === 'google_oauth') {
-                if (!Integrations::googleConfigured()) { flash('GOOGLE_OAUTH_CLIENT_ID / SECRET .env içinde tanımlı değil.', 'err'); redirect('/yonetim/entegrasyonlar'); }
+                if (!Integrations::googleConfigured()) { flash('GOOGLE_OAUTH_CLIENT_ID / SECRET .env içinde tanımlı değil.', 'err'); redirect('/admin/entegrasyonlar'); }
                 $_SESSION['oauth_state'] = bin2hex(random_bytes(24));
                 redirect(Integrations::googleAuthUrl($_SESSION['oauth_state']));
             }
@@ -149,7 +149,7 @@ final class Admin
                 [$ok, $msg] = Integrations::test($provider);
                 flash($providers[$provider]['label'] . ': ' . $msg, $ok ? 'ok' : 'err');
             }
-            redirect('/yonetim/entegrasyonlar');
+            redirect('/admin/entegrasyonlar');
         }
         $rows = [];
         foreach ($providers as $k => $def) {
@@ -168,18 +168,18 @@ final class Admin
     {
         if (!isset($_GET['go'])) {
             $qs = http_build_query(array_intersect_key($_GET, array_flip(['code', 'state', 'error'])) + ['go' => 1]);
-            echo '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/yonetim/entegrasyonlar/google/donus?' . e($qs) . '"><p>Yönlendiriliyor…</p>';
+            echo '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/admin/entegrasyonlar/google/donus?' . e($qs) . '"><p>Yönlendiriliyor…</p>';
             exit;
         }
         $u = Auth::require('integrations');
         $state = (string)($_GET['state'] ?? ''); $expected = (string)($_SESSION['oauth_state'] ?? '');
         unset($_SESSION['oauth_state']);
-        if ($expected === '' || !hash_equals($expected, $state)) { flash('Google dönüşü doğrulanamadı (state). Yeniden deneyin.', 'err'); redirect('/yonetim/entegrasyonlar'); }
-        if (!empty($_GET['error'])) { flash('Google bağlantısı reddedildi.', 'err'); redirect('/yonetim/entegrasyonlar'); }
+        if ($expected === '' || !hash_equals($expected, $state)) { flash('Google dönüşü doğrulanamadı (state). Yeniden deneyin.', 'err'); redirect('/admin/entegrasyonlar'); }
+        if (!empty($_GET['error'])) { flash('Google bağlantısı reddedildi.', 'err'); redirect('/admin/entegrasyonlar'); }
         try { $err = Integrations::googleExchange((string)($_GET['code'] ?? ''), (int)$u['id']); }
         catch (\Throwable $e) { $err = $e->getMessage(); }
         $err ? flash($err, 'err') : flash('Google hesabı bağlandı (salt okunur).');
-        redirect('/yonetim/entegrasyonlar');
+        redirect('/admin/entegrasyonlar');
     }
 
     private static function channels(bool $post): never
@@ -201,9 +201,9 @@ final class Admin
                 }
                 audit('update', 'channel_map', null, null, ['by' => $u['id']]);
                 flash('Oda eşlemeleri kaydedildi.');
-                redirect('/yonetim/kanallar');
+                redirect('/admin/kanallar');
             }
-            if (!$ch) { flash('Bilinmeyen kanal.', 'err'); redirect('/yonetim/kanallar'); }
+            if (!$ch) { flash('Bilinmeyen kanal.', 'err'); redirect('/admin/kanallar'); }
             if ($action === 'save') {
                 $tpl = trim((string)($_POST['deeplink_template'] ?? ''));
                 $errors = $ch['role'] === 'failover' ? Channels\Registry::validateTemplate($tpl) : [];
@@ -211,7 +211,7 @@ final class Admin
                 if ($enabled && $ch['role'] === 'failover' && $tpl === '') $errors[] = 'Etkinleştirmek için derin link şablonu gerekli.';
                 $secret = trim((string)($_POST['webhook_secret'] ?? ''));
                 if ($secret !== '' && (mb_strlen($secret) < 24 || !Secrets::available())) $errors[] = $secret !== '' && !Secrets::available() ? 'APP_KEY tanımlı değil; webhook sırrı saklanamaz.' : 'Webhook sırrı en az 24 karakter olmalı.';
-                if ($errors) { flash(implode(' ', $errors), 'err'); redirect('/yonetim/kanallar'); }
+                if ($errors) { flash(implode(' ', $errors), 'err'); redirect('/admin/kanallar'); }
                 $prio = max(1, min(999, (int)($_POST['priority'] ?? 100)));
                 q('UPDATE tbh_channels SET enabled = ?, priority = ?, deeplink_template = ? WHERE code = ?', [$enabled, $prio, $ch['role'] === 'failover' ? ($tpl ?: null) : null, $code]);
                 if ($secret !== '') q('UPDATE tbh_channels SET webhook_secret_enc = ? WHERE code = ?', [Secrets::encrypt(['secret' => $secret]), $code]);
@@ -228,11 +228,11 @@ final class Admin
                 audit('update', 'channel', $code, ['breaker' => $ch['breaker_state']], ['breaker' => 'closed']);
                 flash('Devre kesici sıfırlandı.');
             } elseif ($action === 'sync') {
-                if ($ch['role'] !== 'primary') { flash('Yalnızca birincil kanal senkronlanır.', 'err'); redirect('/yonetim/kanallar'); }
+                if ($ch['role'] !== 'primary') { flash('Yalnızca birincil kanal senkronlanır.', 'err'); redirect('/admin/kanallar'); }
                 for ($off = 0; $off < Channels\Worker::HORIZON_DAYS; $off += Channels\Worker::CHUNK_DAYS) Channels\Worker::enqueue('ari_pull', $code, ['offset' => $off, 'days' => Channels\Worker::CHUNK_DAYS]);
                 flash('Senkron kuyruğa alındı; cron worker bir dakika içinde çalıştırır.');
             }
-            redirect('/yonetim/kanallar');
+            redirect('/admin/kanallar');
         }
         $channels = Channels\Registry::all();
         $rooms = q('SELECT r.id, t.name FROM tbh_rooms r LEFT JOIN tbh_room_translations t ON t.room_id = r.id AND t.lang = "tr" ORDER BY r.sort')->fetchAll();
@@ -257,7 +257,7 @@ final class Admin
                 q("UPDATE tbh_languages SET `$field` = 1 - `$field` WHERE code = ? AND is_default = 0", [$code]);
                 audit('toggle', 'language', $code, null, ['field' => $field]);
             }
-            redirect('/yonetim/diller');
+            redirect('/admin/diller');
         }
         render('languages', ['title' => 'Diller', 'langs' => q('SELECT l.*, (SELECT COUNT(*) FROM tbh_page_translations p WHERE p.lang = l.code) pages FROM tbh_languages l ORDER BY sort')->fetchAll()]);
     }
@@ -289,7 +289,7 @@ final class Admin
             if (!meta_len_ok($new['title'], 'title')) $warn[] = 'title uzunluğu aralık dışında';
             if (!meta_len_ok($new['description'], 'description')) $warn[] = 'description uzunluğu aralık dışında';
             flash('Kaydedildi.' . ($warn ? ' Uyarı: ' . implode(', ', $warn) . ' — CI derlemesi bu haliyle başarısız olur.' : ''), $warn ? 'warn' : 'ok');
-            redirect("/yonetim/sayfalar?key=$key&lang=$lang");
+            redirect("/admin/sayfalar?key=$key&lang=$lang");
         }
         $langs = q('SELECT code, name FROM tbh_languages ORDER BY sort')->fetchAll();
         if ($key) {
@@ -317,7 +317,7 @@ final class Admin
             }
             audit('update', 'room', "$id:$lang", null, $new);
             flash('Oda kaydedildi.');
-            redirect("/yonetim/odalar?id=$id&lang=$lang");
+            redirect("/admin/odalar?id=$id&lang=$lang");
         }
         $langs = q('SELECT code, name FROM tbh_languages ORDER BY sort')->fetchAll();
         if ($id) {
@@ -343,7 +343,7 @@ final class Admin
             if (isset($_POST['focus']) && preg_match('/^\d{1,3}% \d{1,3}%$/', (string)$_POST['focus'])) q('UPDATE tbh_media SET focus = ? WHERE id = ?', [$_POST['focus'], $id]);
             audit('update', 'media', $id, null, $_POST['alt'] ?? null);
             flash('Görsel bilgileri kaydedildi.');
-            redirect('/yonetim/medya#m-' . rawurlencode($id));
+            redirect('/admin/medya#m-' . rawurlencode($id));
         }
         $langs = q('SELECT code, name FROM tbh_languages WHERE active = 1 ORDER BY sort')->fetchAll();
         $alts = [];
@@ -374,7 +374,7 @@ final class Admin
                     flash('Yönlendirme kaydedildi (anında aktif; sonraki derlemede .htaccess\'e de yazılır).');
                 }
             }
-            redirect('/yonetim/yonlendirmeler');
+            redirect('/admin/yonlendirmeler');
         }
         render('redirects', ['title' => 'Yönlendirmeler', 'list' => q('SELECT * FROM tbh_redirects ORDER BY active DESC, hits DESC, id DESC')->fetchAll(), 'prefill' => (string)($_GET['source'] ?? '')]);
     }
@@ -382,7 +382,7 @@ final class Admin
     private static function notFound(bool $post): never
     {
         Auth::require('notfound');
-        if ($post && !empty($_POST['ignore'])) { q('DELETE FROM tbh_not_found_log WHERE path = ?', [$_POST['ignore']]); redirect('/yonetim/404'); }
+        if ($post && !empty($_POST['ignore'])) { q('DELETE FROM tbh_not_found_log WHERE path = ?', [$_POST['ignore']]); redirect('/admin/404'); }
         render('notfound', ['title' => '404 kayıtları', 'list' => q('SELECT * FROM tbh_not_found_log ORDER BY hits DESC, last_seen DESC LIMIT 300')->fetchAll()]);
     }
 
@@ -401,7 +401,7 @@ final class Admin
                 audit('update', 'lead', (string)$id, null, ['status' => $status]);
                 flash('Talep güncellendi.');
             }
-            redirect('/yonetim/talepler?id=' . $id);
+            redirect('/admin/talepler?id=' . $id);
         }
         if (($_GET['export'] ?? '') === 'csv') {
             header('Content-Type: text/csv; charset=utf-8');
@@ -427,7 +427,7 @@ final class Admin
                 (int)!empty($_POST['mentioned']), ($_POST['position'] ?? '') === '' ? null : (int)$_POST['position'], mb_substr((string)($_POST['cited_url'] ?? ''), 0, 500) ?: null, mb_substr((string)($_POST['note'] ?? ''), 0, 255) ?: null,
             ]);
             flash('Ölçüm kaydedildi.');
-            redirect('/yonetim/ai-gorunurluk');
+            redirect('/admin/ai-gorunurluk');
         }
         $trend = q('SELECT DATE_FORMAT(checked_on, "%Y-%m") m, engine, ROUND(AVG(mentioned)*100) rate, COUNT(*) n FROM tbh_ai_visibility_checks GROUP BY m, engine ORDER BY m DESC, engine')->fetchAll();
         render('ai', ['title' => 'AI görünürlüğü (GEO)', 'list' => q('SELECT * FROM tbh_ai_visibility_checks ORDER BY checked_on DESC, id DESC LIMIT 200')->fetchAll(), 'trend' => $trend,
@@ -440,7 +440,7 @@ final class Admin
         if ($post) {
             $r = Publish::trigger((string)($_POST['target'] ?? 'staging'));
             flash($r['message'], $r['ok'] ? 'ok' : 'err');
-            redirect('/yonetim/yayinla');
+            redirect('/admin/yayinla');
         }
         render('publish', ['title' => 'Yayınla', 'jobs' => q('SELECT b.*, u.name uname FROM tbh_build_jobs b LEFT JOIN tbh_users u ON u.id = b.triggered_by ORDER BY b.id DESC LIMIT 30')->fetchAll(), 'issues' => self::metaIssues()]);
     }

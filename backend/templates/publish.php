@@ -1,7 +1,7 @@
 <h1>Yayınla</h1>
 <div class="card">
   <p>Yayınla, GitHub Actions'ı tetikler: içerik bu panelden çekilir, site derlenir, SEO/hreflang/llms.txt kontrolleri çalışır ve başarılıysa sunucuya yüklenir. Kontrollerden biri başarısız olursa canlı site <b>değişmez</b>.</p>
-  <?php if ($issues): ?><div class="flash warn"><?= count($issues) ?> SEO sorunu var; bu haliyle derleme başarısız olabilir. <a href="/yonetim/sayfalar">Sayfalar ve SEO</a></div><?php endif ?>
+  <?php if ($issues): ?><div class="flash warn"><?= count($issues) ?> SEO sorunu var; bu haliyle derleme başarısız olabilir. <a href="/admin/sayfalar">Sayfalar ve SEO</a></div><?php endif ?>
   <form method="post" class="row"><?= csrf_field() ?>
     <button class="btn ghost" name="target" value="staging">Önizleme (staging)</button>
     <button class="btn gold" name="target" value="production" onclick="return confirm('Canlı siteye yayınlansın mı?')">Canlıya yayınla</button>

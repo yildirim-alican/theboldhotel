@@ -1,7 +1,7 @@
 # Yerel geliştirme: MySQL 8 + phpMyAdmin + PHP 8.3/Apache (panel ve API) + derlenmiş site.
 #   docker compose up -d
 #   docker compose exec php php bin/migrate.php && docker compose exec php php bin/import-seed.php /seed
-#   Site + panel: http://localhost:8080  (panel: /yonetim)   phpMyAdmin: http://localhost:8081
+#   Site + panel: http://localhost:8080  (panel: /admin)   phpMyAdmin: http://localhost:8081
 services:
   db:
     image: mysql:8.4

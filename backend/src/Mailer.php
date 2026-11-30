@@ -22,7 +22,7 @@ final class Mailer
         }
         foreach (json_decode($l['payload'] ?? '{}', true) ?: [] as $k => $v) $lines[] = "$k: $v";
         $lines[] = '';
-        $lines[] = 'Panel: ' . rtrim(env('SITE_URL', ''), '/') . '/yonetim/talepler?id=' . $id;
+        $lines[] = 'Panel: ' . rtrim(env('SITE_URL', ''), '/') . '/admin/talepler?id=' . $id;
         $body = implode("\n", $lines);
         $from = env('MAIL_FROM', 'noreply@theboldhotel.com');
         if (env('MAIL_TRANSPORT') === 'log') {

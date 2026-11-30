@@ -5,7 +5,7 @@
   <tr>
     <td><b><?= e($p['route_key']) ?></b></td><td><?= e($p['template']) ?></td>
     <td class="row"><?php foreach ($langs as $l): $st = null; foreach (explode(',', (string)$p['langs']) as $x) { [$lc, $s] = array_pad(explode(':', $x), 2, null); if ($lc === $l['code']) $st = $s; } ?>
-      <a class="pill <?= $st === 'approved' ? 'good' : ($st ? '' : 'bad') ?>" href="/yonetim/sayfalar?key=<?= e($p['route_key']) ?>&lang=<?= e($l['code']) ?>"><?= e($l['code']) ?> <?= e($st ?? 'eksik') ?></a>
+      <a class="pill <?= $st === 'approved' ? 'good' : ($st ? '' : 'bad') ?>" href="/admin/sayfalar?key=<?= e($p['route_key']) ?>&lang=<?= e($l['code']) ?>"><?= e($l['code']) ?> <?= e($st ?? 'eksik') ?></a>
     <?php endforeach ?></td>
   </tr>
   <?php endforeach ?>

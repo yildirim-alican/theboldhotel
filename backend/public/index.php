@@ -1,5 +1,5 @@
 <?php
-// Tek giriş noktası: /yonetim/* (panel), /api/* (runtime uç noktaları), 404 handler.
+// Tek giriş noktası: /admin/* (panel), /api/* (runtime uç noktaları), 404 handler.
 // Sunucuda bu dosya public_html/_app/index.php olarak durur; kaynak kodu web kökü dışındadır (TBH_APP_DIR).
 declare(strict_types=1);
 
@@ -21,7 +21,11 @@ try {
         $path === '/api/go' => Api::go(),
         $path === '/api/channel-webhook' => Api::channelWebhook(),
         $path === '/api/health' => Api::health(),
-        str_starts_with($path, '/yonetim') => Admin::dispatch($path),
+        str_starts_with($path, '/admin') => Admin::dispatch($path),
+        // Eski panel adresi: kalıcı yönlendirme
+        str_starts_with($path, '/yonetim') => (function () use ($path) {
+            header('Location: /admin' . substr($path, strlen('/yonetim')), true, 301);
+        })(),
         default => Api::notFound(),
     };
 } catch (Throwable $e) {

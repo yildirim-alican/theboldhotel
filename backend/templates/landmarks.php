@@ -39,6 +39,6 @@
   <?php endforeach ?>
   <p class="row"><button class="btn gold" type="submit">Kaydet</button>
     <?php if (!$edit['isNew']): ?><button class="btn ghost" name="delete" value="<?= e($edit['id']) ?>" onclick="return confirm('Bu simge silinsin mi?')" formnovalidate>Sil</button><?php endif ?>
-    <a href="/yonetim/mekanlar">İptal</a></p>
+    <a href="/admin/mekanlar">İptal</a></p>
 </form>
 <?php endif ?>

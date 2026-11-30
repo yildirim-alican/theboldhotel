@@ -1,11 +1,11 @@
 <h1>Genel bakış</h1>
 <div class="grid">
-  <a class="card stat" href="/yonetim/talepler" style="text-decoration:none;color:inherit"><b><?= e($stats['leads_new']) ?></b><span>Yeni talep</span></a>
+  <a class="card stat" href="/admin/talepler" style="text-decoration:none;color:inherit"><b><?= e($stats['leads_new']) ?></b><span>Yeni talep</span></a>
   <div class="card stat"><b><?= e($stats['leads_30']) ?></b><span>Talep (30 gün)</span></div>
   <div class="card stat"><b><?= e(number_format((int)$stats['clicks'], 0, ',', '.')) ?></b><span>Organik tıklama (28 gün)</span></div>
   <div class="card stat"><b><?= e(number_format((int)$stats['impr'], 0, ',', '.')) ?></b><span>Gösterim (28 gün)</span></div>
-  <a class="card stat" href="/yonetim/404" style="text-decoration:none;color:inherit"><b><?= e($stats['nf']) ?></b><span>404 yolu (7 gün)</span></a>
-  <a class="card stat" href="/yonetim/ai-gorunurluk" style="text-decoration:none;color:inherit"><b><?= $stats['ai_rate'] === null ? '—' : e($stats['ai_rate']) . '%' ?></b><span>AI anılma oranı (45 gün)</span></a>
+  <a class="card stat" href="/admin/404" style="text-decoration:none;color:inherit"><b><?= e($stats['nf']) ?></b><span>404 yolu (7 gün)</span></a>
+  <a class="card stat" href="/admin/ai-gorunurluk" style="text-decoration:none;color:inherit"><b><?= $stats['ai_rate'] === null ? '—' : e($stats['ai_rate']) . '%' ?></b><span>AI anılma oranı (45 gün)</span></a>
 </div>
 
 <div class="card">
@@ -14,7 +14,7 @@
     <p><span class="pill <?= $lastBuild['status'] === 'success' ? 'good' : ($lastBuild['status'] === 'failed' ? 'bad' : '') ?>"><?= e($lastBuild['status']) ?></span>
     #<?= e($lastBuild['id']) ?> · <?= e($lastBuild['target']) ?> · <?= e($lastBuild['created_at']) ?> <?= e($lastBuild['message']) ?></p>
   <?php else: ?><p class="muted">Henüz yayın yapılmadı.</p><?php endif ?>
-  <a class="btn gold" href="/yonetim/yayinla">Yayınla</a>
+  <a class="btn gold" href="/admin/yayinla">Yayınla</a>
 </div>
 
 <div class="card">

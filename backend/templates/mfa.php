@@ -7,7 +7,7 @@
 <?php else: ?>
   <p>Doğrulayıcı uygulamanızdaki 6 haneli kodu girin.</p>
 <?php endif ?>
-<form method="post" action="/yonetim/2fa">
+<form method="post" action="/admin/2fa">
   <?= csrf_field() ?>
   <label for="code">Kod</label><input id="code" type="text" name="code" inputmode="numeric" pattern="\d{6}" maxlength="6" required autocomplete="one-time-code" autofocus>
   <p><button class="btn gold" type="submit">Doğrula</button></p>

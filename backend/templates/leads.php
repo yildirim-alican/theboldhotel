@@ -1,6 +1,6 @@
 <?php $types = ['booking_request' => 'Rezervasyon', 'medical' => 'Sağlık turizmi', 'agent' => 'Acenta / B2B', 'contact' => 'İletişim']; $st = ['new' => 'Yeni', 'contacted' => 'Dönüldü', 'quoted' => 'Teklif verildi', 'won' => 'Kazanıldı', 'lost' => 'Kaybedildi']; ?>
 <h1>Talepler</h1>
-<p class="row"><a class="btn sm <?= $type ? 'ghost' : '' ?>" href="/yonetim/talepler">Tümü</a>
+<p class="row"><a class="btn sm <?= $type ? 'ghost' : '' ?>" href="/admin/talepler">Tümü</a>
 <?php foreach ($types as $k => $v): ?><a class="btn sm <?= $type === $k ? '' : 'ghost' ?>" href="?type=<?= $k ?>"><?= $v ?></a><?php endforeach ?>
 <a class="btn sm gold" href="?export=csv">CSV indir</a></p>
 <?php if ($selected): $s = $selected; ?>

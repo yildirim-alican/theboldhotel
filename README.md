@@ -54,7 +54,7 @@ Proje, PMBOK süreç gruplarına (başlatma, planlama, yürütme, izleme ve kont
 | Çeviri revizörleri | Diğer diller için ana dil gözden geçirmesi (R) |
 
 ### 1.2 Planlama: kapsam, iş kırılımı, takvim
-**Kapsam içi:** statik ön yüz (TR + EN; diğer diller onaylı akışla), panel (`/yonetim`), rezervasyon ve talep akışı, blog (rehber, duyuru, kampanya), SEO/GEO altyapısı, medya hattı, CI/CD, yönlendirme göçü, ölçümleme.
+**Kapsam içi:** statik ön yüz (TR + EN; diğer diller onaylı akışla), panel (`/admin`), rezervasyon ve talep akışı, blog (rehber, duyuru, kampanya), SEO/GEO altyapısı, medya hattı, CI/CD, yönlendirme göçü, ölçümleme.
 **Kapsam dışı:** ücretli reklam yönetimi, kanallara fiyat/stok yazma (sertifikalı channel manager gerekir), tıbbi hizmet iddiası.
 
 | İş paketi (WBS) | Çıktı | Durum |
@@ -148,7 +148,7 @@ docker compose exec php php bin/migrate.php
 docker compose exec php php bin/import-seed.php /seed
 docker compose exec php php bin/create-user.php you@example.test "Ad Soyad" admin
 ```
-Site `http://localhost:8080`, panel `/yonetim` (ilk girişte TOTP), phpMyAdmin `:8081`. `docker-compose.yml` değerleri yalnızca yereldir; üretim değerleri `backend/.env.example`'dan üretilir ve depoya girmez.
+Site `http://localhost:8080`, panel `/admin` (ilk girişte TOTP), phpMyAdmin `:8081`. `docker-compose.yml` değerleri yalnızca yereldir; üretim değerleri `backend/.env.example`'dan üretilir ve depoya girmez.
 
 **Mimari özeti**
 - Ziyaretçi derlenmiş statik HTML görür; JavaScript kapalıyken içerik tam görünür.
@@ -201,7 +201,7 @@ Sıra: `astro build` → `check-design` → `check-contrast` → `check-seo` →
 
 ### 4.5 Harita, panel ve backend
 - **Harita:** `npm run map:build` Overpass API'den metro, metrobüs, AVM ve yolları çeker, `map-geo.json` yazar. Yürüme süreleri OSM yaya rotasından hesaplıdır; otel koordinatı OSM'de yoktur, süreler otelle doğrulanmalıdır. ODbL atfı kaldırılamaz.
-- **Backend:** PHP 8.2+, Composer yok; `src/`, `templates/`, `migrations/` (numaralı SQL), `bin/` (CLI), `cron/`. Sırlar AES-256-GCM ile şifrelenir. Panel rotaları `/yonetim/*`; blog `/yonetim/blog`. Testler: `php backend/tests/run.php`, `php backend/tests/db.php` (veritabanı gerekir). Round-trip: DB dışa aktarımı == `seed/site.json`.
+- **Backend:** PHP 8.2+, Composer yok; `src/`, `templates/`, `migrations/` (numaralı SQL), `bin/` (CLI), `cron/`. Sırlar AES-256-GCM ile şifrelenir. Panel rotaları `/admin/*`; blog `/admin/blog`. Testler: `php backend/tests/run.php`, `php backend/tests/db.php` (veritabanı gerekir). Round-trip: DB dışa aktarımı == `seed/site.json`.
 - **Panel şeması ve seed uyumu:** `site.json`'a yeni alan eklenirse panel dışa aktarımı ve migration da aynı PR'da güncellenir; uyuşmazlık CI'da düşer.
 
 ---
