@@ -14,7 +14,7 @@ const img = (id: string, lang: string) => {
   const m = media[id];
   return m && { '@type': 'ImageObject', contentUrl: absUrl(m.src), url: absUrl(m.src), width: m.width, height: m.height,
     name: (m.alt[lang] ?? m.alt.en).split(' – ')[0], caption: m.alt[lang] ?? m.alt.en, keywords: ['İstanbul', 'Şişli', 'Mecidiyeköy', 'Avrupa Yakası', S.hotel_name].join(', '),
-    contentLocation: { '@type': 'Place', name: 'Mecidiyeköy, Şişli, İstanbul', geo: { '@type': 'GeoCoordinates', latitude: S.lat, longitude: S.lng } }, creditText: S.hotel_name, copyrightNotice: `© ${S.hotel_name}`, creator: { '@id': ORG_ID } };
+    contentLocation: { '@type': 'Place', name: 'Mecidiyeköy, Şişli, İstanbul', geo: { '@type': 'GeoCoordinates', latitude: S.lat, longitude: S.lng } }, ...(m.credit ? { creditText: `${m.credit.author} / ${m.credit.license} / Wikimedia Commons`, copyrightNotice: `© ${m.credit.author}, ${m.credit.license}`, creator: { '@type': 'Person', name: m.credit.author }, acquireLicensePage: m.credit.source } : { creditText: S.hotel_name, copyrightNotice: `© ${S.hotel_name}`, creator: { '@id': ORG_ID } }) };
 };
 const feature = (name: string) => ({ '@type': 'LocationFeatureSpecification', name, value: true });
 
