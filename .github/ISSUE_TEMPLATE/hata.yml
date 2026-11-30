@@ -1,0 +1,16 @@
+name: Hata bildirimi
+description: Sitede, panelde veya yayın hattında bir hata
+title: "[Hata] "
+labels: ["hata"]
+body:
+  - type: textarea
+    id: ne
+    attributes:
+      label: Ne oldu, ne beklenirdi?
+    validations:
+      required: true
+  - type: input
+    id: adres
+    attributes:
+      label: Sayfa adresi / ortam
+      description: Örn. /en/rooms/ — önizleme, staging, üretim

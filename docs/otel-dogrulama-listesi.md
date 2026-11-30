@@ -159,4 +159,4 @@ Kaynak: web taraması (yayın listeleri, bilet ve etkinlik siteleri) ve genel bi
 | G10 | AVM süreleri: Trump AVM 12, Astoria 12, Cevahir 15, Kanyon 22, Zorlu Center 23 dk. | ☐ E ☐ H | Doğrulanmış liste; yazıda “yaklaşık” deniyor. |
 | G11 | Yazılardaki **harita bağlantıları** doğru işletmeye gidiyor mu? | ☐ E ☐ K | `frontend/src/data/venues.json` sorguları; yanlış çıkan sorgu düzeltilir. Birkaç bağlantıyı elle açıp kontrol edin. |
 | G12 | “Gece geç dönseniz de resepsiyon 7/24 açık” ifadesi yeni yazılarda tekrarlanıyor; “konumunuzu bir yakınınızla paylaşın” genel bir güvenlik önerisi. Otel bu ifadelere itiraz eder mi? | ☐ E ☐ H | Resepsiyon 7/24 doğrulandı. |
-| G13 | Yeni görseller Wikimedia Commons’tan, açık lisansla (Babylon: Vano111ru, CC BY 4.0). | — | `docs/foto-kaynaklari.md`; sitede “Fotoğraf kredileri” bölümünde otomatik listelenir. |
+| G13 | Yeni görseller Wikimedia Commons’tan, açık lisansla (Babylon: Vano111ru, CC BY 4.0). | — | `media.json → credit` alanı; sitede “Fotoğraf kredileri” bölümünde otomatik listelenir. |

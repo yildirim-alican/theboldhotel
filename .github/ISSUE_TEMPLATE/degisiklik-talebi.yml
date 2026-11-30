@@ -1,0 +1,24 @@
+name: Değişiklik talebi
+description: Kapsam, mimari, marka veya olgu değişikliği (README 1.3)
+title: "[Talep] "
+labels: ["değişiklik-talebi"]
+body:
+  - type: textarea
+    id: ihtiyac
+    attributes:
+      label: İhtiyaç
+      description: Ne değişecek ve neden?
+    validations:
+      required: true
+  - type: textarea
+    id: kabul
+    attributes:
+      label: Kabul kriteri
+      description: Bitti sayılması için neler doğru olmalı?
+    validations:
+      required: true
+  - type: textarea
+    id: olgu
+    attributes:
+      label: Etkilenen olgular ve onay
+      description: Otele ait bilgi varsa kaynağı ve otel onayı (docs/otel-dogrulama-listesi.md).
