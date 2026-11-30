@@ -1870,5 +1870,30 @@
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Istanbul,_Turkey_(November_2023)_-_637.jpg"
     }
+  },
+  "ist-babylon-bomonti": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-babylon-bomonti.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-babylon-bomonti",
+    "width": 1600,
+    "height": 1201,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 40%",
+    "alt": {
+      "tr": "Bomontiada avlusunda eski fabrika binasının cephesindeki Babylon yazısı, önünde masalar – Bomonti, Şişli, İstanbul",
+      "en": "The Babylon sign on the facade of the former factory building in the Bomontiada courtyard, with tables in front – Bomonti, Şişli, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Vano111ru",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Babylon_Istanbul.jpg"
+    }
   }
 }
