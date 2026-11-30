@@ -1,5 +1,5 @@
 // "İstanbul'da nereye?" → Blog geçişinin başlatıcısı (hafif; ana pakette). Three.js yalnızca koşullar uygunsa ve bölüm yaklaşınca yüklenir.
-// Plan ve bütçe: docs/anim-istanbul-gecisi.md
+// Kurallar: README 4.4
 export const CITY_FX = { dprMax: 1.5, minViewport: 480, rootMargin: '900px 0px' };
 
 function webglOk(): boolean {

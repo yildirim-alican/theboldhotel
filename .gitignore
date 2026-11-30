@@ -17,5 +17,5 @@ legacy/
 
 frontend/lh*.json
 
-# Ham fotoğraf kaynakları (8K, ~600 MB): depoya girmez; optimize çıktılar public/media altındadır (bkz. docs/medya-hatti.md)
+# Ham fotoğraf kaynakları (8K, ~600 MB): depoya girmez; optimize çıktılar public/media altındadır (bkz. README, "Medya hattı")
 frontend/media-source/
