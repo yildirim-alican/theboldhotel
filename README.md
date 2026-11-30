@@ -100,7 +100,7 @@ Döngü kısa ve yinelemelidir; her tur küçük commit'lerle `main`'e akar, `ma
 |---|---|---|---|
 | 1. Gereksinim | İhtiyaç issue olarak yazılır; kabul kriteri ve etkilenen olgular belirtilir | Issue (değişiklik talebi) | Olgu varsa otel onayı |
 | 2. Tasarım | Token'lar, bileşen ve şablon kararı; veri modeli (`seed/`, panel şeması) | PR açıklaması; bu belgenin ilgili bölümü | Marka ve ses tonu kuralları (5, 6) |
-| 3. Geliştirme | Kısa ömürlü dal, küçük commit'ler | Commit'ler (Conventional Commits) | `check-design` |
+| 3. Geliştirme | Tek dal (`main`), küçük commit'ler | Commit'ler (Conventional Commits) | `check-design` |
 | 4. Test | Derleme kapıları, PHP lint ve testler, Lighthouse, görsel kontrol (375/768/1280 px, TR + EN, JS kapalı) | CI sonucu | Tüm kapılar yeşil |
 | 5. Dağıtım | `main` → önizleme (Pages); panel "Yayınla" → üretim (rsync, atomik) | `deploy.yml` günlüğü, önceki `dist` arşivi | Onaylı ortam (production) |
 | 6. Bakım | İzleme, aylık içerik, üç aylık çevre güncellemesi, bağımlılık güncellemeleri | Search Console, 404 günlüğü | Geri alma hazır |
@@ -355,7 +355,7 @@ Devre kesici: 3 ardışık hata → 60 sn çağrı yok → deneme. ARI önbelle�
 
 ## 11. Katkı kuralları ve belge politikası
 
-**Dal ve commit:** `main` her zaman derlenebilir; değişiklik kısa ömürlü dal + PR ile gelir (`feature/…`, `fix/…`, `docs/…`, `chore/…`). Commit biçimi Conventional Commits (`feat(frontend): …`, `fix(backend): …`, `docs: …`, `chore(ci): …`); başlık ≤ 72 karakter, emir kipi. Bir commit = bir mantıksal değişiklik. Commit yazarı GitHub noreply e-postasıdır; mesajlarda araç ya da yapay zekâ imzası bulunmaz. Üretilmiş dosyalar (`dist/`, `src/data/generated/`) ve sırlar commit edilmez.
+**Dal ve commit:** `main` her zaman derlenebilir; tek dalda çalışılır: küçük commit'ler doğrudan `main`'e gider ve her push'tan sonra CI yeşil olmadan yeni iş başlamaz. Büyük ya da riskli değişiklikte kısa ömürlü dal + PR kullanılabilir (`feature/…`, `fix/…`, `docs/…`). Commit biçimi Conventional Commits (`feat(frontend): …`, `fix(backend): …`, `docs: …`, `chore(ci): …`); başlık ≤ 72 karakter, emir kipi. Bir commit = bir mantıksal değişiklik. Commit yazarı GitHub noreply e-postasıdır; mesajlarda araç ya da yapay zekâ imzası bulunmaz. Üretilmiş dosyalar (`dist/`, `src/data/generated/`) ve sırlar commit edilmez.
 
 **PR kontrol listesi** (`.github/pull_request_template.md` olarak da gelir):
 - [ ] `cd frontend && npm run build` yeşil.
