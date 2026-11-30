@@ -37,6 +37,7 @@
 | İstanbul Havalimanı (blog) | CeeGee | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:IstanbulAirport_(1).jpg) |
 | Mısır Çarşısı girişi (blog) | Sourabh.biswas003 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:PXL_20241211_081724127.MP_Egyptian_Bazaar_M%C4%B1s%C4%B1r_%C3%87ar%C5%9F%C4%B1s%C4%B1_Spice_Bazar_Istanbul,_Turkiye_01.jpg) |
 | Çocuk oyun parkı (blog) | Another Believer | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Istanbul,_Turkey_(November_2023)_-_637.jpg) |
+| Bomonti, Babylon (blog) | Vano111ru | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Babylon_Istanbul.jpg) |
 
 ## Yenileme
 Görseller `frontend/media-source/city/` altındadır (depoya girmez); `src/data/seed/media.json` kayıtlarındaki `credit` alanı kaynaktır. Yeni görsel eklerken yalnızca CC0 / PD ya da atıfla kullanılabilen lisansları seçin, `credit` alanını doldurun ve `npm run media:build` çalıştırın.
