@@ -17,6 +17,8 @@ const groups = [
   { key: 'smart', title: tr ? 'Akıllı tercihler' : 'Smart picks', lead: tr ? 'Kısa bir geçişle ulaşılan keyifli duraklar.' : 'Easy, rewarding stops a short ride away.', spans: [7, 5, 6, 6] },
 ].map((g) => ({ ...g, items: all.filter((l) => (l.collection ?? 'icon') === g.key).sort((a, b) => (g.key === 'near' ? rank(a) - rank(b) : 0)) })).filter((g) => g.items.length);
 const tones = ['marble', 'sand', 'ink', 'gold'];
+// Açık/parlak gökyüzü fotoğraflarında başlık ve not okunurluğu için daha güçlü üst örtü
+const STRONG_SCRIM = new Set(['trump-towers']);
 let n = 0;
 // Yol tarifi: başlangıç otelin konumu, hedef yerin adı + semti (Google Haritalar bağlantısı; yeni sekmede açılır)
 const from = `${S.lat},${S.lng}`;
@@ -38,7 +40,7 @@ const imgOf = (l: any) => { const m = l.media && media[l.media]; return m ? { sr
             {g.items.map((l, i) => {
               const tone = tones[(n++) % tones.length];
               return (
-                <li class={`lm__tile lm__tile--${tone}`} style={`--span:${g.spans[i] ?? 4}`}>
+                <li class={`lm__tile lm__tile--${tone}`} style={`--span:${g.spans[i] ?? 4}`} data-scrim={STRONG_SCRIM.has(l.id) ? 'strong' : undefined}>
                   <figure>
                     <LandmarkArt art={l.art} label={l[lang].name} uid={l.id} decorative={!!(l.media && media[l.media])} />
                     {l.media && media[l.media] && <Picture id={l.media} lang={lang} sizes="(min-width: 900px) 40vw, 92vw" class="lm__media" />}
@@ -100,6 +102,7 @@ const imgOf = (l: any) => { const m = l.media && media[l.media]; return m ? { sr
   .lm__tile b { font-family: var(--font-display); font-weight: 600; font-size: var(--t-5); letter-spacing: -0.01em; line-height: 1.1; }
   .lm__tile span { font-size: var(--t-1); letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-bright); }
   .lm__tile em { font-style: normal; font-size: var(--t-2); color: var(--on-marble-muted); max-inline-size: 30ch; margin-block-start: var(--space-1); }
+  .lm__tile[data-scrim='strong']::after { background: linear-gradient(to bottom, color-mix(in srgb, var(--marble) 96%, transparent), color-mix(in srgb, var(--marble) 90%, transparent) 42%, color-mix(in srgb, var(--marble) 0%, transparent) 88%); }
   /* Dört renk dünyası: sahne renkleri kapsayıcıdan */
   .lm__tile--marble { --a-sky0: var(--marble); --a-sky1: var(--marble-high); --a-fg: var(--on-marble); --a-gold: var(--gold); }
   .lm__tile--ink { --a-sky0: var(--ink); --a-sky1: color-mix(in srgb, var(--ink) 80%, var(--marble)); --a-fg: var(--on-marble); --a-gold: var(--gold-bright); }
