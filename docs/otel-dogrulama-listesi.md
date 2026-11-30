@@ -11,17 +11,17 @@
 ---
 
 ## 0. Oda tipleri (en kritik — sitede 7 tip yayında)
-Canlı sitede yalnızca Standart (14 m²), Suit (18 m²) ve Jakuzili Lüx Suit (22 m²) bilgileri vardı. 7 tip için aşağıdakiler gerekli; boş bırakılan alanlar sitede **gösterilmez** (uydurulmaz).
+Oda ölçüleri otelden alındı (2026-11-30); eski 14/18/22 m² değerleri geçersizdir. Boş kalan alanlar sitede **gösterilmez** (uydurulmaz).
 
 | Oda tipi | m² | Yatak düzeni | Kişi (en az–en çok) | Manzara | HMS oda kodu | Fotoğraf var mı? |
 |---|---|---|---|---|---|---|
-| Single | | (sitede: tek kişilik) | 1 | | | |
-| Standart | 14 | çift veya iki ayrı | 1–2 | | | ✓ |
-| Twin | | (sitede: iki ayrı tek) | 2 | | | |
-| Deluxe | 18 | | 2–3 | Şehir | | ✓ |
-| King | | (sitede: king size) | | | | |
-| Triple | | | 3 | | | |
-| Jakuzili Lüx Suit | 22 | (sitede: çift kişilik) | 2 | | | ✓ |
+| Single | 12 | (sitede: tek kişilik) | 1 | | | |
+| Double Standart | 20 | çift veya iki ayrı (onay bekliyor) | 1–2 | | | ✓ |
+| Twin | 28 | (sitede: iki ayrı tek) | 2 | | | |
+| Triple | 28 | yan yana üç ayrı yatak | 3 | | | |
+| King | 34 | (sitede: king size) | 2 | | | |
+| Deluxe | 34 | (boş, gösterilmez) | 2 (talep üzerine +1; ek ücret bilinmiyor) | Şehir | | ✓ |
+| Deluxe Jacuzzi Suit | 34 | (sitede: çift kişilik) | 2 | | | ✓ |
 
 - ~~Eski 18 m² "Suit Oda" hangi tipe karşılık geliyor?~~ **Cevaplandı: Deluxe** (2026-11-24). Fotoğrafları ve bilgileri Deluxe'a taşındı; `/suit-oda/` → `/deluxe-oda/` 301.
 - Single, Twin, King ve Triple için profesyonel fotoğraf çekimi gerekiyor (canlı sitede bu tiplerin fotoğrafı yok). O zamana kadar sitede "Fotoğraf yakında" marka görseli duruyor; başka odanın fotoğrafı gösterilmiyor.
@@ -36,26 +36,26 @@ Toplam 26 cümle, 8 konu altında toplandı. Parantez içindeki sayı, iddianın
 |---|---|---|---|
 | A1 | **Wi-Fi ücretsiz mi?** (Kablosuz internetin varlığı doğrulandı; "ücretsiz" ve "yüksek hızlı" ifadeleri doğrulanmadı) | ☐ E ☐ H ☐ K | Hız (Mbps) biliniyorsa: |
 | A2 | ~~Kahvaltı oda fiyatına dahil mi?~~ **Cevaplandı: dahil değil** (canlı site). Kişi başı kahvaltı ücretini sitede göstermek ister misiniz? | ☐ E ☐ H | Ücret: |
-| A3 | Kahvaltı **odaya servis** edilebiliyor mu? | ☐ E ☐ H ☐ K | Ücretli mi? |
+| A3 | ~~Kahvaltı odaya servis edilebiliyor mu?~~ **Cevaplandı: evet, odaya servis edilebilir** (2026-11-29). Ücreti bilinmiyor, yazılmaz. | ✓ E | |
 | A4 | Kahvaltı saatleri nedir? Açık büfe mi, set menü mü? | — | Saat: ___ – ___ · Tür: |
 | A5 | **Evcil hayvan kabul ediliyor mu?** (4 cümle) | ☐ E ☐ H ☐ K | Boyut/tür sınırı, ek ücret: |
 | A6 | **Fitness merkezi / spor salonu var mı?** (1 cümle) | ☐ E ☐ H | |
-| A7 | **Kapalı otopark var mı?** (1 cümle) | ☐ E ☐ H ☐ K | Otelin kendi otoparkı mı, anlaşmalı mı? Ücret: |
-| A8 | Havalimanı transferi **ücretli** mi? (Transferin varlığı biliniyor; yazıda "ücretli" deniyor.) | ☐ Ücretli ☐ Ücretsiz | İST / SAW ücretleri: |
-| A9 | Klima: Standart ve Suit sayfalarında doğrulandı. **Diğer 5 tipte de var mı?** | ☐ E ☐ H | |
-| A10 | Odalarda **çelik kasa, dikiş kiti, ayakkabı süngeri** var mı? | ☐ E ☐ H ☐ K | Hangileri: |
-| A11 | **Çamaşır yıkama ve ütü** hizmeti var mı? (2 cümle) | ☐ E ☐ H | Ücret: |
+| A7 | ~~Kapalı otopark var mı?~~ **Cevaplandı: evet, ücretsiz kapalı otopark** (2026-11-29). Otelin kendi otoparkı mı, anlaşmalı mı bilinmiyor. | ✓ E | |
+| A8 | ~~Havalimanı transferi ücretli mi?~~ **Cevaplandı: ücretli** (rezervasyonda belirtilir). İST / SAW ücretleri sitede gösterilmez. | ✓ Ücretli | |
+| A9 | ~~Klima diğer tiplerde de var mı?~~ **Cevaplandı: tüm odalarda klima var.** | ✓ E |  |
+| A10 | ~~Çelik kasa, dikiş kiti?~~ **Cevaplandı: çelik kasa ve dikiş kiti var** (2026-11-29). Ayakkabı süngeri doğrulanmadı, yazılmaz. | ✓ E (kasa, dikiş kiti) | |
+| A11 | ~~Çamaşır yıkama ve ütü?~~ **Cevaplandı:** ütü ücretsiz; çamaşır ve kuru temizleme ücretli (bir günde teslim). | ✓ E | |
 | A12 | **Çay-kahve istasyonu** gün boyu ücretsiz mi? (Odadaki çay-kahve seti doğrulanmış durumda.) | ☐ E ☐ H | |
 
 ## B. Oda olanakları (sitede henüz gösterilmiyor)
 
 | # | Soru | Evet / Hayır | Not |
 |---|---|---|---|
-| B1 | Odalarda televizyon var mı? | ☐ E ☐ H | |
+| B1 | ~~Odalarda televizyon var mı?~~ **Cevaplandı: evet** (tüm odalar). | ✓ E | |
 | B2 | Odalarda saç kurutma makinesi var mı? | ☐ E ☐ H | |
 | B3 | Suit Oda'da yatak düzeni nedir? (Örn. 1 çift + 1 tek) | — | |
 | B4 | Standart Oda'da çift kişilik yatak mı, iki tek yatak seçeneği de var mı? | — | |
-| B5 | Oda servisi var mı? 7/24 mü? | ☐ E ☐ H | Saatler: |
+| B5 | ~~Oda servisi?~~ **Cevaplandı:** kahvaltı odaya servis edilir; 24 saat oda servisi sitede yazılmaz (otel belirtmek istemiyor). | ✓ | |
 | B6 | Sigara içilebilen oda var mı? | ☐ E ☐ H | |
 | B7 | Engelli misafirler için uygun oda veya asansör erişimi var mı? | ☐ E ☐ H ☐ K | Ayrıntı: |
 | B8 | Asansör var mı? | ☐ E ☐ H | |
