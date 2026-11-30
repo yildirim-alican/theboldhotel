@@ -27,7 +27,7 @@
 
 <div class="grid" style="grid-template-columns:2fr 1fr">
   <div class="card"><h2 style="margin-top:0">En çok tıklanan sorgular (28 gün)</h2>
-    <?php if (!$topQueries): ?><p class="muted">Search Console verisi yok. <code>cron/daily.php</code> ve GSC service account kurulumunu tamamlayın (README, "İşletim").</p>
+    <?php if (!$topQueries): ?><p class="muted">Search Console verisi yok. <code>cron/daily.php</code> ve GSC service account kurulumunu tamamlayın (docs/dagitim.md).</p>
     <?php else: ?><table><tr><th>Sorgu</th><th>Tık</th><th>Gösterim</th><th>Ort. sıra</th></tr>
       <?php foreach ($topQueries as $q): ?><tr><td><?= e($q['query']) ?></td><td><?= e($q['c']) ?></td><td><?= e($q['i']) ?></td><td><?= e($q['p']) ?></td></tr><?php endforeach ?></table><?php endif ?>
   </div>

@@ -1,5 +1,5 @@
 {
-  "_doc": "Blog birleştirme planı (arama niyeti bazlı). keep: aynı URL'de yayında kalan kanonik yazı; merge: içeriği kanonik yazıya eklenip 301 ile ona yönlenen yazılar; redirect: içeriği taşınmadan 301 alan yazılar. Karar verisi: docs/legacy-audit.md",
+  "_doc": "Blog birleştirme planı (arama niyeti bazlı). keep: aynı URL'de yayında kalan kanonik yazı; merge: içeriği kanonik yazıya eklenip 301 ile ona yönlenen yazılar; redirect: içeriği taşınmadan 301 alan yazılar. Karar verisi: git etiketi docs-arsiv-2026-11-30, docs/legacy-audit.md",
   "clusters": [
     {
       "id": "jakuzi",
