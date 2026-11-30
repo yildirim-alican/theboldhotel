@@ -811,7 +811,7 @@
     "src": "/media/city/the-bold-hotel-istanbul-rehber-zorlu-center.jpg",
     "base": "/media/city/the-bold-hotel-istanbul-rehber-zorlu-center",
     "width": 1600,
-    "height": 1017,
+    "height": 1200,
     "variants": [
       480,
       960,
@@ -1136,7 +1136,7 @@
     "src": "/media/city/the-bold-hotel-istanbul-rehber-kadikoy.jpg",
     "base": "/media/city/the-bold-hotel-istanbul-rehber-kadikoy",
     "width": 1600,
-    "height": 1200,
+    "height": 1067,
     "variants": [
       480,
       960,
@@ -1161,11 +1161,12 @@
     "src": "/media/city/the-bold-hotel-istanbul-rehber-trump-towers.jpg",
     "base": "/media/city/the-bold-hotel-istanbul-rehber-trump-towers",
     "width": 1600,
-    "height": 2133,
+    "height": 1200,
     "variants": [
       480,
       960,
-      1600
+      1600,
+      2400
     ],
     "focus": "62% 15%",
     "alt": {
@@ -1239,8 +1240,7 @@
     "variants": [
       480,
       960,
-      1600,
-      2400
+      1600
     ],
     "focus": "50% 50%",
     "alt": {
@@ -1669,6 +1669,206 @@
       "author": "Martin Falbisoner",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Fishermen_on_Galata_Bridge.JPG"
+    }
+  },
+  "ist-sureyya-operasi": {
+    "src": "/media/city/the-bold-hotel-istanbul-blog-sureyya-operasi.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-blog-sureyya-operasi",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 40%",
+    "alt": {
+      "tr": "Süreyya Operası’nın tarihî cephesi ve önünden geçen yayalar – Kadıköy, İstanbul",
+      "en": "Historic façade of the Süreyya Opera House with pedestrians passing – Kadıköy, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Sakhalinio",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:S%C3%BCreyya_Opera_House_20190727_(1).jpg"
+    }
+  },
+  "ist-mecidiyekoy-metro": {
+    "src": "/media/city/the-bold-hotel-istanbul-blog-mecidiyekoy-metro.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-blog-mecidiyekoy-metro",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "Mecidiyeköy M7 metro istasyonunda peron kapıları ve istasyon tabelası – Mecidiyeköy, Şişli, İstanbul",
+      "en": "Platform screen doors and station sign at Mecidiyeköy M7 metro station – Mecidiyeköy, Şişli, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Kayra",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mecidiyek%C3%B6y_Metro_%C4%B0stasyonu_M7_2024.jpg"
+    }
+  },
+  "ist-sinema-salonu": {
+    "src": "/media/city/the-bold-hotel-blog-sinema-salonu.jpg",
+    "base": "/media/city/the-bold-hotel-blog-sinema-salonu",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "Koyu sinema salonunda mavi ışıklı merdiven ve masalı deri koltuklar",
+      "en": "Dark cinema auditorium with a blue-lit stair and leather seats with side tables"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "JIP",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Auditorium_at_Gilda_on_an_afternoon_in_January_2025.jpg"
+    }
+  },
+  "ist-durum": {
+    "src": "/media/city/the-bold-hotel-blog-durum.jpg",
+    "base": "/media/city/the-bold-hotel-blog-durum",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 60%",
+    "alt": {
+      "tr": "Tabakta dilimlenmiş dürümler ve yanında turşu, ahşap tahta üzerinde",
+      "en": "Sliced dürüm wraps served on a wooden board with pickles on the side"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "E4024",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:D%C3%BCr%C3%BCm_and_pickled_vegetables.jpg"
+    }
+  },
+  "ist-ihlamur-kasri": {
+    "src": "/media/city/the-bold-hotel-istanbul-blog-ihlamur-kasri.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-blog-ihlamur-kasri",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 55%",
+    "alt": {
+      "tr": "Ihlamur Kasrı bahçesinde havuz, ağaçlar ve kasrın cephesi – Beşiktaş, İstanbul",
+      "en": "Pond, trees and the pavilion façade in the garden of Ihlamur Pavilion – Beşiktaş, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Hamdigumus",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ihlamur_Kasr%C4%B1,_Be%C5%9Fikta%C5%9F_2014-1.jpg"
+    }
+  },
+  "ist-istanbul-havalimani": {
+    "src": "/media/city/the-bold-hotel-istanbul-blog-istanbul-havalimani.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-blog-istanbul-havalimani",
+    "width": 1600,
+    "height": 1060,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 45%",
+    "alt": {
+      "tr": "İstanbul Havalimanı terminalinin dış cephesinde geniş çatı ve cam yüzey – Arnavutköy, İstanbul",
+      "en": "Wide canopy roof and glass façade outside the Istanbul Airport terminal – Arnavutköy, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "CeeGee",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:IstanbulAirport_(1).jpg"
+    }
+  },
+  "ist-misir-carsisi-giris": {
+    "src": "/media/city/the-bold-hotel-istanbul-blog-misir-carsisi-giris.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-blog-misir-carsisi-giris",
+    "width": 1600,
+    "height": 1205,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 55%",
+    "alt": {
+      "tr": "Mısır Çarşısı’nın taş kemerli girişi ve baharat dükkânları – Eminönü, Fatih, İstanbul",
+      "en": "Stone-arched entrance and spice shops of the Spice Bazaar – Eminönü, Fatih, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Sourabh.biswas003",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:PXL_20241211_081724127.MP_Egyptian_Bazaar_M%C4%B1s%C4%B1r_%C3%87ar%C5%9F%C4%B1s%C4%B1_Spice_Bazar_Istanbul,_Turkiye_01.jpg"
+    }
+  },
+  "ist-cocuk-oyun-parki": {
+    "src": "/media/city/the-bold-hotel-istanbul-blog-cocuk-oyun-parki.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-blog-cocuk-oyun-parki",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 55%",
+    "alt": {
+      "tr": "Ağaçların arasında kaydıraklı çocuk oyun parkı, kimse yok – İstanbul",
+      "en": "Children’s playground with a slide among trees, empty of people – Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Another Believer",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Istanbul,_Turkey_(November_2023)_-_637.jpg"
     }
   }
 }

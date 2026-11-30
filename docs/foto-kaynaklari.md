@@ -29,6 +29,14 @@
 | Pierre Loti Tepesi | Joseolgon | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:View_from_Pierre_Loti_Hill_1.jpg) |
 | Çamlıca Kulesi | Diego Delso | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Torre_%C3%87aml%C4%B1ca,_Estambul,_Turqu%C3%ADa,_2024-09-29,_DD_25.jpg) |
 | Galata Köprüsü | Martin Falbisoner | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Fishermen_on_Galata_Bridge.JPG) |
+| Süreyya Operası (blog) | Sakhalinio | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:S%C3%BCreyya_Opera_House_20190727_(1).jpg) |
+| Mecidiyeköy metro (blog) | Kayra | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Mecidiyek%C3%B6y_Metro_%C4%B0stasyonu_M7_2024.jpg) |
+| Sinema salonu (blog) | JIP | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Auditorium_at_Gilda_on_an_afternoon_in_January_2025.jpg) |
+| Dürüm (blog) | E4024 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:D%C3%BCr%C3%BCm_and_pickled_vegetables.jpg) |
+| Ihlamur Kasrı (blog) | Hamdigumus | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Ihlamur_Kasr%C4%B1,_Be%C5%9Fikta%C5%9F_2014-1.jpg) |
+| İstanbul Havalimanı (blog) | CeeGee | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:IstanbulAirport_(1).jpg) |
+| Mısır Çarşısı girişi (blog) | Sourabh.biswas003 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:PXL_20241211_081724127.MP_Egyptian_Bazaar_M%C4%B1s%C4%B1r_%C3%87ar%C5%9F%C4%B1s%C4%B1_Spice_Bazar_Istanbul,_Turkiye_01.jpg) |
+| Çocuk oyun parkı (blog) | Another Believer | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Istanbul,_Turkey_(November_2023)_-_637.jpg) |
 
 ## Yenileme
 Görseller `frontend/media-source/city/` altındadır (depoya girmez); `src/data/seed/media.json` kayıtlarındaki `credit` alanı kaynaktır. Yeni görsel eklerken yalnızca CC0 / PD ya da atıfla kullanılabilen lisansları seçin, `credit` alanını doldurun ve `npm run media:build` çalıştırın.
