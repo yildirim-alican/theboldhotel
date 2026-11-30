@@ -2,7 +2,6 @@
 // Kurumsal hub: üç iş birliği yolu editoryal satırlarda + politikalar listesi.
 import SectionHead from '../components/SectionHead.astro';
 import Picture from '../components/Picture.astro';
-import Short from '../components/Short.astro';
 import FAQ from '../components/FAQ.astro';
 import PageHero from '../components/PageHero.astro';
 import { pageText, pathFor, policies, settings as S } from '../lib/data';
@@ -19,7 +18,6 @@ const tiles = [
 ];
 ---
 <PageHero title={tx.h1} lead={tx.summary} lang={lang} />
-<Short text={tx.short} lang={lang} links={[[tr ? 'Acentalar' : 'Travel agents', pathFor('agents', lang)], [tr ? 'Sağlık turizmi' : 'Medical tourism', pathFor('medical', lang)], [tr ? 'İletişim' : 'Contact', pathFor('contact', lang)]]} />
 <section class="sec sec--tight on-stone">
   <div class="wrap rows">
     {tiles.map((x, i) => (
