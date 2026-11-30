@@ -4,6 +4,7 @@ import {
   settings as S, absUrl, pathFor, rooms, amenities, hotelAmenities, media, languages,
   breadcrumb, faqsFor, routeByKey, pageText,
 } from './data';
+import { faqOf } from './content';
 
 const HOTEL_ID = `${S.site_url}/#hotel`;
 const ORG_ID = `${S.site_url}/#organization`;
@@ -75,9 +76,13 @@ export function postGraph(post: any, crumbs: { name: string; url: string }[], la
     ...baseNodes(lang),
     { '@type': 'BlogPosting', '@id': url + '#article', mainEntityOfPage: url, url, headline: post.title, description: post.description,
       inLanguage: lang, datePublished: post.published, dateModified: post.modified, wordCount: post.words,
+      abstract: post.summary, articleSection: post.cluster, isAccessibleForFree: true,
       image: post.cover ? img(post.cover, lang) : undefined, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID },
-      about: { '@id': HOTEL_ID }, isPartOf: { '@id': SITE_ID }, breadcrumb: { '@id': url + '#breadcrumb' } },
+      about: { '@id': HOTEL_ID }, isPartOf: { '@id': SITE_ID }, breadcrumb: { '@id': url + '#breadcrumb' },
+      speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.post__head h1', '.post__summary'] } },
     crumbNode(url, crumbs),
+    ...(faqOf(post.body).length >= 2 ? [{ '@type': 'FAQPage', '@id': url + '#faq', url, inLanguage: lang, isPartOf: { '@id': url + '#article' },
+      mainEntity: faqOf(post.body).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
   ] };
 }
 

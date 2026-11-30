@@ -31,7 +31,7 @@ export function llmsTxt(lang: string, full = false): string {
   const gp = tr ? posts : postsEn;
   if (gp.length) {
     L.push('', tr ? '## Rehberler (blog)' : '## Guides (blog)');
-    for (const p of gp) L.push(`- [${p.title}](${absUrl(p.url)}): ${p.description}`);
+    for (const p of gp) L.push(`- [${p.title}](${absUrl(p.url)}): ${p.summary ?? p.description}`);
   }
   if (policies.length) {
     L.push('', tr ? '## Kurumsal politikalar' : '## Corporate policies');
