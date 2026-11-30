@@ -1,6 +1,6 @@
 # Çevre taraması: blog için yer listesi ve içerik güçlendirme yöntemi
 
-Tarih: 2026-11-30. Kaynaklar: (1) OpenStreetMap koordinatları, (2) Google Haritalar canlı taraması (tarayıcıda, otel konumu merkezli arama; puan, yorum sayısı ve koordinat), (3) otelin verdiği isimler. Mesafeler otelin koordinatından kuş uçuşu hesaplandı. Süre = kuş uçuşu mesafe × 1,25 ÷ 80 m/dk, en az 2 dakika (diğer yazılardaki yöntemle aynı). Google puanları 2026-11-30 görüntüsüdür ve değişir; çalışma saatleri taranmadı.
+Tarih: 2026-11-30. Kaynaklar: (1) OpenStreetMap koordinatları, (2) Google Haritalar canlı taraması (tarayıcıda, otel konumu merkezli arama; puan, yorum sayısı ve koordinat), (3) Otelin verdiği isimler. Mesafeler otelin koordinatından kuş uçuşu hesaplandı. Süre = kuş uçuşu mesafe × 1,25 ÷ 80 m/dk, en az 2 dakika (diğer yazılardaki yöntemle aynı). Google puanları 2026-11-30 görüntüsüdür ve değişir; çalışma saatleri taranmadı.
 
 ## 1. Gruplanmış liste
 
