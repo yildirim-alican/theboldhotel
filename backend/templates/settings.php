@@ -1,5 +1,5 @@
 <h1>Ayarlar</h1>
-<p class="muted">Bu değerler sitenin tek doğruluk kaynağıdır (NAP, GTM, HMS, doğrulama kodları). Kaydettikten sonra <a href="/yonetim/yayinla">Yayınla</a>. Gizli anahtarlar (token'lar) burada değil, sunucudaki <code>.env</code> dosyasındadır.</p>
+<p class="muted">Bu değerler sitenin tek doğruluk kaynağıdır (NAP, GTM, HMS, doğrulama kodları). Kaydettikten sonra <a href="/admin/yayinla">Yayınla</a>. Gizli anahtarlar (token'lar) burada değil, sunucudaki <code>.env</code> dosyasındadır.</p>
 <?php $groupNames = ['nap' => 'Ad, adres, iletişim (NAP)', 'hotel' => 'Otel bilgileri', 'tracking' => 'Ölçümleme', 'booking' => 'Rezervasyon (HMS)', 'maps' => 'Harita', 'verification' => 'Arama motoru doğrulama kodları', 'site' => 'Site', 'general' => 'Genel']; ?>
 <form method="post">
   <?= csrf_field() ?>

@@ -72,10 +72,10 @@ final class Auth
     public static function require(string $module): array
     {
         $u = self::user();
-        if (!$u) redirect('/yonetim/giris');
-        if ($u['must_change_password'] && !str_starts_with((string)parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/yonetim/hesabim')) {
+        if (!$u) redirect('/admin/giris');
+        if ($u['must_change_password'] && !str_starts_with((string)parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/admin/hesabim')) {
             flash('Devam etmeden önce geçici parolanızı değiştirin.', 'warn');
-            redirect('/yonetim/hesabim');
+            redirect('/admin/hesabim');
         }
         if (!self::can($module)) { http_response_code(403); exit('Bu modüle erişim yetkiniz yok.'); }
         return $u;
@@ -84,7 +84,7 @@ final class Auth
     /** Giriş (kimliği doğrulanmış, 2FA bekleyen) ve oturumdaki herkes için yalnızca kimlik ister; modül izni aramaz. */
     public static function requireLogin(): array
     {
-        return self::user() ?? redirect('/yonetim/giris');
+        return self::user() ?? redirect('/admin/giris');
     }
 
     private static function logAttempt(string $email, bool $ok, string $reason): void

@@ -181,7 +181,7 @@ final class Integrations
 
     public static function googleRedirectUri(): string
     {
-        return rtrim((string)env('SITE_URL', ''), '/') . '/yonetim/entegrasyonlar/google/donus';
+        return rtrim((string)env('SITE_URL', ''), '/') . '/admin/entegrasyonlar/google/donus';
     }
 
     public static function googleAuthUrl(string $state): string

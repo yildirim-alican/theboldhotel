@@ -5,7 +5,7 @@ namespace TBH;
 /** Panel: kullanıcı yönetimi (yalnızca yönetici) ve "Hesabım" (herkes: parola, oturumlar). Her POST: CSRF + yetki + denetim izi. */
 final class Users
 {
-    /** /yonetim/kullanicilar — liste, ekle, düzenle, kilit aç, parola sıfırla, oturumları sonlandır. */
+    /** /admin/kullanicilar — liste, ekle, düzenle, kilit aç, parola sıfırla, oturumları sonlandır. */
     public static function screen(bool $post): never
     {
         $me = Auth::require('users');
@@ -65,7 +65,7 @@ final class Users
             } else {
                 flash('İşlem yapılamadı.', 'err');
             }
-            if (!$notice) redirect('/yonetim/kullanicilar');
+            if (!$notice) redirect('/admin/kullanicilar');
         }
         $users = q('SELECT u.*, (SELECT COUNT(*) FROM tbh_user_sessions s WHERE s.user_id = u.id AND s.revoked_at IS NULL AND s.last_seen_at > NOW() - INTERVAL 15 MINUTE) AS live_sessions FROM tbh_users u ORDER BY u.active DESC, u.role, u.name')->fetchAll();
         $matrix = Auth::permissions();
@@ -82,7 +82,7 @@ final class Users
         return (int)q("SELECT COUNT(*) FROM tbh_users WHERE role = 'admin' AND active = 1 AND id <> ?", [$target['id']])->fetchColumn() === 0;
     }
 
-    /** /yonetim/hesabim — kendi parolanı değiştir, oturumlarını gör ve sonlandır. */
+    /** /admin/hesabim — kendi parolanı değiştir, oturumlarını gör ve sonlandır. */
     public static function account(bool $post): never
     {
         $me = Auth::requireLogin();
@@ -92,13 +92,13 @@ final class Users
                 $new = (string)($_POST['new'] ?? '');
                 if ($new !== (string)($_POST['confirm'] ?? '')) flash('Yeni parola ve tekrarı aynı değil.', 'err');
                 elseif ($err = Auth::changePassword((int)$me['id'], (string)($_POST['current'] ?? ''), $new)) flash($err, 'err');
-                else { flash('Parolanız değiştirildi; diğer oturumlarınız sonlandırıldı.'); redirect('/yonetim/'); }
+                else { flash('Parolanız değiştirildi; diğer oturumlarınız sonlandırıldı.'); redirect('/admin/'); }
             } elseif ($action === 'revoke_others') {
                 $n = Auth::revokeSessions((int)$me['id'], (string)($_SESSION['stoken'] ?? ''));
                 audit('sessions_revoked', 'user', (string)$me['id'], null, ['count' => $n]);
                 flash("$n diğer oturum sonlandırıldı.");
             }
-            redirect('/yonetim/hesabim');
+            redirect('/admin/hesabim');
         }
         $current = hash('sha256', (string)($_SESSION['stoken'] ?? ''));
         $sessions = q('SELECT token_hash, ip, user_agent, created_at, last_seen_at FROM tbh_user_sessions WHERE user_id = ? AND revoked_at IS NULL ORDER BY last_seen_at DESC', [$me['id']])->fetchAll();

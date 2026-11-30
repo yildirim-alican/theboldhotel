@@ -1,5 +1,5 @@
 <h1>Entegrasyonlar</h1>
-<p class="muted">Ölçümleme, reklam ve SEO araçlarını buradan bağlayın. Herkese açık kimlikler siteye <a href="/yonetim/yayinla">Yayınla</a> ile aktarılır; token ve API anahtarları şifreli saklanır, ekrana geri yazılmaz. İzleyiciler ziyaretçi onayı olmadan veri toplamaz.</p>
+<p class="muted">Ölçümleme, reklam ve SEO araçlarını buradan bağlayın. Herkese açık kimlikler siteye <a href="/admin/yayinla">Yayınla</a> ile aktarılır; token ve API anahtarları şifreli saklanır, ekrana geri yazılmaz. İzleyiciler ziyaretçi onayı olmadan veri toplamaz.</p>
 <?php if (!$secretsReady): ?>
   <div class="flash warn">Sunucuda <code>APP_KEY</code> tanımlı değil: kimlik alanları kaydedilebilir, ancak token / API anahtarı alanları kaydedilemez. <code>php -r "echo base64_encode(random_bytes(32));"</code> çıktısını <code>.env</code> dosyasına <code>APP_KEY=</code> olarak ekleyin.</div>
 <?php endif ?>

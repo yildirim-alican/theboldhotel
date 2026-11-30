@@ -22,7 +22,7 @@ RewriteRule ^(composer\.(json|lock)|\.env.*|.*\.sql(\.gz)?)$ - [F,L]
 
 # --- Panel ve API → PHP ön denetleyici (Authorization başlığını PHP'ye geçir) ---
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
-RewriteRule ^(yonetim|api)(/.*)?$ _app/index.php [L,QSA]
+RewriteRule ^(admin|yonetim|api)(/.*)?$ _app/index.php [L,QSA]
 
 # --- Yönlendirmeler (panel > Yönlendirmeler + görsel göçü) ---
 {{REDIRECTS}}

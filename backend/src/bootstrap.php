@@ -75,7 +75,7 @@ function start_session(): void
     if (session_status() === PHP_SESSION_ACTIVE) return;
     $secure = (($_SERVER['HTTPS'] ?? '') === 'on') || env('APP_ENV') === 'production';
     session_name('tbh_admin');
-    session_set_cookie_params(['lifetime' => 0, 'path' => '/yonetim', 'secure' => $secure, 'httponly' => true, 'samesite' => 'Strict']);
+    session_set_cookie_params(['lifetime' => 0, 'path' => '/admin', 'secure' => $secure, 'httponly' => true, 'samesite' => 'Strict']);
     session_start();
     // 15 dk boşta kalma zaman aşımı
     if (isset($_SESSION['last']) && time() - $_SESSION['last'] > 900) { session_unset(); session_regenerate_id(true); }

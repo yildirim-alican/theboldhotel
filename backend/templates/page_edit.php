@@ -12,7 +12,7 @@
   <?php endif ?>
   <label for="status">Çeviri durumu</label>
   <select id="status" name="status"><?php foreach (['draft' => 'Taslak', 'llm' => 'LLM önerisi', 'reviewed' => 'Revize edildi', 'approved' => 'Onaylı'] as $v => $t): ?><option value="<?= $v ?>" <?= ($row['status'] ?? 'draft') === $v ? 'selected' : '' ?>><?= $t ?></option><?php endforeach ?></select>
-  <p><button class="btn gold" type="submit">Kaydet</button> <a href="/yonetim/sayfalar">Listeye dön</a></p>
+  <p><button class="btn gold" type="submit">Kaydet</button> <a href="/admin/sayfalar">Listeye dön</a></p>
 </form>
 <div>
   <div class="card"><h2 style="margin-top:0">Google önizlemesi</h2>

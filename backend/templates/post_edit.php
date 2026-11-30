@@ -1,6 +1,6 @@
 <?php $row = ($_SESSION['post_draft'] ?? null) ?: $row; unset($_SESSION['post_draft']); ?>
 <h1><?= e($title) ?></h1>
-<p><a href="/yonetim/blog">← Listeye dön</a></p>
+<p><a href="/admin/blog">← Listeye dön</a></p>
 <form method="post" class="grid" style="grid-template-columns:1.618fr 1fr;align-items:start">
   <?= csrf_field() ?><input type="hidden" name="id" value="<?= e($row['id'] ?? 0) ?>">
   <div class="card">

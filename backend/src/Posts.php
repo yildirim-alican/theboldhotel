@@ -42,7 +42,7 @@ final class Posts
         if ($status === 'published' && (!meta_len_ok($data['seo_title'], 'title') || !meta_len_ok($data['description'], 'description'))) $errors[] = 'Yayın için SEO başlığı 50–60, açıklama 140–160 karakter olmalı.';
         if ($status === 'published' && !$data['cover']) $errors[] = 'Yayın için kapak görseli seçin.';
         if (q('SELECT 1 FROM tbh_posts WHERE slug = ? AND id <> ?', [$slug, $id])->fetch()) $errors[] = 'Bu URL başka bir yazıda kullanılıyor.';
-        if ($errors) { flash(implode(' ', $errors), 'err'); $_SESSION['post_draft'] = $data; redirect('/yonetim/blog?id=' . $id); }
+        if ($errors) { flash(implode(' ', $errors), 'err'); $_SESSION['post_draft'] = $data; redirect('/admin/blog?id=' . $id); }
         if ($id) {
             $old = q('SELECT slug, status, published_at FROM tbh_posts WHERE id = ?', [$id])->fetch();
             q('UPDATE tbh_posts SET slug=?, kind=?, title=?, seo_title=?, description=?, body=?, cover=?, related_room=?, valid_from=?, valid_to=?, promo_code=?, terms=?, status=?, published_at = COALESCE(published_at, IF(? = "published", NOW(), NULL)) WHERE id = ?',
@@ -57,7 +57,7 @@ final class Posts
         }
         audit($id ? 'update' : 'create', 'post', (string)$id, null, ['slug' => $slug, 'status' => $status]);
         flash('Kaydedildi. Siteye yansıması için Yayınla.' . ($kind === 'campaign' && $data['promo_code'] ? ' Not: kampanya kodunun HMS\'de tanımlı olduğundan emin olun.' : ''));
-        redirect('/yonetim/blog?id=' . $id);
+        redirect('/admin/blog?id=' . $id);
     }
 
     /** İzin verilen etiketler dışındakiler temizlenir (script, style, on* öznitelikleri vb.). */

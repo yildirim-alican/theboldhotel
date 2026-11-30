@@ -3,11 +3,11 @@ use TBH\Auth;
 $u = Auth::user();
 // [adres, etiket, modül|null]  — null: giriş yapmış herkese açık
 $nav = [
-    ['/yonetim/', 'Genel bakış', 'dashboard'], ['/yonetim/talepler', 'Talepler', 'leads'], ['/yonetim/sayfalar', 'Sayfalar ve SEO', 'pages'],
-    ['/yonetim/odalar', 'Odalar', 'rooms'], ['/yonetim/mekanlar', 'İstanbul simgeleri', 'landmarks'], ['/yonetim/blog', 'Blog', 'posts'], ['/yonetim/medya', 'Medya', 'media'], ['/yonetim/yonlendirmeler', 'Yönlendirmeler', 'redirects'],
-    ['/yonetim/404', '404 kayıtları', 'notfound'], ['/yonetim/ai-gorunurluk', 'AI görünürlüğü', 'ai'], ['/yonetim/diller', 'Diller', 'settings'],
-    ['/yonetim/ayarlar', 'Ayarlar', 'settings'], ['/yonetim/entegrasyonlar', 'Entegrasyonlar', 'integrations'], ['/yonetim/kanallar', 'Kanallar', 'channels'],
-    ['/yonetim/kullanicilar', 'Kullanıcılar', 'users'], ['/yonetim/denetim', 'Denetim izi', 'settings'], ['/yonetim/yayinla', 'Yayınla', 'publish'], ['/yonetim/hesabim', 'Hesabım', null],
+    ['/admin/', 'Genel bakış', 'dashboard'], ['/admin/talepler', 'Talepler', 'leads'], ['/admin/sayfalar', 'Sayfalar ve SEO', 'pages'],
+    ['/admin/odalar', 'Odalar', 'rooms'], ['/admin/mekanlar', 'İstanbul simgeleri', 'landmarks'], ['/admin/blog', 'Blog', 'posts'], ['/admin/medya', 'Medya', 'media'], ['/admin/yonlendirmeler', 'Yönlendirmeler', 'redirects'],
+    ['/admin/404', '404 kayıtları', 'notfound'], ['/admin/ai-gorunurluk', 'AI görünürlüğü', 'ai'], ['/admin/diller', 'Diller', 'settings'],
+    ['/admin/ayarlar', 'Ayarlar', 'settings'], ['/admin/entegrasyonlar', 'Entegrasyonlar', 'integrations'], ['/admin/kanallar', 'Kanallar', 'channels'],
+    ['/admin/kullanicilar', 'Kullanıcılar', 'users'], ['/admin/denetim', 'Denetim izi', 'settings'], ['/admin/yayinla', 'Yayınla', 'publish'], ['/admin/hesabim', 'Hesabım', null],
 ];
 $current = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $f = flash();
@@ -60,9 +60,9 @@ code{background:var(--stone-low);padding:1px 6px;border-radius:6px}
   <nav class="side" aria-label="Panel menüsü">
     <div class="brand">THE BOLD · PANEL</div>
     <?php foreach ($nav as [$href, $label, $mod]): if ($mod !== null && !Auth::can($mod)) continue; ?>
-      <a href="<?= e($href) ?>" class="<?= $current === $href || ($href !== '/yonetim/' && str_starts_with((string)$current, $href)) ? 'on' : '' ?>"><?= e($label) ?></a>
+      <a href="<?= e($href) ?>" class="<?= $current === $href || ($href !== '/admin/' && str_starts_with((string)$current, $href)) ? 'on' : '' ?>"><?= e($label) ?></a>
     <?php endforeach ?>
-    <div class="me"><?= e($u['name'] ?? '') ?> · <?= e($u['role'] ?? '') ?><br><a href="/yonetim/cikis">Çıkış</a></div>
+    <div class="me"><?= e($u['name'] ?? '') ?> · <?= e($u['role'] ?? '') ?><br><a href="/admin/cikis">Çıkış</a></div>
   </nav>
   <main>
     <?php if ($f): ?><div class="flash <?= e($f[0]) ?>" role="status"><?= e($f[1]) ?></div><?php endif ?>

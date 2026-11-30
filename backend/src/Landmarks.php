@@ -21,15 +21,15 @@ final class Landmarks
                 q('DELETE FROM tbh_landmarks WHERE id = ?', [(string)$_POST['delete']]);
                 audit('delete', 'landmark', (string)$_POST['delete']);
                 flash('Simge silindi.');
-                redirect('/yonetim/mekanlar');
+                redirect('/admin/mekanlar');
             }
-            if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $id) || strlen($id) > 60) { flash('Kimlik küçük harf, rakam ve tire içermeli (ör. galata-kulesi).', 'err'); redirect('/yonetim/mekanlar'); }
+            if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $id) || strlen($id) > 60) { flash('Kimlik küçük harf, rakam ve tire içermeli (ör. galata-kulesi).', 'err'); redirect('/admin/mekanlar'); }
             $art = (string)($_POST['art'] ?? '');
             $category = (string)($_POST['category'] ?? 'monument');
             $collection = (string)($_POST['collection'] ?? 'icon');
-            if (!isset(self::ARTS[$art]) || !isset(self::CATEGORIES[$category]) || !isset(self::COLLECTIONS[$collection])) { flash('Çizim veya kategori geçersiz.', 'err'); redirect('/yonetim/mekanlar?id=' . rawurlencode($id)); }
+            if (!isset(self::ARTS[$art]) || !isset(self::CATEGORIES[$category]) || !isset(self::COLLECTIONS[$collection])) { flash('Çizim veya kategori geçersiz.', 'err'); redirect('/admin/mekanlar?id=' . rawurlencode($id)); }
             $media = trim((string)($_POST['media_id'] ?? '')) ?: null;
-            if ($media && !q('SELECT 1 FROM tbh_media WHERE id = ?', [$media])->fetchColumn()) { flash('Bu medya kimliği kütüphanede yok.', 'err'); redirect('/yonetim/mekanlar?id=' . rawurlencode($id)); }
+            if ($media && !q('SELECT 1 FROM tbh_media WHERE id = ?', [$media])->fetchColumn()) { flash('Bu medya kimliği kütüphanede yok.', 'err'); redirect('/admin/mekanlar?id=' . rawurlencode($id)); }
             $old = q('SELECT * FROM tbh_landmarks WHERE id = ?', [$id])->fetch() ?: null;
             SiteRepository::upsert('tbh_landmarks', ['id' => $id, 'art' => $art, 'category' => $category, 'collection' => $collection, 'media_id' => $media, 'verified' => !empty($_POST['verified']) ? 1 : 0,
                 'active' => !empty($_POST['active']) ? 1 : 0, 'sort' => max(0, min(999, (int)($_POST['sort'] ?? 0)))]);
@@ -41,7 +41,7 @@ final class Landmarks
             }
             audit($old ? 'update' : 'create', 'landmark', $id, $old, ['art' => $art, 'verified' => !empty($_POST['verified'])]);
             flash('Simge kaydedildi. Sitede görünmesi için "Yayınla" ile derleme başlatın.');
-            redirect('/yonetim/mekanlar');
+            redirect('/admin/mekanlar');
         }
         $edit = null;
         if (isset($_GET['id'])) {
