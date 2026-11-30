@@ -96,7 +96,7 @@ final class SiteRepository
             // 5) Odalar + çeviri + olanak + görsel bağlantıları
             foreach ($site['rooms'] as $i => $r) {
                 self::upsert('tbh_rooms', ['id' => $r['id'], 'route_key' => $r['route'], 'hms_code' => ($r['hms_code'] ?? '') ?: null, 'size_m2' => $r['size_m2'],
-                    'occupancy_min' => $r['occupancy_min'], 'occupancy_max' => $r['occupancy_max'], 'bed' => $r['bed'], 'sort' => $i]);
+                    'occupancy_min' => $r['occupancy_min'], 'occupancy_max' => $r['occupancy_max'], 'occupancy_extra' => (int)($r['occupancy_extra'] ?? 0), 'bed' => $r['bed'], 'sort' => $i]);
                 q('DELETE FROM tbh_room_translations WHERE room_id = ? AND lang NOT IN (' . $keep(array_keys($r['i18n'])) . ')', [$r['id']]);
                 foreach ($r['i18n'] as $lang => $t) {
                     q('REPLACE INTO tbh_room_translations (room_id, lang, name, title, description, summary, highlight, view) VALUES (?,?,?,?,?,?,?,?)',
@@ -188,7 +188,8 @@ final class SiteRepository
             $rooms[] = [
                 'id' => $r['id'], 'route' => $r['route_key'], 'hms_code' => (string)($r['hms_code'] ?? ''),
                 'size_m2' => $size === null ? null : (fmod($size, 1.0) === 0.0 ? (int)$size : $size),
-                'occupancy_min' => (int)$r['occupancy_min'], 'occupancy_max' => (int)$r['occupancy_max'], 'bed' => $r['bed'],
+                'occupancy_min' => (int)$r['occupancy_min'], 'occupancy_max' => (int)$r['occupancy_max'],
+                ...((int)$r['occupancy_extra'] > 0 ? ['occupancy_extra' => (int)$r['occupancy_extra']] : []), 'bed' => $r['bed'],
                 'amenities' => $roomAmen[$r['id']] ?? [], 'images' => $roomMedia[$r['id']] ?? [], 'i18n' => $rtx[$r['id']] ?? [],
             ];
         }
