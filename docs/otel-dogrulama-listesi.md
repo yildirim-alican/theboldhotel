@@ -1,162 +1,119 @@
-# The Bold Hotel Şişli — Bilgi Doğrulama Listesi
+# Otelden doğrulanacaklar
 
-**Kime:** Otel yönetimi / ön büro
-**Neden:** Eski blog yazılarında otelin sunup sunmadığı bilinmeyen özellikler yazıyordu (örneğin fitness merkezi, kapalı otopark, evcil hayvan kabulü). Google ve ChatGPT, Perplexity gibi yapay zeka aramaları bu bilgileri otelin resmi özellikleri gibi alıntılıyor. Yanlış bir bilgi misafir şikâyetine ve olumsuz yoruma yol açabilir. Bu yüzden doğrulanana kadar yeni siteden çıkarıldılar.
+Bu liste, sitede yayınlanmadan önce otel yönetiminden teyit edilmesi gereken açık soruları içerir. Cevaplanan maddeler [otel-bilgileri.md](otel-bilgileri.md) dosyasına taşınır ve buradan silinir. "Evet" denen bilgi sitede, `Hotel` şemasında ve `llms.txt` içinde yayınlanır; "Hayır" denen bilgi yayınlanmaz, gerekirse SSS'te açıkça belirtilir.
 
-**Nasıl doldurulur:**
-- Her satırda **Evet** / **Hayır** / **Kısmen** işaretleyin.
-- Gerekiyorsa "Not" sütununa ayrıntıyı yazın: ücret, saat, koşul vb.
-- "Evet" denen özellikler sitede, Google'ın okuduğu otel bilgisinde (schema) ve yapay zeka özet dosyasında (llms.txt) yayınlanır.
+**Nasıl doldurulur:** her satırda Evet / Hayır / Kısmen yazın; ücret, saat ya da koşul varsa Not sütununa ekleyin.
 
----
+## A. Hizmetler
 
-## 0. Oda tipleri (en kritik — sitede 7 tip yayında)
-Oda ölçüleri otelden alındı (2026-11-30); eski 14/18/22 m² değerleri geçersizdir. Boş kalan alanlar sitede **gösterilmez** (uydurulmaz).
+| # | Soru | Not |
+|---|---|---|
+| A1 | Wi-Fi ücretsiz mi? Hız (Mbps) biliniyorsa yazın. | |
+| A2 | Kişi başı kahvaltı ücreti sitede gösterilsin mi? | Ücret: |
+| A3 | Kahvaltının odaya servis ücreti var mı? | |
+| A4 | Evcil hayvan kabul ediliyor mu? Boyut ya da tür sınırı, ek ücret? | |
+| A5 | Fitness merkezi ya da spor salonu var mı? | |
+| A6 | Otopark otelin kendi otoparkı mı, anlaşmalı mı? | |
+| A7 | Havalimanı transfer ücretleri (İST / SAW) sitede gösterilsin mi? | Ücret: |
+| A8 | Ayakkabı süngeri var mı? | |
+| A9 | Çay-kahve istasyonu gün boyu ücretsiz mi? | |
+| A10 | Saç kurutma makinesi odalarda var mı? | |
+| A11 | Sigara içilebilen oda var mı? | |
+| A12 | Engelli misafirler için uygun oda ya da asansör erişimi var mı? Asansör var mı? | |
 
-| Oda tipi | m² | Yatak düzeni | Kişi (en az–en çok) | Manzara | HMS oda kodu | Fotoğraf var mı? |
-|---|---|---|---|---|---|---|
-| Single | 12 | (sitede: tek kişilik) | 1 | | | |
-| Double Standart | 20 | çift veya iki ayrı (onay bekliyor) | 1–2 | | | ✓ |
-| Twin | 28 | (sitede: iki ayrı tek) | 2 | | | |
-| Triple | 28 | yan yana üç ayrı yatak | 3 | | | |
-| King | 34 | (sitede: king size) | 2 | | | |
-| Deluxe | 34 | (boş, gösterilmez) | 2 (talep üzerine +1; ek ücret bilinmiyor) | Şehir | | ✓ |
-| Deluxe Jacuzzi Suit | 34 | (sitede: çift kişilik) | 2 | | | ✓ |
+## B. Odalar
 
-- ~~Eski 18 m² "Suit Oda" hangi tipe karşılık geliyor?~~ **Cevaplandı: Deluxe** (2026-11-24). Fotoğrafları ve bilgileri Deluxe'a taşındı; `/suit-oda/` → `/deluxe-oda/` 301.
-- Single, Twin, King ve Triple için profesyonel fotoğraf çekimi gerekiyor (canlı sitede bu tiplerin fotoğrafı yok). O zamana kadar sitede "Fotoğraf yakında" marka görseli duruyor; başka odanın fotoğrafı gösterilmiyor.
-
-## 0b. Canlı siteden doğrulandı (işlendi)
-Giriş 14:00 / çıkış 12:00 · kahvaltı kontinental, oda fiyatına dahil değil · ana yemek ve akşam yemeği servisi yok, sıcak içecek servisi var (otelden, 2026-11-29) · kablosuz internet, klima, TV, özel banyo (Standart/Suit sayfaları) · 7/24 resepsiyon · havalimanı transferi · büyük ve küçük havlular · günlük, haftalık ve uzun süreli konaklama.
-
-## A. Blog yazılarından çıkarılan iddialar
-Toplam 26 cümle, 8 konu altında toplandı. Parantez içindeki sayı, iddianın kaç cümlede geçtiğini gösterir.
-
-| # | Soru | Evet / Hayır / Kısmen | Not (ücret, saat, koşul) |
-|---|---|---|---|
-| A1 | **Wi-Fi ücretsiz mi?** (Kablosuz internetin varlığı doğrulandı; "ücretsiz" ve "yüksek hızlı" ifadeleri doğrulanmadı) | ☐ E ☐ H ☐ K | Hız (Mbps) biliniyorsa: |
-| A2 | ~~Kahvaltı oda fiyatına dahil mi?~~ **Cevaplandı: dahil değil** (canlı site). Kişi başı kahvaltı ücretini sitede göstermek ister misiniz? | ☐ E ☐ H | Ücret: |
-| A3 | ~~Kahvaltı odaya servis edilebiliyor mu?~~ **Cevaplandı: evet, odaya servis edilebilir** (2026-11-29). Ücreti bilinmiyor, yazılmaz. | ✓ E | |
-| A4 | Kahvaltı saatleri nedir? Açık büfe mi, set menü mü? | — | Saat: ___ – ___ · Tür: |
-| A5 | **Evcil hayvan kabul ediliyor mu?** (4 cümle) | ☐ E ☐ H ☐ K | Boyut/tür sınırı, ek ücret: |
-| A6 | **Fitness merkezi / spor salonu var mı?** (1 cümle) | ☐ E ☐ H | |
-| A7 | ~~Kapalı otopark var mı?~~ **Cevaplandı: evet, ücretsiz kapalı otopark** (2026-11-29). Otelin kendi otoparkı mı, anlaşmalı mı bilinmiyor. | ✓ E | |
-| A8 | ~~Havalimanı transferi ücretli mi?~~ **Cevaplandı: ücretli** (rezervasyonda belirtilir). İST / SAW ücretleri sitede gösterilmez. | ✓ Ücretli | |
-| A9 | ~~Klima diğer tiplerde de var mı?~~ **Cevaplandı: tüm odalarda klima var.** | ✓ E |  |
-| A10 | ~~Çelik kasa, dikiş kiti?~~ **Cevaplandı: çelik kasa ve dikiş kiti var** (2026-11-29). Ayakkabı süngeri doğrulanmadı, yazılmaz. | ✓ E (kasa, dikiş kiti) | |
-| A11 | ~~Çamaşır yıkama ve ütü?~~ **Cevaplandı:** ütü ücretsiz; çamaşır ve kuru temizleme ücretli (bir günde teslim). | ✓ E | |
-| A12 | **Çay-kahve istasyonu** gün boyu ücretsiz mi? (Odadaki çay-kahve seti doğrulanmış durumda.) | ☐ E ☐ H | |
-
-## B. Oda olanakları (sitede henüz gösterilmiyor)
-
-| # | Soru | Evet / Hayır | Not |
-|---|---|---|---|
-| B1 | ~~Odalarda televizyon var mı?~~ **Cevaplandı: evet** (tüm odalar). | ✓ E | |
-| B2 | Odalarda saç kurutma makinesi var mı? | ☐ E ☐ H | |
-| B3 | Suit Oda'da yatak düzeni nedir? (Örn. 1 çift + 1 tek) | — | |
-| B4 | Standart Oda'da çift kişilik yatak mı, iki tek yatak seçeneği de var mı? | — | |
-| B5 | ~~Oda servisi?~~ **Cevaplandı:** kahvaltı odaya servis edilir; 24 saat oda servisi sitede yazılmaz (otel belirtmek istemiyor). | ✓ | |
-| B6 | Sigara içilebilen oda var mı? | ☐ E ☐ H | |
-| B7 | Engelli misafirler için uygun oda veya asansör erişimi var mı? | ☐ E ☐ H ☐ K | Ayrıntı: |
-| B8 | Asansör var mı? | ☐ E ☐ H | |
+| # | Soru | Not |
+|---|---|---|
+| B1 | Double Standart odada çift kişilik yatak mı, iki ayrı yatak seçeneği de var mı? | |
+| B2 | Deluxe odanın yatak düzeni nedir? | |
+| B3 | Deluxe odada talep üzerine eklenen kişi için ücret var mı? | |
+| B4 | Triple oda için ayrı fotoğraf var mı? (Şu an Twin fotoğrafı kullanılıyor.) | |
+| B5 | Her oda tipinin HMS oda kodu | |
+| B6 | Aile odası ya da birbirine bağlantılı odalar var mı? | |
 
 ## C. Konaklama kuralları ve fiyat
 
-| # | Soru | Cevap |
+| # | Soru | Not |
 |---|---|---|
-| C1–C2 | Giriş 14:00 / çıkış 12:00 (otel tarafından 12:00 olarak bildirildi). Doğrulandı mı? | ☐ E ☐ H → ___ |
-| C3 | Erken giriş / geç çıkış mümkün mü, ücreti nedir? | |
-| C4 | Gecelik fiyat aralığı (en düşük – en yüksek, TL veya EUR) | ___ – ___ |
-| C5 | İptal politikası (kısa özet) | |
-| C6 | Çocuk politikası (yaş, ek yatak, bebek yatağı) | |
-| C7 | Kabul edilen ödeme yöntemleri | ☐ Nakit ☐ Kredi kartı ☐ Havale ☐ Döviz |
-| C8 | Toplam oda sayısı hâlâ **36** mı? | ☐ E ☐ H → ___ |
-| C9 | Personelin konuştuğu diller | |
+| C1 | Giriş 14:00 / çıkış 12:00 doğru mu? | |
+| C2 | Erken giriş ve geç çıkış mümkün mü? Ücreti? | |
+| C3 | Gecelik fiyat aralığı (en düşük – en yüksek) | |
+| C4 | İptal politikası (kısa özet) | |
+| C5 | Çocuk politikası (yaş, ek yatak, bebek yatağı) | |
+| C6 | Kabul edilen ödeme yöntemleri | |
+| C7 | Personelin konuştuğu diller | |
+| C8 | Telefon ve WhatsApp gece de yanıtlanıyor mu? (Resepsiyonun 7/24 açık olduğu doğrulandı.) | |
 
 ## D. Sağlık turizmi sayfası
-Sağlık turizmi sayfasındaki hastane listesi, siz doğrulayana kadar yayında değil.
 
-| # | Soru | Cevap |
+Hastane listesi, siz doğrulayana kadar sayfada temkinli yazılır.
+
+| # | Soru | Not |
 |---|---|---|
-| D1 | Misafirlerinizin en sık gittiği hastane ve klinikler (en az 4) ve otelden araçla süre | 1. ___ (__ dk) 2. ___ 3. ___ 4. ___ |
-| D2 | Otel ↔ hastane transferi yapılıyor mu? Ücret? | |
-| D3 | Uzun konaklama indirimi var mı? (Kaç geceden itibaren?) | |
-| D4 | Tercüman veya asistan yönlendirmesi yapılabiliyor mu? | |
+| D1 | Misafirlerin en sık gittiği hastane ve klinikler (en az 4) ve otelden araçla süre | |
+| D2 | Otel ile hastane arasında transfer yapılıyor mu? Ücreti? | |
+| D3 | Uzun konaklama indirimi var mı? Kaç geceden itibaren? | |
+| D4 | Tercüman ya da asistan yönlendirmesi yapılabiliyor mu? | |
 | D5 | Hasta için özel diyet ve yemek talebi karşılanabiliyor mu? | |
-| D6 | Sağlık Turizmi Yetki Belgesi var mı? (Varsa numarası) | |
-| D7 | Anlaşmalı hastane veya aracı firma var mı? (Partner kodu tanımlamak için) | |
+| D6 | Sağlık Turizmi Yetki Belgesi var mı? Numarası? | |
+| D7 | Anlaşmalı hastane ya da aracı firma var mı? | |
 
 ## E. Körfez, Orta Doğu ve aile misafirleri
-Bu bilgiler Arapça ve Farsça sayfalar için gerekli.
 
-| # | Soru | Evet / Hayır | Not |
-|---|---|---|---|
-| E1 | Kahvaltıda helal ürün garantisi var mı? | ☐ E ☐ H | |
-| E2 | Aile odası veya birbirine bağlantılı odalar var mı? | ☐ E ☐ H | |
-| E3 | Odalarda kıble yönü işareti veya seccade talebi karşılanıyor mu? | ☐ E ☐ H | |
+Arapça ve Farsça sayfalar için gerekli.
+
+| # | Soru | Not |
+|---|---|---|
+| E1 | Kahvaltıda helal ürün garantisi var mı? | |
+| E2 | Odalarda kıble yönü işareti ya da seccade talebi karşılanıyor mu? | |
 
 ## F. Belgeler, görseller ve hesaplar
 
-| # | Konu | Cevap / Aksiyon |
+| # | Konu | Not |
 |---|---|---|
-| F1 | Turizm Bakanlığı belge numarası ve türü ("Ulusal Turizm" bloğu için) | |
-| F2 | Resmi yıldız sınıflandırması var mı? (Yoksa sitede yıldız iddiası yazılmayacak.) | ☐ Var: ___ ☐ Yok |
-| F3 | **Bina dış cephesinin gece görseli** (`theboldhotel-kac-yildiz.jpg`) gerçek bir fotoğraf mı, yoksa render veya düzenlenmiş görsel mi? | ☐ Gerçek ☐ Render |
-| F4 | "Sürdürülebilir Satın Alma" ve "Çevre ve Atık Yönetimi" politika metinlerinde kelimeler bitişik yazılmış ("olanolumsuz etkilerimizia zaltarakk…"). Düzeltilmiş Word/PDF metni gönderilebilir mi? | |
-| F5 | Google Tag Manager'daki **Google Ads hesabı (AW-11230636686)** hâlâ kullanılıyor mu? Kimin yönetiminde? | |
-| F6 | HMS online rezervasyon (booking engine) adresi ve sorumlu firma iletişim bilgisi | |
-| F7 | Logo'nun vektör dosyası (AI / SVG / PDF) | |
-| F8 | Booking.com, Expedia, TripAdvisor ve Google İşletme Profili bağlantıları (aynı ad, adres ve telefon olduğundan emin olmak için) | |
+| F1 | Turizm Bakanlığı belge numarası ve türü | |
+| F2 | Resmi yıldız sınıflandırması var mı? (Yoksa sitede yıldız iddiası yazılmaz.) | |
+| F3 | Bina dış cephesinin gece görseli (`theboldhotel-kac-yildiz.jpg`) gerçek fotoğraf mı, render mı? Render ise `media.json` içinde belirtilir ya da galeriden çıkarılır. | |
+| F4 | "Sürdürülebilir Satın Alma" ve "Çevre ve Atık Yönetimi" politika metinleri bozuk (kelimeler bitişik); düzeltilmiş metin gönderilebilir mi? Dosya: `frontend/src/data/seed/policies.json`. | |
+| F5 | GTM'deki Google Ads hesabı (`AW-11230636686`) hâlâ kullanılıyor mu? Kullanılmıyorsa etiket silinir ve CSP'den `doubleclick` / `googlesyndication` alanları kaldırılır. | |
+| F6 | HMS online rezervasyon adresi ve sorumlu firma iletişim bilgisi | |
+| F7 | Logonun vektör dosyası (AI, SVG ya da PDF) | |
+| F8 | Booking.com, Expedia, TripAdvisor ve Google İşletme Profili bağlantıları (ad, adres ve telefonun aynı olduğundan emin olmak için) | |
 
----
+## G. Konum ve çevre
 
-### Yazılım ekibi için: cevaplar nereye işlenir?
+| # | Soru | Not |
+|---|---|---|
+| G1 | Yürüme süreleri ve otel koordinatı doğru mu? Süreler OpenStreetMap yaya rotasından hesaplandı; OSM'de "No:28" adres kaydı yok. Kapıdan metro girişine gerçek süre nedir? Düzeltme `site.json → places[].walk_min` ve metin/SSS içinde yapılır; harita `npm run map:build` ile yenilenir. | |
+| G2 | Blogda işletme adlarının (Escapist, Babylon, Nardis Jazz Club, Zorlu PSM, Bowl Room, Goblin Oyun Kulübü, kafe ve restoranlar) anılması ve haritaya bağlanması için otel onayı var mı? Yazılarda "önerilen yer" dili yok; yalnızca bilgi ve yol tarifi bağlantısı. | |
+| G3 | "Gece geç dönseniz de resepsiyon 7/24 açık" ve "konumunuzu bir yakınınızla paylaşın" ifadeleri yeni yazılarda geçiyor; otel itiraz eder mi? | |
+| G4 | Mayadroom (yürüyerek yaklaşık 7 dk) Konum sayfasında ve `llms.txt` içinde kalsın mı? Ana sayfadan çıkarıldı. | |
+
+### Mekân bilgileri (web taramasından; otelden alınmış bilgi değildir)
+
+Yazılarda fiyat, kesin seans ve çalışma saati yazılmaz; okur işletmenin kendi sayfasına yönlendirilir. Aşağıdakilerin güncelliği kontrol edilmelidir.
+
+| # | Mekân ve bilgi | Kaynak |
+|---|---|---|
+| H1 | **Escapist** (Trump Towers AVM B4): hâlâ açık mı? Beş oda, TR/EN anlatım, seans yaklaşık 60 dk, 2–5 oyuncu, grup VR 13 yaş ve üzeri | Time Out, oyun inceleme siteleri |
+| H2 | **Babylon** (Bomontiada): canlı müzik salonu olarak çalışıyor mu? Otele kuş uçuşu yaklaşık 2 km | Çevre taraması |
+| H3 | **Zorlu PSM** yaklaşık 23 dk yürüme; İstanbul Caz Festivali (haziran sonu – temmuz başı) ve Akbank Caz Festivali (ekim) takvimi hâlâ geçerli mi? | İKSV, Akbank Sanat |
+| H4 | **Nardis Jazz Club** (Galata Kulesi yakını): kapasite yaklaşık 120, hâlâ açık mı? | Cornucopia etkinlik listesi |
+| H5 | **Bowl Room** (İstiklal Caddesi): dokuz hatlı bowling, hâlâ açık mı, hat ayırtılıyor mu? | Time Out İstanbul |
+| H6 | Kutu oyunu: Kadıköy'de Goblin Oyun Kulübü ve Meetup buluşmaları doğru mu? Otel çevresinde doğrulanmış bir oyun kafesi bulunamadı; yazıda bu açıkça söyleniyor. | Kafe rehberi, Meetup |
+| H7 | Genel bilgiler: Pierre Loti'ye teleferikle çıkılması, Kız Kulesi'ne tekne, Emirgan'da bahar lalesi, Çamlıca Kulesi'nin Anadolu Yakası'nda olması | Genel bilgi |
+| H8 | Yazılardaki harita bağlantıları (`frontend/src/data/venues.json`) doğru işletmeye gidiyor mu? Birkaçını elle açıp kontrol edin. | |
+
+Bulunamayan ya da eklenmeyen yerler: Atatürk Orman Çiftliği ve MaltepePort (ad ve konum teyidi bekleniyor).
+
+## Cevapları işleme
+
 | Cevap | Yapılacak |
 |---|---|
-| A1–A12 "Evet" | `frontend/scripts/blog-merge-plan.json` → `unverified_claims.patterns` listesinden ilgili ifadeyi silin, sonra `npm run blog:migrate` çalıştırın. Ücret ya da koşul varsa ("Kısmen") cümleyi editör düzeltsin. Ayrıca otel olanağı olarak panelde `tbh_amenities` tablosuna ekleyin (`verified = 1`). |
-| A1–A12 "Hayır" | Bir şey yapılmaz; ifade zaten yayında değil. Bilgi SSS'e "Otelimizde fitness merkezi bulunmamaktadır" gibi eklenebilir; yapay zeka aramalarda net "hayır" cevabı da değerlidir. |
-| B, C | Panel → Ayarlar (`checkin_time`, `checkout_time`, `price_range`) ve phpMyAdmin → `tbh_amenities.verified`, `tbh_rooms.bed`. |
-| D | phpMyAdmin → `tbh_places` (type = `Hospital`, `drive_min`, koordinat); sağlık turizmi sayfası metni. |
-| E | Arapça ve Farsça içerik briefi; `tbh_amenities`. |
-| F3 "Render" | `media.json` içinde görsele "render" notu ekleyin veya görseli galeriden çıkarın; gerçek fotoğraf gibi sunulmamalı. |
-| F4 | `frontend/src/data/seed/policies.json` metnini güncelleyin. |
-| F5 | GTM denetimi: kullanılmıyorsa etiketi silin, ardından CSP'den `doubleclick` / `googlesyndication` alanlarını kaldırın. |
-
-## Yürüme süreleri (OSM yürüme rotasıyla düzeltildi — otel doğrulaması bekliyor)
-Eski sitedeki "metroya 1 dk, Cevahir 6 dk" iddiaları gerçek yürüme rotalarıyla örtüşmüyordu. Süreler, otelin yayımlanmış koordinatından (`site.json` → `lat/lng`) OpenStreetMap yürüme rotasıyla yeniden hesaplandı ve **"yaklaşık"** diye yazıldı:
-
-| Nokta | Mesafe | Süre |
-|---|---|---|
-| Mecidiyeköy metro (en yakın giriş) | ≈ 520 m | 7 dk |
-| Mecidiyeköy Metrobüs durağı | ≈ 820 m | 11 dk |
-| Trump AVM | ≈ 900 m | 12 dk |
-| Astoria | ≈ 930 m | 12 dk |
-| Cevahir AVM | ≈ 1160 m | 15 dk |
-| Gayrettepe metro | ≈ 1210 m | 16 dk |
-
-- Selahattin Pınar Caddesi'nin metro girişine **en yakın** noktasından bile rota 4 dk sürüyor; yani "1 dk" hiçbir bina numarası için doğru değil. Gerçek bina caddenin neresindeyse süre 4–7 dk arasındadır.
-- **Otel doğrulamalı:** (1) Koordinat doğru mu (OSM'de "No:28" adres kaydı yok), (2) kapıdan metro girişine gerçek süre. Düzeltme gerekirse `site.json` → `places[].walk_min` ve meta/SSS metinleri güncellenir; haritayı yenilemek için `npm run map:build`.
-
-## Oda metrekareleri (otelden, 2026-11-30)
-Single 12 m² · Double Standart 20 m² · Twin 28 m² · Triple 28 m² · King 34 m² · Deluxe 34 m² · Deluxe Jacuzzi Suit 34 m². Eski değerler (14 / 18 / 22 m²) canlı siteden kalmaydı; geçersizdir.
-
-Deluxe Oda kapasitesi (otelden, 2026-11-30): 2 kişiliktir; talep edilirse +1 kişi eklenebilir. Sitede "2–3 kişilik" yazılmaz.
-
-## G. Eğlence ve şehir rehberleri (2026-11-30 yazıları)
-Kaynak: web taraması (yayın listeleri, bilet ve etkinlik siteleri) ve genel bilgi; otelden alınmış bilgi değildir. Yazılarda fiyat, kesin seans ve çalışma saati **yazılmadı**; okur işletmenin kendi sayfasına yönlendirilir. Aşağıdakilerin işaretlenmesi veya düzeltilmesi gerekir.
-
-| # | Soru | Evet / Hayır / Kısmen | Kaynak ve not |
-|---|---|---|---|
-| G1 | Blogda işletme adlarının (Escapist, Babylon, Nardis Jazz Club, Zorlu PSM, Bowl Room, Goblin Oyun Kulübü, kafe ve restoranlar) anılması ve haritaya bağlanması için **otel onayı** var mı? | ☐ E ☐ H | Yazılarda “önerilen yer” dili yok; yalnızca bilgi ve yol tarifi bağlantısı. |
-| G2 | **Escapist** (Trump Towers AVM B4, Mecidiyeköy Yolu Cad. No:12): hâlâ açık mı? Beş oda, Türkçe ve İngilizce anlatım, seans yaklaşık 60 dk, 2–5 oyuncu, grup VR 13 yaş ve üzeri doğru mu? | ☐ E ☐ H ☐ K | Time Out, oyun inceleme siteleri ve ziyaretçi yorumu. Fiyat yazılmadı. |
-| G3 | **Babylon** (Bomontiada, Şişli) canlı müzik salonu olarak çalışıyor mu? Otele uzaklığı kuş uçuşu yaklaşık 2 km (çevre taraması); ulaşım süresi doğrulanmadı. | ☐ E ☐ H | Yazı: “takvimde gösteri yoksa gece yok”; program mekânın sayfasından izlenir. |
-| G4 | **Zorlu PSM** otelden yaklaşık 23 dk yürüme (doğrulanmış liste). İstanbul Caz Festivali (İKSV) haziran sonu–temmuz başı, Akbank Caz Festivali ekimde ve ekim programında Zorlu PSM ile Babylon var: yıllık takvim hâlâ geçerli mi? | ☐ E ☐ K | Akbank Sanat, İKSV, Türkiye Today. Yazıda yıl ve tarih verilmedi. |
-| G5 | **Nardis Jazz Club** (Galata Kulesi yakını): kapasite yaklaşık 120, şehrin en eski caz kulüplerinden biri, hâlâ açık mı? | ☐ E ☐ K | Cornucopia etkinlik listesi. |
-| G6 | **Bowl Room** (İstiklal Caddesi): dokuz hatlı bowling, hâlâ açık mı, hat ayırtılıyor mu? | ☐ E ☐ H ☐ K | Time Out İstanbul. |
-| G7 | Kutu oyunu: Kadıköy’de **Goblin Oyun Kulübü**, Bakırköy’de benzer oyun kafeleri ve Meetup’ta İstanbul kutu oyunu buluşmaları doğru mu? Otelin çevresinde doğrulanmış bir oyun kafesi **bulunamadı**; yazıda bu açıkça söyleniyor. | ☐ E ☐ H ☐ K | Bir kafe rehberi ve Meetup listeleri. Mekânın adı için ikinci kaynak yok. |
-| G8 | Taksim’e Şişli-Mecidiyeköy’den **M2 ile aktarmasız** gidiliyor (Konum sayfasındaki bilgi) ve istasyon otelden yaklaşık 7 dk yürüme. | ☐ E ☐ H | Doğrulanmış liste. |
-| G9 | Sultanahmet, çarşılar ve Boğaz yazılarındaki genel bilgiler: Pierre Loti’ye **teleferik** ile çıkılması, Kız Kulesi’ne **tekne**, Emirgan’da **bahar lalesi**, Çamlıca Kulesi’nin Anadolu Yakası’nda olması. | ☐ E ☐ K | Genel bilgi; yürüme süresi yazılmadı, kapalı gün ve ücret yerlerin kendi sayfasına bırakıldı. |
-| G10 | AVM süreleri: Trump AVM 12, Astoria 12, Cevahir 15, Kanyon 22, Zorlu Center 23 dk. | ☐ E ☐ H | Doğrulanmış liste; yazıda “yaklaşık” deniyor. |
-| G11 | Yazılardaki **harita bağlantıları** doğru işletmeye gidiyor mu? | ☐ E ☐ K | `frontend/src/data/venues.json` sorguları; yanlış çıkan sorgu düzeltilir. Birkaç bağlantıyı elle açıp kontrol edin. |
-| G12 | “Gece geç dönseniz de resepsiyon 7/24 açık” ifadesi yeni yazılarda tekrarlanıyor; “konumunuzu bir yakınınızla paylaşın” genel bir güvenlik önerisi. Otel bu ifadelere itiraz eder mi? | ☐ E ☐ H | Resepsiyon 7/24 doğrulandı. |
-| G13 | Yeni görseller Wikimedia Commons’tan, açık lisansla (Babylon: Vano111ru, CC BY 4.0). | — | `media.json → credit` alanı; sitede “Fotoğraf kredileri” bölümünde otomatik listelenir. |
+| A, B (evet) | Panel → Odalar / olanaklar; `site.json` ile birlikte [otel-bilgileri.md](otel-bilgileri.md) güncellenir |
+| A, B (hayır) | Bilgi yayınlanmaz; gerekirse SSS'e "Otelimizde … bulunmamaktadır" eklenir |
+| C | Panel → Ayarlar (`checkin_time`, `checkout_time`, `price_range`) |
+| D | Panel → Yerler (`Hospital`, `drive_min`, koordinat); sağlık turizmi sayfası metni |
+| E | Arapça ve Farsça içerik için gereksinim |
+| F | İlgili dosya satırlarda belirtilmiştir |
