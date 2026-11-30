@@ -2,28 +2,30 @@
 // Sağlık turizmi (Kurumsal altında). Yalnızca otelin kendi sitesinde doğrulanan hizmetler; hastane listesi otel onayı bekliyor.
 import SectionHead from '../components/SectionHead.astro';
 import PageHero from '../components/PageHero.astro';
+import Short from '../components/Short.astro';
 import FAQ from '../components/FAQ.astro';
 import LeadForm from '../components/LeadForm.astro';
 import RoomCard from '../components/RoomCard.astro';
-import { pageText, rooms, places } from '../lib/data';
+import { pageText, rooms, places, pathFor } from '../lib/data';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('medical', lang);
 const tr = lang === 'tr';
 const hospitals = places.filter((p) => p.type === 'Hospital');
 const pillars = [
-  { t: tr ? 'Günlük temizlik' : 'Daily cleaning', d: tr ? 'Odalar her gün temizlenir ve dezenfekte edilir; giriş öncesi ve çıkış sonrası hijyen kurallarına göre hazırlanır.' : 'Rooms are cleaned and disinfected daily and prepared to hygiene rules before arrival and after departure.' },
-  { t: tr ? '7/24 resepsiyon' : '24/7 reception', d: tr ? 'Gece geç saatte taburcu olan misafirler için resepsiyon her saat açık.' : 'Reception is open at every hour, even for late-night discharges.' },
-  { t: tr ? 'Havalimanı transferi' : 'Airport transfer', d: tr ? 'Havalimanlarından otele transfer mevcut. Hastane ulaşımını resepsiyonla planlayın.' : 'Transfers from the airports are available. Plan hospital journeys with reception.' },
+  { t: tr ? 'Günlük temizlik' : 'Daily cleaning', d: tr ? 'Odalar her gün temizlenir ve dezenfekte edilir.' : 'Rooms are cleaned and disinfected every day.' },
+  { t: tr ? '7/24 resepsiyon' : '24/7 reception', d: tr ? 'Geç saatte gelen misafir için de resepsiyon her saat açık.' : 'The front desk is open at every hour, including for late arrivals.' },
+  { t: tr ? 'Havalimanı transferi' : 'Airport transfer', d: tr ? 'Havalimanı transferi ücretlidir; rezervasyonda belirtmeniz yeterli, özel karşılama personeli sizi karşılar.' : 'The airport transfer is paid; mention it when you book and a dedicated welcome host will meet you.' },
   { t: tr ? 'Uzun konaklama' : 'Longer stays', d: tr ? 'Günlük, haftalık veya daha uzun konaklamalar için rezervasyon yapılabilir.' : 'Rooms can be booked for daily, weekly or longer stays.' },
 ];
 const steps = tr
-  ? [['Talep', 'Tarihleri, kişi sayısını ve tercih ettiğiniz oda tipini bize iletin.'], ['Teyit', 'Ekibimiz müsaitliği otel sistemimizden kontrol edip size döner.'], ['Transfer', 'Varışınız ve hastane ulaşımınız birlikte planlanır.'], ['Konaklama', 'Metroya yürüme mesafesinde bir oda sizi bekler.']]
-  : [['Request', 'Send us your dates, number of guests and preferred room type.'], ['Confirm', 'Our team checks availability in the hotel system and gets back to you.'], ['Transfer', 'Your arrival and hospital journeys are planned together.'], ['Stay', 'A room within walking distance of the metro awaits you.']];
+  ? [['Talep', 'Tarihleri, kişi sayısını ve tercih ettiğiniz oda tipini bize iletin.'], ['Teyit', 'Ekibimiz müsaitliği kontrol edip size döner.'], ['Transfer', 'Havalimanı transferi gerekiyorsa rezervasyonda belirtilir.'], ['Konaklama', 'Metroya yaklaşık 7 dakika yürüme mesafesinde oda hazırdır.']]
+  : [['Request', 'Send us your dates, number of guests and preferred room type.'], ['Confirm', 'Our team checks availability and gets back to you.'], ['Transfer', 'If you need the airport transfer, it is noted when you book.'], ['Stay', 'Your room is ready, about a 7-minute walk from the metro.']];
 const companionRooms = rooms.filter((r) => ['twin', 'standard', 'triple'].includes(r.id));
 ---
 <PageHero title={tx.h1} lead={tx.summary} image="koridor-01" lang={lang}>
   <a href="#talep" class="btn btn--outline btn--arrow">{tr ? 'Konaklama talebi gönder' : 'Send a stay request'}</a>
 </PageHero>
+<Short text={tx.short} lang={lang} links={[[tr ? 'Kurumsal' : 'Corporate', pathFor('corporate', lang)], [tr ? 'Konum' : 'Location', pathFor('location', lang)], [tr ? 'Odalar' : 'Rooms', pathFor('rooms', lang)]]} />
 
 <section class="sec sec--tight on-stone">
   <div class="wrap bento bento--quad">
@@ -51,8 +53,8 @@ const companionRooms = rooms.filter((r) => ['twin', 'standard', 'triple'].includ
       <h2 class="title-md">{tr ? 'Şişli\'nin sağlık merkezlerine yakın' : 'Close to Şişli\'s medical centres'}</h2>
       {hospitals.length
         ? <table class="facts"><tbody>{hospitals.map((h) => <tr><th scope="row">{h[lang]}</th><td>{h.walk_min ? `${h.walk_min} ${tr ? 'dk yürüme' : 'min walk'}` : ''}</td></tr>)}</tbody></table>
-        : <p class="lead">{tr ? 'Hastanenizi formda belirtin; ekibimiz otelden ulaşım süresini ve transfer seçeneklerini iletsin.' : 'Tell us your hospital in the form and our team will share travel times and transfer options.'}</p>}
-      <p class="muted small">{tr ? 'The Bold Hotel Şişli tıbbi hizmet vermez; konaklama ve ulaşım desteği sağlar.' : 'The Bold Hotel Şişli does not provide medical services; it offers accommodation and transport support.'}</p>
+        : <p class="lead">{tr ? 'Hastanenizi formda belirtin; ekibimiz otelden ulaşım süresini iletsin.' : 'Tell us your hospital in the form and our team will share the travel time from the hotel.'}</p>}
+      <p class="muted small">{tr ? 'The Bold Hotel Şişli tıbbi hizmet vermez; yalnızca konaklama sunar.' : 'The Bold Hotel Şişli does not provide medical services; it offers accommodation only.'}</p>
     </div>
     <FAQ routeKey={routeKey} lang={lang} stacked />
   </div>

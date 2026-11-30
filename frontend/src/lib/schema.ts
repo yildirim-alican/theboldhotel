@@ -49,8 +49,10 @@ export function roomNode(roomId: string, lang: string) {
   return {
     '@type': 'HotelRoom', '@id': absUrl(pathFor(r.route, lang)) + '#room', name: tx.name, description: tx.summary,
     ...(r.size_m2 ? { floorSize: { '@type': 'QuantitativeValue', value: r.size_m2, unitCode: 'MTK' } } : {}),
+    url: absUrl(pathFor(r.route, lang)), inLanguage: lang,
     occupancy: { '@type': 'QuantitativeValue', minValue: r.occupancy_min, maxValue: r.occupancy_max },
-    ...(r.bed ? { bed: { '@type': 'BedDetails', typeOfBed: { single: 'Single', twin: 'Single', double: 'Double', king: 'King', double_or_twin: 'Double' }[r.bed as string] ?? r.bed, numberOfBeds: r.bed === 'twin' ? 2 : 1 } } : {}),
+    ...(r.occupancy_extra ? { additionalProperty: { '@type': 'PropertyValue', name: lang === 'tr' ? 'Talep üzerine ek kişi' : 'Extra guest on request', value: r.occupancy_extra } } : {}),
+    ...(r.bed ? { bed: { '@type': 'BedDetails', typeOfBed: { single: 'Single', twin: 'Single', triple: 'Single', double: 'Double', king: 'King', double_or_twin: 'Double' }[r.bed as string] ?? r.bed, numberOfBeds: ({ twin: 2, triple: 3 } as Record<string, number>)[r.bed as string] ?? 1 } } : {}),
     amenityFeature: r.amenities.map((a: string) => feature(amenities[a].schema)),
     ...(r.images.length ? { image: r.images.map((id: string) => img(id, lang)).filter(Boolean) } : {}),
     containedInPlace: { '@id': HOTEL_ID },
@@ -106,11 +108,12 @@ export function graphFor(key: string, lang: string) {
     { '@type': 'WebSite', '@id': SITE_ID, url: S.site_url, name: S.hotel_name, inLanguage: languages.map((l) => l.hreflang), publisher: { '@id': ORG_ID } },
     hotelNode(lang),
     { '@type': r.template === 'contact' ? 'ContactPage' : 'WebPage', '@id': url + '#webpage', url, name: tx.title, description: tx.description,
-      inLanguage: lang, isPartOf: { '@id': SITE_ID }, about: { '@id': HOTEL_ID }, breadcrumb: { '@id': url + '#breadcrumb' } },
+      inLanguage: lang, isPartOf: { '@id': SITE_ID }, about: { '@id': HOTEL_ID }, breadcrumb: { '@id': url + '#breadcrumb' },
+      ...(tx.short ? { abstract: tx.short, speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.page-short'] } } : {}) },
     { '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: breadcrumb(key, lang).map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: absUrl(b.url) })) },
   ];
   if (r.template === 'room') g.push(roomNode(r.room!, lang));
   const fq = faqsFor(key);
-  if (fq.length) g.push({ '@type': 'FAQPage', '@id': url + '#faq', mainEntity: fq.map((f) => ({ '@type': 'Question', name: f[lang].q, acceptedAnswer: { '@type': 'Answer', text: f[lang].a } })) });
+  if (fq.length) g.push({ '@type': 'FAQPage', '@id': url + '#faq', url, inLanguage: lang, isPartOf: { '@id': url + '#webpage' }, mainEntity: fq.map((f) => ({ '@type': 'Question', name: f[lang].q, acceptedAnswer: { '@type': 'Answer', text: f[lang].a } })) });
   return { '@context': 'https://schema.org', '@graph': g };
 }

@@ -4,6 +4,7 @@ import SectionHead from '../components/SectionHead.astro';
 import RoomCover from '../components/RoomCover.astro';
 import PageHero from '../components/PageHero.astro';
 import AvailabilityBar from '../components/AvailabilityBar.astro';
+import Short from '../components/Short.astro';
 import FAQ from '../components/FAQ.astro';
 import { rooms, pageText, amenities, pathFor, hotelAmenities } from '../lib/data';
 import { bedLabel, occupancyLabel } from '../lib/rooms';
@@ -16,6 +17,7 @@ const dash = '—';
 const ordered = rooms.slice().sort((a, b) => (b.images?.length ? 1 : 0) - (a.images?.length ? 1 : 0));
 ---
 <PageHero title={tx.h1} lead={tx.summary} lang={lang} />
+<Short text={tx.short} lang={lang} links={[[tr ? 'Konum' : 'Location', pathFor('location', lang)], [tr ? 'Galeri' : 'Gallery', pathFor('gallery', lang)]]} />
 <div class="wrap rooms-bar"><AvailabilityBar lang={lang} /></div>
 
 <section class="sec sec--tight on-stone" aria-label={tr ? 'Oda tipleri' : 'Room types'}>
@@ -50,13 +52,11 @@ const ordered = rooms.slice().sort((a, b) => (b.images?.length ? 1 : 0) - (a.ima
         </tbody>
       </table>
     </div>
-    <p class="muted note">{tr ? '— işaretli bilgiler otel tarafından güncellenmektedir. Kesin oda özellikleri için resepsiyona danışın.' : '— marks details being updated by the hotel. Please ask reception for exact room features.'}</p>
     <ul class="list-check all-hotel">{hotelAmenities.map((a) => <li>{a[lang]}</li>)}</ul>
   </div>
 </section>
 <section class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>
 <style>
   .rooms-bar { padding-block-end: var(--space-6); }
-  .note { font-size: var(--t-1); margin-block-start: var(--space-3); }
   .all-hotel { margin-block-start: var(--space-6); }
 </style>
