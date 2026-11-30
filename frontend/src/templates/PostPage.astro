@@ -6,7 +6,7 @@ import Picture from '../components/Picture.astro';
 import RoomCard from '../components/RoomCard.astro';
 import { postsFor, rooms, pathFor, pageText, routeByKey, settings as S } from '../lib/data';
 import { postGraph } from '../lib/schema';
-import { renderBody, formatDate, readingMinutes } from '../lib/content';
+import { renderBody, formatDate, readingMinutes, headingsOf } from '../lib/content';
 import { kindLabel, campaignState, fmtRange } from '../lib/posts';
 
 const { post, alt = {} } = Astro.props;
@@ -20,6 +20,7 @@ const page: PageMeta = {
 };
 const relRoute = post.related_route ? routeByKey(post.related_route) : null;
 const relRoom = rooms.find((r) => r.id === (post.related_room || relRoute?.room));
+const toc = headingsOf(post.body).filter((h) => !/^(Sık sorulan sorular|Frequently asked questions|İlgili yazılar|Related articles)$/.test(h.text));
 const others = postsFor(lang).filter((p) => p.slug !== post.slug).slice(0, 3);
 ---
 <Base routeKey="blog" lang={lang} page={page} ogImage={post.cover}>
@@ -31,6 +32,7 @@ const others = postsFor(lang).filter((p) => p.slug !== post.slug).slice(0, 3);
         <h1>{post.title}</h1>
       </div>
     </header>
+    {post.summary && <div class="wrap"><p class="post__summary"><strong>{tr ? 'Kısaca: ' : 'In short: '}</strong>{post.summary}</p></div>}
     <div class="wrap"><div class="post__cover card__media"><Picture id={post.cover} lang={lang} eager sizes="(min-width: 1280px) 1280px, 100vw" /></div></div>
 
     {post.kind === 'campaign' && (
@@ -48,7 +50,10 @@ const others = postsFor(lang).filter((p) => p.slug !== post.slug).slice(0, 3);
     )}
 
     <div class="wrap post__layout">
-      <div class="prose" set:html={renderBody(post.body, lang)} />
+      <div class="stack" style="--stack: var(--space-5)">
+        {toc.length >= 4 && <nav class="post__toc" aria-label={tr ? 'Bu yazıda' : 'In this article'}><p class="post__toc-t">{tr ? 'Bu yazıda' : 'In this article'}</p><ol>{toc.map((h) => <li><a href={'#' + h.id}>{h.text}</a></li>)}</ol></nav>}
+        <div class="prose" set:html={renderBody(post.body, lang)} />
+      </div>
       <aside class="panel panel--sticky on-marble" aria-label={tr ? 'Rezervasyon' : 'Booking'}>
         <p class="panel__title">{relRoom ? relRoom.i18n[lang].name : (tr ? 'Odalarımız' : 'Our rooms')}</p>
         <button type="button" class="btn btn--filled btn--arrow" data-open-booking data-loc="post_aside" data-room={relRoom?.id} data-promo={post.promo_code}>{tr ? 'Rezervasyon' : 'Book now'}</button>
@@ -75,6 +80,12 @@ const others = postsFor(lang).filter((p) => p.slug !== post.slug).slice(0, 3);
   .post__head h1 { font-size: var(--t-7); max-inline-size: 16em; }
   .post__meta { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; font-size: var(--t-2); color: var(--ink-muted); }
   .post__cover { aspect-ratio: 21 / 9; border-radius: var(--r-panel); }
+  .post__summary { margin: var(--space-5) 0 var(--space-4); max-inline-size: 46rem; padding: var(--space-4) var(--space-5); border-inline-start: 3px solid var(--gold); background: var(--paper); border-radius: var(--r-card); font-size: var(--t-3); line-height: 1.5; }
+  .post__toc { background: var(--paper); border-radius: var(--r-card); padding: var(--space-4) var(--space-5); font-size: var(--t-2); }
+  .post__toc-t { font-weight: 650; margin: 0 0 var(--space-2); }
+  .post__toc ol { margin: 0; padding-inline-start: 1.2em; display: grid; gap: var(--space-1); }
+  .post__toc a { text-decoration: none; }
+  .post__toc a:hover { text-decoration: underline; }
   .camp { margin-block-start: var(--space-4); display: grid; gap: var(--space-2); }
   .camp__card { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-4); border-radius: var(--r-card); padding: var(--space-5) var(--space-6); }
   .camp__dates { font-family: var(--font-display); font-size: var(--t-5); font-weight: 650; }
