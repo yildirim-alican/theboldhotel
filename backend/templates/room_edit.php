@@ -8,6 +8,7 @@
     <div><label for="bed">Yatak</label><select id="bed" name="bed"><option value="">— (doğrulanmadı)</option><?php foreach (['single' => 'Tek kişilik', 'twin' => 'İki ayrı tek', 'double' => 'Çift kişilik', 'king' => 'King size', 'double_or_twin' => 'Çift veya iki ayrı'] as $k => $v): ?><option value="<?= $k ?>" <?= ($room['bed'] ?? '') === $k ? 'selected' : '' ?>><?= $v ?></option><?php endforeach ?></select></div>
     <div><label for="omin">En az kişi</label><input id="omin" type="number" name="occupancy_min" value="<?= e($room['occupancy_min']) ?>"></div>
     <div><label for="omax">En çok kişi</label><input id="omax" type="number" name="occupancy_max" value="<?= e($room['occupancy_max']) ?>"></div>
+    <div><label for="oextra">Talep üzerine ek kişi</label><input id="oextra" type="number" min="0" max="3" name="occupancy_extra" value="<?= e($room['occupancy_extra'] ?? 0) ?>"></div>
   </div>
   <label><input type="checkbox" name="verified" value="1" <?= !empty($room['verified']) ? 'checked' : '' ?>> m², yatak ve fotoğraflar otelce doğrulandı</label>
   <p class="muted">HMS kodu girilmeyen oda tipi için canlı müsaitlik gösterilemez; misafir talep bırakır.</p>
