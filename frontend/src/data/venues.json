@@ -597,5 +597,138 @@
    "Ortaköy"
   ],
   "m": "transit"
+ },
+ {
+  "q": "Taksim Meydanı İstanbul",
+  "n": [
+   "Taksim Meydanı"
+  ],
+  "m": "transit"
+ },
+ {
+  "q": "Galata Kulesi İstanbul",
+  "n": [
+   "Galata Kulesi",
+   "Galata Tower"
+  ],
+  "m": "transit"
+ },
+ {
+  "q": "Ayasofya İstanbul",
+  "n": [
+   "Ayasofya",
+   "Hagia Sophia"
+  ],
+  "m": "transit"
+ },
+ {
+  "q": "Sultanahmet Camii İstanbul",
+  "n": [
+   "Sultanahmet Camii",
+   "Sultanahmet Mosque"
+  ],
+  "m": "transit"
+ },
+ {
+  "q": "Topkapı Sarayı İstanbul",
+  "n": [
+   "Topkapı Sarayı",
+   "Topkapı Palace"
+  ],
+  "m": "transit"
+ },
+ {
+  "q": "Yerebatan Sarnıcı İstanbul",
+  "n": [
+   "Yerebatan Sarnıcı",
+   "Basilica Cistern"
+  ],
+  "m": "transit"
+ },
+ {
+  "q": "Gülhane Parkı İstanbul",
+  "n": [
+   "Gülhane Parkı",
+   "Gülhane Park"
+  ],
+  "m": "transit"
+ },
+ {
+  "q": "Süleymaniye Camii İstanbul",
+  "n": [
+   "Süleymaniye Camii",
+   "Süleymaniye Mosque"
+  ],
+  "m": "transit"
+ },
+ {
+  "q": "Mısır Çarşısı İstanbul",
+  "n": [
+   "Mısır Çarşısı",
+   "Spice Bazaar"
+  ],
+  "m": "transit"
+ },
+ {
+  "q": "Kapalıçarşı İstanbul",
+  "n": [
+   "Kapalıçarşı",
+   "Grand Bazaar"
+  ],
+  "m": "transit"
+ },
+ {
+  "q": "Balat İstanbul",
+  "n": [
+   "Balat"
+  ],
+  "m": "transit"
+ },
+ {
+  "q": "Pierre Loti Tepesi Eyüpsultan İstanbul",
+  "n": [
+   "Pierre Loti Tepesi",
+   "Pierre Loti Hill"
+  ],
+  "m": "transit"
+ },
+ {
+  "q": "Rumeli Hisarı İstanbul",
+  "n": [
+   "Rumeli Hisarı",
+   "Rumeli Fortress"
+  ],
+  "m": "transit"
+ },
+ {
+  "q": "Emirgan Korusu İstanbul",
+  "n": [
+   "Emirgan Korusu",
+   "Emirgan Grove"
+  ],
+  "m": "transit"
+ },
+ {
+  "q": "Kız Kulesi İstanbul",
+  "n": [
+   "Kız Kulesi",
+   "Maiden’s Tower"
+  ],
+  "m": "transit"
+ },
+ {
+  "q": "Çamlıca Kulesi İstanbul",
+  "n": [
+   "Çamlıca Kulesi",
+   "Çamlıca Tower"
+  ],
+  "m": "transit"
+ },
+ {
+  "q": "Süreyya Operası Kadıköy İstanbul",
+  "n": [
+   "Süreyya Operası"
+  ],
+  "m": "transit"
  }
 ]
