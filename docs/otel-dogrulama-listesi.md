@@ -141,3 +141,22 @@ Eski sitedeki "metroya 1 dk, Cevahir 6 dk" iddiaları gerçek yürüme rotaları
 Single 12 m² · Double Standart 20 m² · Twin 28 m² · Triple 28 m² · King 34 m² · Deluxe 34 m² · Deluxe Jacuzzi Suit 34 m². Eski değerler (14 / 18 / 22 m²) canlı siteden kalmaydı; geçersizdir.
 
 Deluxe Oda kapasitesi (otelden, 2026-11-30): 2 kişiliktir; talep edilirse +1 kişi eklenebilir. Sitede "2–3 kişilik" yazılmaz.
+
+## G. Eğlence ve şehir rehberleri (2026-11-30 yazıları)
+Kaynak: web taraması (yayın listeleri, bilet ve etkinlik siteleri) ve genel bilgi; otelden alınmış bilgi değildir. Yazılarda fiyat, kesin seans ve çalışma saati **yazılmadı**; okur işletmenin kendi sayfasına yönlendirilir. Aşağıdakilerin işaretlenmesi veya düzeltilmesi gerekir.
+
+| # | Soru | Evet / Hayır / Kısmen | Kaynak ve not |
+|---|---|---|---|
+| G1 | Blogda işletme adlarının (Escapist, Babylon, Nardis Jazz Club, Zorlu PSM, Bowl Room, Goblin Oyun Kulübü, kafe ve restoranlar) anılması ve haritaya bağlanması için **otel onayı** var mı? | ☐ E ☐ H | Yazılarda “önerilen yer” dili yok; yalnızca bilgi ve yol tarifi bağlantısı. |
+| G2 | **Escapist** (Trump Towers AVM B4, Mecidiyeköy Yolu Cad. No:12): hâlâ açık mı? Beş oda, Türkçe ve İngilizce anlatım, seans yaklaşık 60 dk, 2–5 oyuncu, grup VR 13 yaş ve üzeri doğru mu? | ☐ E ☐ H ☐ K | Time Out, oyun inceleme siteleri ve ziyaretçi yorumu. Fiyat yazılmadı. |
+| G3 | **Babylon** (Bomontiada, Şişli) canlı müzik salonu olarak çalışıyor mu? Otele uzaklığı kuş uçuşu yaklaşık 2 km (çevre taraması); ulaşım süresi doğrulanmadı. | ☐ E ☐ H | Yazı: “takvimde gösteri yoksa gece yok”; program mekânın sayfasından izlenir. |
+| G4 | **Zorlu PSM** otelden yaklaşık 23 dk yürüme (doğrulanmış liste). İstanbul Caz Festivali (İKSV) haziran sonu–temmuz başı, Akbank Caz Festivali ekimde ve ekim programında Zorlu PSM ile Babylon var: yıllık takvim hâlâ geçerli mi? | ☐ E ☐ K | Akbank Sanat, İKSV, Türkiye Today. Yazıda yıl ve tarih verilmedi. |
+| G5 | **Nardis Jazz Club** (Galata Kulesi yakını): kapasite yaklaşık 120, şehrin en eski caz kulüplerinden biri, hâlâ açık mı? | ☐ E ☐ K | Cornucopia etkinlik listesi. |
+| G6 | **Bowl Room** (İstiklal Caddesi): dokuz hatlı bowling, hâlâ açık mı, hat ayırtılıyor mu? | ☐ E ☐ H ☐ K | Time Out İstanbul. |
+| G7 | Kutu oyunu: Kadıköy’de **Goblin Oyun Kulübü**, Bakırköy’de benzer oyun kafeleri ve Meetup’ta İstanbul kutu oyunu buluşmaları doğru mu? Otelin çevresinde doğrulanmış bir oyun kafesi **bulunamadı**; yazıda bu açıkça söyleniyor. | ☐ E ☐ H ☐ K | Bir kafe rehberi ve Meetup listeleri. Mekânın adı için ikinci kaynak yok. |
+| G8 | Taksim’e Şişli-Mecidiyeköy’den **M2 ile aktarmasız** gidiliyor (Konum sayfasındaki bilgi) ve istasyon otelden yaklaşık 7 dk yürüme. | ☐ E ☐ H | Doğrulanmış liste. |
+| G9 | Sultanahmet, çarşılar ve Boğaz yazılarındaki genel bilgiler: Pierre Loti’ye **teleferik** ile çıkılması, Kız Kulesi’ne **tekne**, Emirgan’da **bahar lalesi**, Çamlıca Kulesi’nin Anadolu Yakası’nda olması. | ☐ E ☐ K | Genel bilgi; yürüme süresi yazılmadı, kapalı gün ve ücret yerlerin kendi sayfasına bırakıldı. |
+| G10 | AVM süreleri: Trump AVM 12, Astoria 12, Cevahir 15, Kanyon 22, Zorlu Center 23 dk. | ☐ E ☐ H | Doğrulanmış liste; yazıda “yaklaşık” deniyor. |
+| G11 | Yazılardaki **harita bağlantıları** doğru işletmeye gidiyor mu? | ☐ E ☐ K | `frontend/src/data/venues.json` sorguları; yanlış çıkan sorgu düzeltilir. Birkaç bağlantıyı elle açıp kontrol edin. |
+| G12 | “Gece geç dönseniz de resepsiyon 7/24 açık” ifadesi yeni yazılarda tekrarlanıyor; “konumunuzu bir yakınınızla paylaşın” genel bir güvenlik önerisi. Otel bu ifadelere itiraz eder mi? | ☐ E ☐ H | Resepsiyon 7/24 doğrulandı. |
+| G13 | Yeni görseller Wikimedia Commons’tan, açık lisansla (Babylon: Vano111ru, CC BY 4.0). | — | `docs/foto-kaynaklari.md`; sitede “Fotoğraf kredileri” bölümünde otomatik listelenir. |
