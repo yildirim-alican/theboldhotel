@@ -6,9 +6,8 @@ import PageHero from '../components/PageHero.astro';
 import Picture from '../components/Picture.astro';
 import FAQ from '../components/FAQ.astro';
 import LeadForm from '../components/LeadForm.astro';
-import RoomCard from '../components/RoomCard.astro';
 import BrandIcon from '../components/BrandIcon.astro';
-import { pageText, rooms, places, policies, settings as S } from '../lib/data';
+import { pageText, rooms, places, policies, amenities, pathFor, settings as S } from '../lib/data';
 import { bedLabel } from '../lib/rooms';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('corporate', lang);
@@ -122,12 +121,39 @@ const steps = tr
   ? [['Talebinizi iletin', 'Konuyu seçip formu doldurun. Sağlık bilgisi yazmanız gerekmez.'], ['Ekibimiz dönüş yapar', 'Tarih, kişi sayısı ve ihtiyaçlarınızı sizinle konuşur.'], ['Konaklama planlanır', 'Müsaitlik ve koşullar netleştikten sonra rezervasyon yapılır.']]
   : [['Send your request', 'Choose a topic and fill in the form. You do not need to share health details.'], ['Our team replies', 'We talk through dates, number of guests and your needs.'], ['The stay is arranged', 'Once availability and terms are clear, the booking is made.']];
 
-const around = [
-  { h: tr ? 'Ulaşım' : 'Transport', ids: ['metro', 'metrobus', 'gayrettepe'] },
-  { h: tr ? 'İş ve vize' : 'Business and visas', ids: ['astoria', 'astoria-vize', 'trump-avm'] },
-  { h: tr ? 'Sağlık' : 'Health', ids: ['florence-nightingale'] },
-  { h: tr ? 'Alışveriş ve sahne' : 'Shopping and stage', ids: ['mecidiyekoy-avm', 'cevahir', 'kanyon', 'zorlu-center'] },
-].map((g) => ({ h: g.h, items: g.ids.map(walk).filter((p) => p && p.walk_min) }));
+// Anlaşmalı otel ağı (otel yönetimi beyanı, 2026-12-02). Kesin rakamlar gelince yalnızca burası güncellenir.
+const NETWORK = { own: Number(S.number_of_rooms), partners: [25, 35], walkMin: 5 };
+const networkTotal = NETWORK.own + NETWORK.partners.reduce((x, y) => x + y, 0);
+const partnerRooms = NETWORK.partners.reduce((x, y) => x + y, 0);
+const guarantee = tr
+  ? {
+      title: 'Kapasite ve konaklama garantisi',
+      lead: `${NETWORK.own} odamız dolduğunda misafirleriniz yolda kalmaz. Yaklaşık ${NETWORK.walkMin} dakika mesafedeki anlaşmalı iki otelle yaklaşık ${partnerRooms} oda daha ayırabiliyoruz.`,
+      own: 'The Bold Hotel Şişli', partner: 'Anlaşmalı otel', away: `yaklaşık ${NETWORK.walkMin} dk`, totalL: 'ağımızla toplam konaklama kapasitesi',
+      items: [
+        ['Aynı koşullar, aynı kalite', 'Kapasiteyi aşan misafirleriniz anlaşmalı otellerimizde aynı koşullar ve kalitede konaklar; bunun için kontenjan ayrılır.'],
+        ['Aynı mahalle', `Anlaşmalı oteller yaklaşık ${NETWORK.walkMin} dakika mesafede. Grubunuz dağılmaz, ulaşım derdi yaşamaz.`],
+        ['Tek muhatap', 'Talebinizi bize iletirsiniz; yerleşim planını ekibimiz sizinle paylaşır.'],
+      ],
+      note: 'Birden fazla acenta, şirket ya da kurumla aynı dönemde çalıştığımızda da kapasiteyi bu ağla dengeliyoruz. Anlaşmalı otellerin bilgisini talebiniz üzerine paylaşırız.',
+      cta: 'Kapasite için yazın',
+    }
+  : {
+      title: 'Capacity and accommodation guarantee',
+      lead: `When our ${NETWORK.own} rooms are full, your guests are not left without a place. Two partner hotels about ${NETWORK.walkMin} minutes away give us roughly ${partnerRooms} more rooms.`,
+      own: 'The Bold Hotel Şişli', partner: 'Partner hotel', away: `about ${NETWORK.walkMin} min`, totalL: 'total accommodation capacity across our network',
+      items: [
+        ['Same terms, same quality', 'Guests beyond our capacity stay in our partner hotels on the same terms and at the same quality; an allotment is set aside for this.'],
+        ['The same neighbourhood', `The partner hotels are about ${NETWORK.walkMin} minutes away. Your group stays together and has no transport worries.`],
+        ['One point of contact', 'You send your request to us; our team shares the rooming plan with you.'],
+      ],
+      note: 'When we work with several agents, companies or organisations at the same time, we balance capacity across this network. We share details of the partner hotels on request.',
+      cta: 'Ask about capacity',
+    };
+const roomRows = rooms.map((r) => ({
+  r, name: r.i18n[lang].name, href: pathFor(r.route, lang),
+  extras: ['sitting_area', 'city_view', 'jacuzzi'].filter((k) => r.amenities.includes(k)).map((k) => amenities[k][lang]),
+}));
 ---
 <PageHero title={tx.h1} lead={tx.summary} image="lobi-resepsiyon-02" lang={lang}>
   <a href="#talep" class="btn btn--filled btn--arrow">{tr ? 'Talep gönder' : 'Send a request'}</a>
@@ -176,45 +202,66 @@ const around = [
   <div class="wrap">
     <SectionHead id="rooms-h" title={tr ? 'Odalar ve kapasite' : 'Rooms and capacity'}
       lead={tr ? `${S.number_of_rooms} odada yedi oda tipi. Her odada kablosuz internet, klima, TV, özel banyo, çay-kahve seti, çelik kasa ve dikiş kiti var.` : `${S.number_of_rooms} rooms in seven types. Every room has wireless internet, air conditioning, TV, a private bathroom, a tea and coffee set, a safe and a sewing kit.`} />
-    <div class="grid-cards">
-      {rooms.map((r) => (
-        <div class="rc">
-          <RoomCard room={r} lang={lang} />
-          <p class="rc__f">{[`${r.size_m2} m²`, `${tr ? 'Kapasite' : 'Capacity'}: ${r.occupancy_max} ${tr ? 'kişi' : 'guests'}`, bedLabel(r.bed, lang), r.amenities.includes('sitting_area') ? (tr ? 'Oturma grubu' : 'Seating group') : null].filter(Boolean).join(' · ')}</p>
-        </div>
-      ))}
+    <div class="table-wrap rt-wrap" tabindex="0" role="region" aria-labelledby="rooms-h">
+      <table class="rt">
+        <thead><tr>
+          <th scope="col">{tr ? 'Oda tipi' : 'Room type'}</th>
+          <th scope="col">{tr ? 'Boyut' : 'Size'}</th>
+          <th scope="col">{tr ? 'Kapasite' : 'Capacity'}</th>
+          <th scope="col">{tr ? 'Yatak' : 'Bed'}</th>
+          <th scope="col">{tr ? 'Öne çıkanlar' : 'Highlights'}</th>
+        </tr></thead>
+        <tbody>
+          {roomRows.map(({ r, name, href, extras }) => (
+            <tr>
+              <th scope="row"><a href={href}>{name}</a></th>
+              <td>{r.size_m2} m²</td>
+              <td>{r.occupancy_max} {tr ? 'kişi' : r.occupancy_max === 1 ? 'guest' : 'guests'}</td>
+              <td>{bedLabel(r.bed, lang)}</td>
+              <td>{extras.length ? extras.join(' · ') : '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
 
-<section class="sec on-stone-low" aria-labelledby="around-h">
+<section class="sec on-marble" id="garanti" aria-labelledby="garanti-h">
   <div class="wrap">
-    <SectionHead id="around-h" title={tr ? 'Çevre ve ulaşım' : 'Around the hotel'}
-      lead={tr ? 'Yürüme süreleri yaklaşık değerlerdir.' : 'Walking times are approximate.'} />
-    <div class="around">
-      {around.map((g) => (
-        <div class="around__g">
-          <h3 class="eyebrow">{g.h}</h3>
-          <ul role="list">{g.items.map((p: any) => <li><span>{p[lang]}</span><span class="around__t">{p.walk_min} {tr ? 'dk' : 'min'}</span></li>)}</ul>
-        </div>
+    <SectionHead id="garanti-h" title={guarantee.title} lead={guarantee.lead} />
+    <div class="net" role="group" aria-label={guarantee.totalL}>
+      <div class="net__n" data-reveal><span class="net__v">{NETWORK.own}</span><span class="net__l">{guarantee.own}</span></div>
+      <span class="net__op" aria-hidden="true">+</span>
+      {NETWORK.partners.map((n, i) => (
+        <>
+          <div class="net__n" data-reveal><span class="net__v">~{n}</span><span class="net__l">{guarantee.partner}</span><span class="net__d">{guarantee.away}</span></div>
+          <span class="net__op" aria-hidden="true">{i === NETWORK.partners.length - 1 ? '=' : '+'}</span>
+        </>
       ))}
+      <div class="net__n net__n--total" data-reveal><span class="net__v">~{networkTotal}</span><span class="net__l">{guarantee.totalL}</span></div>
     </div>
+    <div class="bento bento--quad net__items">
+      {guarantee.items.map(([h, d]) => <article class="stat" data-reveal><h3 class="stat__t">{h}</h3><p class="stat__l">{d}</p></article>)}
+    </div>
+    <p class="net__note">{guarantee.note}</p>
+    <div class="net__cta"><a class="btn btn--filled btn--arrow" href="#talep" data-topic="agency">{guarantee.cta}</a></div>
   </div>
 </section>
 
 <section class="sec on-stone" id="talep" aria-labelledby="talep-h">
-  <div class="wrap form-panel">
-    <div class="stack" style="--stack: var(--space-5)">
-      <h2 id="talep-h" class="title-md">{tr ? 'Talep formu' : 'Request form'}</h2>
-      <p class="muted">{tr ? 'Konuyu seçip kısaca yazın; ekibimiz size dönecek.' : 'Choose a topic and tell us briefly; our team will get back to you.'}</p>
+  <div class="wrap cf">
+    <aside class="cf__info on-marble">
+      <h2 id="talep-h" class="title-md">{tr ? 'İletişim formu' : 'Contact form'}</h2>
+      <p class="cf__lead">{tr ? 'Konuyu seçin, kısaca yazın; ekibimiz size dönecek. Sağlık bilgisi paylaşmanıza gerek yok.' : 'Choose a topic and tell us briefly; our team will get back to you. You do not need to share health information.'}</p>
       <ul class="direct" role="list">
-        <li><span class="eyebrow"><BrandIcon name="phone" />{tr ? 'Telefon ve WhatsApp' : 'Phone and WhatsApp'}</span><a href={`tel:${S.phone}`}>{S.phone_display}</a></li>
-        <li><span class="eyebrow"><BrandIcon name="mail" />{tr ? 'E-posta' : 'Email'}</span><a href={`mailto:${S.email}`}>{S.email}</a></li>
-        <li><span class="eyebrow"><BrandIcon name="location" />{tr ? 'Adres' : 'Address'}</span><span class="direct__t">{S.street}, {S.postal_code} {S.district}, {S.city}</span></li>
-        <li><span class="eyebrow">{tr ? 'Giriş / çıkış' : 'Check-in / out'}</span><span class="direct__t">{S.checkin_time} / {S.checkout_time}</span></li>
+        <li><span class="direct__i"><BrandIcon name="phone" /></span><span><span class="direct__k">{tr ? 'Telefon' : 'Phone'}</span><a href={`tel:${S.phone}`}>{S.phone_display}</a></span></li>
+        <li><span class="direct__i"><BrandIcon name="whatsapp" /></span><span><span class="direct__k">WhatsApp</span><a href={`https://wa.me/${S.whatsapp}`} target="_blank" rel="noopener">{S.phone_display}</a></span></li>
+        <li><span class="direct__i"><BrandIcon name="mail" /></span><span><span class="direct__k">{tr ? 'E-posta' : 'Email'}</span><a href={`mailto:${S.email}`}>{S.email}</a></span></li>
+        <li><span class="direct__i"><BrandIcon name="location" /></span><span><span class="direct__k">{tr ? 'Adres' : 'Address'}</span><span class="direct__t">{S.street}, {S.postal_code} {S.district}, {S.city}</span></span></li>
       </ul>
-    </div>
-    <LeadForm lang={lang} type="partner" />
+    </aside>
+    <div class="cf__form"><LeadForm lang={lang} type="partner" /></div>
   </div>
 </section>
 
@@ -235,18 +282,40 @@ const around = [
   .aud .list-check--one { grid-template-columns: 1fr; gap: var(--space-3); }
   .aud .btn { align-self: flex-start; }
   .aud .list-check { margin-block: var(--space-2); }
-  .rc { display: grid; gap: var(--space-3); align-content: space-between; }
-  .rc__f { margin: 0; font-size: var(--t-2); color: var(--fg-muted); }
-  .around { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
-  .around__g { display: grid; gap: var(--space-3); align-content: start; }
-  .around__g ul { display: grid; gap: var(--space-2); }
-  .around__g li { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--r-field); background: var(--paper); font-size: var(--t-3); }
-  .around__t { color: var(--fg-muted); white-space: nowrap; }
-  .direct { display: grid; gap: var(--space-4); }
-  .direct li { display: grid; gap: var(--space-1); }
-  .direct .eyebrow { display: inline-flex; align-items: center; gap: var(--space-2); --bi: 1rem; }
-  .direct a { font-family: var(--font-display); font-size: var(--t-4); font-weight: 650; overflow-wrap: anywhere; }
-  .direct__t { font-size: var(--t-3); }
+  .rt-wrap { padding: var(--space-4); }
+  .rt { inline-size: 100%; min-inline-size: 44rem; border-collapse: collapse; }
+  .rt th, .rt td { padding: var(--space-4); text-align: start; vertical-align: middle; font-size: var(--t-3); border-block-end: 1px solid var(--line); }
+  .rt thead th { font-size: var(--t-1); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); white-space: nowrap; }
+  .rt tbody tr:last-child > * { border-block-end: 0; }
+  .rt tbody th { font-family: var(--font-display); font-size: var(--t-4); font-weight: 650; }
+  .rt tbody th a { text-decoration: none; }
+  .rt tbody th a:hover { text-decoration: underline; }
+  .rt tbody tr:nth-child(even) { background: color-mix(in srgb, var(--ink) 3.5%, transparent); }
+  .net { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: var(--space-3); margin-block: var(--space-7) var(--space-8); }
+  .net__n { display: grid; align-content: center; justify-items: center; gap: var(--space-1); min-inline-size: 11rem; padding: var(--space-5) var(--space-6); border-radius: var(--r-card); background: var(--marble-high); text-align: center; }
+  .net__n--total { background: var(--gold); color: var(--ink); }
+  .net__v { font-family: var(--font-display); font-size: var(--t-8); font-weight: 650; line-height: 1; }
+  .net__l { font-size: var(--t-2); font-weight: 600; max-inline-size: 14ch; }
+  .net__d { font-size: var(--t-1); color: var(--on-marble-muted); }
+  .net__op { align-self: center; font-family: var(--font-display); font-size: var(--t-6); color: var(--gold-bright); }
+  @media (max-width: 599px) { .net__op { display: none; } .net__n { flex: 1 1 100%; } }
+  .net__items { margin-block-end: var(--space-6); }
+  @media (min-width: 1100px) { .net__items { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .net__note { margin: 0 auto var(--space-6); max-inline-size: 58ch; text-align: center; font-size: var(--t-2); color: var(--on-marble-muted); }
+  .net__cta { display: flex; justify-content: center; }
+  .cf { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); align-items: start; }
+  @media (min-width: 960px) { .cf { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr); gap: var(--space-6); } }
+  .cf__info { display: grid; gap: var(--space-5); align-content: start; padding: var(--space-7); border-radius: var(--r-panel); }
+  .cf__lead { margin: 0; color: var(--on-marble-muted); }
+  .cf__form { padding: var(--space-7); border-radius: var(--r-panel); background: var(--paper); }
+  @media (max-width: 599px) { .cf__info, .cf__form { padding: var(--space-5); } }
+  .direct { display: grid; gap: var(--space-4); margin-block-start: var(--space-2); }
+  .direct li { display: flex; gap: var(--space-4); align-items: center; }
+  .direct__i { display: grid; place-items: center; flex: none; inline-size: 2.75rem; block-size: 2.75rem; border-radius: 50%; background: var(--marble-high); color: var(--gold-bright); --bi: 1.2rem; }
+  .direct__k { display: block; font-size: var(--t-1); letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-marble-muted); }
+  .direct a { font-family: var(--font-display); font-size: var(--t-4); font-weight: 650; overflow-wrap: anywhere; text-decoration: none; }
+  .direct a:hover { text-decoration: underline; }
+  .direct__t { font-size: var(--t-3); line-height: 1.4; }
   .on-marble :global(.sh) { margin: 0; grid-template-columns: 1fr; }
   .pol-list { display: grid; gap: var(--space-2); }
   .pol-list a { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-5); border-radius: var(--r-card); background: var(--marble-high); text-decoration: none; font-family: var(--font-display); font-size: var(--t-4); font-weight: 650; }
