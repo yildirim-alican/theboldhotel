@@ -21,7 +21,7 @@ Kapsam dışı: ücretli reklam yönetimi, kanallara fiyat ve stok yazma, tıbbi
 |---|---|---|
 | Envanter ve göç | Eski URL envanteri (`legacy/inventory.json`, 64 URL) ve blog göçü yapıldı; 200/301/410 çözümlemesi lansman öncesi `crawl:legacy` ve `curl -I` ile yeniden doğrulanacak | Doğrulama bekliyor |
 | Marka ve tasarım sistemi | Token'lar, tipografi, bileşenler | Tamam |
-| Ön yüz | Anasayfa, oda listesi ve 7 oda, konum, galeri, kurumsal, sağlık turizmi, acentalar, iletişim, blog | Tamam |
+| Ön yüz | Anasayfa, oda listesi ve 7 oda, konum, galeri, kurumsal (sağlık turizmi, acenta ve kurumsal anlaşma talepleri tek sayfa ve tek formda), iletişim, blog | Tamam |
 | Panel ve API | Giriş + TOTP, içerik, oda, SSS, yer, medya, yönlendirme, talepler, dışa aktarım, yayınla | Tamam |
 | SEO / GEO | JSON-LD, hreflang, sitemap, `llms.txt`, blogda Kısaca ve SSS, speakable | Tamam |
 | Rezervasyon ve HMS | Müsaitlik uç noktası, talep modu, kanal yönetimi | HMS API belgesi bekliyor |

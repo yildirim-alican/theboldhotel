@@ -10,7 +10,7 @@ const PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.500l1
 const MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500" /><path d="m4 7.500 8 6 8-6" /></svg>';
 const tr = lang === 'tr';
 const isHome = routeKey === 'home';
-const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey.startsWith('room-')) || (key === 'corporate' && ['medical', 'agents', 'policy'].includes(routeKey));
+const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey.startsWith('room-')) || (key === 'corporate' && routeKey === 'policy');
 ---
 <header class:list={['hdr', { 'hdr--overlay': isHome }]} data-header>
   <div class="hdr__bar wrap">

@@ -6,12 +6,12 @@ const { lang, alternates } = Astro.props;
 const year = new Date().getFullYear();
 const tr = lang === 'tr';
 // Kurumsal bağlantılar altbilgide kısa ve kurumsal adlarla gösterilir
-const SHORT: Record<string, [string, string]> = { corporate: ['Kurumsal Konaklama', 'Business stays'], medical: ['Sağlık Turizmi', 'Medical stays'], agents: ['Acenteler', 'Travel agents'] };
+const SHORT: Record<string, [string, string]> = { corporate: ['Kurumsal', 'Corporate'] };
 const linkName = (key: string) => key === 'home' ? (tr ? 'Anasayfa' : 'Home') : SHORT[key] ? SHORT[key][tr ? 0 : 1] : (pageText(key, lang)?.name ?? pageText(key, lang)?.h1);
 const groups = [
   [tr ? 'Odalar' : 'Rooms', routes.filter((r) => r.key === 'rooms' || r.key.startsWith('room-'))],
   [tr ? 'Otel' : 'Hotel', routes.filter((r) => ['gallery', 'blog', 'contact'].includes(r.key))],
-  [tr ? 'Kurumsal' : 'Corporate', routes.filter((r) => ['corporate', 'medical', 'agents'].includes(r.key))],
+  [tr ? 'Kurumsal' : 'Corporate', routes.filter((r) => r.key === 'corporate')],
 ] as const;
 ---
 <footer class="ft on-marble">

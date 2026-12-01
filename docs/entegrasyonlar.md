@@ -28,7 +28,7 @@ Belge geldiğinde yapılacaklar (yaklaşık yarım gün): yalnızca `Availabilit
 ## Ölçüm
 
 - **GTM:** `GTM-K6CF5D3J`; Consent Mode (reddedilirse analitik ve reklam etiketleri tetiklenmez).
-- **GA4 olayları (kodda gönderilenler):** `click_call`, `click_whatsapp`, `click_email`, `click_directions`, `booking_search`, `booking_panel_open`, `begin_booking`, `availability_peek`, `generate_lead`, `language_switch`, `map_load`, `faq_open`, `landmark_open`, `gallery_open`, `consent_update`.
+- **GA4 olayları (kodda gönderilenler):** `click_call`, `click_whatsapp`, `click_email`, `click_directions`, `booking_search`, `booking_panel_open`, `begin_booking`, `availability_peek`, `generate_lead` (`lead_type`: `partner_medical`, `partner_agency`, `partner_corporate`, `contact`, `booking_request`), `language_switch`, `map_load`, `faq_open`, `landmark_open`, `gallery_open`, `consent_update`.
 - **`cron/daily.php`:** Search Console senkronu (son 5 gün), MySQL yedeği (30 gün saklama), 2 yıldan eski taleplerin anonimleştirilmesi, eski rate-limit kayıtlarının temizliği.
 - **IndexNow:** günlük cron'da değil; yayın tamamlanınca derleme geri çağrısında değişen URL'ler için gönderilir.
 - **İzleme:** Search Console (kapsam, sorgular), Core Web Vitals, 404 günlüğü, müsaitlik günlüğü (`tbh_availability_log`).

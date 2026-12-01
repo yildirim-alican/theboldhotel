@@ -45,9 +45,9 @@ Bu liste, sitede yayınlanmadan önce otel yönetiminden teyit edilmesi gereken 
 | C7 | Personelin konuştuğu diller | |
 | C8 | Telefon ve WhatsApp gece de yanıtlanıyor mu? (Resepsiyonun 7/24 açık olduğu doğrulandı.) | |
 
-## D. Sağlık turizmi sayfası
+## D. Kurumsal sayfa: sağlık turizmi bölümü
 
-Hastane listesi, siz doğrulayana kadar sayfada temkinli yazılır.
+Hastane bilgisi, siz doğrulayana kadar Kurumsal sayfasında temkinli yazılır (yalnızca doğrulanmış yürüme süresi).
 
 | # | Soru | Not |
 |---|---|---|

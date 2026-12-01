@@ -32,8 +32,12 @@ $redirects = [
     ['/lux-suit-oda/', '/deluxe-jacuzzi-suit/', 301, 'Oda adı güncellendi (Deluxe Jacuzzi Suit)'],
     ['/en/rooms/standard-room/', '/en/rooms/double-standard-room/', 301, 'Room renamed'],
     ['/en/rooms/jacuzzi-suite/', '/en/rooms/deluxe-jacuzzi-suite/', 301, 'Room renamed'],
-    ['/saglik-turizmi/', '/kurumsal/saglik-turizmi/', 301, 'Kurumsal altına taşındı'],
-    ['/acentalar/', '/kurumsal/acentalar/', 301, 'Kurumsal altına taşındı'],
+    ['/saglik-turizmi/', '/kurumsal/', 301, 'Kurumsal sayfasında birleşti'],
+    ['/acentalar/', '/kurumsal/', 301, 'Kurumsal sayfasında birleşti'],
+    ['/kurumsal/saglik-turizmi/', '/kurumsal/', 301, 'Kurumsal sayfasında birleşti (tek form)'],
+    ['/kurumsal/acentalar/', '/kurumsal/', 301, 'Kurumsal sayfasında birleşti (tek form)'],
+    ['/en/corporate/medical-tourism/', '/en/corporate/', 301, 'Merged into the Corporate page (single form)'],
+    ['/en/corporate/travel-agents/', '/en/corporate/', 301, 'Merged into the Corporate page (single form)'],
     ['/sislide-suit-otel-konforu-the-bold-hotelin-ayricaliklari/', '/the-bold-hotel/sislide-suit-otel-konforu-the-bold-hotelin-ayricaliklari/', 301, 'Kategorisiz yazılmış iç link (kaynak: /the-bold-hotel/sislide-suit-otel/) — crawl 2026-11-24'],
     ['/xmlrpc.php', null, 410, 'WordPress kaldırıldı'],
     ['/wp-login.php', null, 410, 'WordPress kaldırıldı'],
@@ -74,8 +78,8 @@ $keywords = [
     ['bolge', 'tr', 'Şişli otel', 'home'], ['bolge', 'tr', 'Mecidiyeköy otel', 'home'], ['bolge', 'en', 'hotel in Şişli Istanbul', 'home'],
     ['konum', 'en', 'hotel near Cevahir Mall', 'location'], ['konum', 'tr', 'Cevahir AVM yakını otel', 'location'],
     ['oda', 'tr', 'Şişli jakuzili otel', 'room-jacuzzi'], ['oda', 'en', 'Istanbul jacuzzi suite', 'room-jacuzzi'],
-    ['saglik', 'en', 'hotel near hospitals Şişli', 'medical'], ['saglik', 'tr', 'Şişli hastane yakını otel', 'medical'],
-    ['b2b', 'en', 'Istanbul hotel contract rates', 'agents'], ['ulasim', 'tr', 'İstanbul Havalimanı transferli otel', 'location'],
+    ['saglik', 'en', 'hotel near hospitals Şişli', 'corporate'], ['saglik', 'tr', 'Şişli hastane yakını otel', 'corporate'],
+    ['b2b', 'en', 'Istanbul hotel contract rates', 'corporate'], ['ulasim', 'tr', 'İstanbul Havalimanı transferli otel', 'location'],
 ];
 foreach ($keywords as [$c, $l, $qq, $r]) q('INSERT IGNORE INTO tbh_keywords (cluster, lang, query, target_route) VALUES (?,?,?,?)', [$c, $l, $qq, $r]);
 
