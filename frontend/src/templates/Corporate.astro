@@ -176,7 +176,6 @@ const around = [
   <div class="wrap">
     <SectionHead id="rooms-h" title={tr ? 'Odalar ve kapasite' : 'Rooms and capacity'}
       lead={tr ? `${S.number_of_rooms} odada yedi oda tipi. Her odada kablosuz internet, klima, TV, özel banyo, çay-kahve seti, çelik kasa ve dikiş kiti var.` : `${S.number_of_rooms} rooms in seven types. Every room has wireless internet, air conditioning, TV, a private bathroom, a tea and coffee set, a safe and a sewing kit.`} />
-    <p class="rooms-note">{tr ? 'Oda numarası 1, 2, 3, 4 ya da 5 ile biten tüm odalar şehir manzaralıdır.' : 'Every room whose number ends in 1, 2, 3, 4 or 5 has a city view.'}</p>
     <div class="grid-cards">
       {rooms.map((r) => (
         <div class="rc">
@@ -236,7 +235,6 @@ const around = [
   .aud .list-check--one { grid-template-columns: 1fr; gap: var(--space-3); }
   .aud .btn { align-self: flex-start; }
   .aud .list-check { margin-block: var(--space-2); }
-  .rooms-note { margin: calc(var(--space-6) * -1) 0 var(--space-6); text-align: center; font-size: var(--t-2); color: var(--fg-muted); }
   .rc { display: grid; gap: var(--space-3); align-content: space-between; }
   .rc__f { margin: 0; font-size: var(--t-2); color: var(--fg-muted); }
   .around { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }

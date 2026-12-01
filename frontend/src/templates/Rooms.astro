@@ -50,7 +50,6 @@ const ordered = rooms.slice().sort((a, b) => (b.images?.length ? 1 : 0) - (a.ima
         </tbody>
       </table>
     </div>
-    <p class="muted small">{tr ? 'Oda numarası 1, 2, 3, 4 ya da 5 ile biten tüm odalar şehir manzaralıdır.' : 'Every room whose number ends in 1, 2, 3, 4 or 5 has a city view.'}</p>
     <ul class="list-check all-hotel">{hotelAmenities.map((a) => <li>{a[lang]}</li>)}</ul>
   </div>
 </section>
@@ -58,5 +57,4 @@ const ordered = rooms.slice().sort((a, b) => (b.images?.length ? 1 : 0) - (a.ima
 <style>
   .rooms-bar { padding-block-end: var(--space-6); }
   .all-hotel { margin-block-start: var(--space-6); }
-  .small { margin-block-start: var(--space-4); font-size: var(--t-1); }
 </style>

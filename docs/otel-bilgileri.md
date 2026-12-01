@@ -22,11 +22,9 @@ Sitede, blogda, şemada ve `llms.txt` içinde yazılan her otel bilgisi buradaki
 | Double Standart | 20 | 2 | king size çift kişilik yatak (yalnızca çift kişilik yatak) |
 | Twin | 28 | 2 | iki ayrı tek kişilik yatak |
 | Triple | 28 | 3 | yan yana üç ayrı yatak |
-| King | 34 | 2 | king size çift kişilik yatak, oturma grubu |
-| Deluxe | 34 | 2 (talep üzerine +1; ek ücret bilinmiyor, yazılmaz) | king size çift kişilik yatak, oturma grubu |
-| Deluxe Jacuzzi Suit | 34 | 2 | king size çift kişilik yatak, oturma grubu, oda içi jakuzi |
-
-Oda numarası 1, 2, 3, 4 ya da 5 ile biten tüm odalar şehir manzaralıdır (oda tipinden bağımsız).
+| King | 34 | 2 | king size çift kişilik yatak, oturma grubu, şehir manzarası |
+| Deluxe | 34 | 2 (talep üzerine +1; ek ücret bilinmiyor, yazılmaz) | king size çift kişilik yatak, oturma grubu, şehir manzarası |
+| Deluxe Jacuzzi Suit | 34 | 2 | king size çift kişilik yatak, oturma grubu, oda içi jakuzi, şehir manzarası |
 
 Tüm odalarda: kablosuz internet, klima, TV, özel banyo, çay-kahve seti, ücretli minibar, çelik kasa, dikiş kiti, günlük temizlik ve dezenfeksiyon. Odalarda mutfak ya da ocak yok.
 
