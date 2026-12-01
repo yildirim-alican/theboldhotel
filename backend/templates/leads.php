@@ -1,11 +1,11 @@
-<?php $types = ['booking_request' => 'Rezervasyon', 'medical' => 'Sağlık turizmi', 'agent' => 'Acenta / B2B', 'contact' => 'İletişim']; $st = ['new' => 'Yeni', 'contacted' => 'Dönüldü', 'quoted' => 'Teklif verildi', 'won' => 'Kazanıldı', 'lost' => 'Kaybedildi']; ?>
+<?php $types = ['booking_request' => 'Rezervasyon', 'medical' => 'Sağlık turizmi', 'agent' => 'Acenta / B2B', 'contact' => 'İletişim', 'partner' => 'Kurumsal']; $topics = ['medical' => 'Sağlık turizmi', 'agency' => 'Acenta ve tur operatörü', 'corporate' => 'Kurumsal anlaşma']; $st = ['new' => 'Yeni', 'contacted' => 'Dönüldü', 'quoted' => 'Teklif verildi', 'won' => 'Kazanıldı', 'lost' => 'Kaybedildi']; ?>
 <h1>Talepler</h1>
 <p class="row"><a class="btn sm <?= $type ? 'ghost' : '' ?>" href="/admin/talepler">Tümü</a>
 <?php foreach ($types as $k => $v): ?><a class="btn sm <?= $type === $k ? '' : 'ghost' ?>" href="?type=<?= $k ?>"><?= $v ?></a><?php endforeach ?>
 <a class="btn sm gold" href="?export=csv">CSV indir</a></p>
 <?php if ($selected): $s = $selected; ?>
 <div class="card">
-  <h2 style="margin-top:0">#<?= e($s['id']) ?> · <?= e($types[$s['type']] ?? $s['type']) ?> <?= e($s['subtype']) ?> · <?= e($s['created_at']) ?></h2>
+  <h2 style="margin-top:0">#<?= e($s['id']) ?> · <?= e($types[$s['type']] ?? $s['type']) ?> <?= e($topics[$s['subtype']] ?? $s['subtype']) ?> · <?= e($s['created_at']) ?></h2>
   <table>
     <?php foreach (['name' => 'Ad', 'contact' => 'Telefon / WhatsApp', 'email' => 'E-posta', 'company' => 'Firma', 'lang' => 'Dil', 'checkin' => 'Giriş', 'checkout' => 'Çıkış', 'adults' => 'Yetişkin', 'children' => 'Çocuk', 'room' => 'Oda', 'partner_code' => 'Partner kodu', 'page' => 'Sayfa', 'utm' => 'Kaynak', 'consent_at' => 'KVKK onayı'] as $k => $label): if ($s[$k] === null || $s[$k] === '') continue; ?>
       <tr><th style="width:200px"><?= $label ?></th><td><?= e($s[$k]) ?></td></tr>

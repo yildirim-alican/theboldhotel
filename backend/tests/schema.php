@@ -43,6 +43,7 @@ try {
     // ── İş kuralları (CHECK) ──
     check('kapasite: min > max reddedilir', rejects(fn() => q("UPDATE tbh_rooms SET occupancy_min = 5, occupancy_max = 2 WHERE id = 'jacuzzi'")));
     check('talep: çıkış ≤ giriş reddedilir', rejects(fn() => q("INSERT INTO tbh_leads (type, lang, name, contact, checkin, checkout, consent_at) VALUES ('booking_request','tr','a','1','2030-01-05','2030-01-05',NOW())")));
+    check('talep: kurumsal (partner) tipi kabul edilir', !rejects(fn() => q("INSERT INTO tbh_leads (type, subtype, lang, name, contact, email, consent_at) VALUES ('partner','medical','tr','Test','+905000000000','t@example.test',NOW())")));
     check('kampanya: bitiş < başlangıç reddedilir', rejects(fn() => q("INSERT INTO tbh_posts (slug, kind, lang, title, seo_title, description, body, valid_from, valid_to) VALUES ('t-x','campaign','tr','a','a','a','a','2030-02-01','2030-01-01')")));
     // ── Çoğul ilişki: silme zinciri ──
     $media = (int)q("SELECT COUNT(*) FROM tbh_room_media WHERE room_id = 'jacuzzi'")->fetchColumn();
