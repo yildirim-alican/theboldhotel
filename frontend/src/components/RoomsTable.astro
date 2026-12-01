@@ -1,0 +1,24 @@
+---
+// Oda karşılaştırma tablosu (Odalar ve Kurumsal sayfalarında ortak): boyut, kapasite, yatak ve donanım.
+import { rooms, amenities, pathFor } from '../lib/data';
+import { bedLabel, occupancyLabel } from '../lib/rooms';
+import { t } from '../i18n/ui';
+interface Props { lang: string; labelledby: string; neutral?: boolean; }
+const { lang, labelledby, neutral = false } = Astro.props;
+// neutral: fiyat bilgisi içeren ekler (ör. "(ücretli)") kaldırılır; Kurumsal sayfasında ücretli/ücretsiz denmez.
+const label = (a: string) => (neutral ? amenities[a][lang].replace(/\s*\((ücretli|paid)\)/i, '') : amenities[a][lang]);
+const tr = lang === 'tr';
+const allAmen = [...new Set(rooms.flatMap((r) => r.amenities))];
+const dash = '—';
+---
+<div class="table-wrap" tabindex="0" role="region" aria-labelledby={labelledby}>
+  <table class="cmp">
+    <thead><tr><th scope="col"><span class="visually-hidden">{tr ? 'Özellik' : 'Feature'}</span></th>{rooms.map((r) => <th scope="col"><a href={pathFor(r.route, lang)}>{r.i18n[lang].name}</a></th>)}</tr></thead>
+    <tbody>
+      <tr><th scope="row">{t(lang, 'size')}</th>{rooms.map((r) => <td>{r.size_m2 ? `${r.size_m2} m²` : dash}</td>)}</tr>
+      <tr><th scope="row">{t(lang, 'guests')}</th>{rooms.map((r) => <td>{occupancyLabel(r, lang)}</td>)}</tr>
+      <tr><th scope="row">{t(lang, 'bed')}</th>{rooms.map((r) => <td>{bedLabel(r.bed, lang) ?? dash}</td>)}</tr>
+      {allAmen.map((a) => <tr><th scope="row">{label(a)}</th>{rooms.map((r) => <td>{r.amenities.includes(a) ? '●' : '—'}</td>)}</tr>)}
+    </tbody>
+  </table>
+</div>
