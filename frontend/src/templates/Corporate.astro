@@ -6,9 +6,9 @@ import PageHero from '../components/PageHero.astro';
 import Picture from '../components/Picture.astro';
 import FAQ from '../components/FAQ.astro';
 import LeadForm from '../components/LeadForm.astro';
+import RoomsTable from '../components/RoomsTable.astro';
 import BrandIcon from '../components/BrandIcon.astro';
-import { pageText, rooms, places, policies, amenities, pathFor, settings as S } from '../lib/data';
-import { bedLabel } from '../lib/rooms';
+import { pageText, rooms, places, policies, settings as S } from '../lib/data';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('corporate', lang);
 const tr = lang === 'tr';
@@ -150,10 +150,6 @@ const guarantee = tr
       note: 'When we work with several agents, companies or organisations at the same time, we balance capacity across this network. We share details of the partner hotels on request.',
       cta: 'Ask about capacity',
     };
-const roomRows = rooms.map((r) => ({
-  r, name: r.i18n[lang].name, href: pathFor(r.route, lang),
-  extras: ['sitting_area', 'city_view', 'jacuzzi'].filter((k) => r.amenities.includes(k)).map((k) => amenities[k][lang]),
-}));
 ---
 <PageHero title={tx.h1} lead={tx.summary} image="lobi-resepsiyon-02" lang={lang}>
   <a href="#talep" class="btn btn--filled btn--arrow">{tr ? 'Talep gönder' : 'Send a request'}</a>
@@ -202,28 +198,7 @@ const roomRows = rooms.map((r) => ({
   <div class="wrap">
     <SectionHead id="rooms-h" title={tr ? 'Odalar ve kapasite' : 'Rooms and capacity'}
       lead={tr ? `${S.number_of_rooms} odada yedi oda tipi. Her odada kablosuz internet, klima, TV, özel banyo, çay-kahve seti, çelik kasa ve dikiş kiti var.` : `${S.number_of_rooms} rooms in seven types. Every room has wireless internet, air conditioning, TV, a private bathroom, a tea and coffee set, a safe and a sewing kit.`} />
-    <div class="table-wrap rt-wrap" tabindex="0" role="region" aria-labelledby="rooms-h">
-      <table class="rt">
-        <thead><tr>
-          <th scope="col">{tr ? 'Oda tipi' : 'Room type'}</th>
-          <th scope="col">{tr ? 'Boyut' : 'Size'}</th>
-          <th scope="col">{tr ? 'Kapasite' : 'Capacity'}</th>
-          <th scope="col">{tr ? 'Yatak' : 'Bed'}</th>
-          <th scope="col">{tr ? 'Öne çıkanlar' : 'Highlights'}</th>
-        </tr></thead>
-        <tbody>
-          {roomRows.map(({ r, name, href, extras }) => (
-            <tr>
-              <th scope="row"><a href={href}>{name}</a></th>
-              <td>{r.size_m2} m²</td>
-              <td>{r.occupancy_max} {tr ? 'kişi' : r.occupancy_max === 1 ? 'guest' : 'guests'}</td>
-              <td>{bedLabel(r.bed, lang)}</td>
-              <td>{extras.length ? extras.join(' · ') : '—'}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <RoomsTable lang={lang} labelledby="rooms-h" neutral />
   </div>
 </section>
 
@@ -282,15 +257,6 @@ const roomRows = rooms.map((r) => ({
   .aud .list-check--one { grid-template-columns: 1fr; gap: var(--space-3); }
   .aud .btn { align-self: flex-start; }
   .aud .list-check { margin-block: var(--space-2); }
-  .rt-wrap { padding: var(--space-4); }
-  .rt { inline-size: 100%; min-inline-size: 44rem; border-collapse: collapse; }
-  .rt th, .rt td { padding: var(--space-4); text-align: start; vertical-align: middle; font-size: var(--t-3); border-block-end: 1px solid var(--line); }
-  .rt thead th { font-size: var(--t-1); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); white-space: nowrap; }
-  .rt tbody tr:last-child > * { border-block-end: 0; }
-  .rt tbody th { font-family: var(--font-display); font-size: var(--t-4); font-weight: 650; }
-  .rt tbody th a { text-decoration: none; }
-  .rt tbody th a:hover { text-decoration: underline; }
-  .rt tbody tr:nth-child(even) { background: color-mix(in srgb, var(--ink) 3.5%, transparent); }
   .net { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: var(--space-3); margin-block: var(--space-7) var(--space-8); }
   .net__n { display: grid; align-content: center; justify-items: center; gap: var(--space-1); min-inline-size: 11rem; padding: var(--space-5) var(--space-6); border-radius: var(--r-card); background: var(--marble-high); text-align: center; }
   .net__n--total { background: var(--gold); color: var(--ink); }
