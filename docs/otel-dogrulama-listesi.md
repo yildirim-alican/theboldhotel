@@ -120,15 +120,16 @@ Bulunamayan ya da eklenmeyen yerler: Atatürk Orman Çiftliği ve MaltepePort (a
 
 ## H. Kapasite ağı ve konaklama garantisi
 
-Kurumsal sayfasındaki "Kapasite ve konaklama garantisi" bölümü için. Ayrıntı: [kurumsal-konumlandirma.md](kurumsal-konumlandirma.md).
+Kurumsal sayfasındaki "Büyük gruplarınız için kapasite ve konaklama garantisi" bölümü için. Ayrıntı: [kurumsal-konumlandirma.md](kurumsal-konumlandirma.md).
 
 | # | Soru | Not |
 |---|---|---|
-| K1 | Anlaşmalı iki otelin adı, adresi ve kategorisi nedir? Sayfada anılsın mı? | |
+| K1 | Ağdaki otellerin adı ve kategorisi nedir? İleride sayfada anılsın mı? | |
 | K2 | Anlaşmalar yazılı mı? Kontenjan hangi dönemler ve ne kadar süre için geçerli? | |
 | K3 | "Aynı koşullar" neyi kapsıyor: oda tipi, fiyat, kahvaltı, iptal, giriş/çıkış saati? | |
 | K4 | "Aynı kalite" ölçütü nedir (yıldız ya da kategori)? | |
-| K5 | 25 ve 35 oda kesin sayı mı, ayrılan kontenjan mı? | |
-| K6 | Konukların transferi, karşılanması ve faturalandırması nasıl işliyor? | |
-| K7 | Metinde "garanti" sözcüğü için hukuki görüş alındı mı? Alınmadıysa "güvence" ya da "planlı kapasite" kullanılır. | |
-| K8 | "Tek muhatap" ifadesi (talep bize iletilir, yerleşim planını biz paylaşırız) doğru mu? | |
+| K5 | "100 odaya kadar" ağın tamamı için üst sınır mı, her tarih için ayrılabilir kontenjan mı? | |
+| K6 | Konuk sayısı (yaklaşık 200) oda tiplerinin dengeli dağıldığı varsayımıyla hesaplandı; ağdaki dağılım benzer mi? | |
+| K7 | Konukların transferi, karşılanması ve faturalandırması nasıl işliyor? | |
+| K8 | Metinde "garanti" sözcüğü için hukuki görüş alındı mı? Alınmadıysa "güvence" ya da "planlı kapasite" kullanılır. | |
+| K9 | "Tek muhatap" ifadesi (talep bize iletilir, yerleşim planını biz paylaşırız) doğru mu? | |
