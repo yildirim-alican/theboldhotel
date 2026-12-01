@@ -535,7 +535,8 @@
         "private_bath",
         "ac",
         "tv",
-        "sitting_area"
+        "sitting_area",
+        "city_view"
       ],
       "images": [
         "king-oda-genis-01",
@@ -579,7 +580,8 @@
         "private_bath",
         "ac",
         "tv",
-        "sitting_area"
+        "sitting_area",
+        "city_view"
       ],
       "images": [
         "jakuzili-lux-suit-yatak-ve-jakuzi-01",
@@ -650,8 +652,8 @@
       "schema": "Sitting area"
     },
     "city_view": {
-      "tr": "Şehir manzarası seçeneği",
-      "en": "City view option",
+      "tr": "Şehir manzarası",
+      "en": "City view",
       "schema": "City view"
     },
     "jacuzzi": {
