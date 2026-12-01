@@ -3,7 +3,7 @@
 declare(strict_types=1);
 require __DIR__ . '/../src/bootstrap.php';
 
-use TBH\{Integrations, Secrets};
+use TBH\{Integrations, Mailer, Secrets};
 use TBH\Channels\{Ari, CircuitBreaker, Registry, Webhook, Worker};
 
 $fail = 0;
@@ -87,5 +87,32 @@ $ok = ['event_id' => 'ev-1', 'type' => 'ari.update', 'ts' => $now, 'items' => [[
 [$items] = Webhook::parse(['items' => [['room' => 'A', 'day' => '2030-05-01', 'available' => -1]]] + $ok, $now); check('webhook negatif müsaitlik reddedilir', $items === []);
 [$items] = Webhook::parse(['items' => [['room' => 'A', 'day' => '2030-13-45', 'available' => 1]]] + $ok, $now); check('webhook geçersiz tarih reddedilir', $items === []);
 check('kuyruk geri çekilme üstel ve sınırlı', Worker::backoff(1) === 60 && Worker::backoff(2) === 120 && Worker::backoff(3) === 240 && Worker::backoff(20) === 3600);
+
+// ── E-posta ──
+$m = Mailer::build('info@theboldhotel.com', 'The Bold Hotel', ['info@theboldhotel.com'], 'Test – şişli', "Merhaba\r\n.nokta satırı", "a@b.co\r\nBcc: x@y.z");
+check('e-posta: Reply-To başlık enjeksiyonu temizlenir', !str_contains($m, "\r\nBcc:") && str_contains($m, 'Reply-To: a@b.co Bcc: x@y.z') === false);
+check('e-posta: geçersiz Reply-To eklenmez', !str_contains($m, 'Reply-To:'));
+check('e-posta: Türkçe konu UTF-8 kodlanır', str_contains($m, 'Subject: =?UTF-8?B?'));
+[$h, $b] = explode("\r\n\r\n", $m, 2);
+check('e-posta: gövde base64 ve çözülebilir', str_contains(base64_decode($b), '.nokta satırı'));
+check('e-posta: gönderen info@theboldhotel.com', str_contains($h, '<info@theboldhotel.com>'));
+check('e-posta: nokta ikileme', Mailer::dotStuff("a\r\n.b\r\n") === "a\r\n..b\r\n");
+check('e-posta: alıcı listesi doğrulanır', Mailer::recipients('info@theboldhotel.com, kötü, a@b.co') === ['info@theboldhotel.com', 'a@b.co']);
+// Sahte SMTP sunucusuyla uçtan uca gönderim (kimlik doğrulamalı)
+$port = random_int(30000, 39000); $rec = sys_get_temp_dir() . '/tbh-smtp-' . $port . '.log'; @unlink($rec); @unlink($rec . '.ready');
+$srv = proc_open([PHP_BINARY, __DIR__ . '/fake_smtp.php', (string)$port, $rec], [], $pipes);
+for ($i = 0; $i < 50 && !is_file($rec . '.ready'); $i++) usleep(100000);
+$ok = false;
+try {
+    Mailer::smtp('info@theboldhotel.com', ['info@theboldhotel.com'], Mailer::build('info@theboldhotel.com', 'The Bold Hotel', ['info@theboldhotel.com'], 'Merhaba', 'Gövde', null),
+        ['host' => '127.0.0.1', 'port' => $port, 'secure' => 'none', 'user' => 'info@theboldhotel.com', 'pass' => 'x', 'timeout' => 5, 'ehlo' => 'test.local']);
+    $ok = true;
+} catch (Throwable $e) { echo '  (smtp) ' . $e->getMessage() . "
+"; }
+proc_close($srv);
+$log = is_file($rec) ? (string)file_get_contents($rec) : '';
+check('e-posta: SMTP oturumu tamamlanır', $ok && str_contains($log, 'MAIL FROM:<info@theboldhotel.com>') && str_contains($log, 'RCPT TO:<info@theboldhotel.com>') && str_contains($log, 'S: 250 2.0.0 queued'));
+check('e-posta: SMTP kimlik doğrulama', str_contains($log, 'C: AUTH LOGIN') && str_contains($log, 'S: 235 ok'));
+@unlink($rec); @unlink($rec . '.ready');
 
 exit($fail ? 1 : 0);

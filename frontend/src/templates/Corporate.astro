@@ -4,6 +4,7 @@ import SectionHead from '../components/SectionHead.astro';
 import PageHero from '../components/PageHero.astro';
 import FAQ from '../components/FAQ.astro';
 import LeadForm from '../components/LeadForm.astro';
+import BrandIcon from '../components/BrandIcon.astro';
 import { pageText, rooms, places, policies, settings as S, hotelAmenities } from '../lib/data';
 import { roomFacts } from '../lib/rooms';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
@@ -45,8 +46,8 @@ const topics = [
         <h2 class="title-md">{tr ? 'Tek form, üç konu' : 'One form, three topics'}</h2>
         <p class="muted">{tr ? 'Konuyu seçip kısaca yazın; ekibimiz size dönecek. Sağlık bilgisi paylaşmanıza gerek yok.' : 'Choose a topic and tell us briefly; our team will get back to you. You do not need to share health information.'}</p>
         <ul class="direct" role="list">
-          <li><span class="eyebrow">{tr ? 'Telefon ve WhatsApp' : 'Phone and WhatsApp'}</span><a href={`tel:${S.phone}`}>{S.phone_display}</a></li>
-          <li><span class="eyebrow">{tr ? 'E-posta' : 'Email'}</span><a href={`mailto:${S.email}`}>{S.email}</a></li>
+          <li><span class="eyebrow"><BrandIcon name="phone" />{tr ? 'Telefon' : 'Phone'}</span><a href={`tel:${S.phone}`}>{S.phone_display}</a></li>
+          <li><span class="eyebrow"><BrandIcon name="mail" />{tr ? 'E-posta' : 'Email'}</span><a href={`mailto:${S.email}`}>{S.email}</a></li>
         </ul>
       </div>
       <LeadForm lang={lang} type="partner" />
@@ -88,6 +89,7 @@ const topics = [
   .stat .btn { margin-block-start: auto; align-self: flex-start; }
   .direct { display: grid; gap: var(--space-3); margin-block-start: var(--space-3); }
   .direct li { display: grid; gap: var(--space-1); }
+  .direct .eyebrow { display: inline-flex; align-items: center; gap: var(--space-2); --bi: 1rem; }
   .direct a { font-family: var(--font-display); font-size: var(--t-4); font-weight: 650; overflow-wrap: anywhere; }
   .on-marble :global(.sh) { margin: 0; grid-template-columns: 1fr; }
   .pol-list { display: grid; gap: var(--space-2); }
