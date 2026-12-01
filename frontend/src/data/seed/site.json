@@ -185,24 +185,6 @@
       }
     },
     {
-      "key": "medical",
-      "template": "medical",
-      "parent": "corporate",
-      "slugs": {
-        "tr": "kurumsal/saglik-turizmi",
-        "en": "corporate/medical-tourism"
-      }
-    },
-    {
-      "key": "agents",
-      "template": "agents",
-      "parent": "corporate",
-      "slugs": {
-        "tr": "kurumsal/acentalar",
-        "en": "corporate/travel-agents"
-      }
-    },
-    {
       "key": "blog",
       "template": "blog",
       "parent": "home",
@@ -264,34 +246,6 @@
         "summary": "The Bold Hotel Şişli is located at Selahattin Pınar Caddesi No:28, Mecidiyeköy, Şişli, Istanbul. Mecidiyeköy metro station is about a 7-minute walk away, the Mecidiyeköy Metrobüs stop about 11, and Cevahir Mall about 15."
       }
     },
-    "medical": {
-      "tr": {
-        "title": "Şişli Hastanelerine Yakın Otel | The Bold Hotel Şişli",
-        "description": "Florence Nightingale Hastanesi’ne yürüyerek yaklaşık 20 dakika. Hasta ve refakatçiler için günlük, haftalık ve uzun konaklama. Tıbbi hizmet verilmez.",
-        "h1": "Hasta ve refakatçiler için konaklama",
-        "summary": "Hastane randevusu için İstanbul’a gelenlere ve yanlarındaki refakatçilere günlük, haftalık ve uzun süreli konaklama. Resepsiyon 7/24 açık. Otel tıbbi hizmet vermez; yalnızca konaklama sunar."
-      },
-      "en": {
-        "title": "Hotel near Şişli Hospitals, Istanbul | The Bold Hotel Şişli",
-        "description": "About a 20-minute walk to Florence Nightingale Hospital. Daily, weekly and long stays for patients and companions. No medical services are provided.",
-        "h1": "Rooms for patients and companions",
-        "summary": "Daily, weekly and long-term stays for guests in Istanbul for a hospital appointment and the companions with them. The front desk is open 24/7. The hotel does not provide medical services; it offers accommodation only."
-      }
-    },
-    "agents": {
-      "tr": {
-        "title": "Acentalar ve Grup Rezervasyonu | The Bold Hotel Şişli",
-        "description": "Acenta, tur operatörü ve kurumsal firmalar için fact sheet, medya kiti, sözleşme ve grup rezervasyonu talebi. The Bold Hotel Şişli, Mecidiyeköy, İstanbul.",
-        "h1": "İş ortaklarımız için",
-        "summary": "The Bold Hotel Şişli, acenta, tur operatörü ve kurumsal firmalarla sözleşmeli çalışır. Bu sayfada otel bilgi formu (fact sheet), medya kiti ve sözleşme, grup (10 ve üzeri oda) ve kurumsal fiyat talep formu yer alır."
-      },
-      "en": {
-        "title": "Travel Agents & Group Bookings | The Bold Hotel Şişli",
-        "description": "Fact sheet, media kit and contract, group and corporate rate requests for travel agents and tour operators at The Bold Hotel Şişli, Mecidiyeköy, Istanbul.",
-        "h1": "For our partners",
-        "summary": "The Bold Hotel Şişli works with travel agents, tour operators and companies on contracted rates. This page provides the hotel fact sheet, the media kit and request forms for contracts, group bookings (10+ rooms) and corporate rates."
-      }
-    },
     "contact": {
       "tr": {
         "title": "İletişim ve Rezervasyon | The Bold Hotel Şişli, İstanbul",
@@ -336,16 +290,16 @@
     },
     "corporate": {
       "tr": {
-        "title": "Kurumsal – Acenta ve Sağlık Turizmi | The Bold Hotel Şişli",
-        "description": "The Bold Hotel Şişli kurumsal: acenta ve tur operatörü iş birlikleri, sağlık turizmi konaklaması, kurumsal anlaşmalar ve politikalarımız. Mecidiyeköy, İstanbul.",
-        "h1": "Kurumsal",
-        "summary": "The Bold Hotel Şişli acentalar, tur operatörleri ve şirketlerle doğrudan çalışır. Bu bölümde acenta iş birliği, hasta ve refakatçi konaklaması ve politikalarımız var."
+        "title": "Kurumsal: Sağlık, Acenta ve Şirket Talepleri | The Bold",
+        "description": "Hasta ve refakatçi konaklaması, acenta ve tur operatörü iş birliği ile kurumsal anlaşma talepleriniz için tek form. The Bold Hotel Şişli, Mecidiyeköy, İstanbul.",
+        "h1": "Kurumsal talepler için tek adres",
+        "summary": "Sağlık turizmi, acenta ve tur operatörü iş birliği ile kurumsal anlaşma talepleri aynı yerden alınır: konuyu seçin, kısaca yazın, ekibimiz size dönsün."
       },
       "en": {
-        "title": "Corporate – Travel Agents & Medical Stays | The Bold Hotel",
-        "description": "The Bold Hotel Şişli corporate: partnerships with travel agents and tour operators, medical tourism stays, corporate agreements and our policies in Istanbul.",
-        "h1": "Corporate",
-        "summary": "The Bold Hotel Şişli works directly with travel agents, tour operators and companies. This section covers agent partnerships, stays for patients and companions, and our policies."
+        "title": "Corporate: Medical, Agent and Company Requests | The Bold",
+        "description": "One form for patient and companion stays, travel agent and tour operator partnerships and corporate agreements. The Bold Hotel Şişli, Mecidiyeköy, Istanbul.",
+        "h1": "One place for corporate requests",
+        "summary": "Medical tourism, travel agent and tour operator partnerships and corporate agreements all come through one form: choose a topic, tell us briefly, and our team will reply."
       }
     }
   },
@@ -1004,7 +958,7 @@
     },
     {
       "pages": [
-        "medical"
+        "corporate"
       ],
       "tr": {
         "q": "Refakatçiler otelde kalabilir mi?",
@@ -1017,7 +971,7 @@
     },
     {
       "pages": [
-        "medical"
+        "corporate"
       ],
       "tr": {
         "q": "Otel tıbbi hizmet veriyor mu?",
@@ -1082,11 +1036,11 @@
       ],
       "tr": {
         "q": "Acenta ve tur operatörleri otelle nasıl çalışır?",
-        "a": "Acentalar sayfasındaki formdan sözleşme, grup ve kurumsal talebi gönderebilirsiniz. Grup talepleri 10 ve üzeri odadan başlar."
+        "a": "Bu sayfadaki formdan konu olarak “Acenta ve tur operatörü”nü seçip talebinizi yazabilirsiniz; ekibimiz size dönecektir."
       },
       "en": {
         "q": "How do travel agents and tour operators work with the hotel?",
-        "a": "Send a contract, group or corporate request through the form on the Travel Agents page. Group requests start at 10 rooms."
+        "a": "Choose “Travel agent or tour operator” as the topic in the form on this page and write your request; our team will get back to you."
       }
     },
     {
@@ -1095,11 +1049,11 @@
       ],
       "tr": {
         "q": "Hasta ve refakatçi konaklaması için nereye başvurulur?",
-        "a": "Sağlık turizmi sayfasındaki formdan tarih, kişi sayısı ve oda tipini iletebilirsiniz. Sağlık bilgisi paylaşmanız gerekmez; otel tıbbi hizmet vermez."
+        "a": "Bu sayfadaki formdan konu olarak “Sağlık turizmi”ni seçip tarihleri, kişi sayısını ve tercih ettiğiniz oda tipini yazabilirsiniz. Sağlık bilgisi paylaşmanız gerekmez; otel tıbbi hizmet vermez."
       },
       "en": {
         "q": "Where do I ask about a stay for a patient and companion?",
-        "a": "Send your dates, number of guests and room type through the form on the Medical Tourism page. You do not need to share health details; the hotel provides no medical services."
+        "a": "Choose “Medical tourism” as the topic in the form on this page and send your dates, number of guests and preferred room type. You do not need to share health details; the hotel provides no medical services."
       }
     },
     {

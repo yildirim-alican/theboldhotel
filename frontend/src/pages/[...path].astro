@@ -7,8 +7,6 @@ import Home from '../templates/Home.astro';
 import Rooms from '../templates/Rooms.astro';
 import Room from '../templates/Room.astro';
 import Location from '../templates/Location.astro';
-import Medical from '../templates/Medical.astro';
-import Agents from '../templates/Agents.astro';
 import Contact from '../templates/Contact.astro';
 import Gallery from '../templates/Gallery.astro';
 import Blog from '../templates/Blog.astro';
@@ -21,7 +19,7 @@ export function getStaticPaths() {
   })));
 }
 const { routeKey, lang, template, room } = Astro.props;
-const T: Record<string, any> = { home: Home, rooms: Rooms, room: Room, location: Location, medical: Medical, agents: Agents, contact: Contact, gallery: Gallery, blog: Blog, corporate: Corporate };
+const T: Record<string, any> = { home: Home, rooms: Rooms, room: Room, location: Location, contact: Contact, gallery: Gallery, blog: Blog, corporate: Corporate };
 const Tpl = T[template];
 const HERO = 'lobi-resepsiyon-altin-isik-01';
 ---

@@ -1,37 +1,79 @@
 ---
-// Kurumsal hub: üç iş birliği yolu editoryal satırlarda + politikalar listesi.
+// Kurumsal: sağlık turizmi, acenta ve kurumsal anlaşma talepleri tek sayfada ve tek formda toplanır.
 import SectionHead from '../components/SectionHead.astro';
-import Picture from '../components/Picture.astro';
-import FAQ from '../components/FAQ.astro';
 import PageHero from '../components/PageHero.astro';
-import { pageText, pathFor, policies, settings as S } from '../lib/data';
+import FAQ from '../components/FAQ.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { pageText, rooms, places, policies, settings as S, hotelAmenities } from '../lib/data';
+import { roomFacts } from '../lib/rooms';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('corporate', lang);
 const tr = lang === 'tr';
-const tiles = [
-  { href: pathFor('agents', lang), img: 'lobi-resepsiyon-02', t: tr ? 'Acenta ve tur operatörleri' : 'Travel agents & tour operators',
-    d: tr ? 'DMC, tur operatörü ve yatak bankaları için serbest satış, net fiyat ve sınırlı kontenjan modelleri.' : 'Free-sale, net-rate and limited-allotment models for DMCs, tour operators and bed banks.' },
-  { href: pathFor('medical', lang), img: 'koridor-01', t: tr ? 'Sağlık turizmi' : 'Medical tourism',
-    d: tr ? 'Şişli hastanelerine yakın odalarda hasta ve refakatçi konaklaması.' : 'Stays for patients and companions near Şişli hospitals.' },
-  { href: `${pathFor('agents', lang)}#kurumsal`, img: 'standart-oda-calisma-masasi-01', t: tr ? 'Kurumsal anlaşmalar' : 'Corporate agreements',
-    d: tr ? 'Mecidiyeköy iş merkezlerine yakın konumda şirketler için düzenli konaklama.' : 'Regular stays for companies, close to the Mecidiyeköy business district.' },
+const hospital = places.find((p) => p.type === 'Hospital' && p.walk_min);
+const topics = [
+  { k: 'medical', t: tr ? 'Sağlık turizmi' : 'Medical tourism',
+    d: tr ? `Hasta ve refakatçiler için günlük, haftalık ya da daha uzun konaklama.${hospital ? ` ${hospital[lang]} yürüyerek yaklaşık ${hospital.walk_min} dakika.` : ''} Otel tıbbi hizmet vermez; yalnızca konaklama sunar.`
+      : `Daily, weekly or longer stays for patients and companions.${hospital ? ` ${hospital[lang]} is about a ${hospital.walk_min}-minute walk.` : ''} The hotel does not provide medical services; it offers accommodation only.` },
+  { k: 'agency', t: tr ? 'Acenta ve tur operatörleri' : 'Travel agents and tour operators',
+    d: tr ? 'İş ortaklığı ve grup talepleriniz için ekibimiz size doğrudan döner. Otel bilgileri aşağıdaki tabloda.'
+      : 'Our team replies to you directly about partnerships and group requests. Hotel details are in the table below.' },
+  { k: 'corporate', t: tr ? 'Kurumsal anlaşmalar' : 'Corporate agreements',
+    d: tr ? 'Mecidiyeköy ve Şişli iş merkezlerine yakın konumda, şirket çalışanları ve misafirleri için düzenli konaklama.'
+      : 'Regular stays for company staff and guests, close to the Mecidiyeköy and Şişli business districts.' },
 ];
 ---
-<PageHero title={tx.h1} lead={tx.summary} lang={lang} />
+<PageHero title={tx.h1} lead={tx.summary} image="lobi-resepsiyon-02" lang={lang}>
+  <a href="#talep" class="btn btn--filled btn--arrow">{tr ? 'Talep gönder' : 'Send a request'}</a>
+</PageHero>
+
 <section class="sec sec--tight on-stone">
-  <div class="wrap rows">
-    {tiles.map((x, i) => (
-      <article class:list={['split', i % 2 ? 'split--rev' : null]} data-reveal>
-        <div class="row__media card__media"><Picture id={x.img} lang={lang} sizes="(min-width: 900px) 58vw, 100vw" decorative /></div>
-        <div class="stack" style="--stack: var(--space-4)">
-          <h2 class="row__title"><a href={x.href}>{x.t}</a></h2>
-          <p class="lead">{x.d}</p>
-          <a class="btn btn--outline btn--arrow" href={x.href}>{tr ? 'İncele' : 'Explore'}</a>
-        </div>
+  <div class="wrap bento">
+    {topics.map((x) => (
+      <article class="stat" data-reveal>
+        <h2 class="stat__t">{x.t}</h2>
+        <p class="stat__l">{x.d}</p>
+        <a class="btn btn--outline btn--arrow" href="#talep" data-topic={x.k}>{tr ? 'Bu konuda yazın' : 'Write to us about this'}</a>
       </article>
     ))}
   </div>
 </section>
+
+<section class="sec on-stone-low" id="talep">
+  <div class="wrap">
+    <div class="form-panel">
+      <div class="stack" style="--stack: var(--space-4)">
+        <h2 class="title-md">{tr ? 'Tek form, üç konu' : 'One form, three topics'}</h2>
+        <p class="muted">{tr ? 'Konuyu seçip kısaca yazın; ekibimiz size dönecek. Sağlık bilgisi paylaşmanıza gerek yok.' : 'Choose a topic and tell us briefly; our team will get back to you. You do not need to share health information.'}</p>
+        <ul class="direct" role="list">
+          <li><span class="eyebrow">{tr ? 'Telefon ve WhatsApp' : 'Phone and WhatsApp'}</span><a href={`tel:${S.phone}`}>{S.phone_display}</a></li>
+          <li><span class="eyebrow">{tr ? 'E-posta' : 'Email'}</span><a href={`mailto:${S.email}`}>{S.email}</a></li>
+        </ul>
+      </div>
+      <LeadForm lang={lang} type="partner" />
+    </div>
+  </div>
+</section>
+
+<section class="sec on-stone" aria-labelledby="fs">
+  <div class="wrap split split--even">
+    <div class="stack" style="--stack: var(--space-4)">
+      <h2 id="fs" class="title-md">{tr ? 'Otel bilgileri' : 'Hotel details'}</h2>
+      <p class="muted">{tr ? 'Bu bilgiler otel yönetim panelinden üretilir ve güncel tutulur.' : 'This information comes from the hotel management panel and is kept up to date.'}</p>
+    </div>
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">{tr ? 'Otel' : 'Hotel'}</th><td>{S.hotel_name}</td></tr>
+        <tr><th scope="row">{tr ? 'Adres' : 'Address'}</th><td>{S.street}, {S.postal_code} {S.district}, {S.city}</td></tr>
+        <tr><th scope="row">{tr ? 'Oda sayısı' : 'Rooms'}</th><td>{S.number_of_rooms}</td></tr>
+        {rooms.map((r) => <tr><th scope="row">{r.i18n[lang].name}</th><td>{roomFacts(r, lang).join(' · ')}</td></tr>)}
+        <tr><th scope="row">{tr ? 'Giriş / çıkış' : 'Check-in / out'}</th><td>{S.checkin_time} / {S.checkout_time}</td></tr>
+        <tr><th scope="row">{tr ? 'Fiyat esası' : 'Rate basis'}</th><td>{tr ? 'Sadece oda; kontinental kahvaltı ayrıca ücretlendirilir' : 'Room only; continental breakfast is charged separately'}</td></tr>
+        <tr><th scope="row">{tr ? 'Hizmetler' : 'Facilities'}</th><td>{hotelAmenities.map((a) => a[lang]).join(' · ')}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
 <section class="sec on-marble">
   <div class="wrap split split--even">
     <SectionHead align="start" title={tr ? 'Sorumlu işletmecilik' : 'Responsible operations'}
@@ -39,8 +81,14 @@ const tiles = [
     <ul class="pol-list" role="list">{policies.map((p) => <li><a href={p.url}><span>{p.title}</span><span aria-hidden="true">→</span></a></li>)}</ul>
   </div>
 </section>
+
 <section class="sec on-stone-low"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>
 <style>
+  .stat__t { font-size: var(--t-5); }
+  .stat .btn { margin-block-start: auto; align-self: flex-start; }
+  .direct { display: grid; gap: var(--space-3); margin-block-start: var(--space-3); }
+  .direct li { display: grid; gap: var(--space-1); }
+  .direct a { font-family: var(--font-display); font-size: var(--t-4); font-weight: 650; overflow-wrap: anywhere; }
   .on-marble :global(.sh) { margin: 0; grid-template-columns: 1fr; }
   .pol-list { display: grid; gap: var(--space-2); }
   .pol-list a { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-5); border-radius: var(--r-card); background: var(--marble-high); text-decoration: none; font-family: var(--font-display); font-size: var(--t-4); font-weight: 600; }

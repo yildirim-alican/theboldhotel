@@ -42,7 +42,7 @@ export function llmsTxt(lang: string, full = false): string {
   if (full) {
     L.push('', tr ? '## Oda detayları' : '## Room details');
     for (const r of rooms) L.push(`### ${r.i18n[lang].name}\n${r.i18n[lang].summary}\n`);
-    for (const k of ['location', 'medical', 'agents']) {
+    for (const k of ['location', 'corporate']) {
       const t = pageText(k, lang);
       L.push(`## ${t.h1}\n${t.summary}\n`);
     }
