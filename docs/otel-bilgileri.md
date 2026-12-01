@@ -16,15 +16,17 @@ Sitede, blogda, şemada ve `llms.txt` içinde yazılan her otel bilgisi buradaki
 
 ## Odalar
 
-| Oda | m² | Kişi | Yatak |
+| Oda | m² | Kapasite | Yatak ve donanım |
 |---|---|---|---|
-| Single | 12 | 1 | tek kişilik |
-| Double Standart | 20 | 1–2 | çift veya iki ayrı (otel onayı bekliyor) |
-| Twin | 28 | 2 | iki ayrı tek |
+| Single | 12 | 1 | tek kişilik yatak |
+| Double Standart | 20 | 2 | king size çift kişilik yatak (yalnızca çift kişilik yatak) |
+| Twin | 28 | 2 | iki ayrı tek kişilik yatak |
 | Triple | 28 | 3 | yan yana üç ayrı yatak |
-| King | 34 | 1–2 | king size |
-| Deluxe | 34 | 2, talep üzerine +1 (ek ücret bilinmiyor, yazılmaz) | belirtilmedi |
-| Deluxe Jacuzzi Suit | 34 | 2 | çift kişilik, oda içi jakuzi |
+| King | 34 | 2 | king size çift kişilik yatak, oturma grubu |
+| Deluxe | 34 | 2 (talep üzerine +1; ek ücret bilinmiyor, yazılmaz) | king size çift kişilik yatak, oturma grubu |
+| Deluxe Jacuzzi Suit | 34 | 2 | king size çift kişilik yatak, oturma grubu, oda içi jakuzi |
+
+Oda numarası 1, 2, 3, 4 ya da 5 ile biten tüm odalar şehir manzaralıdır (oda tipinden bağımsız).
 
 Tüm odalarda: kablosuz internet, klima, TV, özel banyo, çay-kahve seti, ücretli minibar, çelik kasa, dikiş kiti, günlük temizlik ve dezenfeksiyon. Odalarda mutfak ya da ocak yok.
 
@@ -36,6 +38,8 @@ Tüm odalarda: kablosuz internet, klima, TV, özel banyo, çay-kahve seti, ücre
 - Kontinental kahvaltı: ücretli, önceden haber verilir, sabit saat yok, odaya servis edilebilir. İçerik: bal, reçel, tereyağı, çikolata, beyaz peynir, örgü peynir, siyah ve yeşil zeytin, haşlanmış yumurta, taze sebze, sıcak içecek.
 - Sıcak içecek servisi. Restoran var; akşam yemeği ve ana yemek servisi yok. Misafirler online yemek siparişi kanallarını kullanabilir.
 - Günlük, haftalık ve uzun süreli konaklama; süsleme, pasta, çiçek gibi özel istekler.
+
+**Kurumsal sayfa kuralı:** anlaşmalar kahvaltılı ya da kahvaltısız olabileceğinden Kurumsal sayfasında "ücretli / ücretsiz" denmez; yalnızca otelin mevcut imkânları yazılır.
 
 ## Yürüme süreleri
 
