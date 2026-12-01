@@ -1,79 +1,224 @@
 ---
-// Kurumsal: sağlık turizmi, acenta ve kurumsal anlaşma talepleri tek sayfada ve tek formda toplanır.
+// Kurumsal: otelin ortaklık sunumu. Sağlık kuruluşları, acenta/tur operatörleri ve şirketler için tek sayfa, tek talep formu.
+// Yalnızca doğrulanmış otel bilgileri kullanılır (docs/otel-bilgileri.md).
 import SectionHead from '../components/SectionHead.astro';
 import PageHero from '../components/PageHero.astro';
+import Picture from '../components/Picture.astro';
 import FAQ from '../components/FAQ.astro';
 import LeadForm from '../components/LeadForm.astro';
+import RoomCard from '../components/RoomCard.astro';
 import BrandIcon from '../components/BrandIcon.astro';
-import { pageText, rooms, places, policies, settings as S, hotelAmenities } from '../lib/data';
+import { pageText, rooms, places, policies, settings as S } from '../lib/data';
 import { roomFacts } from '../lib/rooms';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('corporate', lang);
 const tr = lang === 'tr';
-const hospital = places.find((p) => p.type === 'Hospital' && p.walk_min);
-const topics = [
-  { k: 'medical', t: tr ? 'Sağlık turizmi' : 'Medical tourism',
-    d: tr ? `Hasta ve refakatçiler için günlük, haftalık ya da daha uzun konaklama.${hospital ? ` ${hospital[lang]} yürüyerek yaklaşık ${hospital.walk_min} dakika.` : ''} Otel tıbbi hizmet vermez; yalnızca konaklama sunar.`
-      : `Daily, weekly or longer stays for patients and companions.${hospital ? ` ${hospital[lang]} is about a ${hospital.walk_min}-minute walk.` : ''} The hotel does not provide medical services; it offers accommodation only.` },
-  { k: 'agency', t: tr ? 'Acenta ve tur operatörleri' : 'Travel agents and tour operators',
-    d: tr ? 'İş ortaklığı ve grup talepleriniz için ekibimiz size doğrudan döner. Otel bilgileri aşağıdaki tabloda.'
-      : 'Our team replies to you directly about partnerships and group requests. Hotel details are in the table below.' },
-  { k: 'corporate', t: tr ? 'Kurumsal anlaşmalar' : 'Corporate agreements',
-    d: tr ? 'Mecidiyeköy ve Şişli iş merkezlerine yakın konumda, şirket çalışanları ve misafirleri için düzenli konaklama.'
-      : 'Regular stays for company staff and guests, close to the Mecidiyeköy and Şişli business districts.' },
+const walk = (id: string) => places.find((p) => p.id === id);
+const min = (id: string, fallback: number) => walk(id)?.walk_min ?? fallback;
+const metro = min('metro', 7);
+const hospital = walk('florence-nightingale');
+
+const stats = [
+  { v: String(S.number_of_rooms), l: tr ? 'oda' : 'rooms' },
+  { v: String(rooms.length), l: tr ? 'oda tipi, 12–34 m²' : 'room types, 12–34 m²' },
+  { v: '7/24', l: tr ? 'resepsiyon' : 'front desk' },
+  { v: `~${metro}`, l: tr ? 'dk metroya yürüme' : 'min walk to the metro' },
 ];
+
+const why = tr
+  ? [
+      ['Merkezi ve ulaşımı kolay', `Mecidiyeköy metrosuna yaklaşık ${metro} dakika yürüme. İstanbul Havalimanı’ndan M11 ile Gayrettepe, M2 ile Mecidiyeköy. Taksim’e M2 ile aktarmasız gidilir.`],
+      ['İş, alışveriş ve sağlık merkezlerine yakın', 'İş merkezleri, alışveriş merkezleri, vize başvuru merkezleri ve özel hastaneler yürüme mesafesinde ya da kısa bir yolculukta.'],
+      ['Gelişten ayrılışa hizmet', 'Resepsiyon 7/24 açık. Ücretli havalimanı transferi rezervasyonda belirtilir; özel karşılama personeli misafiri karşılar. Ücretsiz kapalı otopark.'],
+      ['Esnek konaklama süresi', 'Günlük, haftalık ve daha uzun süreli konaklama. Odalarda kablosuz internet, klima, TV ve özel banyo.'],
+    ]
+  : [
+      ['Central and easy to reach', `About a ${metro}-minute walk to Mecidiyeköy metro. From Istanbul Airport take the M11 to Gayrettepe or connect to the M2 for Mecidiyeköy. The M2 runs to Taksim without a change.`],
+      ['Close to business, shopping and health centres', 'Business districts, shopping centres, visa application centres and private hospitals are within walking distance or a short ride.'],
+      ['Service from arrival to departure', 'The front desk is open 24/7. The paid airport transfer is noted at booking and a dedicated welcome host meets the guest. Free covered parking.'],
+      ['Flexible length of stay', 'Daily, weekly and longer stays. Every room has wireless internet, air conditioning, TV and a private bathroom.'],
+    ];
+
+const audiences = [
+  {
+    id: 'medical', img: 'koridor-01',
+    eyebrow: tr ? 'Sağlık turizmi' : 'Medical tourism',
+    title: tr ? 'Hastane, klinik, estetik ve güzellik merkezleri' : 'Hospitals, clinics, aesthetic and beauty centres',
+    lead: tr
+      ? 'Tedavi, kontrol ya da işlem için İstanbul’a gelen hasta ve refakatçileri için günlük, haftalık ve uzun süreli konaklama.'
+      : 'Daily, weekly and long-term stays for patients and companions who come to Istanbul for treatment, a check-up or a procedure.',
+    points: tr
+      ? [
+          hospital ? `${hospital.tr} yürüyerek yaklaşık ${hospital.walk_min} dakika` : 'Şişli’deki özel hastanelere yakın konum',
+          'Hasta ve refakatçi için Twin, Double Standart ve Triple odalar',
+          'Geç saatte gelen misafir için 7/24 resepsiyon',
+          'Ücretli havalimanı transferi ve özel karşılama personeli',
+          'Ücretsiz kapalı otopark ve ütü; ücretli çamaşır ve kuru temizleme (bir günde teslim)',
+          'Kontinental kahvaltı ücretli, önceden haber verilir ve odaya servis edilebilir',
+        ]
+      : [
+          hospital ? `${hospital.en} about ${hospital.walk_min} minutes on foot` : 'Close to the private hospitals of Şişli',
+          'Twin, Double Standard and Triple rooms for patients and companions',
+          '24/7 front desk for late arrivals',
+          'Paid airport transfer with a dedicated welcome host',
+          'Free covered parking and ironing; paid laundry and dry cleaning (returned in a day)',
+          'Continental breakfast is paid, needs prior notice and can be served in the room',
+        ],
+    note: tr ? 'Otel tıbbi hizmet vermez; yalnızca konaklama sunar. Hastalarınızın sağlık bilgisini bizimle paylaşmanız gerekmez.' : 'The hotel does not provide medical services; it offers accommodation only. You do not need to share patients’ health information with us.',
+  },
+  {
+    id: 'agency', img: 'lobi-oturma-salonu-02',
+    eyebrow: tr ? 'Acenta ve turlar' : 'Agents and tours',
+    title: tr ? 'Acentalar, tur operatörleri ve organizatörler' : 'Travel agents, tour operators and organisers',
+    lead: tr
+      ? 'Gruplarınızı ve bireysel misafirlerinizi şehrin işlek merkezinde, yedi oda tipine sahip tek bir adreste ağırlayan otel.'
+      : 'A hotel with seven room types in the busy centre of the city, for your groups and individual guests alike.',
+    points: tr
+      ? [
+          `Metroya yaklaşık ${metro} dk; ${min('cevahir', 15)} dk Cevahir, ${min('trump-avm', 12)} dk Trump AVM, ${min('astoria', 12)} dk Astoria`,
+          'Single’dan Deluxe Jacuzzi Suit’e 12–34 m² arası yedi oda tipi',
+          'Aileler ve arkadaş grupları için yan yana üç ayrı yataklı Triple oda',
+          'Çevredeki vize başvuru merkezlerine yürüyerek yaklaşık 12 dakika',
+          'Günlük, haftalık ve uzun süreli konaklama; ücretli havalimanı transferi',
+          'Fiyat ve müsaitlik bilgisi talebinize göre ekibimizce iletilir',
+        ]
+      : [
+          `About ${metro} min to the metro; ${min('cevahir', 15)} min to Cevahir, ${min('trump-avm', 12)} min to Trump Mall, ${min('astoria', 12)} min to Astoria`,
+          'Seven room types from Single to Deluxe Jacuzzi Suite, 12–34 m²',
+          'A Triple room with three separate beds side by side for families and friends',
+          'Visa application centres nearby, about 12 minutes on foot',
+          'Daily, weekly and long stays; paid airport transfer',
+          'Our team shares rates and availability on request',
+        ],
+  },
+  {
+    id: 'corporate', img: 'standart-oda-calisma-masasi-01',
+    eyebrow: tr ? 'Kurumsal anlaşmalar' : 'Corporate agreements',
+    title: tr ? 'Şirketler ve kurumlar' : 'Companies and organisations',
+    lead: tr
+      ? 'Mecidiyeköy ve Şişli iş merkezlerine yakın konumda, çalışanlarınız ve misafirleriniz için düzenli konaklama.'
+      : 'Regular stays for your staff and guests, close to the Mecidiyeköy and Şişli business districts.',
+    points: tr
+      ? [
+          `Trump Towers ve Astoria iş merkezlerine yürüyerek yaklaşık ${min('astoria', 12)} dakika`,
+          'Tek kişilik odalardan geniş suitlere, ihtiyaca göre oda seçimi',
+          'Kısa iş seyahatlerinden uzun görevlere günlük, haftalık ve uzun süreli konaklama',
+          'Her odada kablosuz internet, klima, TV ve özel banyo',
+          'Ücretsiz kapalı otopark ve ütü; ücretli çamaşır ve kuru temizleme',
+          '7/24 resepsiyon ve ücretli havalimanı transferi',
+        ]
+      : [
+          `Trump Towers and Astoria business centres about ${min('astoria', 12)} minutes on foot`,
+          'Room choice to suit the need, from single rooms to spacious suites',
+          'Daily, weekly and long stays for short business trips and longer assignments',
+          'Wireless internet, air conditioning, TV and a private bathroom in every room',
+          'Free covered parking and ironing; paid laundry and dry cleaning',
+          '24/7 front desk and paid airport transfer',
+        ],
+  },
+];
+
+const steps = tr
+  ? [['Talebinizi iletin', 'Konuyu seçip formu doldurun. Sağlık bilgisi yazmanız gerekmez.'], ['Ekibimiz dönüş yapar', 'Tarih, kişi sayısı ve ihtiyaçlarınızı sizinle konuşur.'], ['Konaklama planlanır', 'Müsaitlik ve koşullar netleştikten sonra rezervasyon yapılır.']]
+  : [['Send your request', 'Choose a topic and fill in the form. You do not need to share health details.'], ['Our team replies', 'We talk through dates, number of guests and your needs.'], ['The stay is arranged', 'Once availability and terms are clear, the booking is made.']];
+
+const around = [
+  { h: tr ? 'Ulaşım' : 'Transport', ids: ['metro', 'metrobus', 'gayrettepe'] },
+  { h: tr ? 'İş ve vize' : 'Business and visas', ids: ['astoria', 'astoria-vize', 'trump-avm'] },
+  { h: tr ? 'Sağlık' : 'Health', ids: ['florence-nightingale'] },
+  { h: tr ? 'Alışveriş ve sahne' : 'Shopping and stage', ids: ['mecidiyekoy-avm', 'cevahir', 'kanyon', 'zorlu-center'] },
+].map((g) => ({ h: g.h, items: g.ids.map(walk).filter((p) => p && p.walk_min) }));
 ---
 <PageHero title={tx.h1} lead={tx.summary} image="lobi-resepsiyon-02" lang={lang}>
   <a href="#talep" class="btn btn--filled btn--arrow">{tr ? 'Talep gönder' : 'Send a request'}</a>
 </PageHero>
 
-<section class="sec sec--tight on-stone">
-  <div class="wrap bento">
-    {topics.map((x) => (
-      <article class="stat" data-reveal>
-        <h2 class="stat__t">{x.t}</h2>
-        <p class="stat__l">{x.d}</p>
-        <a class="btn btn--outline btn--arrow" href="#talep" data-topic={x.k}>{tr ? 'Bu konuda yazın' : 'Write to us about this'}</a>
-      </article>
-    ))}
+<section class="sec sec--tight on-stone" aria-label={tr ? 'Otel bir bakışta' : 'The hotel at a glance'}>
+  <div class="wrap bento bento--quad">
+    {stats.map((s) => <div class="stat stat--n" data-reveal><span class="stat__v">{s.v}</span><span class="stat__l">{s.l}</span></div>)}
   </div>
 </section>
 
-<section class="sec on-stone-low" id="talep">
+<section class="sec on-stone-low">
   <div class="wrap">
-    <div class="form-panel">
-      <div class="stack" style="--stack: var(--space-4)">
-        <h2 class="title-md">{tr ? 'Tek form, üç konu' : 'One form, three topics'}</h2>
-        <p class="muted">{tr ? 'Konuyu seçip kısaca yazın; ekibimiz size dönecek. Sağlık bilgisi paylaşmanıza gerek yok.' : 'Choose a topic and tell us briefly; our team will get back to you. You do not need to share health information.'}</p>
-        <ul class="direct" role="list">
-          <li><span class="eyebrow"><BrandIcon name="phone" />{tr ? 'Telefon' : 'Phone'}</span><a href={`tel:${S.phone}`}>{S.phone_display}</a></li>
-          <li><span class="eyebrow"><BrandIcon name="mail" />{tr ? 'E-posta' : 'Email'}</span><a href={`mailto:${S.email}`}>{S.email}</a></li>
-        </ul>
-      </div>
-      <LeadForm lang={lang} type="partner" />
+    <SectionHead title={tr ? 'Neden The Bold Hotel Şişli' : 'Why The Bold Hotel Şişli'}
+      lead={tr ? 'Ortaklarımızın misafirleri için önemli olan dört konu.' : 'Four things that matter to our partners’ guests.'} />
+    <div class="bento bento--quad">
+      {why.map(([h, d]) => <article class="stat" data-reveal><h3 class="stat__t">{h}</h3><p class="stat__l">{d}</p></article>)}
     </div>
   </div>
 </section>
 
-<section class="sec on-stone" aria-labelledby="fs">
-  <div class="wrap split split--even">
-    <div class="stack" style="--stack: var(--space-4)">
-      <h2 id="fs" class="title-md">{tr ? 'Otel bilgileri' : 'Hotel details'}</h2>
-      <p class="muted">{tr ? 'Bu bilgiler otel yönetim panelinden üretilir ve güncel tutulur.' : 'This information comes from the hotel management panel and is kept up to date.'}</p>
+{audiences.map((a, i) => (
+  <section class:list={['sec', i % 2 ? 'on-stone-low' : 'on-stone']} id={a.id}>
+    <div class:list={['wrap split', i % 2 ? 'split--rev' : null]}>
+      <div class="row__media card__media" data-reveal><Picture id={a.img} lang={lang} sizes="(min-width: 900px) 58vw, 100vw" decorative /></div>
+      <div class="stack aud" style="--stack: var(--space-4)" data-reveal>
+        <span class="eyebrow">{a.eyebrow}</span>
+        <h2 class="row__title">{a.title}</h2>
+        <p class="lead">{a.lead}</p>
+        <ul class="list-check list-check--one">{a.points.map((p) => <li>{p}</li>)}</ul>
+        {a.note && <p class="muted small">{a.note}</p>}
+        <a class="btn btn--outline btn--arrow" href="#talep" data-topic={a.id}>{tr ? 'Bu konuda yazın' : 'Write to us about this'}</a>
+      </div>
     </div>
-    <table class="facts">
-      <tbody>
-        <tr><th scope="row">{tr ? 'Otel' : 'Hotel'}</th><td>{S.hotel_name}</td></tr>
-        <tr><th scope="row">{tr ? 'Adres' : 'Address'}</th><td>{S.street}, {S.postal_code} {S.district}, {S.city}</td></tr>
-        <tr><th scope="row">{tr ? 'Oda sayısı' : 'Rooms'}</th><td>{S.number_of_rooms}</td></tr>
-        {rooms.map((r) => <tr><th scope="row">{r.i18n[lang].name}</th><td>{roomFacts(r, lang).join(' · ')}</td></tr>)}
-        <tr><th scope="row">{tr ? 'Giriş / çıkış' : 'Check-in / out'}</th><td>{S.checkin_time} / {S.checkout_time}</td></tr>
-        <tr><th scope="row">{tr ? 'Fiyat esası' : 'Rate basis'}</th><td>{tr ? 'Sadece oda; kontinental kahvaltı ayrıca ücretlendirilir' : 'Room only; continental breakfast is charged separately'}</td></tr>
-        <tr><th scope="row">{tr ? 'Hizmetler' : 'Facilities'}</th><td>{hotelAmenities.map((a) => a[lang]).join(' · ')}</td></tr>
-      </tbody>
-    </table>
+  </section>
+))}
+
+<section class="sec on-marble" aria-labelledby="steps-h">
+  <div class="wrap">
+    <SectionHead id="steps-h" title={tr ? 'Nasıl ilerliyoruz' : 'How we work together'} />
+    <ol class="steps">{steps.map(([h, d]) => <li><h3>{h}</h3><p>{d}</p></li>)}</ol>
   </div>
 </section>
+
+<section class="sec on-stone" aria-labelledby="rooms-h">
+  <div class="wrap">
+    <SectionHead id="rooms-h" title={tr ? 'Odalar ve kapasite' : 'Rooms and capacity'}
+      lead={tr ? `${S.number_of_rooms} odada yedi oda tipi. Her odada kablosuz internet, klima, TV, özel banyo, çay-kahve seti, çelik kasa ve dikiş kiti var.` : `${S.number_of_rooms} rooms in seven types. Every room has wireless internet, air conditioning, TV, a private bathroom, a tea and coffee set, a safe and a sewing kit.`} />
+    <div class="grid-cards">
+      {rooms.map((r) => (
+        <div class="rc">
+          <RoomCard room={r} lang={lang} />
+          <p class="rc__f">{roomFacts(r, lang).join(' · ')}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="sec on-stone-low" aria-labelledby="around-h">
+  <div class="wrap">
+    <SectionHead id="around-h" title={tr ? 'Çevre ve ulaşım' : 'Around the hotel'}
+      lead={tr ? 'Yürüme süreleri yaklaşık değerlerdir.' : 'Walking times are approximate.'} />
+    <div class="around">
+      {around.map((g) => (
+        <div class="around__g">
+          <h3 class="eyebrow">{g.h}</h3>
+          <ul role="list">{g.items.map((p: any) => <li><span>{p[lang]}</span><span class="around__t">{p.walk_min} {tr ? 'dk' : 'min'}</span></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="sec on-stone" id="talep" aria-labelledby="talep-h">
+  <div class="wrap form-panel">
+    <div class="stack" style="--stack: var(--space-5)">
+      <h2 id="talep-h" class="title-md">{tr ? 'Talep formu' : 'Request form'}</h2>
+      <p class="muted">{tr ? 'Konuyu seçip kısaca yazın; ekibimiz size dönecek.' : 'Choose a topic and tell us briefly; our team will get back to you.'}</p>
+      <ul class="direct" role="list">
+        <li><span class="eyebrow"><BrandIcon name="phone" />{tr ? 'Telefon ve WhatsApp' : 'Phone and WhatsApp'}</span><a href={`tel:${S.phone}`}>{S.phone_display}</a></li>
+        <li><span class="eyebrow"><BrandIcon name="mail" />{tr ? 'E-posta' : 'Email'}</span><a href={`mailto:${S.email}`}>{S.email}</a></li>
+        <li><span class="eyebrow"><BrandIcon name="location" />{tr ? 'Adres' : 'Address'}</span><span class="direct__t">{S.street}, {S.postal_code} {S.district}, {S.city}</span></li>
+        <li><span class="eyebrow">{tr ? 'Giriş / çıkış' : 'Check-in / out'}</span><span class="direct__t">{S.checkin_time} / {S.checkout_time}</span></li>
+      </ul>
+    </div>
+    <LeadForm lang={lang} type="partner" />
+  </div>
+</section>
+
+<section class="sec on-stone-low"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>
 
 <section class="sec on-marble">
   <div class="wrap split split--even">
@@ -82,17 +227,28 @@ const topics = [
     <ul class="pol-list" role="list">{policies.map((p) => <li><a href={p.url}><span>{p.title}</span><span aria-hidden="true">→</span></a></li>)}</ul>
   </div>
 </section>
-
-<section class="sec on-stone-low"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>
 <style>
+  .small { font-size: var(--t-1); }
+  .stat--n { align-items: center; text-align: center; gap: var(--space-1); }
+  .stat__v { font-family: var(--font-display); font-size: var(--t-8); font-weight: 650; line-height: 1; }
   .stat__t { font-size: var(--t-5); }
-  .stat .btn { margin-block-start: auto; align-self: flex-start; }
-  .direct { display: grid; gap: var(--space-3); margin-block-start: var(--space-3); }
+  .aud .list-check--one { grid-template-columns: 1fr; gap: var(--space-3); }
+  .aud .btn { align-self: flex-start; }
+  .aud .list-check { margin-block: var(--space-2); }
+  .rc { display: grid; gap: var(--space-3); align-content: space-between; }
+  .rc__f { margin: 0; font-size: var(--t-2); color: var(--fg-muted); }
+  .around { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .around__g { display: grid; gap: var(--space-3); align-content: start; }
+  .around__g ul { display: grid; gap: var(--space-2); }
+  .around__g li { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--r-field); background: var(--paper); font-size: var(--t-3); }
+  .around__t { color: var(--fg-muted); white-space: nowrap; }
+  .direct { display: grid; gap: var(--space-4); }
   .direct li { display: grid; gap: var(--space-1); }
   .direct .eyebrow { display: inline-flex; align-items: center; gap: var(--space-2); --bi: 1rem; }
   .direct a { font-family: var(--font-display); font-size: var(--t-4); font-weight: 650; overflow-wrap: anywhere; }
+  .direct__t { font-size: var(--t-3); }
   .on-marble :global(.sh) { margin: 0; grid-template-columns: 1fr; }
   .pol-list { display: grid; gap: var(--space-2); }
-  .pol-list a { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-5); border-radius: var(--r-card); background: var(--marble-high); text-decoration: none; font-family: var(--font-display); font-size: var(--t-4); font-weight: 600; }
+  .pol-list a { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-5); border-radius: var(--r-card); background: var(--marble-high); text-decoration: none; font-family: var(--font-display); font-size: var(--t-4); font-weight: 650; }
   .pol-list a:hover { text-decoration: underline; }
 </style>
