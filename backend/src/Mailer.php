@@ -14,8 +14,9 @@ final class Mailer
         if (!$to) return;
         $l = q('SELECT * FROM tbh_leads WHERE id = ?', [$id])->fetch();
         if (!$l) return;
-        $labels = ['booking_request' => 'Rezervasyon talebi', 'medical' => 'Sağlık turizmi talebi', 'agent' => 'Acenta/B2B talebi', 'contact' => 'İletişim mesajı'];
-        $subject = '[The Bold] ' . ($labels[$l['type']] ?? $l['type']) . ' #' . $id . ' – ' . $l['name'];
+        $labels = ['booking_request' => 'Rezervasyon talebi', 'medical' => 'Sağlık turizmi talebi', 'agent' => 'Acenta/B2B talebi', 'contact' => 'İletişim mesajı', 'partner' => 'Kurumsal talep'];
+        $topics = ['medical' => 'Sağlık turizmi', 'agency' => 'Acenta ve tur operatörü', 'corporate' => 'Kurumsal anlaşma'];
+        $subject = '[The Bold] ' . ($labels[$l['type']] ?? $l['type']) . ($l['type'] === 'partner' && isset($topics[$l['subtype']]) ? ' (' . $topics[$l['subtype']] . ')' : '') . ' #' . $id . ' – ' . $l['name'];
         $lines = [];
         foreach (['name' => 'Ad', 'contact' => 'Telefon', 'email' => 'E-posta', 'company' => 'Firma', 'checkin' => 'Giriş', 'checkout' => 'Çıkış', 'adults' => 'Yetişkin', 'children' => 'Çocuk', 'room' => 'Oda', 'partner_code' => 'Partner kodu', 'lang' => 'Dil', 'page' => 'Sayfa'] as $k => $label) {
             if ($l[$k] !== null && $l[$k] !== '') $lines[] = "$label: {$l[$k]}";

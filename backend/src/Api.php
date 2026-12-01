@@ -5,7 +5,8 @@ namespace TBH;
 /** Herkese açık runtime uç noktaları: /api/lead, /api/export, /api/build-callback, /api/health, 404 kaydı. */
 final class Api
 {
-    private const LEAD_TYPES = ['booking_request', 'medical', 'agent', 'contact'];
+    private const LEAD_TYPES = ['booking_request', 'medical', 'agent', 'contact', 'partner'];
+    private const PARTNER_TOPICS = ['medical', 'agency', 'corporate'];
 
     public static function lead(): never
     {
@@ -28,13 +29,19 @@ final class Api
         if (!preg_match('/^[+\d][\d\s().-]{6,}$/', $contact)) $errors[] = 'contact';
         if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = 'email';
         if (empty($in['consent'])) $errors[] = 'consent';
+        if ($type === 'partner') {
+            // Kurumsal talep: konu, e-posta ve mesaj zorunlu
+            if (!in_array($str('subtype', 30), self::PARTNER_TOPICS, true)) $errors[] = 'subtype';
+            if ($email === '') $errors[] = 'email';
+            if (mb_strlen($str('message', 1000)) < 10) $errors[] = 'message';
+        }
         $date = fn(string $k) => preg_match('/^\d{4}-\d{2}-\d{2}$/', $str($k, 10)) ? $str($k, 10) : null;
         $checkin = $date('checkin'); $checkout = $date('checkout');
         if ($checkin && $checkout && $checkout <= $checkin) $errors[] = 'dates';
         if ($errors) json_out(['error' => 'validation', 'fields' => $errors], 422);
 
         // Bilinen alanlar dışındakiler payload'a (whitelist; sağlık verisi alanı yok)
-        $extra = array_intersect_key($in, array_flip(['license_no', 'country', 'room_nights', 'hospital', 'transfer', 'message']));
+        $extra = array_intersect_key($in, array_flip(['message']));
         $extra = array_map(fn($v) => mb_substr((string)$v, 0, 1000), $extra);
         q('INSERT INTO tbh_leads (type, subtype, lang, name, contact, email, company, checkin, checkout, adults, children, room, partner_code, payload, page, utm, consent_at, ip_hash)
            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,NOW(),?)', [

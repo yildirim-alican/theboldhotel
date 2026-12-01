@@ -412,7 +412,7 @@ final class Admin
             foreach (q('SELECT id, created_at, type, subtype, lang, name, contact, email, company, checkin, checkout, room, partner_code, status, page FROM tbh_leads ORDER BY id DESC') as $r) fputcsv($out, array_values($r));
             exit;
         }
-        $type = in_array($_GET['type'] ?? '', ['booking_request', 'medical', 'agent', 'contact'], true) ? $_GET['type'] : null;
+        $type = in_array($_GET['type'] ?? '', ['booking_request', 'medical', 'agent', 'contact', 'partner'], true) ? $_GET['type'] : null;
         $list = q('SELECT * FROM tbh_leads' . ($type ? ' WHERE type = ?' : '') . ' ORDER BY id DESC LIMIT 200', $type ? [$type] : [])->fetchAll();
         $selected = isset($_GET['id']) ? q('SELECT * FROM tbh_leads WHERE id = ?', [(int)$_GET['id']])->fetch() : null;
         render('leads', ['title' => 'Talepler', 'list' => $list, 'selected' => $selected, 'type' => $type]);
