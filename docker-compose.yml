@@ -1,7 +1,7 @@
 # Yerel geliştirme: MySQL 8 + phpMyAdmin + PHP 8.3/Apache (panel ve API) + derlenmiş site.
 #   docker compose up -d
 #   docker compose exec php php bin/migrate.php && docker compose exec php php bin/import-seed.php /seed
-#   Site + panel: http://localhost:8080  (panel: /admin)   phpMyAdmin: http://localhost:8081
+#   Site + panel: http://localhost:8080  (panel: /admin)   phpMyAdmin: http://localhost:8081   Gelen e-postalar (mailpit): http://localhost:8025
 services:
   db:
     image: mysql:8.4
@@ -33,8 +33,12 @@ services:
       DB_PASS: tbh_dev_password
       PUBLIC_DIR: /var/www/html
       TBH_APP_DIR: /app
-      LEAD_NOTIFY_TO: dev@example.test
-      MAIL_TRANSPORT: log
+      LEAD_NOTIFY_TO: info@theboldhotel.com
+      MAIL_FROM: info@theboldhotel.com
+      MAIL_TRANSPORT: smtp          # yerel SMTP yakalayıcı (mailpit); iletiler http://localhost:8025 adresinde görünür
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+      SMTP_SECURE: none
       EXPORT_TOKEN: dev-export-token-0123456789abcdef0123456789
       BUILD_CALLBACK_TOKEN: dev-callback-token-0123456789abcdef012345678
     ports: ["8080:80"]
@@ -50,6 +54,10 @@ services:
     depends_on: [db]
     environment: { PMA_HOST: db, PMA_USER: root, PMA_PASSWORD: tbh_dev_root, UPLOAD_LIMIT: 64M }
     ports: ["8081:80"]
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["8025:8025"]   # web arayüzü; SMTP 1025 yalnızca ağ içinde
 
 volumes:
   dbdata:

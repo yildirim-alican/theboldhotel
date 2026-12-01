@@ -22,6 +22,16 @@ yerel (Docker) → önizleme (GitHub Pages, `noindex`) → staging → üretim (
 8. GitHub: Secrets `EXPORT_TOKEN`, `BUILD_CALLBACK_TOKEN`, `DEPLOY_SSH_KEY`; Variables `PANEL_URL`, `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_DIR`; Environments `staging` ve `production` (production için onay şartı önerilir).
 9. Imunify360 / Cloudflare: doğrulanmış arama ve AI botları izinli; Cloudflare'de Bot Fight Mode kapalı, "AI Crawlers" izinli.
 
+## E-posta (talep bildirimleri)
+
+Her form talebi veritabanına yazılır ve `LEAD_NOTIFY_TO` adresine (varsayılan `info@theboldhotel.com`) e-posta olarak iletilir; gönderen `MAIL_FROM`, yanıt adresi talep sahibinin e-postasıdır. E-posta gönderimi başarısız olsa bile talep kaybolmaz; hata sunucu günlüğüne yazılır.
+
+1. cPanel → Email Accounts: `info@theboldhotel.com` posta kutusunu açın. **Connect Devices** sayfasındaki sunucu adı ve portları not edin.
+2. `~/tbh-backend/.env` içinde `MAIL_TRANSPORT=smtp`, `SMTP_HOST`, `SMTP_PORT` (465 + `SMTP_SECURE=ssl` ya da 587 + `tls`), `SMTP_USER=info@theboldhotel.com` ve `SMTP_PASS` değerlerini girin (şablon: `backend/.env.example`). Hosting SMTP'yi kapatıyorsa `MAIL_TRANSPORT=mail` kullanılır.
+3. Sınama: `php bin/test-mail.php` (alıcı vermezseniz `LEAD_NOTIFY_TO`'ya gider). Ardından sitede bir test talebi gönderip kutuyu ve spam klasörünü kontrol edin.
+4. Ulaşabilirlik için alan adı DNS'inde SPF (`v=spf1 include:<hosting> ~all`), DKIM (cPanel → Email Deliverability'den etkinleştirilir) ve DMARC (`_dmarc` TXT, başlangıçta `p=none`) kayıtları olmalıdır.
+5. Yerelde Docker kullanırken giden iletiler `mailpit`'e düşer: <http://localhost:8025>.
+
 ## Yayına çıkış ölçütleri
 
 - **Derleme ve SEO:** uyarısız derleme; title 50–60, description 140–160 karakter; tek H1; canonical; `og:image`; alt metin; hreflang %100 karşılıklı; llms geçerli.

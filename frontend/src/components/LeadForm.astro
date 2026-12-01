@@ -2,11 +2,14 @@
 // Talep formu → PHP /api/lead. İki kullanım: 'partner' (Kurumsal sayfası: sağlık, acenta, kurumsal anlaşma) ve 'contact' (İletişim).
 // Yalnızca standart bilgiler istenir. Honeypot + KVKK onayı; sağlık verisi istenmez.
 import { t } from '../i18n/ui';
+import BrandIcon from './BrandIcon.astro';
+import { settings as S } from '../lib/data';
 interface Props { lang: string; type: 'contact' | 'partner'; }
 const { lang, type } = Astro.props;
 const partner = type === 'partner';
 const topics = ['medical', 'agency', 'corporate'] as const;
 const opt = `(${t(lang, 'lead.optional')})`;
+const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t(lang, 'lead.waText'))}`;
 ---
 <div class="lf-wrap" data-lead-wrap>
   <form class="lf" data-lead-form data-type={type} novalidate
@@ -28,26 +31,26 @@ const opt = `(${t(lang, 'lead.optional')})`;
     )}
 
     <div class="lf-grid">
-      <label class="field">{t(lang, 'booking.name')}
+      <label class="field"><span class="lf-k"><BrandIcon name="person" />{t(lang, 'booking.name')}</span>
         <input name="name" required minlength="2" autocomplete="name" aria-describedby="lf-err-name" />
         <span class="lf-err" id="lf-err-name" data-err-for="name" hidden></span>
       </label>
-      <label class="field">{t(lang, 'booking.phone')}
+      <label class="field"><span class="lf-k"><BrandIcon name="phone" />{t(lang, 'lead.phone')}</span>
         <input name="contact" type="tel" required inputmode="tel" autocomplete="tel" aria-describedby="lf-err-contact" />
         <span class="lf-err" id="lf-err-contact" data-err-for="contact" hidden></span>
       </label>
-      <label class="field">{partner ? t(lang, 'booking.email') : `${t(lang, 'booking.email')} ${opt}`}
+      <label class="field"><span class="lf-k"><BrandIcon name="mail" />{partner ? t(lang, 'booking.email') : `${t(lang, 'booking.email')} ${opt}`}</span>
         <input name="email" type="email" required={partner} autocomplete="email" aria-describedby="lf-err-email" />
         <span class="lf-err" id="lf-err-email" data-err-for="email" hidden></span>
       </label>
       {partner && (
-        <label class="field">{t(lang, 'lead.company')} {opt}
+        <label class="field"><span class="lf-k"><BrandIcon name="business" />{t(lang, 'lead.company')} {opt}</span>
           <input name="company" autocomplete="organization" />
         </label>
       )}
     </div>
 
-    <label class="field">{t(lang, 'lead.message')}
+    <label class="field"><span class="lf-k"><BrandIcon name="chat" />{t(lang, 'lead.message')}</span>
       <textarea name="message" rows="5" required minlength="10" maxlength="1000"
         placeholder={t(lang, partner ? 'lead.ph.medical' : 'lead.ph.contact')}
         data-ph-medical={t(lang, 'lead.ph.medical')} data-ph-agency={t(lang, 'lead.ph.agency')} data-ph-corporate={t(lang, 'lead.ph.corporate')}
@@ -64,6 +67,8 @@ const opt = `(${t(lang, 'lead.optional')})`;
 
     <div class="lf-foot">
       <button class="btn btn--filled" type="submit">{t(lang, 'booking.request')}</button>
+      <span class="lf-or" aria-hidden="true">{t(lang, 'lead.or')}</span>
+      <a class="btn btn--outline lf-wa" href={wa} target="_blank" rel="noopener" data-track="click_whatsapp" data-loc="lead_form"><BrandIcon name="whatsapp" />{t(lang, 'lead.whatsapp')}</a>
       <p class="lf-status" role="status" aria-live="polite" data-err={t(lang, 'booking.error')}></p>
     </div>
   </form>
@@ -93,7 +98,12 @@ const opt = `(${t(lang, 'lead.optional')})`;
   .lf-check input { inline-size: 1.25rem; block-size: 1.25rem; margin-block-start: 1px; accent-color: var(--ink); flex: none; }
   .lf-consent { display: grid; gap: var(--space-2); }
   .lf-hp { position: absolute; inset-inline-start: -9999px; }
+  .lf-k { display: inline-flex; align-items: center; gap: var(--space-2); --bi: 1.1rem; }
+  .lf-k :global(.bi) { color: var(--ink-muted); }
   .lf-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .lf-or { font-size: var(--t-2); color: var(--fg-muted); }
+  .lf-wa { gap: var(--space-2); --bi: 1.25rem; }
+  .lf-status { flex-basis: 100%; }
   .lf-status { margin: 0; font-size: var(--t-2); }
   .lf-status:empty { display: none; }
   .lf-done { display: grid; gap: var(--space-4); justify-items: start; padding-block: var(--space-4); }

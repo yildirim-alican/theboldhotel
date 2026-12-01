@@ -36,7 +36,7 @@ docker compose exec php php bin/import-seed.php /seed
 docker compose exec php php bin/create-user.php you@example.test "Ad Soyad" admin
 ```
 
-Site `http://localhost:8080`, panel `http://localhost:8080/admin` (ilk girişte TOTP kurulumu), phpMyAdmin `:8081`. `docker-compose.yml` değerleri yalnızca yereldir; üretim değerleri `backend/.env.example` şablonundan üretilir ve depoya girmez.
+Site `http://localhost:8080`, panel `http://localhost:8080/admin` (ilk girişte TOTP kurulumu), phpMyAdmin `:8081`, gelen e-postalar (mailpit) `:8025`. `docker-compose.yml` değerleri yalnızca yereldir; üretim değerleri `backend/.env.example` şablonundan üretilir ve depoya girmez.
 
 ## Kalite kapıları
 
