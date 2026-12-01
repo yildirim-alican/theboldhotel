@@ -39,6 +39,12 @@ Tüm odalarda: kablosuz internet, klima, TV, özel banyo, çay-kahve seti, ücre
 
 **Kurumsal sayfa kuralı:** anlaşmalar kahvaltılı ya da kahvaltısız olabileceğinden Kurumsal sayfasında "ücretli / ücretsiz" denmez; yalnızca otelin mevcut imkânları yazılır.
 
+## Kapasite ağı (otel yönetimi beyanı, 2026-12-02)
+
+- Anlaşmalı iki otel: yaklaşık 25 ve 35 oda (toplam yaklaşık 60), otele yaklaşık 5 dakika mesafede. Ağla birlikte yaklaşık 96 oda.
+- Kapasite aşıldığında konuklar anlaşmalı otellerde aynı koşullar ve kalitede konaklatılır; kontenjan ayrılır.
+- Otellerin adı yayınlanmaz. Metinler ve gerekçe: [kurumsal-konumlandirma.md](kurumsal-konumlandirma.md).
+
 ## Yürüme süreleri
 
 Kuş uçuşu mesafeden tahmin edilir; metinlerde her zaman "yaklaşık" denir.

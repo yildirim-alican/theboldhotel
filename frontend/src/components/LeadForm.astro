@@ -8,6 +8,7 @@ interface Props { lang: string; type: 'contact' | 'partner'; }
 const { lang, type } = Astro.props;
 const partner = type === 'partner';
 const topics = ['medical', 'agency', 'corporate'] as const;
+const icons = { medical: 'health', agency: 'flight', corporate: 'business' } as const;
 const opt = `(${t(lang, 'lead.optional')})`;
 const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t(lang, 'lead.waText'))}`;
 ---
@@ -23,7 +24,7 @@ const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t(lang, 'lead.
         <legend>{t(lang, 'lead.topic')}</legend>
         <div class="lf-pills__row">
           {topics.map((k) => (
-            <label><input type="radio" name="subtype" value={k} required /><span>{t(lang, `lead.${k}`)}</span></label>
+            <label><input type="radio" name="subtype" value={k} required /><span><BrandIcon name={icons[k]} />{t(lang, `lead.${k}`)}</span></label>
           ))}
         </div>
         <p class="lf-err" id="lf-topic-err" data-err-for="subtype" hidden></p>
@@ -84,10 +85,10 @@ const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t(lang, 'lead.
   .lf-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
   .lf-pills { border: 0; padding: 0; margin: 0; display: grid; gap: var(--space-3); min-inline-size: 0; }
   .lf-pills legend { padding: 0; margin-block-end: var(--space-3); font-size: var(--t-1); font-weight: 600; letter-spacing: 0.04em; color: var(--fg-muted); }
-  .lf-pills__row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .lf-pills label { position: relative; cursor: pointer; }
+  .lf-pills__row { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); }
+  .lf-pills label { position: relative; cursor: pointer; display: grid; }
   .lf-pills input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
-  .lf-pills span { display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-inline: var(--space-4); border-radius: var(--r-pill); border: 1px solid var(--control-line); background: var(--paper); font-size: var(--t-2); transition: background var(--d-1), color var(--d-1), border-color var(--d-1); }
+  .lf-pills span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); text-align: center; min-block-size: 5rem; padding: var(--space-3) var(--space-4); border-radius: var(--r-field); border: 1px solid var(--control-line); background: var(--paper); font-size: var(--t-2); font-weight: 600; line-height: 1.25; --bi: 1.5rem; transition: background var(--d-1), color var(--d-1), border-color var(--d-1); }
   .lf-pills label:hover span { border-color: var(--line-strong); }
   .lf-pills input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .lf-pills input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }

@@ -9,6 +9,7 @@ Ayrıntılı belgeler Türkçedir. Projeye genel bakış için [kök README](../
 | [icerik.md](icerik.md) | Yazım ilkeleri, olgu kuralı, SEO ve GEO, blog mimarisi, mekân bağlantıları |
 | [otel-bilgileri.md](otel-bilgileri.md) | Doğrulanmış otel olguları (oda, hizmet, yürüme süreleri): tek kaynak |
 | [otel-dogrulama-listesi.md](otel-dogrulama-listesi.md) | Otelden teyit edilmesi gereken açık sorular |
+| [kurumsal-konumlandirma.md](kurumsal-konumlandirma.md) | Kurumsal sayfa konumlandırması, kapasite ve konaklama garantisi, piyasa araştırması |
 | [medya.md](medya.md) | Medya hattı, lisans ve kredi kuralı, çekim brifi |
 | [entegrasyonlar.md](entegrasyonlar.md) | HMS, kanal yönetimi, ölçüm olayları |
 | [dagitim.md](dagitim.md) | CI/CD, hosting hazırlığı, lansman, geri alma, bakım |
