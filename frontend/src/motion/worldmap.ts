@@ -12,7 +12,7 @@ export function initWorldMap(root: HTMLElement | null) {
   const nav = navigator as any;
   const lowData = nav.connection?.saveData || /(^|-)2g$/.test(nav.connection?.effectiveType || '');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pool: Record<string, string> = JSON.parse(root.dataset.pool || '{}');
+  const pool: Record<string, string> = Object.fromEntries([...root.querySelectorAll<HTMLElement>('[data-pool-id]')].map((e) => [e.dataset.poolId!, e.dataset.poolBase!]));
   const ids = Object.keys(pool);
   const svg = root.querySelector('svg')!;
   const pieces = [...root.querySelectorAll<SVGGElement>('[data-piece]')];
@@ -20,7 +20,7 @@ export function initWorldMap(root: HTMLElement | null) {
   // Parçanın ihtiyaç duyduğu en küçük yeterli çözünürlük
   const widthFor = (g: SVGGElement) => {
     const k = svg.getBoundingClientRect().width / 1000;
-    const need = Math.max(+g.dataset.w! * k, +g.dataset.h! * k * COVER) * Math.min(devicePixelRatio || 1, 2);
+    const need = Math.max(+g.dataset.w! * k, +g.dataset.h! * k * COVER) * Math.min(devicePixelRatio || 1, 2) * 1.25;
     return VARIANTS.find((v) => v >= need) ?? VARIANTS[VARIANTS.length - 1];
   };
   const urlFor = (id: string, g: SVGGElement) => `${pool[id]}-${widthFor(g)}.webp`;

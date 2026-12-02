@@ -17,59 +17,46 @@ const H = Math.ceil(geoPath(proj).bounds({ type: 'FeatureCollection', features: 
 const X = (lon) => proj([lon, 0])[0];
 
 const names = (s) => s.split('|');
-// parça: [kimlik, ülkeler, (isteğe bağlı) piksel kutusu ile kırpma]
+const L = (lon) => X(lon);
+// Parçalar kıta / alt kıta düzeyindedir. Ülkeler tek kara kütlesinde birleştirilir: ülke sınırı çizilmez, yalnızca kıyı çizgisi ve parçalar arası bölünme çizgisi kalır.
+// kırpma: piksel kutuları (bir parçaya birden çok kutu verilebilir); Avrupa/Sibirya ayrımı Ural hattında (60°D) düz bir kesittir.
+const EUROPE = 'Iceland|Ireland|United Kingdom|France|Spain|Portugal|Belgium|Netherlands|Luxembourg|Germany|Switzerland|Austria|Italy|Denmark|Norway|Sweden|Finland|Poland|Czechia|Slovakia|Hungary|Slovenia|Croatia|Bosnia and Herz.|Serbia|Montenegro|Kosovo|Albania|Macedonia|Greece|Bulgaria|Romania|Moldova|Ukraine|Belarus|Lithuania|Latvia|Estonia|Russia';
 const P = [
-  ['canada-w', names('Canada'), [0, 0, X(-98), H]],
-  ['canada-e', names('Canada'), [X(-98), 0, W, H]],
-  ['greenland', names('Greenland|Iceland')],
-  ['usa-w', names('United States of America'), [0, 0, X(-101), H]],
-  ['usa-e', names('United States of America'), [X(-101), 0, W, H]],
-  ['mexico-caribbean', names('Mexico|Guatemala|Belize|Honduras|El Salvador|Nicaragua|Costa Rica|Panama|Cuba|Haiti|Dominican Rep.|Jamaica|Puerto Rico|Bahamas|Trinidad and Tobago')],
-  ['andes-north', names('Colombia|Venezuela|Guyana|Suriname|Ecuador|Peru')],
-  ['brazil', names('Brazil|Bolivia')],
-  ['cone', names('Chile|Argentina|Uruguay|Paraguay|Falkland Is.')],
-  ['britain', names('United Kingdom|Ireland')],
-  ['iberia-france', names('France|Spain|Portugal')],
-  ['nordic', names('Norway|Sweden|Finland|Denmark')],
-  ['central-europe', names('Germany|Poland|Czechia|Slovakia|Austria|Hungary|Switzerland|Belgium|Netherlands|Luxembourg|Italy|Slovenia|Croatia')],
-  ['east-europe', names('Ukraine|Belarus|Lithuania|Latvia|Estonia|Moldova|Romania')],
-  ['balkans', names('Bulgaria|Greece|Serbia|Bosnia and Herz.|Macedonia|Albania|Montenegro|Kosovo|Cyprus|N. Cyprus')],
-  ['turkey', names('Turkey')],
-  ['russia-w', names('Russia'), [0, 0, X(78), H]],
-  ['russia-e', names('Russia'), [X(78), 0, W, H]],
-  ['caucasus-iran', names('Georgia|Armenia|Azerbaijan|Iran|Iraq|Syria|Lebanon|Israel|Palestine|Jordan')],
-  ['arabia', names('Saudi Arabia|Yemen|Oman|United Arab Emirates|Qatar|Kuwait')],
-  ['central-asia', names('Kazakhstan|Uzbekistan|Turkmenistan|Tajikistan|Kyrgyzstan|Afghanistan|Pakistan|Mongolia')],
+  ['na-w', names('Canada|United States of America|Mexico|Guatemala|Belize|Honduras|El Salvador|Nicaragua|Costa Rica|Panama|Cuba|Haiti|Dominican Rep.|Jamaica|Puerto Rico|Bahamas|Trinidad and Tobago|Greenland'), [[0, 0, L(-100), H]]],
+  ['na-e', names('Canada|United States of America|Mexico|Guatemala|Belize|Honduras|El Salvador|Nicaragua|Costa Rica|Panama|Cuba|Haiti|Dominican Rep.|Jamaica|Puerto Rico|Bahamas|Trinidad and Tobago|Greenland'), [[L(-100), 0, L(-5), H]]],
+  ['sa', names('Colombia|Venezuela|Guyana|Suriname|Ecuador|Peru|Brazil|Bolivia|Chile|Argentina|Uruguay|Paraguay|Falkland Is.')],
+  ['europe', names(EUROPE), [[L(-30), 0, L(60), H]]],
+  ['siberia', names('Russia'), [[L(60), 0, W, H], [0, 0, L(-160), H]]],
+  ['af-n', names('Morocco|W. Sahara|Algeria|Tunisia|Libya|Egypt|Mauritania|Mali|Niger|Senegal|Gambia|Guinea|Guinea-Bissau|Sierra Leone|Liberia|Côte d\'Ivoire|Burkina Faso|Ghana|Togo|Benin|Nigeria|Chad|Sudan|S. Sudan|Eritrea|Djibouti|Ethiopia|Somalia|Somaliland|Cameroon|Central African Rep.|Eq. Guinea|Gabon|Congo|Dem. Rep. Congo|Uganda|Kenya|Rwanda|Burundi|Tanzania|Angola|Zambia|Malawi|Mozambique|Zimbabwe|Botswana|Namibia|South Africa|Lesotho|eSwatini|Madagascar'), [[0, 0, W, proj([0, 4])[1]]]],
+  ['af-s', names('Morocco|W. Sahara|Algeria|Tunisia|Libya|Egypt|Mauritania|Mali|Niger|Senegal|Gambia|Guinea|Guinea-Bissau|Sierra Leone|Liberia|Côte d\'Ivoire|Burkina Faso|Ghana|Togo|Benin|Nigeria|Chad|Sudan|S. Sudan|Eritrea|Djibouti|Ethiopia|Somalia|Somaliland|Cameroon|Central African Rep.|Eq. Guinea|Gabon|Congo|Dem. Rep. Congo|Uganda|Kenya|Rwanda|Burundi|Tanzania|Angola|Zambia|Malawi|Mozambique|Zimbabwe|Botswana|Namibia|South Africa|Lesotho|eSwatini|Madagascar'), [[0, proj([0, 4])[1], W, H]]],
+  ['asia-w', names('Turkey|Cyprus|N. Cyprus|Georgia|Armenia|Azerbaijan|Iran|Iraq|Syria|Lebanon|Israel|Palestine|Jordan|Saudi Arabia|Yemen|Oman|United Arab Emirates|Qatar|Kuwait')],
+  ['asia-c', names('Kazakhstan|Uzbekistan|Turkmenistan|Tajikistan|Kyrgyzstan|Afghanistan|Pakistan|Mongolia')],
   ['south-asia', names('India|Nepal|Bhutan|Bangladesh|Sri Lanka|Myanmar')],
-  ['china', names('China|Taiwan')],
-  ['east-asia', names('Japan|North Korea|South Korea')],
-  ['southeast-asia', names('Thailand|Laos|Cambodia|Vietnam|Malaysia|Brunei|Philippines|Indonesia|Timor-Leste')],
-  ['north-africa', names('Morocco|W. Sahara|Algeria|Tunisia|Libya|Egypt|Mauritania')],
-  ['west-africa', names('Mali|Niger|Senegal|Gambia|Guinea|Guinea-Bissau|Sierra Leone|Liberia|Côte d\'Ivoire|Burkina Faso|Ghana|Togo|Benin|Nigeria')],
-  ['east-africa', names('Sudan|S. Sudan|Chad|Ethiopia|Eritrea|Djibouti|Somalia|Somaliland|Kenya|Uganda|Rwanda|Burundi|Tanzania|Central African Rep.|Cameroon|Eq. Guinea|Gabon|Congo')],
-  ['south-africa', names('Dem. Rep. Congo|Angola|Zambia|Malawi|Mozambique|Zimbabwe|Botswana|Namibia|South Africa|Lesotho|eSwatini|Madagascar')],
-  ['australia', names('Australia')],
-  ['oceania', names('New Zealand|Papua New Guinea|Fiji|Solomon Is.|Vanuatu|New Caledonia')],
+  ['east-asia', names('China|Taiwan|Japan|North Korea|South Korea')],
+  ['se-asia', names('Thailand|Laos|Cambodia|Vietnam|Malaysia|Brunei|Philippines|Indonesia|Timor-Leste')],
+  ['oceania', names('Australia|New Zealand|Papua New Guinea|Fiji|Solomon Is.|Vanuatu|New Caledonia')],
 ];
 
 const used = new Set();
 const pieces = [];
-for (const [id, list, rect] of P) {
-  const feats = all.filter((f) => list.includes(f.properties.name));
-  feats.forEach((f) => used.add(f.properties.name));
-  const p = proj;
-  p.clipExtent(rect ? [[rect[0], rect[1]], [rect[2], rect[3]]] : null);
-  const g = geoPath(p).digits(1);
-  // Ülkeler tek kara parçasına birleştirilir: parça içinde ülke sınırı çizilmez
+for (const [id, list, rects] of P) {
   const geoms = topo.objects.countries.geometries.filter((x) => list.includes(x.properties.name));
+  geoms.forEach((x) => used.add(x.properties.name));
   const merged = merge(topo, geoms);
-  const fc = { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: merged }] };
-  const d = g(merged) || '';
-  const [[x0, y0], [x1, y1]] = g.bounds(fc);
+  let d = '', x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const r of rects ?? [null]) {
+    proj.clipExtent(r ? [[r[0], r[1]], [r[2], r[3]]] : null);
+    const g = geoPath(proj).digits(1);
+    const part = g(merged);
+    if (!part) continue;
+    d += part;
+    const [[a, b], [c, e]] = g.bounds(merged);
+    x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, c); y1 = Math.max(y1, e);
+  }
+  proj.clipExtent(null);
   if (!d) { console.warn('boş parça:', id); continue; }
   pieces.push({ id, d, bbox: [Math.floor(x0), Math.floor(y0), Math.ceil(x1 - x0), Math.ceil(y1 - y0)] });
 }
-proj.clipExtent(null);
 const missing = all.map((f) => f.properties.name).filter((n) => !used.has(n));
 if (missing.length) console.warn('parçası olmayan ülkeler:', missing.join(', '));
 
