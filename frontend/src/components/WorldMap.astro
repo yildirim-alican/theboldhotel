@@ -2,9 +2,16 @@
 // Dünya haritası: düz, vektörel, yalnızca kara parçaları. Gerçek ülke sınırları çizilir; fotoğraflar ülkelere değil, 8×6 boşluksuz bir ızgaraya oturur ve kara maskesiyle kırpılır.
 // Fotoğraflar parçalarda rastgele ve birbirini tekrarlamadan değişir (motion/worldmap.ts). Görsel çözünürlüğü parça boyutuna göre seçilir (480/960/1600 px WebP); harita görünmeye yaklaşınca yüklenir, ilk fotoğraflar hazır olunca açılır.
 import world from '../data/world.json';
-import { media } from '../lib/data';
-interface Props { label: string; }
-const { label } = Astro.props;
+import { media, settings as S, pathFor } from '../lib/data';
+interface Props { label: string; lang: string; }
+const { label, lang } = Astro.props;
+const tr = lang === 'tr';
+const T = tr
+  ? { open: 'Türkiye: İstanbul’a ve The Bold Hotel’e yaklaş', hint: 'İstanbul’a yaklaş', close: 'Kapat', skip: 'Atla', loc: 'Konum ve ulaşım', dir: 'Yol tarifi', cap: ['Dünya', 'Türkiye', 'İstanbul', 'Mecidiyeköy, Şişli'], dlg: 'Dünyadan The Bold Hotel’e yaklaşma animasyonu' }
+  : { open: 'Turkey: zoom in to Istanbul and The Bold Hotel', hint: 'Zoom to Istanbul', close: 'Close', skip: 'Skip', loc: 'Location & getting here', dir: 'Directions', cap: ['World', 'Türkiye', 'Istanbul', 'Mecidiyeköy, Şişli'], dlg: 'Zooming from the world to The Bold Hotel' };
+const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${S.lat},${S.lng}`;
+// Animasyonda tam ekran gösterilen İstanbul fotoğrafı (kredi gerektirmeyen CC0)
+const dollyPhoto = media['ist-galata-kulesi'] ? `${media['ist-galata-kulesi'].base}-960.webp` : '';
 // Havuz: yalnızca İstanbul fotoğrafları (kimlik ist-). Kare/yatay, kadrajı bozmayan; fotoğrafçı kredisi aşağıda listelenir.
 const POOL = [
   'ist-galata-kulesi', 'ist-kiz-kulesi', 'ist-ayasofya', 'ist-dolmabahce-sarayi', 'ist-kapalicarsi', 'ist-taksim-istiklal', 'ist-kanyon', 'ist-yildiz-parki',
@@ -18,7 +25,7 @@ const cells = world.cells;
 // Başlangıç fotoğrafı: parçaya sırayla (her parçada farklı)
 const first = (i: number) => POOL[i % POOL.length];
 ---
-<div class="wm" data-world>
+<div class="wm" data-world data-photo={dollyPhoto} data-caps={JSON.stringify(T.cap)}>
   {/* Havuz yolları öznitelik olarak yazılır: önizleme dağıtımı alt dizin önekini yalnızca ="/..." biçimindeki özniteliklere ekler */}
   {POOL.map((id) => <span hidden data-pool-id={id} data-pool-base={media[id].base}></span>)}
       <svg viewBox={`0 0 ${world.w} ${world.h}`} role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
@@ -47,11 +54,28 @@ const first = (i: number) => POOL[i % POOL.length];
       </g>
       <path d={world.borders} class="wm__borders" fill="none" />
       <use href="#w-land" class="wm__coast" fill="none" />
+      <path d={world.turkey} class="wm__tr" role="button" tabindex="0" aria-label={T.open} data-wz-open />
       <g class="wm__pin" transform={`translate(${world.istanbul[0]} ${world.istanbul[1]})`}>
         <circle class="wm__ring" r="4" />
         <circle class="wm__dot" r="2.4" />
       </g>
     </svg>
+  <button type="button" class="wm__hint" data-wz-open>{T.hint}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+  <dialog class="wz" data-wz aria-label={T.dlg}>
+    <div class="wz__stage" data-wz-stage></div>
+    <p class="wz__cap" data-wz-cap aria-live="polite"></p>
+    <button type="button" class="wz__x" data-wz-close aria-label={T.close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+    <button type="button" class="wz__skip" data-wz-skip>{T.skip}</button>
+    <div class="wz__card" data-wz-card hidden>
+      <b>{S.hotel_name}</b>
+      <span>{S.street}, {S.district}, {S.city}</span>
+      <div class="wz__links">
+        <a class="btn btn--filled btn--sm" href={dirUrl} target="_blank" rel="noopener">{T.dir}</a>
+        <a class="link" href={pathFor('location', lang)}><span>{T.loc}</span></a>
+      </div>
+    </div>
+    <small class="wz__osm">© OpenStreetMap contributors</small>
+  </dialog>
 </div>
 <style>
   .wm { display: grid; gap: var(--space-3); }
@@ -63,10 +87,35 @@ const first = (i: number) => POOL[i % POOL.length];
   .wm__borders { stroke: var(--surface); stroke-opacity: 0.85; stroke-width: 0.7; stroke-linejoin: round; pointer-events: none; }
   .wm__coast { stroke: var(--ink); stroke-opacity: 0.25; stroke-width: 0.5; pointer-events: none; }
   .wm__img { opacity: 0; }
+  /* Türkiye: tıklanabilir; üzerine gelince altın çizgi, İstanbul'a yaklaşma animasyonunu açar */
+  .wm__tr { fill: transparent; stroke: var(--gold); stroke-opacity: 0; stroke-width: 1.4; cursor: pointer; outline: none; transition: stroke-opacity var(--d-3) var(--ease-out), fill var(--d-3) var(--ease-out); }
+  .wm__tr:focus-visible { stroke-opacity: 1; stroke-width: 2.2; }
+  @media (hover: hover) { .wm__tr:hover { stroke-opacity: 1; fill: color-mix(in srgb, var(--gold) 22%, transparent); } }
+  .wm__hint { justify-self: center; display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-5); border: 1px solid var(--gold); border-radius: var(--r-pill); background: transparent; color: var(--ink-muted); font: inherit; font-size: var(--t-2); font-weight: 600; letter-spacing: 0.04em; cursor: pointer; transition: background var(--d-2), color var(--d-2); }
+  .wm__hint svg { inline-size: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (hover: hover) { .wm__hint:hover { background: var(--gold); color: var(--marble); } }
   .wm__dot { fill: var(--gold-bright); stroke: var(--ink); stroke-width: 0.6; }
   .wm__ring { fill: none; stroke: var(--gold-bright); stroke-width: 1; transform-box: fill-box; transform-origin: center; }
   @media (prefers-reduced-motion: no-preference) {
     .wm__ring { animation: wm-pulse 2.8s var(--ease-out) infinite; }
     @keyframes wm-pulse { from { scale: 1; opacity: 0.9; } to { scale: 3.4; opacity: 0; } }
   }
+  /* Yaklaşma animasyonu: tam ekran katman (Three.js tuvali motion/world-dolly.gl.ts içinde eklenir) */
+  .wz { position: fixed; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; max-block-size: none; margin: 0; padding: 0; border: 0; background: var(--ink); color: var(--paper); overflow: hidden; }
+  .wz::backdrop { background: var(--ink); }
+  .wz__stage { position: absolute; inset: 0; }
+  .wz__stage :global(canvas) { display: block; inline-size: 100%; block-size: 100%; }
+  .wz__cap { position: absolute; inset-block-start: var(--space-6); inset-inline-start: var(--space-6); margin: 0; font-family: var(--font-display); font-size: var(--t-5); letter-spacing: 0.02em; color: var(--gold-bright); text-shadow: 0 1px 12px color-mix(in srgb, var(--ink) 80%, transparent); pointer-events: none; }
+  .wz__x, .wz__skip { position: absolute; z-index: 2; inset-block-start: var(--space-4); border: 1px solid color-mix(in srgb, var(--paper) 40%, transparent); background: color-mix(in srgb, var(--ink) 55%, transparent); color: var(--paper); backdrop-filter: blur(6px); cursor: pointer; }
+  .wz__x { inset-inline-end: var(--space-4); inline-size: 3rem; block-size: 3rem; border-radius: 50%; display: grid; place-items: center; }
+  .wz__x svg { inline-size: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .wz__skip { inset-inline-end: calc(var(--space-4) + 3.75rem); block-size: 3rem; padding-inline: var(--space-5); border-radius: var(--r-pill); font: inherit; font-size: var(--t-2); }
+  .wz__card { position: absolute; inset-inline: var(--space-4); inset-block-end: var(--space-6); max-inline-size: 26rem; margin-inline: auto; padding: var(--space-5) var(--space-6); display: grid; gap: var(--space-2); border-radius: var(--r-card); background: color-mix(in srgb, var(--ink) 72%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); backdrop-filter: blur(10px); text-align: center; animation: wz-card var(--d-4) var(--ease-out) both; }
+  .wz__card b { font-family: var(--font-display); font-size: var(--t-5); font-weight: 600; color: var(--gold-bright); }
+  .wz__card span { font-size: var(--t-2); color: color-mix(in srgb, var(--paper) 82%, transparent); }
+  .wz__card[hidden], .wz__skip[hidden] { display: none; }
+  .wz__links { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); justify-content: center; align-items: center; margin-block-start: var(--space-2); }
+  .wz__osm { position: absolute; inset-block-end: var(--space-2); inset-inline-end: var(--space-3); font-size: var(--t-1); color: color-mix(in srgb, var(--paper) 55%, transparent); }
+  @keyframes wz-card { from { opacity: 0; translate: 0 1rem; } to { opacity: 1; translate: 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .wz__card { animation: none; } }
 </style>
