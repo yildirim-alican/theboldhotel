@@ -75,7 +75,7 @@ Arapça ve Farsça sayfalar için gerekli.
 | F1 | Turizm Bakanlığı belge numarası ve türü | |
 | F2 | Resmi yıldız sınıflandırması var mı? (Yoksa sitede yıldız iddiası yazılmaz.) | |
 | F3 | Bina dış cephesinin gece görseli (`theboldhotel-kac-yildiz.jpg`) gerçek fotoğraf mı, render mı? Render ise `media.json` içinde belirtilir ya da galeriden çıkarılır. | |
-| F4 | "Sürdürülebilir Satın Alma" ve "Çevre ve Atık Yönetimi" politika metinleri bozuk (kelimeler bitişik); düzeltilmiş metin gönderilebilir mi? Dosya: `frontend/src/data/seed/policies.json`. | |
+| F4 | "Sürdürülebilir Satın Alma" ve "Çevre ve Atık Yönetimi" politika metinlerindeki yazım hataları (bitişik/yanlış sözcükler) düzeltildi (2026-12-02); anlam değişmedi. Otel metni son kez onaylasın. Dosya: `frontend/src/data/seed/policies.json`. | |
 | F5 | GTM'deki Google Ads hesabı (`AW-11230636686`) hâlâ kullanılıyor mu? Kullanılmıyorsa etiket silinir ve CSP'den `doubleclick` / `googlesyndication` alanları kaldırılır. | |
 | F6 | HMS online rezervasyon adresi ve sorumlu firma iletişim bilgisi | |
 | F7 | Logonun vektör dosyası (AI, SVG ya da PDF) | |

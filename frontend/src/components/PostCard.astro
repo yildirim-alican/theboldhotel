@@ -33,7 +33,7 @@ const feature = variant === 'feature';
   .pc__kind { position: absolute; z-index: 1; inset-block-start: var(--space-3); inset-inline-start: var(--space-3); padding: var(--space-1) var(--space-3); border-radius: var(--r-pill); background: var(--paper); font-size: var(--t-1); font-weight: 600; color: var(--ink); }
   .pc__state { padding: 0 var(--space-2); border-radius: var(--r-pill); background: var(--surface-high); color: var(--ink); }
   .pc__d { color: var(--ink-muted); font-size: var(--t-2); max-inline-size: 48ch; }
-  .pc--ended { opacity: 0.7; }
+  .pc--ended .card__media { opacity: 0.7; }
   @media (min-width: 900px) {
     .pc--feature { grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); align-items: center; gap: var(--space-7); }
     .pc--feature .pc__media { aspect-ratio: 1.618 / 1; }

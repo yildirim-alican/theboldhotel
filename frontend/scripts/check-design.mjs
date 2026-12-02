@@ -30,6 +30,7 @@ for (const { f, css } of sources) {
     if (/#[0-9a-fA-F]{3,8}\b(?![\w-])/.test(line.replace(/&#\d+;/g, ''))) errors.push(`${at} token dışı hex renk: ${line.trim().slice(0, 90)}`);
     if (/\b(rgba?|hsla?)\(/.test(line)) errors.push(`${at} token dışı rgb/hsl: ${line.trim().slice(0, 90)}`);
     if (/!important/.test(line)) errors.push(`${at} !important yasak: ${line.trim().slice(0, 90)}`);
+    if (/:hover/.test(line) && !/hover:\s*hover|prefers-reduced-motion/.test(line)) errors.push(`${at} korumasız :hover (@media (hover: hover) and (pointer: fine) içine alın): ${line.trim().slice(0, 80)}`);
     for (const m of line.matchAll(/border-radius:\s*([^;}]+)/g)) if (/\b\d+(\.\d+)?px\b/.test(m[1])) errors.push(`${at} sabit px border-radius (token kullanın): ${m[1].trim()}`);
     for (const m of line.matchAll(/box-shadow:\s*([^;}]+)/g)) if (!/var\(|^none$/.test(m[1].trim())) errors.push(`${at} token'sız box-shadow: ${m[1].trim().slice(0, 60)}`);
   });

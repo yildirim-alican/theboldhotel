@@ -32,6 +32,20 @@ Her form talebi veritabanına yazılır ve `LEAD_NOTIFY_TO` adresine (varsayıla
 4. Ulaşabilirlik için alan adı DNS'inde SPF (`v=spf1 include:<hosting> ~all`), DKIM (cPanel → Email Deliverability'den etkinleştirilir) ve DMARC (`_dmarc` TXT, başlangıçta `p=none`) kayıtları olmalıdır.
 5. Yerelde Docker kullanırken giden iletiler `mailpit`'e düşer: <http://localhost:8025>.
 
+## Canlıya alma sırası (sunucu)
+
+Kod `main`'e girdiğinde üretimde elle yapılacaklar; sırayla ve her adımdan sonra kontrol edilerek.
+
+1. **Yedek:** `~/tbh-backups/` içine veritabanı dökümü (`mysqldump`) ve mevcut `public_html` arşivi.
+2. **Backend dosyaları:** `~/tbh-backend/` altına yeni sürümü yükleyin (`.env` değişmez; yeni anahtarlar için `backend/.env.example`'a bakın).
+3. **Migration:** `php bin/migrate.php` (0009 kurumsal talep tipi, 0010 güvenlik sertleştirme). Hata varsa durun, yedekten dönün.
+4. **Seed ve yönlendirmeler:** `php bin/import-seed.php` (kurumsal tek sayfa; eski sağlık turizmi ve acenta adresleri `/kurumsal/` ve `/en/corporate/` adreslerine 301 olur).
+5. **E-posta:** `.env` içinde `MAIL_TRANSPORT=smtp`, `SMTP_*` ve `LEAD_NOTIFY_TO=info@theboldhotel.com`; sınama: `php bin/test-mail.php`. DNS'te SPF, DKIM, DMARC.
+6. **Yayınla:** panelden "Canlıya yayınla"; CI yeşil olunca duman testi (`/`, `/en/`, `/kurumsal/`, `/en/corporate/`, `/odalar/`, bir oda sayfası, `/llms.txt`, `/sitemap-index.xml`).
+7. **301 kontrolü:** `curl -I https://www.theboldhotel.com/kurumsal/saglik-turizmi/` ve `.../kurumsal/acentalar/` → `301` ve `Location: /kurumsal/`.
+8. **Panel:** `/admin` açılıyor, eski `/yonetim` `/admin`'e yönleniyor; test talebi gönderilip `/admin/talepler` içinde görünüyor ve e-posta geliyor.
+9. **Search Console:** eski sayfa adreslerini kaldırma isteği vermeyin (301 yeterli); site haritasını yeniden gönderin.
+
 ## Yayına çıkış ölçütleri
 
 - **Derleme ve SEO:** uyarısız derleme; title 50–60, description 140–160 karakter; tek H1; canonical; `og:image`; alt metin; hreflang %100 karşılıklı; llms geçerli.

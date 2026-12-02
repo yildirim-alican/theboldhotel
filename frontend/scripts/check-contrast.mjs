@@ -17,6 +17,8 @@ const pairs = [
   ['on-gold', 'gold', 4.5, 'birincil buton metni'],
   ['on-marble', 'marble', 4.5, 'mermer üstü metin'], ['on-marble-muted', 'marble', 4.5, 'mermer üstü ikincil metin'], ['on-marble', 'marble-high', 4.5, 'mermer kart metni'], ['on-marble-muted', 'marble-high', 4.5, 'mermer kart ikincil metin'],
   ['gold-bright', 'marble', 4.5, 'altın etiket / mermer'], ['gold-bright', 'marble-high', 4.5, 'altın etiket / mermer kart'],
+  ['on-marble-muted', 'marble-high', 4.5, 'mermer kart ikincil metin (hover)'],
+  ['on-gold', 'gold-hover', 4.5, 'birincil buton metni (hover)'], ['on-gold', 'gold-press', 4.5, 'birincil buton metni (basılı)'],
   ['success', 'paper', 4.5, 'durum (müsait) / kâğıt'], ['danger', 'paper', 4.5, 'hata / kâğıt'],
 ];
 let bad = 0;

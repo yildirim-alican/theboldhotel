@@ -57,6 +57,25 @@ Marka ifadesi: sakin, malzemeli, güvenilir. Tek doğruluk kaynağı `frontend/s
 - **Logo:** "THE BOLD" slab serif, **O** yerine küre, altında ince "HOTEL". Dosyalar `frontend/public/media/brand/logo/` (altın: koyu zemin, ivory: fotoğraf/koyu zemin, ink: açık zemin). Koruma alanı küre yarıçapı kadar; en küçük genişlik 96 px (baskıda 25 mm).
 - **Sayfa akışı:** hero → otel → oda şeridi → konaklama → konum → İstanbul simgeleri → blog → SSS. Tek birincil eylem: Rezervasyon / Book now.
 
+## Hareket ve etkileşim
+
+İlke: sakin, malzemeli, güvenilir. Hareket yönlendirir, dikkat çekmeye çalışmaz; JavaScript yoksa ya da "hareketi azalt" açıksa tüm içerik hareketsiz hâliyle eksiksiz görünür.
+
+| Konu | Kural |
+|---|---|
+| Token'lar | Süre `--d-1…--d-4`, `--d-hero`, `--d-drift`; eğri `--ease-out`, `--ease-in-out`, `--spring`; kademe `--stagger`; sayfa geçişi `--vt-out`, `--vt-in`. Sabit süre/eğri yazılmaz. |
+| Tek hover dili | Alt çizginin çizilmesi/çekilmesi, %6–14 ton (`--state-hover/-focus/-press`), en çok ~1.04 ölçek, hafif yükselme (`--shade`). Altın yalnızca birincil rezervasyon eylemi. |
+| Dokunmatik | Tüm `:hover` etkileri `@media (hover: hover) and (pointer: fine)` içindedir; dokunmada takılı kalmaz. |
+| Odak | Genel halka (`:focus-visible`, ink + altın); mermer üstünde açık halka. Kart odağı `:has(:focus-visible)`. |
+| Kaydırma | CSS ile (`animation-timeline: view()` / `scroll()`): belirme (`[data-reveal]`, ızgara çocukları `--i` ile kademeli), `.drift` paralaksı, hero'da içerik solması ve poster kayması, sayfa üstünde altın ilerleme çizgisi. Destek yoksa içerik zaten görünür. |
+| Sayfa geçişi | Tarayıcıya özgü belge geçişi (`@view-transition`): eski sayfa hafif yukarı solar, yenisi aşağıdan belirir. Ortak öğeler: `site-header`, `page-title` (PageHero h1), `room-<id>` (oda görselleri). Aynı adı bir sayfada iki öğeye verme. |
+| Ön çekme | Astro `prefetch` (hover) ve Speculation Rules `prefetch` (moderate; yalnızca belge; `/api`, `/admin` hariç; veri tasarrufu ve 2G'de kapalı). |
+| Koruma | `prefers-reduced-motion`, `saveData`, zayıf ağ; hero klipleri ve WebGL şehir geçişi ayrıca kapanır (bkz. `motion/`). |
+| Performans | Yalnızca `transform`/`opacity`/`translate`/`scale` canlandırılır; kaydırma dinleyicileri rAF ile kısıtlı; `backdrop-filter` yalnızca sabit çubuklarda. CLS bütçesi ≤ 0.05. |
+| Renk ritmi | Bölümler `on-stone` → `on-stone-low` → `on-marble` ritmiyle dönüşür; yan yana aynı yüzey kullanılmaz. Hover tonları ve yüzey çiftleri `check-contrast` kapsamındadır. |
+
+**Yeni efekt eklerken:** token kullan · hover'ı `hover: hover` içine al · reduced-motion altında kapat · yalnızca transform/opacity · `npm run build` kapılarını geçir · 375 ve 1280 px'te bak.
+
 ## Harita
 
 `npm run map:build`, Overpass API'den metro, metrobüs, AVM ve yolları çeker ve `src/data/map-geo.json` yazar (SVG harita bunu kullanır). Yürüme süreleri OpenStreetMap yaya rotasından hesaplanır. Manuel koordinatlar `scripts/build-map.mjs` içindeki `MANUAL` tablosundadır. Harita verisi © OpenStreetMap katkıda bulunanlar (ODbL); atıf kaldırılamaz.
