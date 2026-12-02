@@ -85,7 +85,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <h2 id="about-title" class="about__lead">{about.lead}</h2>
       <p class="about__text">{about.text}</p>
     </div>
-    <div class="about__map" data-reveal><WorldMap label={about.globe} lang={lang} /></div>
+    <div class="about__map" data-reveal><WorldMap label={about.globe} /></div>
   </div>
 </section>
 
@@ -245,11 +245,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   import { initHeroClips } from '../motion/hero-clips';
   import { initRotator } from '../motion/rotator';
   import { initWorldMap } from '../motion/worldmap';
-  import { initWorldDolly } from '../motion/world-dolly';
   initHeroClips();
   initRotator(document.querySelector<HTMLElement>('[data-rot-root]'));
   initWorldMap(document.querySelector<HTMLElement>('[data-world]'));
-  initWorldDolly(document.querySelector<HTMLElement>('[data-world]'));
   // Oda şeridi görünmeden önce tüm kapaklar istenir: yatay kaydırmada geç belirme olmaz
   const strip = document.querySelector<HTMLElement>('[data-hs-track]');
   if (strip) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { strip.querySelectorAll<HTMLImageElement>('img[loading=lazy]').forEach((i) => (i.loading = 'eager')); o.disconnect(); } }, { rootMargin: '1500px' }).observe(strip);

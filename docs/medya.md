@@ -55,14 +55,6 @@ Fotoğraf havuzu `WorldMap.astro` içindeki `POOL` dizisidir (yalnızca `ist-` �
 
 Harita her ekranda kaydırmasız, ekran genişliğine sığar. Her hücrenin fotoğrafı, hücrenin ekranda kapladığı boyuta ve ekran yoğunluğuna göre 480/960/1600 px WebP seçilerek istenir (bulanıklık yok). Fotoğraflar rastgele ve tekrarsız, sürekli değişir: hücrede iki katman vardır; alttaki yeni fotoğrafı alır, üste çıkar ve belirir, eski katman hiç gizlenmez (hücre bir an bile boş görünmez); yeni fotoğraf yüklenip çözülmeden gösterilmez. Harita ilk fotoğrafların tamamı hazır olunca açılır. Veri tasarrufu, 2G ve azaltılmış hareket açıkken değişim yapılmaz.
 
-### Türkiye'ye tıklayınca: İstanbul'a sinematik yaklaşma (Three.js)
-
-Haritada Türkiye'ye (ya da altındaki "İstanbul'a yaklaş" düğmesine; klavyede Enter/Boşluk) basılınca tam ekran bir katman açılır: dünya haritası → Türkiye → İstanbul (Galata Kulesi fotoğrafı, CC0, tam kare) → The Bold Hotel'in çevresi. Kamera **dolly zoom** (Vertigo) yapar: hedefe yaklaşırken görüş açısı 38° → 68° → 42° arasında gidip gelir ve perspektif gerilir. Süre yaklaşık 10,5 sn; **Atla** sona sarar, **Esc / Kapat** çıkar. Sonunda otel kartı (adres, yol tarifi, Konum sayfası bağlantısı) görünür.
-
-- Kod: `src/motion/world-dolly.ts` (tetikleme, erişilebilirlik, geri dönüşler) ve `src/motion/world-dolly.gl.ts` (sahne). Three.js yalnızca bu etkileşimde dinamik olarak yüklenir (ana sayfa paketine girmez).
-- Dünya dokusu, sayfadaki haritada o an görünen fotoğraflarla çizilir (süreklilik). Otel çevresi, `src/data/map-geo.json` (OpenStreetMap, ODbL) verisinden üretilen yol dokusu ve 3B binalardır; bina yükseklikleri **yaklaşık ve görsel amaçlıdır**, gerçek değildir. Katmanda "© OpenStreetMap contributors" atfı gösterilir.
-- WebGL yoksa, veri tasarrufu / 2G açıksa ya da yükleme başarısız olursa doğrudan Konum sayfasına gidilir. Hareketi azalt açıkken animasyon oynatılmaz; son kare ve kart gösterilir.
-
 ## Görsel yükleme performansı
 
 - Sayfa üstündeki görseller `eager` ve `fetchpriority=high` taşır (sayfa kahramanı, oda ve yazı kapakları, Odalar'da ilk iki satır, Blog'da öne çıkan yazı); diğerleri `lazy`.
