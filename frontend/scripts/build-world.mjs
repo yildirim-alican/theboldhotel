@@ -1,7 +1,7 @@
 // Dünya haritası verisi: Natural Earth (kamu malı, world-atlas) gerçek ülke sınırları, düz (Natural Earth) izdüşümü, yalnızca kara (Antarktika yok).
 // Çıktı: src/data/world.json (git'e girer). Kullanım: npm run world:build
 //  - land: tüm karaların birleşimi (fotoğraf ızgarasının maskesi)
-//  - borders: ülke sınırları (ince çizgi)
+//  - borders: ülke sınırları (ince çizgi); turkey: Türkiye şekli (tıklanır, İstanbul'a yaklaşma animasyonunu başlatır)
 //  - cells: COLS × ROWS boşluksuz fotoğraf ızgarası; yalnızca üzerinde kara olan hücreler listelenir
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,6 +22,7 @@ const H = Math.ceil(gen.bounds(fc)[1][1]) + 2;
 
 const landGeom = merge(topo, geoms);
 const land = gen(landGeom);
+const turkey = gen(feature(topo, topo.objects.countries.geometries.find((g) => g.properties.name === 'Turkey')));
 const borders = gen(mesh(topo, { type: 'GeometryCollection', geometries: geoms }, (a, b) => a !== b));
 
 // Hücre ızgarası: kenar boşluğu yok; kare başına 10×10 örnek noktasıyla karayla kesişim sınanır
@@ -37,7 +38,7 @@ for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
 }
 
 const [ix, iy] = proj([28.97, 41.01]);
-const out = { w: W, h: H, cols: COLS, rows: ROWS, cw: +cw.toFixed(2), ch: +ch.toFixed(2), istanbul: [+ix.toFixed(1), +iy.toFixed(1)], land, borders, cells };
+const out = { w: W, h: H, cols: COLS, rows: ROWS, cw: +cw.toFixed(2), ch: +ch.toFixed(2), istanbul: [+ix.toFixed(1), +iy.toFixed(1)], land, borders, turkey, cells };
 const file = path.resolve(import.meta.dirname, '../src/data/world.json');
 fs.writeFileSync(file, JSON.stringify(out));
 console.log(`world.json yazıldı (${(fs.statSync(file).size / 1024).toFixed(0)} KB), ${cells.length}/${COLS * ROWS} hücre karalı, ${W}×${H}`);
