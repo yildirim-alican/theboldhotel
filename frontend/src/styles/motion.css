@@ -46,4 +46,15 @@
       @keyframes progress { to { scale: 1 1; } }
     }
   }
+
+  /* Ana başlıkta değişen kelimeler (motion/rotator.ts): JS'in eklediği kelimeler de stil alsın diye genel stildir */
+  .rot { color: var(--gold-bright); font-style: italic; }
+  [data-rot-on] .rot { display: inline-block; position: relative; vertical-align: top; block-size: 1.04em; overflow: clip; overflow-clip-margin: 0.25em; text-align: center; transition: width var(--d-3) var(--ease-out); }
+  [data-rot-on] .rot__w { position: absolute; inset-inline: 0; inset-block-start: 0; white-space: nowrap; will-change: transform, opacity; }
+  [data-rot-on] .rot__ghost { visibility: hidden; inset-inline: auto; inline-size: max-content; pointer-events: none; }
+  .rot__w.is-in { animation: rot-in var(--d-3) var(--ease-out) both; }
+  .rot__w.is-out { animation: rot-out var(--d-3) var(--ease-out) both; }
+  @keyframes rot-in { from { opacity: 0; translate: 0 55%; } to { opacity: 1; translate: 0 0; } }
+  @keyframes rot-out { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 -55%; } }
+  @media (prefers-reduced-motion: reduce) { .rot__w.is-in, .rot__w.is-out { animation: none; } }
 }

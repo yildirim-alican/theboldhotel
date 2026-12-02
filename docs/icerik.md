@@ -16,10 +16,11 @@ Site metinleri ve blog yazıları bu belgedeki kurallara göre yazılır. Otel b
 
 Marka fikri: **her konuk, nedenini bilmesek de, konforlu, güvenli ve huzurlu bir konaklama yaşar; dönmek ve bir yakınına anlatmak ister.** Dört söz: konfor, güven, huzur, özen. Beşincisi: her gelişte yeni bir rota.
 
-- **Slogan (ana sayfa H1):** "Her konaklamanızda başka bir İstanbul." Değişen kelime: konaklamanızda / yolculuğunuzda / ziyaretinizde / dönüşünüzde.
-- **Alt satır:** "Dönmeye ve anlatmaya değer." Değişen kelime: anlatmaya / paylaşmaya / hatırlamaya / yeniden yaşamaya.
-- **EN:** "Every stay, a different Istanbul." (stay / journey / visit / return) ve "Worth returning to and telling." (telling / sharing / remembering / reliving).
-- **Teknik:** gerçek (ilk) kelime HTML'de durur; diğerleri `data-w` ile CSS'ten çizilir, ekran okuyucuya ve arama motoruna yalnızca tam cümle görünür. Hareket azaltmada yalnızca ilk kelime kalır.
+- **Slogan (ana sayfa H1, tek satır, alt başlık yok):** "Her {an} {eylem} değer bir İstanbul." Örnek: "Her konaklamanızda anlatmaya değer bir İstanbul."
+  - **An:** konaklamanızda / yolculuğunuzda / ziyaretinizde / dönüşünüzde / gelişinizde / kalışınızda / tatilinizde.
+  - **Eylem:** anlatmaya / paylaşmaya / hatırlamaya / dönmeye / önermeye / yaşamaya.
+  - **EN:** "Every {moment}, an Istanbul worth {verb}." (stay, journey, visit, return, arrival, holiday, weekend / telling, sharing, remembering, reliving, recommending, returning to).
+- **Teknik:** gerçek (ilk) kelimeler HTML'de durur; `motion/rotator.ts` iki yuvayı sırayla ve rastgele (uyumlu çiftlerle; `bans` aynı kökten tekrarı engeller) değiştirir. Her yuva kelimenin genişliğine uyar, böylece boşluklar eşit kalır; yazı boyutu en uzun çifte göre ölçülür ve slogan tek satırda kalır. Hareket azaltmada ve JS yokken ilk kelimeler sabit.
 - **Otel bölümü:** "Bir şehir, birçok konaklama." Açılış (2019, otuz altı oda, yedi oda tipi) cümle içinde, rakam yazıyla; dört rota rehbere bağlanır (ilk geliş, ikinci geliş, bir akşam, birlikte); şehir şeridi süreleri yalnızca burada rakamla.
 - **Kurallar:** "en" üstünlüğü yok; "sakin bir oda" sloganı kullanılmaz; güvenlik kamerası, kartlı giriş, ses yalıtımı iddiası yok; "dönmek isteyeceğiniz... olmayı hedefliyoruz" bir hedef cümlesidir, iddia değildir.
 

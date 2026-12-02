@@ -23,8 +23,22 @@ const journal = pathIn('blog', lang) ? orderedPosts(lang).slice(0, 3) : [];
 const showcase = rooms.slice().sort((a, b) => (b.images?.length ? 1 : 0) - (a.images?.length ? 1 : 0));
 // ── Marka cümleleri (docs/icerik.md): ana başlık ve alt satırda değişen kelimeler. Gerçek metin (ilk kelime) HTML'de durur, diğerleri yalnızca görsel katmandır.
 const hero = tr
-  ? { pre: 'Her', rotA: ['konaklamanızda', 'yolculuğunuzda', 'ziyaretinizde', 'dönüşünüzde'], post: 'başka bir İstanbul.', subPre: 'Dönmeye ve', rotB: ['anlatmaya', 'paylaşmaya', 'hatırlamaya', 'yeniden yaşamaya'], subPost: 'değer.' }
-  : { pre: 'Every', rotA: ['stay', 'journey', 'visit', 'return'], post: ', a different Istanbul.', subPre: 'Worth returning to and', rotB: ['telling', 'sharing', 'remembering', 'reliving'], subPost: '.' };
+  ? {
+      parts: ['Her ', 0, ' ', 1, ' değer bir İstanbul.'] as (string | number)[],
+      slots: [
+        ['konaklamanızda', 'yolculuğunuzda', 'ziyaretinizde', 'dönüşünüzde', 'gelişinizde', 'kalışınızda', 'tatilinizde'],
+        ['anlatmaya', 'paylaşmaya', 'hatırlamaya', 'dönmeye', 'önermeye', 'yaşamaya'],
+      ],
+      bans: [['dönüşünüzde', 'dönmeye']],
+    }
+  : {
+      parts: ['Every ', 0, ', an Istanbul worth ', 1, '.'] as (string | number)[],
+      slots: [
+        ['stay', 'journey', 'visit', 'return', 'arrival', 'holiday', 'weekend'],
+        ['telling', 'sharing', 'remembering', 'reliving', 'recommending', 'returning to'],
+      ],
+      bans: [['return', 'returning to']],
+    };
 const guide = (slug: string) => { const t = posts.find((p) => p.url.includes(slug)); return lang === 'en' ? enOfTr(t?.slug)?.url : t?.url; };
 const about = tr
   ? {
@@ -53,8 +67,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <div class="hero__shade"></div>
   <div class="wrap hero__inner">
     <div class="hero__head">
-      <h1 id="hero-title">{hero.pre} <span class="rot" style="--rot-t: 12.8s"><span class="rot__w" style="--i: 0">{hero.rotA[0]}</span>{hero.rotA.slice(1).map((w, i) => <span class="rot__w" style={`--i: ${i + 1}`} data-w={w} aria-hidden="true"></span>)}</span>{hero.post.startsWith(',') ? '' : ' '}{hero.post}</h1>
-      <p class="hero__sub">{hero.subPre} <span class="rot" style="--rot-t: 16s"><span class="rot__w" style="--i: 0">{hero.rotB[0]}</span>{hero.rotB.slice(1).map((w, i) => <span class="rot__w" style={`--i: ${i + 1}`} data-w={w} aria-hidden="true"></span>)}</span>{hero.subPost.startsWith('.') ? '' : ' '}{hero.subPost}</p>
+      <h1 id="hero-title" data-rot-root data-bans={JSON.stringify(hero.bans)}>{hero.parts.map((x) => typeof x === 'number'
+        ? <span class="rot" data-rot={x} data-words={JSON.stringify(hero.slots[x])}><span class="rot__w">{hero.slots[x][0]}</span></span>
+        : x)}</h1>
     </div>
     <div class="hero__dock"><AvailabilityBar lang={lang} variant="dock" /></div>
   </div>
@@ -151,23 +166,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .hero__shade { position: absolute; inset: 0; background:
     radial-gradient(ellipse 70% 46% at 50% 52%, color-mix(in srgb, var(--marble) 34%, transparent), transparent 100%),
     linear-gradient(180deg, color-mix(in srgb, var(--marble) 58%, transparent) 0%, color-mix(in srgb, var(--marble) 30%, transparent) 30%, color-mix(in srgb, var(--marble) 30%, transparent) 62%, color-mix(in srgb, var(--marble) 72%, transparent) 100%); }
-  .hero__head { display: grid; justify-items: center; gap: var(--space-4); }
-  .hero__sub { margin: 0; font-family: var(--font-display); font-size: var(--t-6); font-weight: 500; letter-spacing: -0.01em; text-shadow: 0 2px 22px color-mix(in srgb, var(--marble) 55%, transparent); }
-  /* Değişen kelime: aynı hücrede üst üste; en uzun kelime genişliği belirler (düzen kaymaz). Hareket azaltmada yalnızca gerçek kelime kalır. */
-  .rot { display: inline-grid; justify-items: center; overflow: clip; padding-block: 0.1em; margin-block: -0.1em; vertical-align: bottom; color: var(--gold-bright); font-style: italic; }
-  .rot__w { grid-area: 1 / 1; white-space: nowrap; }
-  .rot__w[data-w]::before { content: attr(data-w); }
-  @media (prefers-reduced-motion: no-preference) {
-    .rot__w { animation: rot var(--rot-t, 12.8s) var(--ease-out) infinite both; animation-delay: calc(var(--i) * var(--rot-t) / 4 - var(--rot-t) * 0.03); }
-    @keyframes rot {
-      0% { opacity: 0; translate: 0 60%; filter: blur(4px); }
-      3%, 22% { opacity: 1; translate: 0 0; filter: blur(0); }
-      25%, 100% { opacity: 0; translate: 0 -60%; filter: blur(4px); }
-    }
-  }
-  @media (prefers-reduced-motion: reduce) { .rot__w[data-w] { display: none; } }
+  /* Tek satırlık slogan: yazı boyutu kapsayıcı genişliğine ve en uzun kelime çiftine (--r, JS ölçer) göre ayarlanır; satır asla kırılmaz. */
+  .hero__head { display: grid; justify-items: center; inline-size: 100%; container-type: inline-size; }
   .hero__inner { position: relative; display: grid; justify-items: center; align-content: center; text-align: center; gap: var(--space-7); padding-block: var(--header-h) 0; }
-  .hero h1 { font-size: var(--t-9); max-inline-size: 14em; line-height: 1.04; letter-spacing: -0.015em; text-wrap: balance; text-shadow: 0 2px 28px color-mix(in srgb, var(--marble) 55%, transparent); }
+  .hero h1 { font-size: min(var(--t-9), calc(100cqw / var(--r, 25))); inline-size: max-content; max-inline-size: none; white-space: nowrap; line-height: 1.04; letter-spacing: -0.015em; text-shadow: 0 2px 28px color-mix(in srgb, var(--marble) 55%, transparent); }
   .hero__dock { inline-size: min(100%, 60rem); }
   /* Kaydır işareti: hero altında ortada; tıklanınca sonraki bölüme iner, ok yumuşakça zıplar (hareket azaltmada durağan) */
   .hero__cue { position: absolute; z-index: 2; inset-inline: 0; inset-block-end: var(--space-4); margin-inline: auto; inline-size: fit-content; display: grid; justify-items: center; gap: var(--space-1); padding: var(--space-2) var(--space-4); border: 0; border-radius: var(--r-pill); background: transparent; color: var(--on-marble); cursor: pointer; }
@@ -178,7 +180,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   /* Hero girişi ve kaydırmayla birlikte hareket (yalnızca opacity/translate; hareket azaltmada yok) */
   @media (prefers-reduced-motion: no-preference) {
     .hero h1 { animation: hero-in var(--d-4) var(--ease-out) both; }
-    .hero__dock { animation: hero-in var(--d-4) var(--ease-out) calc(var(--stagger) * 3) both; }
+    .hero__dock { animation: hero-in var(--d-4) var(--ease-out) calc(var(--stagger) * 2) both; }
     .hero__cue { animation: hero-fade var(--d-4) ease calc(var(--stagger) * 8) both; }
     @supports (animation-timeline: scroll()) {
       .hero__inner { animation: hero-away linear both; animation-timeline: scroll(root); animation-range: 0 70svh; }
@@ -268,7 +270,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </style>
 <script>
   import { initHeroClips } from '../motion/hero-clips';
+  import { initRotator } from '../motion/rotator';
   initHeroClips();
+  initRotator(document.querySelector<HTMLElement>('[data-rot-root]'));
   // Kaydır işareti: hero'dan sonraki bölüme iner; hareket azaltmada anlık
   document.querySelector<HTMLElement>('[data-hero-cue]')?.addEventListener('click', (e) => {
     const next = (e.currentTarget as HTMLElement).closest('section')?.nextElementSibling;
