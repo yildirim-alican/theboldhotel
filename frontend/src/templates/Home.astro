@@ -10,8 +10,9 @@ import FAQ from '../components/FAQ.astro';
 import SectionHead from '../components/SectionHead.astro';
 import PostCard from '../components/PostCard.astro';
 import Landmarks from '../components/Landmarks.astro';
+import Globe from '../components/Globe.astro';
 import heroClips from '../data/hero-clips.json';
-import { rooms, places, media, pathFor, pathIn, pageText, settings as S } from '../lib/data';
+import { rooms, places, pathFor, pathIn, pageText, settings as S } from '../lib/data';
 import { orderedPosts } from '../lib/posts';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('home', lang);
@@ -26,33 +27,32 @@ const hero = tr
   ? {
       parts: ['Her ', 0, ' ', 1, ' değer bir İstanbul.'] as (string | number)[],
       slots: [
-        ['konaklamanızda', 'yolculuğunuzda', 'ziyaretinizde', 'dönüşünüzde', 'gelişinizde', 'kalışınızda', 'tatilinizde'],
-        ['anlatmaya', 'paylaşmaya', 'hatırlamaya', 'dönmeye', 'önermeye', 'yaşamaya'],
+        ['konaklamanızda', 'yolculuğunuzda', 'ziyaretinizde', 'dönüşünüzde', 'gelişinizde', 'seyahatinizde', 'tatilinizde', 'kaçamağınızda', 'misafirliğinizde'],
+        ['anlatmaya', 'paylaşmaya', 'hatırlamaya', 'dönmeye', 'önermeye', 'yaşamaya', 'özlemeye', 'tanımaya', 'sevmeye', 'biriktirmeye'],
       ],
       bans: [['dönüşünüzde', 'dönmeye']],
     }
   : {
       parts: ['Every ', 0, ', an Istanbul worth ', 1, '.'] as (string | number)[],
       slots: [
-        ['stay', 'journey', 'visit', 'return', 'arrival', 'holiday', 'weekend'],
-        ['telling', 'sharing', 'remembering', 'reliving', 'recommending', 'returning to'],
+        ['stay', 'journey', 'visit', 'return', 'arrival', 'holiday', 'weekend', 'trip', 'getaway'],
+        ['telling', 'sharing', 'remembering', 'reliving', 'recommending', 'returning to', 'missing', 'loving', 'treasuring'],
       ],
       bans: [['return', 'returning to']],
     };
 const about = tr
   ? {
       seal: '2019’dan beri',
-      lead: '2019’da otuz altı oda ve yedi oda tipiyle kapımızı açtık. O günden beri sözümüz aynı: İstanbul’a hangi sebeple gelirseniz gelin, konforlu, güvenli ve huzurlu bir adresiniz olsun.',
-      text: 'Şehrin sahneleri, çarşıları, iş ve sağlık merkezleri kapımıza yakın. Siz her gelişinizde başka bir İstanbul’a çıkarsınız; biz her seferinde aynı özenle karşılarız. Dönmeye ve anlatmaya değer bir konaklama olmak istiyoruz.',
-      photo: 'Fotoğraf',
+      lead: 'Adımızın içinde bir küre var: dünyanın neresinden gelirseniz gelin, yolunuz İstanbul’da kesişir.',
+      text: '2019’da otuz altı oda ve yedi oda tipiyle hizmete başladık. O günden beri her konuğumuza, sebebi ne olursa olsun, konforlu, güvenli ve huzurlu bir konaklama sunuyoruz. Her gelişinizde başka bir İstanbul; her dönüşünüzde aynı özen. Dönmeye ve anlatmaya değer bir adres olmak istiyoruz.',
+      globe: 'Dünya küresi: kıtaların kara parçalarında otelden ve İstanbul’dan fotoğraflar; İstanbul altın bir noktayla işaretli.',
     }
   : {
       seal: 'Since 2019',
-      lead: 'We opened our doors in 2019 with thirty-six rooms and seven room types. Our promise has not changed: whatever brings you to Istanbul, you have a comfortable, safe and peaceful address.',
-      text: 'The city’s stages, bazaars, business and health centres are close to our door. Every time you arrive, you step out into a different Istanbul; every time, we welcome you with the same care. We want to be a stay worth returning to and telling about.',
-      photo: 'Photo',
+      lead: 'There is a globe inside our name: wherever in the world you come from, your road crosses in Istanbul.',
+      text: 'We opened in 2019 with thirty-six rooms and seven room types. Ever since, we have offered every guest, whatever the reason, a comfortable, safe and peaceful stay. A different Istanbul every time you come; the same care every time you return. We want to be an address worth returning to and telling about.',
+      globe: 'A globe: photographs from the hotel and Istanbul fill the continents; Istanbul is marked with a gold point.',
     };
-const galata = media['ist-galata-kulesi']?.credit;
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <!-- 1 · HERO -->
@@ -78,21 +78,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 
 <!-- 2 · OTEL: dev rakam + bindirmeli fotoğraf kolajı + oda tipi dizini -->
-<section class="sec on-stone" aria-labelledby="about-title">
+<section class="sec on-stone about" aria-labelledby="about-title">
   <div class="wrap about__grid">
     <div class="about__copy" data-reveal>
       <p class="about__seal"><span>{about.seal}</span></p>
       <h2 id="about-title" class="about__lead">{about.lead}</h2>
       <p class="about__text">{about.text}</p>
     </div>
-    <div class="col" data-reveal>
-      <span class="col__frame" aria-hidden="true"></span>
-      <div class="col__p col__p--arch"><Picture id="lobi-merdiven-01" lang={lang} sizes="(min-width: 960px) 28vw, 62vw" /></div>
-      <div class="col__p col__p--round"><Picture id="ist-galata-kulesi" lang={lang} sizes="(min-width: 960px) 14vw, 32vw" /></div>
-      {galata && <a class="col__by" href={galata.source} rel="noopener">{about.photo}: {galata.author}</a>}
-      <div class="col__p col__p--tall"><Picture id="deluxe-oda-kadife-koltuklar-01" lang={lang} sizes="(min-width: 960px) 17vw, 38vw" /></div>
-      <div class="col__p col__p--wide"><Picture id="jakuzili-lux-suit-jakuzi-oturma-alani-01" lang={lang} sizes="(min-width: 960px) 20vw, 44vw" /></div>
-    </div>
+    <div class="about__globe" data-reveal><Globe label={about.globe} /></div>
   </div>
 </section>
 
@@ -214,25 +207,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
   @media (max-width: 899px) { .about__lead { font-size: var(--t-5); } }
   .about__text { margin: 0; max-inline-size: 36em; font-size: var(--t-3); line-height: 1.75; color: var(--ink-muted); }
 
-  /* Fotoğraf kolajı: kemerli ana görsel, daire, uzun ve geniş kareler; çerçeveler üst üste biner, altın ince kemer çizgisi arkada kayar. Yazı yok. */
-  .col { position: relative; inline-size: min(100%, 36rem); aspect-ratio: 5 / 6; justify-self: center; }
-  .col__p { position: absolute; overflow: clip; background: var(--surface-high); border: 0.5rem solid var(--surface); box-shadow: var(--shade); }
-  .col__p :global(picture), .col__p :global(img) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
-  .col__p--arch { inset: 4% auto auto 0; inline-size: 56%; block-size: 78%; border-radius: var(--r-pill) var(--r-pill) var(--r-panel) var(--r-panel); }
-  .col__p--arch :global(img) { object-position: 62% 50%; }
-  .col__p--round { inset: 0 2% auto auto; inline-size: 34%; aspect-ratio: 1; border-radius: 50%; z-index: 2; }
-  .col__p--round :global(img) { object-position: 65% 45%; }
-  .col__p--tall { inset: 26% 0 auto auto; inline-size: 38%; block-size: 40%; border-radius: var(--r-panel); z-index: 1; }
-  .col__p--tall :global(img) { object-position: 70% 50%; }
-  .col__p--wide { inset: auto auto 0 12%; inline-size: 52%; aspect-ratio: 4 / 3; border-radius: var(--r-card); z-index: 3; }
-  .col__p--wide :global(img) { object-position: 40% 50%; }
-  .col__frame { position: absolute; inset: 0 auto auto -5%; inline-size: 56%; block-size: 78%; margin-block-start: 1%; border: 1px solid var(--gold); border-radius: var(--r-pill) var(--r-pill) var(--r-panel) var(--r-panel); pointer-events: none; }
-  .col__by { position: absolute; inset-inline-end: 0; inset-block-end: -1.5rem; font-size: 0.6875rem; letter-spacing: 0.04em; color: var(--ink-muted); text-decoration: none; opacity: 0.7; }
+  /* Küre: sütundan taşan büyük küre; bölüm yatayda taşmayı keser */
+  .about { overflow: clip; }
+  .about__globe { inline-size: min(100%, 38rem); justify-self: center; }
+  @media (min-width: 900px) { .about__globe { inline-size: 106%; justify-self: end; margin-inline-end: -3%; } }
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .col__p, .col__frame { animation: col-rise linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
-      .col__p--arch { --rise: 2rem; } .col__p--round { --rise: 5rem; } .col__p--tall { --rise: 3.5rem; } .col__p--wide { --rise: 1rem; } .col__frame { --rise: 4rem; }
-      @keyframes col-rise { from { translate: 0 var(--rise); } to { translate: 0 calc(var(--rise) * -0.6); } }
+      .about__globe { animation: globe-in linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+      @keyframes globe-in { from { scale: 0.86; rotate: -6deg; opacity: 0.2; } to { scale: 1; rotate: 0deg; opacity: 1; } }
     }
   }
 
@@ -263,8 +245,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <script>
   import { initHeroClips } from '../motion/hero-clips';
   import { initRotator } from '../motion/rotator';
+  import { initGlobe } from '../motion/globe';
   initHeroClips();
   initRotator(document.querySelector<HTMLElement>('[data-rot-root]'));
+  initGlobe(document.querySelector<HTMLElement>('[data-globe]'));
   // Kaydır işareti: hero'dan sonraki bölüme iner; hareket azaltmada anlık
   document.querySelector<HTMLElement>('[data-hero-cue]')?.addEventListener('click', (e) => {
     const next = (e.currentTarget as HTMLElement).closest('section')?.nextElementSibling;
