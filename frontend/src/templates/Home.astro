@@ -11,7 +11,7 @@ import SectionHead from '../components/SectionHead.astro';
 import PostCard from '../components/PostCard.astro';
 import Landmarks from '../components/Landmarks.astro';
 import heroClips from '../data/hero-clips.json';
-import { rooms, places, posts, enOfTr, pathFor, pathIn, pageText, settings as S } from '../lib/data';
+import { rooms, places, media, pathFor, pathIn, pageText, settings as S } from '../lib/data';
 import { orderedPosts } from '../lib/posts';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('home', lang);
@@ -39,23 +39,20 @@ const hero = tr
       ],
       bans: [['return', 'returning to']],
     };
-const guide = (slug: string) => { const t = posts.find((p) => p.url.includes(slug)); return lang === 'en' ? enOfTr(t?.slug)?.url : t?.url; };
 const about = tr
   ? {
       seal: '2019’dan beri',
-      title: 'Bir şehir, birçok konaklama.',
-      text: '2019’da otuz altı oda ve yedi oda tipiyle hizmete başladık. Konforlu, rahat ve merkezî konumumuzla konuklarımızı İstanbul’un imkânlarına yakın tutuyoruz. Bu şehir bir gelişte bitmez: bir seferinde Sultanahmet’in ve Boğaz’ın rotası, bir başka seferinde çarşılar ve Balat’ın sokakları, bir akşam sahneler, bir hafta sonu arkadaşlarınız ya da ailenizle. Her seferinde aynı konfor, aynı güven, aynı huzur; yeni bir İstanbul sizi karşılar. Dönmek isteyeceğiniz, bir yakınınıza anlatmak isteyeceğiniz bir konaklama olmayı hedefliyoruz.',
-      routes: [['İlk geliş', 'Şehrin ikonları: Sultanahmet ve Boğaz', 'sultanahmet-gun-gezisi'], ['İkinci geliş', 'Çarşılar ve mahalleler', 'carsi-ve-mahalle-yuruyusu'], ['Bir akşam', 'Sahneler ve şehrin gecesi', 'mecidiyekoy-aksam-plani'], ['Birlikte', 'Aile ve arkadaşlarla', 'cocuklarla-mecidiyekoy']],
-      mats: ['Mermer', 'Meşe', 'Kadife'], unit: 'dk', more: 'Odaları gör',
+      lead: '2019’da otuz altı oda ve yedi oda tipiyle kapımızı açtık. O günden beri sözümüz aynı: İstanbul’a hangi sebeple gelirseniz gelin, konforlu, güvenli ve huzurlu bir adresiniz olsun.',
+      text: 'Şehrin sahneleri, çarşıları, iş ve sağlık merkezleri kapımıza yakın. Siz her gelişinizde başka bir İstanbul’a çıkarsınız; biz her seferinde aynı özenle karşılarız. Dönmeye ve anlatmaya değer bir konaklama olmak istiyoruz.',
+      photo: 'Fotoğraf',
     }
   : {
       seal: 'Since 2019',
-      title: 'One city, many stays.',
-      text: 'We opened in 2019 with thirty-six rooms and seven room types. With our comfortable, easy and central location, we keep our guests close to everything Istanbul offers. This city does not end in one visit: one time the route through Sultanahmet and the Bosphorus, another time the bazaars and the streets of Balat, one evening the stages, one weekend with friends or family. Every time the same comfort, the same safety and the same peace; a new Istanbul meets you. We aim to be a stay you will want to return to and tell someone close to you about.',
-      routes: [['First visit', 'The city’s icons: Sultanahmet and the Bosphorus', 'sultanahmet-gun-gezisi'], ['Second visit', 'Bazaars and neighbourhoods', 'carsi-ve-mahalle-yuruyusu'], ['One evening', 'Stages and the city at night', 'mecidiyekoy-aksam-plani'], ['Together', 'With family and friends', 'cocuklarla-mecidiyekoy']],
-      mats: ['Marble', 'Oak', 'Velvet'], unit: 'min', more: 'See the rooms',
+      lead: 'We opened our doors in 2019 with thirty-six rooms and seven room types. Our promise has not changed: whatever brings you to Istanbul, you have a comfortable, safe and peaceful address.',
+      text: 'The city’s stages, bazaars, business and health centres are close to our door. Every time you arrive, you step out into a different Istanbul; every time, we welcome you with the same care. We want to be a stay worth returning to and telling about.',
+      photo: 'Photo',
     };
-const strip = ['mecidiyekoy-avm', 'buyuk-sahne', 'metro', 'trump-avm'].map((id) => places.find((p) => p.id === id)).filter(Boolean);
+const galata = media['ist-galata-kulesi']?.credit;
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <!-- 1 · HERO -->
@@ -85,18 +82,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <div class="wrap about__grid">
     <div class="about__copy" data-reveal>
       <p class="about__seal"><span>{about.seal}</span></p>
-      <h2 id="about-title" class="about__lead">{about.title}</h2>
+      <h2 id="about-title" class="about__lead">{about.lead}</h2>
       <p class="about__text">{about.text}</p>
-      <ul class="routes" role="list">
-        {about.routes.map(([k, t, slug]) => <li><a href={guide(slug) ?? pathFor('blog', lang)}><span class="routes__k">{k}</span><span class="routes__t">{t}</span></a></li>)}
-      </ul>
-      <ul class="cityline" role="list">{strip.map((p) => <li><b>{p.walk_min} {about.unit}</b><span>{p[lang]}</span></li>)}</ul>
-      <a class="link" href={pathFor('rooms', lang)}><span>{about.more}</span></a>
     </div>
-    <div class="about__mats" data-reveal>
-      <figure class="mat mat--1"><div class="mat__img"><Picture id="lobi-merdiven-01" lang={lang} sizes="(min-width: 960px) 16vw, 30vw" /></div><figcaption>{about.mats[0]}</figcaption></figure>
-      <figure class="mat mat--2"><div class="mat__img"><Picture id="deluxe-oda-kadife-koltuklar-01" lang={lang} sizes="(min-width: 960px) 16vw, 30vw" /></div><figcaption>{about.mats[1]}</figcaption></figure>
-      <figure class="mat mat--3"><div class="mat__img"><Picture id="lobi-oturma-salonu-02" lang={lang} sizes="(min-width: 960px) 16vw, 30vw" /></div><figcaption>{about.mats[2]}</figcaption></figure>
+    <div class="col" data-reveal>
+      <span class="col__frame" aria-hidden="true"></span>
+      <div class="col__p col__p--arch"><Picture id="lobi-merdiven-01" lang={lang} sizes="(min-width: 960px) 28vw, 62vw" /></div>
+      <div class="col__p col__p--round"><Picture id="ist-galata-kulesi" lang={lang} sizes="(min-width: 960px) 14vw, 32vw" /></div>
+      {galata && <a class="col__by" href={galata.source} rel="noopener">{about.photo}: {galata.author}</a>}
+      <div class="col__p col__p--tall"><Picture id="deluxe-oda-kadife-koltuklar-01" lang={lang} sizes="(min-width: 960px) 17vw, 38vw" /></div>
+      <div class="col__p col__p--wide"><Picture id="jakuzili-lux-suit-jakuzi-oturma-alani-01" lang={lang} sizes="(min-width: 960px) 20vw, 44vw" /></div>
     </div>
   </div>
 </section>
@@ -211,36 +206,33 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .loc__side { display: grid; gap: var(--space-6); justify-items: end; }
   .loc__side .walk { justify-self: stretch; }
   .about__grid { display: grid; gap: var(--space-8) var(--space-7); grid-template-columns: minmax(0, 1fr); align-items: center; }
-  @media (min-width: 900px) { .about__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); } }
-  .about__copy { display: grid; gap: var(--space-5); justify-items: start; }
+  @media (min-width: 900px) { .about__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .about__copy { display: grid; gap: var(--space-6); justify-items: start; align-content: center; }
   .about__seal { margin: 0; }
   .about__seal span { display: inline-block; padding: var(--space-1) var(--space-4); border: 1px solid var(--gold); border-radius: var(--r-pill); font-size: var(--t-1); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); }
-  .about__lead { font-family: var(--font-display); font-size: var(--t-8); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; max-inline-size: 14em; color: var(--marble); }
-  .about__text { margin: 0; max-inline-size: 38em; font-size: var(--t-3); line-height: 1.7; color: var(--ink-muted); }
-  .routes { display: grid; gap: var(--space-1); inline-size: min(100%, 38rem); margin-block-start: var(--space-2); }
-  .routes a { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--r-field); text-decoration: none; border-block-end: 1px solid var(--line); }
-  .routes a::after { content: '→'; color: var(--gold-press); transition: translate var(--d-2) var(--spring); }
-  .routes__k { font-size: var(--t-1); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); }
-  .routes__t { font-family: var(--font-display); font-size: var(--t-4); font-weight: 600; }
-  @media (hover: hover) and (pointer: fine) { .routes a:hover { background: color-mix(in srgb, var(--gold) 10%, transparent); } .routes a:hover::after { translate: 0.3rem 0; } }
-  @media (max-width: 599px) { .routes a { grid-template-columns: minmax(0, 1fr) auto; } .routes__k { grid-column: 1 / -1; } }
-  .cityline { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-block: var(--space-2); }
-  .cityline li { display: grid; gap: 0; }
-  .cityline b { font-family: var(--font-display); font-size: var(--t-5); font-weight: 650; color: var(--marble); }
-  .cityline span { font-size: var(--t-1); color: var(--ink-muted); }
-  /* Malzeme şeritleri: mermer, meşe, kadife — kaydırırken farklı hızda yükselir */
-  .about__mats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); align-items: start; padding-block: var(--space-6); }
-  .mat { margin: 0; display: grid; gap: var(--space-3); }
-  .mat__img { aspect-ratio: 3 / 5; border-radius: var(--r-panel); overflow: clip; background: var(--surface-high); }
-  .mat__img :global(picture), .mat__img :global(img) { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
-  .mat figcaption { font-family: var(--font-display); font-size: var(--t-4); font-style: italic; color: var(--ink-muted); }
-  .mat--2 { margin-block-start: var(--space-7); }
-  .mat--3 { margin-block-start: var(--space-4); }
+  .about__lead { font-family: var(--font-display); font-size: var(--t-7); font-weight: 600; line-height: 1.22; letter-spacing: -0.015em; text-wrap: balance; max-inline-size: 24em; color: var(--marble); }
+  @media (max-width: 899px) { .about__lead { font-size: var(--t-5); } }
+  .about__text { margin: 0; max-inline-size: 36em; font-size: var(--t-3); line-height: 1.75; color: var(--ink-muted); }
+
+  /* Fotoğraf kolajı: kemerli ana görsel, daire, uzun ve geniş kareler; çerçeveler üst üste biner, altın ince kemer çizgisi arkada kayar. Yazı yok. */
+  .col { position: relative; inline-size: min(100%, 36rem); aspect-ratio: 5 / 6; justify-self: center; }
+  .col__p { position: absolute; overflow: clip; background: var(--surface-high); border: 0.5rem solid var(--surface); box-shadow: var(--shade); }
+  .col__p :global(picture), .col__p :global(img) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .col__p--arch { inset: 4% auto auto 0; inline-size: 56%; block-size: 78%; border-radius: var(--r-pill) var(--r-pill) var(--r-panel) var(--r-panel); }
+  .col__p--arch :global(img) { object-position: 62% 50%; }
+  .col__p--round { inset: 0 2% auto auto; inline-size: 34%; aspect-ratio: 1; border-radius: 50%; z-index: 2; }
+  .col__p--round :global(img) { object-position: 65% 45%; }
+  .col__p--tall { inset: 26% 0 auto auto; inline-size: 38%; block-size: 40%; border-radius: var(--r-panel); z-index: 1; }
+  .col__p--tall :global(img) { object-position: 70% 50%; }
+  .col__p--wide { inset: auto auto 0 12%; inline-size: 52%; aspect-ratio: 4 / 3; border-radius: var(--r-card); z-index: 3; }
+  .col__p--wide :global(img) { object-position: 40% 50%; }
+  .col__frame { position: absolute; inset: 0 auto auto -5%; inline-size: 56%; block-size: 78%; margin-block-start: 1%; border: 1px solid var(--gold); border-radius: var(--r-pill) var(--r-pill) var(--r-panel) var(--r-panel); pointer-events: none; }
+  .col__by { position: absolute; inset-inline-end: 0; inset-block-end: -1.5rem; font-size: 0.6875rem; letter-spacing: 0.04em; color: var(--ink-muted); text-decoration: none; opacity: 0.7; }
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .mat { animation: mat-rise linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
-      .mat--1 { --rise: 3rem; } .mat--2 { --rise: 6rem; } .mat--3 { --rise: 4.5rem; }
-      @keyframes mat-rise { from { translate: 0 var(--rise); } to { translate: 0 calc(var(--rise) * -0.5); } }
+      .col__p, .col__frame { animation: col-rise linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+      .col__p--arch { --rise: 2rem; } .col__p--round { --rise: 5rem; } .col__p--tall { --rise: 3.5rem; } .col__p--wide { --rise: 1rem; } .col__frame { --rise: 4rem; }
+      @keyframes col-rise { from { translate: 0 var(--rise); } to { translate: 0 calc(var(--rise) * -0.6); } }
     }
   }
 
