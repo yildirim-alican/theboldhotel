@@ -6,14 +6,14 @@
     min-block-size: var(--tap); padding-inline: var(--space-5);
     border: 1px solid var(--_bd); border-radius: var(--r-pill); background: var(--_bg); color: var(--_fg);
     font: 600 var(--t-2) / 1 var(--font-body); letter-spacing: 0.01em; text-decoration: none; white-space: nowrap;
-    transition: translate var(--d-2) var(--spring), border-color var(--d-1);
+    transition: translate var(--d-2) var(--spring), scale var(--d-2) var(--spring), background-color var(--d-1), border-color var(--d-1);
   }
   .btn::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: currentColor; opacity: 0; transform: none; transition: opacity var(--d-1); }
-  .btn::after { content: none; }
-  .btn:hover::before { opacity: var(--state-hover); }
+  @media (hover: hover) and (pointer: fine) { .btn:hover::before { opacity: var(--state-hover); } }
   .btn:focus-visible::before { opacity: var(--state-focus); }
   .btn:active::before { opacity: var(--state-press); }
-  .btn:active { translate: 0 1px; }
+  .btn:active { translate: 0 1px; scale: 0.985; }
+  @media (hover: hover) and (pointer: fine) { .btn--filled:hover { --_bg: var(--gold-hover); --_bd: var(--gold-hover); } }
 
   .btn--filled { --_bg: var(--gold); --_fg: var(--on-gold); --_bd: var(--gold); }
   .btn--tonal { --_bg: color-mix(in srgb, var(--fg) 8%, transparent); --_bd: transparent; }
@@ -30,11 +30,11 @@
     transition: translate var(--d-2) var(--spring);
   }
   [dir='rtl'] .btn--arrow::after, [dir='rtl'] .link::after { scale: -1 1; }
-  .btn--arrow:hover::after, .link:hover::after { translate: 0.3rem 0; }
-  [dir='rtl'] .btn--arrow:hover::after, [dir='rtl'] .link:hover::after { translate: -0.3rem 0; }
+  @media (hover: hover) and (pointer: fine) { .btn--arrow:hover::after, .link:hover::after { translate: 0.3rem 0; } }
+  @media (hover: hover) and (pointer: fine) { [dir='rtl'] .btn--arrow:hover::after, [dir='rtl'] .link:hover::after { translate: -0.3rem 0; } }
 
   /* Metin bağlantısı */
   .link { display: inline-flex; align-items: center; gap: var(--space-3); font-weight: 600; font-size: var(--t-2); text-decoration: none; padding-block: var(--space-2); }
   .link > span { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-block-end: 2px; transition: background-size var(--d-2) var(--ease-out); }
-  .link:hover > span { background-size: 0 1px; background-position: 100% 100%; }
+  @media (hover: hover) and (pointer: fine) { .link:hover > span { background-size: 0 1px; background-position: 100% 100%; } }
 }

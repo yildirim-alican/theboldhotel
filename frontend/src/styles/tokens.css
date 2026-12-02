@@ -110,6 +110,13 @@
     --d-1: 150ms;
     --d-2: 300ms;
     --d-3: 600ms;
+    --d-4: 900ms;                    /* belirme, bölüm geçişleri */
+    --d-hero: 1500ms;                /* hero klip çapraz geçişi */
+    --d-drift: 9s;                   /* hero klip yavaş geri çekilme */
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --stagger: 70ms;                 /* kademeli belirme adımı */
+    --vt-out: 220ms;                 /* sayfa geçişi: eski sayfa */
+    --vt-in: 460ms;                  /* sayfa geçişi: yeni sayfa */
 
     /* --- Yerleşim */
     --max: 1280px;

@@ -87,7 +87,7 @@ const imgOf = (l: any) => { const m = l.media && media[l.media]; return m ? { sr
   /* Fotoğrafçı adı: sağ altta küçük etiket (karoyla birlikte hareket eder); yalnızca ad; lisans türü yazılmaz, bağlantı kaynağa gider */
   .lm__by { position: absolute; z-index: 3; inset-block-end: var(--space-3); inset-inline-end: var(--space-3); max-inline-size: 46%; display: flex; gap: var(--space-2); align-items: baseline; padding: 0.2rem 0.6rem; border-radius: var(--r-pill); background: color-mix(in srgb, var(--marble) 55%, transparent); color: var(--on-marble); font-size: 0.6875rem; line-height: 1.3; text-decoration: none; white-space: nowrap; pointer-events: auto; }
   .lm__tile .lm__by span { overflow: hidden; text-overflow: ellipsis; text-transform: none; letter-spacing: 0; color: inherit; font-size: inherit; }
-  .lm__by:hover { background: color-mix(in srgb, var(--marble) 80%, transparent); }
+  @media (hover: hover) and (pointer: fine) { .lm__by:hover { background: color-mix(in srgb, var(--marble) 80%, transparent); } }
   .lm__group + .lm__group { margin-block-start: var(--space-9); }
   .lm__gh { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-5); margin-block-end: var(--space-5); }
   .lm__gh h3 { font-size: var(--t-6); }
@@ -96,7 +96,7 @@ const imgOf = (l: any) => { const m = l.media && media[l.media]; return m ? { sr
   .lm__tile { grid-column: span var(--span, 4); min-block-size: var(--h, 18rem); position: relative; border-radius: var(--r-card); overflow: clip; isolation: isolate; }
   .lm__tile figure { margin: 0; position: absolute; inset: 0; }
   .lm__tile :global(.lm-art) { position: absolute; inset: 0; transition: scale var(--d-3) var(--ease-out); }
-  .lm__tile:hover :global(.lm-art) { scale: 1.04; }
+  @media (hover: hover) and (pointer: fine) { .lm__tile:hover :global(.lm-art) { scale: 1.04; } }
   .lm__tile::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, color-mix(in srgb, var(--marble) 92%, transparent), color-mix(in srgb, var(--marble) 80%, transparent) 30%, color-mix(in srgb, var(--marble) 0%, transparent) 66%); pointer-events: none; }
   .lm__tile figcaption { position: absolute; inset-inline: 0; inset-block-start: 0; z-index: 2; padding: var(--space-5); display: grid; gap: 0.15rem; color: var(--on-marble); }
   .lm__tile b { font-family: var(--font-display); font-weight: 600; font-size: var(--t-5); letter-spacing: -0.01em; line-height: 1.1; }
@@ -141,7 +141,7 @@ const imgOf = (l: any) => { const m = l.media && media[l.media]; return m ? { sr
   .lmd::backdrop { background: var(--scrim); }
   .lmd__grip { position: absolute; inset-inline: 0; inset-block-start: var(--space-2); z-index: 2; inline-size: 2.5rem; block-size: 4px; margin-inline: auto; border-radius: var(--r-pill); background: var(--line-strong); }
   .lmd__x { position: absolute; z-index: 3; inset-block-start: var(--space-3); inset-inline-end: var(--space-3); inline-size: var(--tap); block-size: var(--tap); display: grid; place-items: center; border: 1px solid var(--line-on-marble); border-radius: 50%; background: var(--glass-dark); color: var(--on-marble); cursor: pointer; }
-  .lmd__x:hover { background: var(--marble-high); }
+  @media (hover: hover) and (pointer: fine) { .lmd__x:hover { background: var(--marble-high); } }
   .lmd__x svg { inline-size: 1.25rem; block-size: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
   .lmd__x:focus-visible, .lmd__go:focus-visible { outline: 3px solid var(--gold-press); outline-offset: 2px; }
   .lmd__media { aspect-ratio: 4 / 3; background: var(--surface-high); overflow: clip; }

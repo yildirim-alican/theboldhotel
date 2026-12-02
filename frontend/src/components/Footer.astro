@@ -43,10 +43,11 @@ const groups = [
   .ft a { text-decoration: none; }
   .ft__lead { display: grid; gap: var(--space-5); justify-items: center; text-align: center; }
   .ft__phone { font-family: var(--font-display); font-size: var(--t-8); font-weight: 650; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: lining-nums; }
-  .ft__phone:hover { opacity: 0.8; }
+  @media (hover: hover) and (pointer: fine) { .ft__phone:hover { opacity: 0.8; } }
   .ft__nav { display: grid; gap: var(--space-7) var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); justify-items: center; text-align: center; padding-block: var(--sec); }
   .ft__nav ul { margin-block-start: var(--space-3); display: grid; gap: var(--space-1); }
-  .ft__nav a:hover { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); text-underline-offset: 0.3em; }
+    .ft__nav a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-block-end: 2px; transition: background-size var(--d-2) var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .ft__nav a:hover { background-size: 100% 1px; } }
   .ft__brand { display: grid; gap: var(--space-5); justify-items: center; text-align: center; padding-block-end: calc(var(--space-6) + 4.5rem); color: var(--fg-muted); }
   .ft__logo { inline-size: min(100%, 22rem); block-size: auto; }
   @media (min-width: 900px) { .ft__brand { padding-block-end: var(--space-6); } }

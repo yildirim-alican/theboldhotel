@@ -109,14 +109,14 @@ const streets = geo.roadLabels.filter((l: any) => !/viyad/i.test(l.t)).slice(0, 
   @media (prefers-reduced-motion: reduce) { .mf-art .me .pulse { animation: none; scale: 1.8; opacity: 0.25; } }
 
   .mf-attr { position: absolute; inset-block-start: var(--space-3); inset-inline-end: var(--space-4); z-index: 1; font-size: var(--t-1); color: var(--on-marble-muted); text-decoration: none; }
-  .mf-attr:hover { color: var(--on-marble); text-decoration: underline; }
+  @media (hover: hover) and (pointer: fine) { .mf-attr:hover { color: var(--on-marble); text-decoration: underline; } }
   .mf-info { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); padding: var(--space-4) var(--space-5) var(--space-5); }
   .mf-addr { font-family: var(--font-display); font-size: var(--t-4); font-weight: 600; line-height: 1.25; margin: 0; }
   .mf-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .mf-map iframe { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: 0; }
   .mf-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-3) var(--space-1) 0; font-size: var(--t-1); }
   .mf-links a { text-decoration: none; color: var(--ink-muted); }
-  .mf-links a:hover { color: var(--ink); text-decoration: underline; }
+  @media (hover: hover) and (pointer: fine) { .mf-links a:hover { color: var(--ink); text-decoration: underline; } }
   @media (max-width: 599px) { .mf-info { padding: var(--space-4); } }
 </style>
 <script>

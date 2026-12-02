@@ -34,5 +34,5 @@ const others = policies.filter((p) => p.slug !== policy.slug);
   @media (min-width: 1000px) { .pol-grid { grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr); align-items: start; } }
   .pol-links { inline-size: 100%; display: grid; gap: var(--space-2); }
   .pol-links a { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-5); border-radius: var(--r-card); background: var(--marble-high); text-decoration: none; font-family: var(--font-display); font-size: var(--t-4); font-weight: 600; }
-  .pol-links a:hover { text-decoration: underline; }
+  @media (hover: hover) and (pointer: fine) { .pol-links a:hover { text-decoration: underline; } }
 </style>
