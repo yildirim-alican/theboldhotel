@@ -47,6 +47,11 @@ Yön düzeltilir, sRGB'ye çevrilir, EXIF/GPS silinir; 480, 960, 1600 ve 2400 px
 - Kadrajda şişe, klima, kablo ve komşu tabela olmaz. Işık sıcak (3200–4000 K), yeşil mermer, meşe, kadife; ağır filtre yok.
 - **Eksik:** Single, Twin, King, Triple ve restoran için yeni çekim bekleniyor.
 
-## Küre (ana sayfa)
+## Dünya haritası (ana sayfa)
 
-Ana sayfadaki küre `src/components/Globe.astro` ve `src/motion/globe.ts` ile çizilir. Kara parçalarının şekli `src/data/globe.json` dosyasındadır (Natural Earth, kamu malı; `world-atlas`, `d3-geo`, `topojson-client` geliştirme bağımlılıkları). Veriyi yeniden üretmek için: `npm run globe:build`. Fotoğraf havuzu `Globe.astro` içindeki `POOL` dizisidir: otel iç mekânları ve yalnızca CC0 / kamu malı İstanbul görselleri (kredi gerektirenler havuza alınmaz). Yeni fotoğraf eklemek için `media.json` kaydı yeterlidir; küre 960 px WebP varyantını kullanır.
+Ana sayfadaki harita `src/components/WorldMap.astro` ve `src/motion/worldmap.ts` ile çizilir: düz (Natural Earth izdüşümü), vektörel, yalnızca kara parçaları. Kıtalar ve büyük ülkeler (Kanada, ABD, Rusya) 31 parçaya bölünmüştür; her parça bir İstanbul fotoğrafı penceresidir (SVG kırpma) ve fotoğraflar rastgele, tekrarsız değişir. Parça şekilleri `src/data/world.json` dosyasındadır (Natural Earth, kamu malı; `world-atlas`, `d3-geo`, `topojson-client` geliştirme bağımlılıkları). Parçaları değiştirmek ya da yeniden üretmek için `scripts/build-world.mjs` düzenlenir ve `npm run world:build` çalıştırılır. Fotoğraf havuzu `WorldMap.astro` içindeki `POOL` dizisidir (yalnızca `ist-` İstanbul görselleri); fotoğrafçı kredileri haritanın altındaki "Fotoğraf kredileri" bölümünde otomatik listelenir. Görseller 480 px WebP'dir ve harita görünmeye yaklaşınca kademeli yüklenir; veri tasarrufu, 2G ve azaltılmış hareket açıkken değişim yapılmaz.
+
+## Görsel yükleme performansı
+
+- Sayfa üstündeki görseller `eager` ve `fetchpriority=high` taşır (sayfa kahramanı, oda ve yazı kapakları, Odalar'da ilk iki satır, Blog'da öne çıkan yazı); diğerleri `lazy`.
+- Anasayfa oda şeridi, bölüme 1500 px kala bütün kapaklarını ister; yatay kaydırmada geç belirme olmaz.

@@ -1,0 +1,81 @@
+---
+// Dünya haritası: düz, vektörel, yalnızca kara parçaları. Kıtalar ve büyük ülkeler parçalara bölünmüştür; her parça bir İstanbul fotoğrafı penceresidir (SVG kırpma).
+// Fotoğraflar parçalarda rastgele ve birbirini tekrarlamadan değişir (motion/worldmap.ts). Görseller 480 px WebP'dir ve harita görünmeye yaklaşınca yüklenir.
+import world from '../data/world.json';
+import { media } from '../lib/data';
+interface Props { label: string; creditsLabel: string; }
+const { label, creditsLabel } = Astro.props;
+// Havuz: yalnızca İstanbul fotoğrafları (kimlik ist-). Kare/yatay, kadrajı bozmayan; fotoğrafçı kredisi aşağıda listelenir.
+const POOL = [
+  'ist-galata-kulesi', 'ist-kiz-kulesi', 'ist-ayasofya', 'ist-dolmabahce-sarayi', 'ist-kapalicarsi', 'ist-taksim-istiklal', 'ist-kanyon', 'ist-yildiz-parki',
+  'ist-istanbul-akvaryum', 'ist-ihlamur-kasri', 'ist-topkapi-sarayi', 'ist-yerebatan-sarnici', 'ist-sultanahmet-camii', 'ist-suleymaniye', 'ist-bogaz-koprusu',
+  'ist-ortakoy', 'ist-kadikoy', 'ist-rumeli-hisari', 'ist-emirgan', 'ist-balat', 'ist-yedikule-hisari', 'ist-gulhane-parki', 'ist-moda-sahili', 'ist-miniaturk',
+  'ist-pierre-loti', 'ist-galata-koprusu', 'ist-sureyya-operasi', 'ist-nisantasi', 'ist-zorlu-center', 'ist-levent', 'ist-trump-towers', 'ist-metrocity',
+  'ist-cevahir-avm', 'ist-sisli-camii', 'ist-misir-carsisi-giris', 'ist-istanbul-havalimani',
+].filter((id) => media[id]);
+const src = (id: string) => `${media[id].base}-480.webp`;
+const pool = Object.fromEntries(POOL.map((id) => [id, src(id)]));
+const pieces = world.pieces;
+const credits = POOL.map((id) => media[id].credit).filter(Boolean) as { author: string; license: string; source: string }[];
+const by = [...new Map(credits.map((c) => [c.author.replace(/ at .*$/, ''), c])).values()];
+// Başlangıç fotoğrafı: parçaya sırayla; Türkiye parçası Galata Kulesi ile açılır
+const order = POOL.filter((id) => id !== 'ist-galata-kulesi');
+const first = (i: number, id: string) => (id === 'turkey' ? 'ist-galata-kulesi' : order[i % order.length]);
+---
+<div class="wm" data-world data-pool={JSON.stringify(pool)}>
+  <div class="wm__scroll">
+    <svg viewBox={`0 0 ${world.w} ${world.h}`} role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="w-grade" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" style="stop-color: var(--gold); stop-opacity: 0.12" />
+          <stop offset="1" style="stop-color: var(--marble); stop-opacity: 0.3" />
+        </linearGradient>
+        {pieces.map((p) => <path id={`w-d-${p.id}`} d={p.d} />)}
+        {pieces.map((p) => <clipPath id={`w-c-${p.id}`}><use href={`#w-d-${p.id}`} /></clipPath>)}
+      </defs>
+      {pieces.map((p, i) => {
+        const [x, y, w, h] = p.bbox;
+        const id = first(i, p.id);
+        return (
+          <g class={`wm__p${p.id === 'turkey' ? ' wm__p--tr' : ''}`} data-piece={p.id}>
+            <g clip-path={`url(#w-c-${p.id})`}>
+              <rect x={x} y={y} width={w} height={h} class="wm__ph" />
+              <image class="wm__img is-on" data-src={src(id)} data-id={id} x={x} y={y} width={w} height={h} preserveAspectRatio="xMidYMid slice" />
+              <image class="wm__img" x={x} y={y} width={w} height={h} preserveAspectRatio="xMidYMid slice" />
+              <rect x={x} y={y} width={w} height={h} fill="url(#w-grade)" />
+            </g>
+            <use href={`#w-d-${p.id}`} class="wm__edge" fill="none" />
+          </g>
+        );
+      })}
+      <g class="wm__pin" transform={`translate(${world.istanbul[0]} ${world.istanbul[1]})`}>
+        <circle class="wm__ring" r="4" />
+        <circle class="wm__dot" r="2.4" />
+      </g>
+    </svg>
+  </div>
+  <details class="wm__credits">
+    <summary>{creditsLabel}</summary>
+    <ul>{by.map((c) => <li><a href={c.source} target="_blank" rel="noopener">{c.author.replace(/ at .*$/, '')}</a> · {c.license}</li>)}</ul>
+  </details>
+</div>
+<style>
+  .wm { display: grid; gap: var(--space-3); }
+  /* Dar ekranda harita okunur boyutta kalır ve yatay kaydırılır */
+  .wm__scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding-block-end: var(--space-2); }
+  .wm svg { display: block; inline-size: 100%; min-inline-size: 40rem; block-size: auto; overflow: visible; }
+  .wm__ph { fill: var(--paper); }
+  .wm__edge { stroke: var(--surface); stroke-width: 2.4; stroke-linejoin: round; pointer-events: none; }
+  .wm__p--tr .wm__edge { stroke: var(--gold); stroke-width: 1.6; }
+  .wm__img { opacity: 0; transition: opacity var(--d-4) var(--ease-in-out); }
+  .wm__img.is-on { opacity: 1; }
+  .wm__dot { fill: var(--gold-bright); stroke: var(--ink); stroke-width: 0.6; }
+  .wm__ring { fill: none; stroke: var(--gold-bright); stroke-width: 1; transform-box: fill-box; transform-origin: center; }
+  .wm__credits { font-size: var(--t-1); color: var(--ink-muted); justify-self: end; max-inline-size: 100%; }
+  .wm__credits summary { cursor: pointer; }
+  .wm__credits ul { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+  @media (prefers-reduced-motion: no-preference) {
+    .wm__ring { animation: wm-pulse 2.8s var(--ease-out) infinite; }
+    @keyframes wm-pulse { from { scale: 1; opacity: 0.9; } to { scale: 3.4; opacity: 0; } }
+  }
+</style>

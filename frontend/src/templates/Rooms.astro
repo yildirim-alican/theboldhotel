@@ -21,7 +21,7 @@ const ordered = rooms.slice().sort((a, b) => (b.images?.length ? 1 : 0) - (a.ima
     {ordered.map((r, i) => {
       return (
         <article class:list={['row split', i % 2 ? 'split--rev' : null]} data-reveal>
-          <div class="row__media card__media" style={`view-transition-name: room-${r.id}`}><RoomCover room={r} lang={lang} sizes="(min-width: 900px) 58vw, 100vw" /></div>
+          <div class="row__media card__media" style={`view-transition-name: room-${r.id}`}><RoomCover room={r} lang={lang} eager={i < 2} sizes="(min-width: 900px) 58vw, 100vw" /></div>
           <div class="row__text stack" style="--stack: var(--space-4)">
             <h2 class="row__title"><a href={pathFor(r.route, lang)}>{r.i18n[lang].name}</a></h2>
             <p class="lead">{r.i18n[lang].summary}</p>
