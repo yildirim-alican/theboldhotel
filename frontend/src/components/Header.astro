@@ -111,17 +111,21 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
 
 <script>
   const header = document.querySelector('[data-header]')!;
-  let lastY = scrollY;
-  const onScroll = () => {
+  const menuBtn = document.querySelector('[data-menu-toggle]');
+  let lastY = scrollY, ticking = false;
+  const run = () => {
+    ticking = false;
     const y = scrollY;
     header.classList.toggle('is-scrolled', y > 40);
     // Aşağı kaydırınca gizlen, yukarı kaydırınca geri gel (menü açıkken veya sayfa başında gizlenmez)
-    const menuOpen = document.querySelector('[data-menu-toggle]')?.getAttribute('aria-expanded') === 'true';
+    const menuOpen = menuBtn?.getAttribute('aria-expanded') === 'true';
     if (!menuOpen && y > 320 && y > lastY + 6) header.classList.add('is-hidden');
     else if (y < lastY - 6 || y <= 320 || menuOpen) header.classList.remove('is-hidden');
     lastY = y;
   };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // Kare başına en çok bir kez çalışır (kaydırma olayları sıklığından bağımsız)
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } };
+  addEventListener('scroll', onScroll, { passive: true }); run();
   header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
   const panel = document.getElementById('mobile-nav')!;

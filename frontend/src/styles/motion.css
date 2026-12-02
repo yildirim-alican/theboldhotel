@@ -1,10 +1,16 @@
 /* Hareket: yalnızca CSS. Kaydırma tepkili belirme (destekleyen tarayıcıda), sayfa geçişleri, yaylı etkileşimler.
-   Destek yoksa ya da "hareketi azalt" açıksa her şey zaten görünür durumdadır (JS gerekmez). */
+   Destek yoksa ya da "hareketi azalt" açıksa her şey zaten görünür durumdadır (JS gerekmez).
+   Kural: yalnızca transform/opacity canlandırılır; süre ve eğriler token'dan gelir (tokens.css). */
+
+/* ── Sayfalar arası geçiş (tarayıcıya özgü, belge geçişi): eski sayfa hafif yukarı solar, yenisi aşağıdan belirir.
+   Başlık, sayfa başlığı ve oda görselleri ortak öğe olarak eşleşir (view-transition-name). */
 @view-transition { navigation: auto; }
-::view-transition-old(root) { animation: vt-out 240ms var(--ease-out) both; }
-::view-transition-new(root) { animation: vt-in 420ms var(--ease-out) both; }
-@keyframes vt-out { to { opacity: 0; } }
-@keyframes vt-in { from { opacity: 0; } }
+::view-transition-old(root) { animation: vt-out var(--vt-out) var(--ease-out) both; }
+::view-transition-new(root) { animation: vt-in var(--vt-in) var(--ease-out) both; }
+::view-transition-group(*) { animation-duration: var(--vt-in); animation-timing-function: var(--ease-out); }
+::view-transition-group(site-header) { animation-duration: 0s; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-0.5rem); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(0.75rem); } }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
 }
@@ -14,13 +20,30 @@
   .js :is(.card__media, .drift) img { transition: opacity var(--d-3) var(--ease-out); }
   .js :is(.card__media, .drift) img:not(.is-loaded) { opacity: 0; }
 
+  /* Kademeli belirme: ızgara çocukları sırayla (--i); yalnızca [data-reveal] olanlar */
+  :is(.grid-cards, .bento, .resp, .steps) > :nth-child(2) { --i: 1; }
+  :is(.grid-cards, .bento, .resp, .steps) > :nth-child(3) { --i: 2; }
+  :is(.grid-cards, .bento, .resp, .steps) > :nth-child(4) { --i: 3; }
+  :is(.grid-cards, .bento, .resp, .steps) > :nth-child(n + 5) { --i: 4; }
+
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      [data-reveal] { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+      [data-reveal] { animation: reveal linear both; animation-timeline: view(); animation-range: entry calc(var(--i, 0) * 6%) entry calc(35% + var(--i, 0) * 6%); }
       .drift { overflow: clip; }
       .drift > * { animation: drift linear both; animation-timeline: view(); }
       @keyframes reveal { from { opacity: 0; translate: 0 var(--space-6); } to { opacity: 1; translate: 0 0; } }
       @keyframes drift { from { translate: 0 -4%; scale: 1.08; } to { translate: 0 4%; scale: 1.08; } }
+    }
+  }
+
+  /* Kaydırma ilerleme çizgisi: sayfanın en üstünde ince altın çizgi (destekleyen tarayıcıda) */
+  .progress { display: none; }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .progress { display: block; position: fixed; inset: 0 0 auto 0; z-index: 60; block-size: 2px; background: var(--gold); transform-origin: 0 50%; scale: 0 1; pointer-events: none;
+        animation: progress linear both; animation-timeline: scroll(root); }
+      [dir='rtl'] .progress { transform-origin: 100% 50%; }
+      @keyframes progress { to { scale: 1 1; } }
     }
   }
 }

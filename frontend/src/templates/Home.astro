@@ -134,6 +134,20 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .hero__cue-ico { inline-size: var(--tap); block-size: var(--tap); display: grid; place-items: center; border: 1px solid var(--line-on-marble); border-radius: 50%; background: var(--glass-dark); box-shadow: var(--glass-shadow-dark); transition: background var(--d-1); }
   @media (hover: hover) and (pointer: fine) { .hero__cue:hover .hero__cue-ico { background: var(--marble-high); } }
   .hero__cue:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+  /* Hero girişi ve kaydırmayla birlikte hareket (yalnızca opacity/translate; hareket azaltmada yok) */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero h1 { animation: hero-in var(--d-4) var(--ease-out) both; }
+    .hero__dock { animation: hero-in var(--d-4) var(--ease-out) calc(var(--stagger) * 3) both; }
+    .hero__cue { animation: hero-fade var(--d-4) ease calc(var(--stagger) * 8) both; }
+    @supports (animation-timeline: scroll()) {
+      .hero__inner { animation: hero-away linear both; animation-timeline: scroll(root); animation-range: 0 70svh; }
+      .hero__poster, .hero__clips { animation: hero-drift linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+    }
+  }
+  @keyframes hero-in { from { opacity: 0; translate: 0 var(--space-5); } to { opacity: 1; translate: 0 0; } }
+  @keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes hero-away { to { opacity: 0.15; translate: 0 -3rem; } }
+  @keyframes hero-drift { to { translate: 0 10svh; } }
   .hero__cue svg { inline-size: 1.4rem; block-size: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   @media (prefers-reduced-motion: no-preference) { .hero__cue svg { animation: cue-bob 1.8s ease-in-out infinite; } }
   @keyframes cue-bob { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 4px; } }

@@ -18,8 +18,9 @@ const label = lang === 'tr' ? 'Sayfanın başına dön' : 'Back to top';
 <script>
   const b = document.querySelector<HTMLButtonElement>('[data-totop]');
   if (b) {
-    const update = () => { const on = scrollY > 700; if (on) b.hidden = false; b.classList.toggle('is-on', on); b.tabIndex = on ? 0 : -1; };
-    addEventListener('scroll', update, { passive: true }); update();
+    let was: boolean | null = null, ticking = false;
+    const update = () => { ticking = false; const on = scrollY > 700; if (on === was) return; was = on; if (on) b.hidden = false; b.classList.toggle('is-on', on); b.tabIndex = on ? 0 : -1; };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true }); update();
     b.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
   }
 </script>

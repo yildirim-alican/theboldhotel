@@ -122,9 +122,21 @@ const roomsForFlow = allRooms.map((r) => ({ id: r.id, name: r.i18n[lang].name, c
     window.tbhConsent = function(state){ c = state; loadAds(); };
     (window.requestIdleCallback || function(f){ setTimeout(f, 2000); })(function(){ loadMeasurement(); loadAds(); }, { timeout: 4000 });
   </script>
+  <!-- Sayfa geçişlerini anında hissettirmek için: aynı kökteki bağlantılar üzerine gelince/dokununca önceden çekilir (yalnızca belge; veri tasarrufunda kapalı) -->
+  <script is:inline>
+    (function () {
+      var c = navigator.connection;
+      if ((c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) || !(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules'))) return;
+      var s = document.createElement('script');
+      s.type = 'speculationrules';
+      s.textContent = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: ['/api/*', '/admin/*', '/yonetim/*', '/_app/*', '/*.xml', '/*.txt', '/*.pdf'] } }, { not: { selector_matches: '[rel~=nofollow], [target=_blank], [download]' } }] }, eagerness: 'moderate' }] });
+      document.head.appendChild(s);
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">{t(lang, 'skip')}</a>
+  <div class="progress" aria-hidden="true"></div>
   <Header lang={lang} routeKey={routeKey} alternates={alt} />
   <main id="main">
     {routeKey !== 'home' && <Breadcrumbs items={meta.crumbs} lang={lang} />}
