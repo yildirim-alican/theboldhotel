@@ -44,16 +44,14 @@ const about = tr
   ? {
       seal: '2019’dan beri',
       lead: 'Dünyanın neresinden gelirseniz gelin, yolunuz İstanbul’da kesişir.',
-      text: '2019’da otuz altı oda ve yedi oda tipiyle hizmete başladık. O günden beri her konuğumuza, sebebi ne olursa olsun, konforlu, güvenli ve huzurlu bir konaklama sunuyoruz. Her gelişinizde başka bir İstanbul; her dönüşünüzde aynı özen. Dönmeye ve anlatmaya değer bir adres olmak istiyoruz.',
+      text: '2019’da otuz altı oda ve yedi oda tipiyle hizmete başladık. O günden beri her konuğumuza, konforlu, güvenli ve huzurlu bir konaklama sunuyoruz. Her gelişinizde başka bir İstanbul; her dönüşünüzde aynı özen. Dönmeye ve anlatmaya değer bir adres olmak için hizmetinizdeyiz.',
       globe: 'Dünya haritası: kıtaların ve bölgelerin kara parçalarında İstanbul fotoğrafları; İstanbul altın bir noktayla işaretli.',
-      credits: 'Fotoğraf kredileri',
     }
   : {
       seal: 'Since 2019',
       lead: 'Wherever in the world you come from, your road crosses in Istanbul.',
-      text: 'We opened in 2019 with thirty-six rooms and seven room types. Ever since, we have offered every guest, whatever the reason, a comfortable, safe and peaceful stay. A different Istanbul every time you come; the same care every time you return. We want to be an address worth returning to and telling about.',
+      text: 'We opened in 2019 with thirty-six rooms and seven room types. Ever since, we have offered every guest, whatever the reason, a comfortable, safe and peaceful stay. A different Istanbul every time you come; the same care every time you return. We are at your service to be an address worth returning to and telling about.',
       globe: 'A world map: photographs of Istanbul fill the land of each continent and region; Istanbul is marked with a gold point.',
-      credits: 'Photo credits',
     };
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
@@ -81,13 +79,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <!-- 2 · OTEL: dev rakam + bindirmeli fotoğraf kolajı + oda tipi dizini -->
 <section class="sec on-stone about" aria-labelledby="about-title">
-  <div class="wrap about__grid">
-    <div class="about__copy" data-reveal>
+  <div class="about__grid">
+    <div class="wrap about__copy" data-reveal>
       <p class="about__seal"><span>{about.seal}</span></p>
       <h2 id="about-title" class="about__lead">{about.lead}</h2>
       <p class="about__text">{about.text}</p>
     </div>
-    <div class="about__map" data-reveal><WorldMap label={about.globe} creditsLabel={about.credits} /></div>
+    <div class="about__map" data-reveal><WorldMap label={about.globe} /></div>
   </div>
 </section>
 
@@ -201,15 +199,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .loc__side { display: grid; gap: var(--space-6); justify-items: end; }
   .loc__side .walk { justify-self: stretch; }
   .about__grid { display: grid; gap: var(--space-8) var(--space-7); grid-template-columns: minmax(0, 1fr); align-items: center; }
-  .about__copy { display: grid; gap: var(--space-6); justify-items: start; align-content: center; }
+  .about__copy { display: grid; gap: var(--space-6); justify-items: center; text-align: center; }
   .about__seal { margin: 0; }
   .about__seal span { display: inline-block; padding: var(--space-1) var(--space-4); border: 1px solid var(--gold); border-radius: var(--r-pill); font-size: var(--t-1); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); }
-  .about__lead { font-family: var(--font-display); font-size: var(--t-7); font-weight: 600; line-height: 1.22; letter-spacing: -0.015em; text-wrap: balance; max-inline-size: 24em; color: var(--marble); }
+  .about__lead { font-family: var(--font-display); font-size: var(--t-7); font-weight: 600; line-height: 1.22; letter-spacing: -0.015em; text-wrap: balance; max-inline-size: 28em; color: var(--marble); }
   @media (max-width: 899px) { .about__lead { font-size: var(--t-5); } }
-  .about__text { margin: 0; max-inline-size: 36em; font-size: var(--t-3); line-height: 1.75; color: var(--ink-muted); }
+  .about__text { margin: 0; max-inline-size: 44em; text-wrap: pretty; font-size: var(--t-3); line-height: 1.75; color: var(--ink-muted); }
 
   /* Harita: metnin altında tam genişlikte; kaydırmayla belirir */
-  .about__map { inline-size: 100%; }
+  /* Harita: sayfa genişliğini kullanır; yüksekliği ekranı aşmaz */
+  .about__map { inline-size: min(100% - 2 * var(--space-4), 112rem, 170svh); justify-self: center; }
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .about__map { animation: map-in linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
