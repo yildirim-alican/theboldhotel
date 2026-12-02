@@ -1,6 +1,6 @@
 ---
 // Dünya haritası: düz, vektörel, yalnızca kara parçaları. Kıtalar ve büyük ülkeler parçalara bölünmüştür; her parça bir İstanbul fotoğrafı penceresidir (SVG kırpma).
-// Fotoğraflar parçalarda rastgele ve birbirini tekrarlamadan değişir (motion/worldmap.ts). Görseller 480 px WebP'dir ve harita görünmeye yaklaşınca yüklenir.
+// Fotoğraflar parçalarda rastgele ve birbirini tekrarlamadan değişir (motion/worldmap.ts). Görsel çözünürlüğü parça boyutuna göre seçilir (480/960/1600 px WebP); harita görünmeye yaklaşınca yüklenir, ilk fotoğraflar hazır olunca açılır.
 import world from '../data/world.json';
 import { media } from '../lib/data';
 interface Props { label: string; }
@@ -13,16 +13,14 @@ const POOL = [
   'ist-pierre-loti', 'ist-galata-koprusu', 'ist-sureyya-operasi', 'ist-nisantasi', 'ist-zorlu-center', 'ist-levent', 'ist-trump-towers', 'ist-metrocity',
   'ist-cevahir-avm', 'ist-sisli-camii', 'ist-misir-carsisi-giris', 'ist-istanbul-havalimani',
 ].filter((id) => media[id]);
-const src = (id: string) => `${media[id].base}-480.webp`;
-const pool = Object.fromEntries(POOL.map((id) => [id, src(id)]));
+const pool = Object.fromEntries(POOL.map((id) => [id, media[id].base]));
 const pieces = world.pieces;
 // Başlangıç fotoğrafı: parçaya sırayla; Türkiye parçası Galata Kulesi ile açılır
 const order = POOL.filter((id) => id !== 'ist-galata-kulesi');
 const first = (i: number, id: string) => (id === 'turkey' ? 'ist-galata-kulesi' : order[i % order.length]);
 ---
 <div class="wm" data-world data-pool={JSON.stringify(pool)}>
-  <div class="wm__scroll">
-    <svg viewBox={`0 0 ${world.w} ${world.h}`} role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox={`0 0 ${world.w} ${world.h}`} role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="w-grade" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" style="stop-color: var(--gold); stop-opacity: 0.12" />
@@ -35,10 +33,10 @@ const first = (i: number, id: string) => (id === 'turkey' ? 'ist-galata-kulesi' 
         const [x, y, w, h] = p.bbox;
         const id = first(i, p.id);
         return (
-          <g class={`wm__p${p.id === 'turkey' ? ' wm__p--tr' : ''}`} data-piece={p.id}>
+          <g class={`wm__p${p.id === 'turkey' ? ' wm__p--tr' : ''}`} data-piece={p.id} data-w={p.bbox[2]} data-h={p.bbox[3]}>
             <g clip-path={`url(#w-c-${p.id})`}>
               <rect x={x} y={y} width={w} height={h} class="wm__ph" />
-              <image class="wm__img is-on" data-src={src(id)} data-id={id} x={x} y={y} width={w} height={h} preserveAspectRatio="xMidYMid slice" />
+              <image class="wm__img is-on" data-id={id} x={x} y={y} width={w} height={h} preserveAspectRatio="xMidYMid slice" />
               <image class="wm__img" x={x} y={y} width={w} height={h} preserveAspectRatio="xMidYMid slice" />
               <rect x={x} y={y} width={w} height={h} fill="url(#w-grade)" />
             </g>
@@ -51,13 +49,13 @@ const first = (i: number, id: string) => (id === 'turkey' ? 'ist-galata-kulesi' 
         <circle class="wm__dot" r="2.4" />
       </g>
     </svg>
-  </div>
 </div>
 <style>
   .wm { display: grid; gap: var(--space-3); }
-  /* Dar ekranda harita okunur boyutta kalır ve yatay kaydırılır */
-  .wm__scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding-block-end: var(--space-2); }
-  .wm svg { display: block; inline-size: 100%; min-inline-size: 38rem; block-size: auto; overflow: visible; }
+  /* Fotoğraflar hazır olana dek harita gizli: yarım dolu ya da boş parça görünmez (JS yoksa görünür kalır) */
+  :global(.js) .wm:not(.is-ready) svg { opacity: 0; }
+  .wm svg { transition: opacity var(--d-4) var(--ease-out); }
+  .wm svg { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
   .wm__ph { fill: var(--paper); }
   .wm__edge { stroke: var(--surface); stroke-width: 2.4; stroke-linejoin: round; pointer-events: none; }
   .wm__p--tr .wm__edge { stroke: var(--gold); stroke-width: 1.6; }
