@@ -15,7 +15,7 @@ const { title, lead, image, lang } = Astro.props;
 <style>
   .ph { padding-block: calc(var(--sec) / var(--phi)) 0; padding-block-end: calc(var(--sec) / var(--phi)); }
   .ph__inner { display: grid; justify-items: center; text-align: center; gap: var(--space-4); }
-  .ph h1 { font-size: var(--t-8); max-inline-size: 16em; }
+  .ph h1 { font-size: var(--t-8); max-inline-size: 16em; view-transition-name: page-title; }
   .ph .lead { margin-inline: auto; }
   .ph__act { margin-block-start: var(--space-3); }
   .ph__img { aspect-ratio: 2.618 / 1; margin-block-start: calc(var(--sec) / var(--phi)); border-radius: var(--r-panel); background: var(--surface-high); }

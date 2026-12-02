@@ -327,6 +327,9 @@ const guarantee = tr
   .on-marble :global(.sh) { margin: 0; grid-template-columns: 1fr; }
   .resp { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
   .resp__c { display: grid; gap: var(--space-4); align-content: start; padding: var(--space-6); border-radius: var(--r-card); background: var(--paper); }
+  .resp__c { transition: translate var(--d-2) var(--ease-out), box-shadow var(--d-2) var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .resp__c:hover { translate: 0 -3px; box-shadow: var(--shade); } }
+  @media (prefers-reduced-motion: reduce) { .resp__c { transition: none; } .resp__c:hover { translate: none; } }
   .resp__t { font-size: var(--t-5); }
   .resp__c .list-check--one { grid-template-columns: 1fr; gap: var(--space-3); }
   .resp__c .btn { align-self: flex-start; margin-block-start: var(--space-2); }

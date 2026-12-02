@@ -28,8 +28,6 @@
 
   .grid-cards { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
 
-  .form-panel { display: grid; gap: var(--space-6); padding: var(--space-6); background: var(--paper); border-radius: var(--r-panel); }
-  @media (min-width: 960px) { .form-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr); gap: var(--space-8); padding: var(--space-8); } }
 
   .steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
   .steps li { counter-increment: s; }
