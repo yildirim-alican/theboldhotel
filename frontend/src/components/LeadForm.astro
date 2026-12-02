@@ -81,7 +81,8 @@ const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t(lang, 'lead.
 </div>
 <style>
   .lf { display: grid; gap: var(--space-5); }
-  .lf-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+  .lf-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .lf-grid > *, .lf { min-inline-size: 0; }
   .lf-pills { border: 0; padding: 0; margin: 0; display: grid; gap: var(--space-3); min-inline-size: 0; }
   .lf-pills legend { padding: 0; margin-block-end: var(--space-3); font-size: var(--t-1); font-weight: 600; letter-spacing: 0.04em; color: var(--fg-muted); }
   .lf-pills__row { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
