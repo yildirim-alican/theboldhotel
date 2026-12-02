@@ -21,7 +21,7 @@ Marka fikri: **her konuk, nedenini bilmesek de, konforlu, güvenli ve huzurlu bi
   - **Eylem:** anlatmaya / paylaşmaya / hatırlamaya / dönmeye / önermeye / yaşamaya.
   - **EN:** "Every {moment}, an Istanbul worth {verb}." (stay, journey, visit, return, arrival, holiday, weekend / telling, sharing, remembering, reliving, recommending, returning to).
 - **Teknik:** gerçek (ilk) kelimeler HTML'de durur; `motion/rotator.ts` iki yuvayı sırayla ve rastgele (uyumlu çiftlerle; `bans` aynı kökten tekrarı engeller) değiştirir. Her yuva kelimenin genişliğine uyar, böylece boşluklar eşit kalır; yazı boyutu en uzun çifte göre ölçülür ve slogan tek satırda kalır. Hareket azaltmada ve JS yokken ilk kelimeler sabit.
-- **Otel bölümü:** "Bir şehir, birçok konaklama." Açılış (2019, otuz altı oda, yedi oda tipi) cümle içinde, rakam yazıyla; dört rota rehbere bağlanır (ilk geliş, ikinci geliş, bir akşam, birlikte); şehir şeridi süreleri yalnızca burada rakamla.
+- **Otel bölümü (ana sayfa):** etiket "2019'dan beri" + iki kısa paragraf (ilki büyük, vurucu): açılış cümlesi (otuz altı oda, yedi oda tipi; rakam yazıyla), her sebeple gelene konforlu, güvenli, huzurlu adres sözü; ardından şehrin imkânlarına yakınlık, her gelişte başka bir İstanbul ve "dönmeye ve anlatmaya değer" hedefi. Sağda yazısız fotoğraf kolajı (kemerli ana görsel, daire, iki kare). Tablo, konum işareti, yönlendirme bağlantısı ve görsel altı yazı yok.
 - **Kurallar:** "en" üstünlüğü yok; "sakin bir oda" sloganı kullanılmaz; güvenlik kamerası, kartlı giriş, ses yalıtımı iddiası yok; "dönmek isteyeceğiniz... olmayı hedefliyoruz" bir hedef cümlesidir, iddia değildir.
 
 ## Olgu kuralı
