@@ -15,7 +15,7 @@
     "fetch:content": "node scripts/fetch-content.mjs",
     "blog:import": "node scripts/import-blog.mjs",
     "blog:migrate": "node scripts/migrate-blog.mjs",
-    "globe:build": "node scripts/build-globe.mjs"
+    "world:build": "node scripts/build-world.mjs"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.6",
