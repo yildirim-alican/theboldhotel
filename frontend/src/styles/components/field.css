@@ -3,11 +3,11 @@
   .field :is(input, select, textarea) {
     min-block-size: var(--tap); padding: 0 var(--space-4); border: 1px solid var(--control-line); border-radius: var(--r-field);
     background: var(--paper); color: var(--ink); font-size: var(--t-3); font-weight: 400; letter-spacing: 0;
-    transition: border-color var(--d-1), box-shadow var(--d-1);
+    transition: border-color var(--d-1), box-shadow var(--d-2) var(--ease-out);
   }
   .field textarea { padding-block: var(--space-3); min-block-size: 7rem; }
-  .field :is(input, select, textarea):hover { border-color: var(--line-strong); }
-  .field :is(input, select, textarea):focus-visible { border-color: var(--ink); }
+  @media (hover: hover) and (pointer: fine) { .field :is(input, select, textarea):hover { border-color: var(--line-strong); } }
+  .field :is(input, select, textarea):focus-visible { border-color: var(--ink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 28%, transparent); outline-offset: 0; }
   .field :is(input, select, textarea)[aria-invalid='true'] { border-color: var(--danger); }
   select { appearance: none; padding-inline-end: var(--space-7);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%231c2127' stroke-width='1.6'%3E%3Cpath d='m2 4 4 4 4-4'/%3E%3C/svg%3E");
@@ -16,6 +16,5 @@
   option { color: var(--ink); background: var(--paper); }
 
   .chip { display: inline-flex; align-items: center; min-block-size: 2.5rem; padding-inline: var(--space-4); border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: transparent; color: inherit; font-size: var(--t-2); font-weight: 500; text-decoration: none; }
-  .chip:hover { border-color: var(--line-strong); }
   .chip[aria-pressed='true'], .chip[aria-current='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 }

@@ -89,7 +89,7 @@ const others = postsFor(lang).filter((p) => p.slug !== post.slug).slice(0, 3);
   .post__toc-t { font-weight: 650; margin: 0 0 var(--space-2); }
   .post__toc ol { margin: 0; padding-inline-start: 1.2em; display: grid; gap: var(--space-1); }
   .post__toc a { text-decoration: none; }
-  .post__toc a:hover { text-decoration: underline; }
+  @media (hover: hover) and (pointer: fine) { .post__toc a:hover { text-decoration: underline; } }
   .camp { margin-block-start: var(--space-4); display: grid; gap: var(--space-2); }
   .camp__card { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-4); border-radius: var(--r-card); padding: var(--space-5) var(--space-6); }
   .camp__dates { font-family: var(--font-display); font-size: var(--t-5); font-weight: 650; }
@@ -104,5 +104,5 @@ const others = postsFor(lang).filter((p) => p.slug !== post.slug).slice(0, 3);
   .post__rel { max-inline-size: 32rem; }
   .more { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
   .more a { display: grid; gap: var(--space-2); block-size: 100%; background: var(--paper); border-radius: var(--r-card); padding: var(--space-5); text-decoration: none; font-family: var(--font-display); font-size: var(--t-4); font-weight: 600; line-height: 1.2; }
-  .more a:hover { border-color: var(--line-strong); }
+  @media (hover: hover) and (pointer: fine) { .more a:hover { border-color: var(--line-strong); } }
 </style>

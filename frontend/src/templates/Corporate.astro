@@ -322,7 +322,7 @@ const guarantee = tr
   .direct__i { display: grid; place-items: center; flex: none; inline-size: 2.75rem; block-size: 2.75rem; border-radius: 50%; background: var(--marble-high); color: var(--gold-bright); --bi: 1.2rem; }
   .direct__k { display: block; font-size: var(--t-1); letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-marble-muted); }
   .direct a { font-family: var(--font-display); font-size: var(--t-4); font-weight: 650; overflow-wrap: anywhere; text-decoration: none; }
-  .direct a:hover { text-decoration: underline; }
+  @media (hover: hover) and (pointer: fine) { .direct a:hover { text-decoration: underline; } }
   .direct__t { font-size: var(--t-3); line-height: 1.4; }
   .on-marble :global(.sh) { margin: 0; grid-template-columns: 1fr; }
   .resp { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }

@@ -28,7 +28,9 @@ const tr = lang === 'tr';
   .faq--stacked .faq__head { justify-items: start; text-align: start; }
   .faq__list { display: grid; gap: var(--space-2); inline-size: min(100%, 52rem); }
   .faq--stacked .faq__list { inline-size: 100%; }
-  .faq__item { background: var(--tile); border-radius: var(--r-media); padding-inline: var(--space-5); }
+  .faq__item { background: var(--tile); border-radius: var(--r-media); padding-inline: var(--space-5); transition: background-color var(--d-2) var(--ease-out); }
+  .faq__item[open] { background: color-mix(in srgb, var(--tile), var(--fg) 3%); }
+  @media (hover: hover) and (pointer: fine) { .faq__item:hover { background: color-mix(in srgb, var(--tile), var(--fg) 4%); } }
   .faq__item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: var(--space-4); align-items: center; padding-block: var(--space-4); }
   .faq__item summary::-webkit-details-marker { display: none; }
   .faq__item h3 { font-size: var(--t-4); font-weight: 600; }
