@@ -46,3 +46,7 @@ Yön düzeltilir, sRGB'ye çevrilir, EXIF/GPS silinir; 480, 960, 1600 ve 2400 px
 - Liste: cephe (alacakaranlık), lobi ve resepsiyon, 7 oda tipi için geniş kadraj + yatak + banyo + malzeme yakın planı, jakuzi ve mum ışığı, restoran ve kahvaltı, koridor, çevre, 10–15 sn sessiz döngülü hero videosu (en çok 3 MB), 80–120 seçilmiş kare, alt metin taslağı ve yazılı kullanım hakları.
 - Kadrajda şişe, klima, kablo ve komşu tabela olmaz. Işık sıcak (3200–4000 K), yeşil mermer, meşe, kadife; ağır filtre yok.
 - **Eksik:** Single, Twin, King, Triple ve restoran için yeni çekim bekleniyor.
+
+## Küre (ana sayfa)
+
+Ana sayfadaki küre `src/components/Globe.astro` ve `src/motion/globe.ts` ile çizilir. Kara parçalarının şekli `src/data/globe.json` dosyasındadır (Natural Earth, kamu malı; `world-atlas`, `d3-geo`, `topojson-client` geliştirme bağımlılıkları). Veriyi yeniden üretmek için: `npm run globe:build`. Fotoğraf havuzu `Globe.astro` içindeki `POOL` dizisidir: otel iç mekânları ve yalnızca CC0 / kamu malı İstanbul görselleri (kredi gerektirenler havuza alınmaz). Yeni fotoğraf eklemek için `media.json` kaydı yeterlidir; küre 960 px WebP varyantını kullanır.

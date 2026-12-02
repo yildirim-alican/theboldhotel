@@ -14,7 +14,8 @@
     "crawl:legacy": "node scripts/crawl-legacy.mjs",
     "fetch:content": "node scripts/fetch-content.mjs",
     "blog:import": "node scripts/import-blog.mjs",
-    "blog:migrate": "node scripts/migrate-blog.mjs"
+    "blog:migrate": "node scripts/migrate-blog.mjs",
+    "globe:build": "node scripts/build-globe.mjs"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.6",
@@ -26,7 +27,10 @@
   },
   "devDependencies": {
     "@types/three": "^0.170.0",
+    "d3-geo": "^3.1.2",
     "node-html-parser": "^9.0.7",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   }
 }

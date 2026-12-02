@@ -17,11 +17,11 @@ Site metinleri ve blog yazıları bu belgedeki kurallara göre yazılır. Otel b
 Marka fikri: **her konuk, nedenini bilmesek de, konforlu, güvenli ve huzurlu bir konaklama yaşar; dönmek ve bir yakınına anlatmak ister.** Dört söz: konfor, güven, huzur, özen. Beşincisi: her gelişte yeni bir rota.
 
 - **Slogan (ana sayfa H1, tek satır, alt başlık yok):** "Her {an} {eylem} değer bir İstanbul." Örnek: "Her konaklamanızda anlatmaya değer bir İstanbul."
-  - **An:** konaklamanızda / yolculuğunuzda / ziyaretinizde / dönüşünüzde / gelişinizde / kalışınızda / tatilinizde.
-  - **Eylem:** anlatmaya / paylaşmaya / hatırlamaya / dönmeye / önermeye / yaşamaya.
-  - **EN:** "Every {moment}, an Istanbul worth {verb}." (stay, journey, visit, return, arrival, holiday, weekend / telling, sharing, remembering, reliving, recommending, returning to).
+  - **An:** konaklamanızda / yolculuğunuzda / ziyaretinizde / dönüşünüzde / gelişinizde / seyahatinizde / tatilinizde / kaçamağınızda / misafirliğinizde.
+  - **Eylem:** anlatmaya / paylaşmaya / hatırlamaya / dönmeye / önermeye / yaşamaya / özlemeye / tanımaya / sevmeye / biriktirmeye.
+  - **EN:** "Every {moment}, an Istanbul worth {verb}." (stay, journey, visit, return, arrival, holiday, weekend, trip, getaway / telling, sharing, remembering, reliving, recommending, returning to, missing, loving, treasuring).
 - **Teknik:** gerçek (ilk) kelimeler HTML'de durur; `motion/rotator.ts` iki yuvayı sırayla ve rastgele (uyumlu çiftlerle; `bans` aynı kökten tekrarı engeller) değiştirir. Her yuva kelimenin genişliğine uyar, böylece boşluklar eşit kalır; yazı boyutu en uzun çifte göre ölçülür ve slogan tek satırda kalır. Hareket azaltmada ve JS yokken ilk kelimeler sabit.
-- **Otel bölümü (ana sayfa):** etiket "2019'dan beri" + iki kısa paragraf (ilki büyük, vurucu): açılış cümlesi (otuz altı oda, yedi oda tipi; rakam yazıyla), her sebeple gelene konforlu, güvenli, huzurlu adres sözü; ardından şehrin imkânlarına yakınlık, her gelişte başka bir İstanbul ve "dönmeye ve anlatmaya değer" hedefi. Sağda yazısız fotoğraf kolajı (kemerli ana görsel, daire, iki kare). Tablo, konum işareti, yönlendirme bağlantısı ve görsel altı yazı yok.
+- **Otel bölümü (ana sayfa):** etiket "2019'dan beri" + iki kısa paragraf: ilki (büyük) logodaki küreyi hikâyeye bağlar ("Adımızın içinde bir küre var: dünyanın neresinden gelirseniz gelin, yolunuz İstanbul'da kesişir."), ikincisi açılış cümlesini (2019, otuz altı oda, yedi oda tipi; rakam yazıyla), her sebeple gelene konforlu, güvenli, huzurlu konaklamayı ve "dönmeye ve anlatmaya değer" hedefini söyler. Sağda büyük küre: kıtaların kara parçaları fotoğraf penceresidir (SVG maskeleme), İstanbul altın noktayla işaretlidir. Tablo, konum işareti, yönlendirme bağlantısı ve görsel altı yazı yok.
 - **Kurallar:** "en" üstünlüğü yok; "sakin bir oda" sloganı kullanılmaz; güvenlik kamerası, kartlı giriş, ses yalıtımı iddiası yok; "dönmek isteyeceğiniz... olmayı hedefliyoruz" bir hedef cümlesidir, iddia değildir.
 
 ## Olgu kuralı
