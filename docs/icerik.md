@@ -12,6 +12,17 @@ Site metinleri ve blog yazıları bu belgedeki kurallara göre yazılır. Otel b
 - Hasta ve vize metinlerinde okuru tedirgin eden varsayım yazma.
 - Yazım: tipografik kesme işareti (’) ve tire (–) tutarlı; yazı başına tek vaat ve tek açı.
 
+## Marka cümleleri
+
+Marka fikri: **her konuk, nedenini bilmesek de, konforlu, güvenli ve huzurlu bir konaklama yaşar; dönmek ve bir yakınına anlatmak ister.** Dört söz: konfor, güven, huzur, özen. Beşincisi: her gelişte yeni bir rota.
+
+- **Slogan (ana sayfa H1):** "Her konaklamanızda başka bir İstanbul." Değişen kelime: konaklamanızda / yolculuğunuzda / ziyaretinizde / dönüşünüzde.
+- **Alt satır:** "Dönmeye ve anlatmaya değer." Değişen kelime: anlatmaya / paylaşmaya / hatırlamaya / yeniden yaşamaya.
+- **EN:** "Every stay, a different Istanbul." (stay / journey / visit / return) ve "Worth returning to and telling." (telling / sharing / remembering / reliving).
+- **Teknik:** gerçek (ilk) kelime HTML'de durur; diğerleri `data-w` ile CSS'ten çizilir, ekran okuyucuya ve arama motoruna yalnızca tam cümle görünür. Hareket azaltmada yalnızca ilk kelime kalır.
+- **Otel bölümü:** "Bir şehir, birçok konaklama." Açılış (2019, otuz altı oda, yedi oda tipi) cümle içinde, rakam yazıyla; dört rota rehbere bağlanır (ilk geliş, ikinci geliş, bir akşam, birlikte); şehir şeridi süreleri yalnızca burada rakamla.
+- **Kurallar:** "en" üstünlüğü yok; "sakin bir oda" sloganı kullanılmaz; güvenlik kamerası, kartlı giriş, ses yalıtımı iddiası yok; "dönmek isteyeceğiniz... olmayı hedefliyoruz" bir hedef cümlesidir, iddia değildir.
+
 ## Olgu kuralı
 
 1. Her olgu cümlesi [otel-bilgileri.md](otel-bilgileri.md) ile birebir uyumlu olmalı.
