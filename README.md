@@ -22,7 +22,7 @@ A fast, accessible, bilingual (Turkish + English) website for a 36-room hotel in
 - **Search and answer-engine ready.** JSON-LD (`Hotel`, `HotelRoom`, `FAQPage`, `BlogPosting`, `BreadcrumbList`), `speakable`, sitemap, and generated `llms.txt` / `llms-full.txt`.
 - **Booking with graceful degradation.** Live availability from the hotel management system when healthy, a cached view when it is not, and a request form when neither is available. Availability is never guessed.
 - **Control panel.** PHP 8.2 + MySQL, 2FA (TOTP), content and room editing, blog, places and landmarks, media, redirects, leads, integrations, and a one-click **Publish** that triggers a CI build and atomic deploy.
-- **Design system.** Token-driven CSS with cascade layers, WCAG AA contrast, a restrained gold accent, and motion that respects `prefers-reduced-motion`.
+- **Design system.** Token-driven CSS with cascade layers, WCAG AA contrast, a restrained gold accent, and a calm motion language (scroll-driven reveals, document view transitions, hover only on pointer devices) that respects `prefers-reduced-motion`.
 - **Media pipeline.** 8K sources are turned into AVIF/WebP/JPEG variants with stripped metadata and per-image licence credits.
 - **Quality gates.** One command builds the site and enforces design lint, contrast, SEO limits, `hreflang` and `llms.txt` validity; CI adds link checking and a Lighthouse budget.
 - **Local guide.** An interactive map and an "Istanbul, where to?" section with walking distances computed from OpenStreetMap.
