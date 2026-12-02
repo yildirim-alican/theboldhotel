@@ -31,7 +31,7 @@ export function initWorldMap(root: HTMLElement | null) {
     i.decode().then(() => res(true), () => res(false));
   });
 
-  const onImg = (g: SVGGElement) => g.querySelector<SVGImageElement>('.wm__img.is-on')!;
+  const onImg = (g: SVGGElement) => { const l = [...g.querySelectorAll<SVGImageElement>('.wm__img')]; return l.find((i) => i.dataset.top) ?? l[0]; };
   const shown = new Map<SVGGElement, string>();
   pieces.forEach((g) => shown.set(g, onImg(g).dataset.id!));
 
@@ -51,30 +51,41 @@ export function initWorldMap(root: HTMLElement | null) {
     start();
   };
 
-  const canSwap = !lowData && !reduced && ids.length > pieces.length + 2;
+  const canSwap = !lowData && !reduced && ids.length > pieces.length;
+  const fadeEnd = new Map<SVGGElement, number>();
   let last: SVGGElement | null = null, timer = 0, visible = false, busy = false;
   const swap = async () => {
     if (busy) return;
     busy = true;
     try {
-      const gs = pieces.filter((g) => g !== last);
+      const now = performance.now();
+      const gs = pieces.filter((g) => g !== last && now > (fadeEnd.get(g) ?? 0));
+      if (!gs.length) return;
       const g = gs[Math.floor(Math.random() * gs.length)];
       const inUse = new Set(shown.values());
       const free = ids.filter((id) => !inUse.has(id));
       const id = free[Math.floor(Math.random() * free.length)];
-      const on = onImg(g), off = g.querySelector<SVGImageElement>('.wm__img:not(.is-on)')!;
       const url = urlFor(id, g);
       if (!(await load(url))) return; // yüklenemeyen fotoğraf gösterilmez; eskisi kalır
-      off.setAttribute('href', url);
-      off.dataset.id = id;
-      on.after(off); // yeni fotoğraf eskinin üstüne biner
-      requestAnimationFrame(() => off.classList.add('is-on'));
-      setTimeout(() => on.classList.remove('is-on'), 1400);
+      // Hücrede iki katman vardır: üstteki görünen, alttaki eski. Alttaki yeni fotoğrafı alır, üste çıkar ve 0→1 belirir;
+      // eski katman hiç gizlenmez (yeni tamamen görünene dek altta opak kalır), bu yüzden hücre bir an bile boş görünmez.
+      const [under, over] = (() => { const l = [...g.querySelectorAll<SVGImageElement>('.wm__img')]; return l[0].dataset.top ? [l[1], l[0]] : [l[0], l[1]]; })();
+      under.setAttribute('href', url);
+      under.dataset.id = id;
+      under.style.transition = 'none';
+      under.style.opacity = '0';
+      over.removeAttribute('data-top');
+      over.after(under);
+      under.dataset.top = '1';
+      void under.getBoundingClientRect();
+      under.style.transition = 'opacity 1.1s var(--ease-in-out)';
+      under.style.opacity = '1';
+      fadeEnd.set(g, now + 1300);
       shown.set(g, id);
       last = g;
     } finally { busy = false; }
   };
-  const start = () => { if (canSwap && started && !timer && visible && !document.hidden) timer = window.setInterval(swap, 1700); };
+  const start = () => { if (canSwap && started && !timer && visible && !document.hidden) timer = window.setInterval(swap, 1100); };
   const stop = () => { clearInterval(timer); timer = 0; };
 
   // Harita görünmeye yaklaşınca (500 px önce) yüklenir; görünmezken değişim durur

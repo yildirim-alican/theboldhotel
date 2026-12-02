@@ -1,67 +1,43 @@
-// Dünya haritası verisi: Natural Earth (kamu malı, world-atlas) kara parçalarını düz (Natural Earth izdüşümü) SVG yollarına çevirir.
-// Yalnızca kara; deniz çizilmez, Antarktika yoktur. Kıtalar ve büyük ülkeler fotoğraf pencereleri olacak parçalara bölünür.
+// Dünya haritası verisi: Natural Earth (kamu malı, world-atlas) gerçek ülke sınırları, düz (Natural Earth) izdüşümü, yalnızca kara (Antarktika yok).
 // Çıktı: src/data/world.json (git'e girer). Kullanım: npm run world:build
+//  - land: tüm karaların birleşimi (fotoğraf ızgarasının maskesi)
+//  - borders: ülke sınırları (ince çizgi)
+//  - cells: COLS × ROWS boşluksuz fotoğraf ızgarası; yalnızca üzerinde kara olan hücreler listelenir
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { geoNaturalEarth1, geoPath } from 'd3-geo';
-import { feature, merge } from 'topojson-client';
+import { geoNaturalEarth1, geoPath, geoContains } from 'd3-geo';
+import { feature, merge, mesh } from 'topojson-client';
 
 const require = createRequire(import.meta.url);
 const topo = require('world-atlas/countries-110m.json');
-const all = feature(topo, topo.objects.countries).features.filter((f) => f.properties.name !== 'Antarctica' && f.properties.name !== 'Fr. S. Antarctic Lands');
+const COLS = 8, ROWS = 6;
+const geoms = topo.objects.countries.geometries.filter((g) => !['Antarctica', 'Fr. S. Antarctic Lands'].includes(g.properties.name));
+const fc = { type: 'FeatureCollection', features: geoms.map((g) => feature(topo, g)) };
 
 const W = 1000;
-const proj = geoNaturalEarth1().fitWidth(W, { type: 'FeatureCollection', features: all }).precision(0.3);
-const H = Math.ceil(geoPath(proj).bounds({ type: 'FeatureCollection', features: all })[1][1]) + 2;
-const X = (lon) => proj([lon, 0])[0];
+const proj = geoNaturalEarth1().fitWidth(W, fc).precision(0.3);
+const gen = geoPath(proj).digits(1);
+const H = Math.ceil(gen.bounds(fc)[1][1]) + 2;
 
-const names = (s) => s.split('|');
-const L = (lon) => X(lon);
-// Parçalar kıta / alt kıta düzeyindedir. Ülkeler tek kara kütlesinde birleştirilir: ülke sınırı çizilmez, yalnızca kıyı çizgisi ve parçalar arası bölünme çizgisi kalır.
-// kırpma: piksel kutuları (bir parçaya birden çok kutu verilebilir); Avrupa/Sibirya ayrımı Ural hattında (60°D) düz bir kesittir.
-const EUROPE = 'Iceland|Ireland|United Kingdom|France|Spain|Portugal|Belgium|Netherlands|Luxembourg|Germany|Switzerland|Austria|Italy|Denmark|Norway|Sweden|Finland|Poland|Czechia|Slovakia|Hungary|Slovenia|Croatia|Bosnia and Herz.|Serbia|Montenegro|Kosovo|Albania|Macedonia|Greece|Bulgaria|Romania|Moldova|Ukraine|Belarus|Lithuania|Latvia|Estonia|Russia';
-const P = [
-  ['na-w', names('Canada|United States of America|Mexico|Guatemala|Belize|Honduras|El Salvador|Nicaragua|Costa Rica|Panama|Cuba|Haiti|Dominican Rep.|Jamaica|Puerto Rico|Bahamas|Trinidad and Tobago|Greenland'), [[0, 0, L(-100), H]]],
-  ['na-e', names('Canada|United States of America|Mexico|Guatemala|Belize|Honduras|El Salvador|Nicaragua|Costa Rica|Panama|Cuba|Haiti|Dominican Rep.|Jamaica|Puerto Rico|Bahamas|Trinidad and Tobago|Greenland'), [[L(-100), 0, L(-5), H]]],
-  ['sa', names('Colombia|Venezuela|Guyana|Suriname|Ecuador|Peru|Brazil|Bolivia|Chile|Argentina|Uruguay|Paraguay|Falkland Is.')],
-  ['europe', names(EUROPE), [[L(-30), 0, L(60), H]]],
-  ['siberia', names('Russia'), [[L(60), 0, W, H], [0, 0, L(-160), H]]],
-  ['af-n', names('Morocco|W. Sahara|Algeria|Tunisia|Libya|Egypt|Mauritania|Mali|Niger|Senegal|Gambia|Guinea|Guinea-Bissau|Sierra Leone|Liberia|Côte d\'Ivoire|Burkina Faso|Ghana|Togo|Benin|Nigeria|Chad|Sudan|S. Sudan|Eritrea|Djibouti|Ethiopia|Somalia|Somaliland|Cameroon|Central African Rep.|Eq. Guinea|Gabon|Congo|Dem. Rep. Congo|Uganda|Kenya|Rwanda|Burundi|Tanzania|Angola|Zambia|Malawi|Mozambique|Zimbabwe|Botswana|Namibia|South Africa|Lesotho|eSwatini|Madagascar'), [[0, 0, W, proj([0, 4])[1]]]],
-  ['af-s', names('Morocco|W. Sahara|Algeria|Tunisia|Libya|Egypt|Mauritania|Mali|Niger|Senegal|Gambia|Guinea|Guinea-Bissau|Sierra Leone|Liberia|Côte d\'Ivoire|Burkina Faso|Ghana|Togo|Benin|Nigeria|Chad|Sudan|S. Sudan|Eritrea|Djibouti|Ethiopia|Somalia|Somaliland|Cameroon|Central African Rep.|Eq. Guinea|Gabon|Congo|Dem. Rep. Congo|Uganda|Kenya|Rwanda|Burundi|Tanzania|Angola|Zambia|Malawi|Mozambique|Zimbabwe|Botswana|Namibia|South Africa|Lesotho|eSwatini|Madagascar'), [[0, proj([0, 4])[1], W, H]]],
-  ['asia-w', names('Turkey|Cyprus|N. Cyprus|Georgia|Armenia|Azerbaijan|Iran|Iraq|Syria|Lebanon|Israel|Palestine|Jordan|Saudi Arabia|Yemen|Oman|United Arab Emirates|Qatar|Kuwait')],
-  ['asia-c', names('Kazakhstan|Uzbekistan|Turkmenistan|Tajikistan|Kyrgyzstan|Afghanistan|Pakistan|Mongolia')],
-  ['south-asia', names('India|Nepal|Bhutan|Bangladesh|Sri Lanka|Myanmar')],
-  ['east-asia', names('China|Taiwan|Japan|North Korea|South Korea')],
-  ['se-asia', names('Thailand|Laos|Cambodia|Vietnam|Malaysia|Brunei|Philippines|Indonesia|Timor-Leste')],
-  ['oceania', names('Australia|New Zealand|Papua New Guinea|Fiji|Solomon Is.|Vanuatu|New Caledonia')],
-];
+const landGeom = merge(topo, geoms);
+const land = gen(landGeom);
+const borders = gen(mesh(topo, { type: 'GeometryCollection', geometries: geoms }, (a, b) => a !== b));
 
-const used = new Set();
-const pieces = [];
-for (const [id, list, rects] of P) {
-  const geoms = topo.objects.countries.geometries.filter((x) => list.includes(x.properties.name));
-  geoms.forEach((x) => used.add(x.properties.name));
-  const merged = merge(topo, geoms);
-  let d = '', x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  for (const r of rects ?? [null]) {
-    proj.clipExtent(r ? [[r[0], r[1]], [r[2], r[3]]] : null);
-    const g = geoPath(proj).digits(1);
-    const part = g(merged);
-    if (!part) continue;
-    d += part;
-    const [[a, b], [c, e]] = g.bounds(merged);
-    x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, c); y1 = Math.max(y1, e);
+// Hücre ızgarası: kenar boşluğu yok; kare başına 10×10 örnek noktasıyla karayla kesişim sınanır
+const cw = W / COLS, ch = H / ROWS;
+const cells = [];
+for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+  let hit = false;
+  for (let i = 0; i < 10 && !hit; i++) for (let j = 0; j < 10 && !hit; j++) {
+    const p = proj.invert([c * cw + (i + 0.5) * cw / 10, r * ch + (j + 0.5) * ch / 10]);
+    if (p && geoContains(landGeom, p)) hit = true;
   }
-  proj.clipExtent(null);
-  if (!d) { console.warn('boş parça:', id); continue; }
-  pieces.push({ id, d, bbox: [Math.floor(x0), Math.floor(y0), Math.ceil(x1 - x0), Math.ceil(y1 - y0)] });
+  if (hit) cells.push([c, r]);
 }
-const missing = all.map((f) => f.properties.name).filter((n) => !used.has(n));
-if (missing.length) console.warn('parçası olmayan ülkeler:', missing.join(', '));
 
 const [ix, iy] = proj([28.97, 41.01]);
-const out = { w: W, h: H, istanbul: [+ix.toFixed(1), +iy.toFixed(1)], pieces };
+const out = { w: W, h: H, cols: COLS, rows: ROWS, cw: +cw.toFixed(2), ch: +ch.toFixed(2), istanbul: [+ix.toFixed(1), +iy.toFixed(1)], land, borders, cells };
 const file = path.resolve(import.meta.dirname, '../src/data/world.json');
 fs.writeFileSync(file, JSON.stringify(out));
-console.log(`world.json yazıldı (${(fs.statSync(file).size / 1024).toFixed(0)} KB), ${pieces.length} parça, ${W}×${H}`);
+console.log(`world.json yazıldı (${(fs.statSync(file).size / 1024).toFixed(0)} KB), ${cells.length}/${COLS * ROWS} hücre karalı, ${W}×${H}`);
