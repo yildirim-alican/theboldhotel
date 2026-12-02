@@ -1,5 +1,5 @@
 ---
-// Dünya haritası: düz, vektörel, yalnızca kara parçaları. Kıtalar ve büyük ülkeler parçalara bölünmüştür; her parça bir İstanbul fotoğrafı penceresidir (SVG kırpma).
+// Dünya haritası: düz, vektörel, yalnızca kara parçaları. Gerçek ülke sınırları çizilir; fotoğraflar ülkelere değil, 8×6 boşluksuz bir ızgaraya oturur ve kara maskesiyle kırpılır.
 // Fotoğraflar parçalarda rastgele ve birbirini tekrarlamadan değişir (motion/worldmap.ts). Görsel çözünürlüğü parça boyutuna göre seçilir (480/960/1600 px WebP); harita görünmeye yaklaşınca yüklenir, ilk fotoğraflar hazır olunca açılır.
 import world from '../data/world.json';
 import { media } from '../lib/data';
@@ -12,8 +12,9 @@ const POOL = [
   'ist-ortakoy', 'ist-kadikoy', 'ist-rumeli-hisari', 'ist-emirgan', 'ist-balat', 'ist-yedikule-hisari', 'ist-gulhane-parki', 'ist-moda-sahili', 'ist-miniaturk',
   'ist-pierre-loti', 'ist-galata-koprusu', 'ist-sureyya-operasi', 'ist-nisantasi', 'ist-zorlu-center', 'ist-levent', 'ist-trump-towers', 'ist-metrocity',
   'ist-cevahir-avm', 'ist-sisli-camii', 'ist-misir-carsisi-giris', 'ist-istanbul-havalimani',
+  'ist-camlica-kulesi', 'ist-babylon-bomonti', 'ist-mecidiyekoy-metro', 'ist-sinema-salonu',
 ].filter((id) => media[id]);
-const pieces = world.pieces;
+const cells = world.cells;
 // Başlangıç fotoğrafı: parçaya sırayla (her parçada farklı)
 const first = (i: number) => POOL[i % POOL.length];
 ---
@@ -22,28 +23,30 @@ const first = (i: number) => POOL[i % POOL.length];
   {POOL.map((id) => <span hidden data-pool-id={id} data-pool-base={media[id].base}></span>)}
       <svg viewBox={`0 0 ${world.w} ${world.h}`} role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
       <defs>
+        <path id="w-land" d={world.land} />
+        <clipPath id="w-clip"><use href="#w-land" /></clipPath>
         <linearGradient id="w-grade" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" style="stop-color: var(--gold); stop-opacity: 0.12" />
-          <stop offset="1" style="stop-color: var(--marble); stop-opacity: 0.3" />
+          <stop offset="0" style="stop-color: var(--gold); stop-opacity: 0.1" />
+          <stop offset="1" style="stop-color: var(--marble); stop-opacity: 0.26" />
         </linearGradient>
-        {pieces.map((p) => <path id={`w-d-${p.id}`} d={p.d} />)}
-        {pieces.map((p) => <clipPath id={`w-c-${p.id}`}><use href={`#w-d-${p.id}`} /></clipPath>)}
       </defs>
-      {pieces.map((p, i) => {
-        const [x, y, w, h] = p.bbox;
-        const id = first(i);
-        return (
-          <g class="wm__p" data-piece={p.id} data-w={p.bbox[2]} data-h={p.bbox[3]}>
-            <g clip-path={`url(#w-c-${p.id})`}>
-              <rect x={x} y={y} width={w} height={h} class="wm__ph" />
-              <image class="wm__img is-on" data-id={id} x={x} y={y} width={w} height={h} preserveAspectRatio="xMidYMid slice" />
-              <image class="wm__img" x={x} y={y} width={w} height={h} preserveAspectRatio="xMidYMid slice" />
-              <rect x={x} y={y} width={w} height={h} fill="url(#w-grade)" />
+      {/* Boşluksuz fotoğraf ızgarası; kara maskesiyle kırpılır. Fotoğraflar ülkelere değil, ızgaraya oturur. */}
+      <g clip-path="url(#w-clip)">
+        {cells.map(([c, r], i) => {
+          const x = c * world.cw, y = r * world.ch;
+          // Komşu hücreler arasında ince çizgi kalmasın diye hücre 0.6 birim taşırılır
+          return (
+            <g class="wm__p" data-piece={`${c}-${r}`} data-w={Math.round(world.cw)} data-h={Math.round(world.ch)}>
+              <rect x={x} y={y} width={world.cw + 0.6} height={world.ch + 0.6} class="wm__ph" />
+              <image class="wm__img" data-top="1" style="opacity:1" data-id={first(i)} x={x} y={y} width={world.cw + 0.6} height={world.ch + 0.6} preserveAspectRatio="xMidYMid slice" />
+              <image class="wm__img" x={x} y={y} width={world.cw + 0.6} height={world.ch + 0.6} preserveAspectRatio="xMidYMid slice" />
             </g>
-            <use href={`#w-d-${p.id}`} class="wm__edge" fill="none" />
-          </g>
-        );
-      })}
+          );
+        })}
+        <rect width={world.w} height={world.h} fill="url(#w-grade)" />
+      </g>
+      <path d={world.borders} class="wm__borders" fill="none" />
+      <use href="#w-land" class="wm__coast" fill="none" />
       <g class="wm__pin" transform={`translate(${world.istanbul[0]} ${world.istanbul[1]})`}>
         <circle class="wm__ring" r="4" />
         <circle class="wm__dot" r="2.4" />
@@ -57,10 +60,9 @@ const first = (i: number) => POOL[i % POOL.length];
   .wm svg { transition: opacity var(--d-4) var(--ease-out); }
   .wm svg { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
   .wm__ph { fill: var(--paper); }
-  .wm__edge { stroke: var(--surface); stroke-width: 2.4; stroke-linejoin: round; pointer-events: none; }
-  /* Eski fotoğraf, yenisi tamamen görünene dek opak kalır: parça hiçbir anda boş görünmez */
+  .wm__borders { stroke: var(--surface); stroke-opacity: 0.85; stroke-width: 0.7; stroke-linejoin: round; pointer-events: none; }
+  .wm__coast { stroke: var(--ink); stroke-opacity: 0.25; stroke-width: 0.5; pointer-events: none; }
   .wm__img { opacity: 0; }
-  .wm__img.is-on { opacity: 1; transition: opacity var(--d-5, 1.1s) var(--ease-in-out); }
   .wm__dot { fill: var(--gold-bright); stroke: var(--ink); stroke-width: 0.6; }
   .wm__ring { fill: none; stroke: var(--gold-bright); stroke-width: 1; transform-box: fill-box; transform-origin: center; }
   @media (prefers-reduced-motion: no-preference) {
