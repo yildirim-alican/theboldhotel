@@ -1,0 +1,18 @@
+<h1>Menü ve sıralama</h1>
+<p class="muted">Sürükleyin ya da okları kullanın. Kaydettikten sonra Yayınla.</p>
+<form method="post">
+  <?= csrf_field() ?>
+  <div class="split even">
+    <?php foreach ($lists as $key => [$head, $help, $items]): ?>
+    <section class="card"><h2><?= e($head) ?></h2><p class="hint"><?= e($help) ?></p>
+      <ol class="sortable" data-sortable>
+        <?php foreach ($items as $k => [$label, $on]): ?>
+        <li draggable="true"><span class="grip" aria-hidden="true">⠿</span><input type="hidden" name="order[<?= $key ?>][]" value="<?= e($k) ?>">
+          <label class="check"><input type="checkbox" name="show[<?= $key ?>][]" value="<?= e($k) ?>" <?= $on ? 'checked' : '' ?>> <?= e($label) ?></label>
+          <button type="button" class="btn sm ghost" data-move="-1" aria-label="<?= e($label) ?> yukarı">↑</button><button type="button" class="btn sm ghost" data-move="1" aria-label="<?= e($label) ?> aşağı">↓</button></li>
+        <?php endforeach ?>
+      </ol></section>
+    <?php endforeach ?>
+  </div>
+  <p class="actions"><button class="btn gold" type="submit">Kaydet</button></p>
+</form>

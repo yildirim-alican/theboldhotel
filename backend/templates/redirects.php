@@ -1,5 +1,4 @@
-<h1>Site sağlığı</h1>
-<?php require __DIR__ . '/tabs_health.php'; ?>
+<h1>Adres yönlendirmeleri</h1>
 <form method="post" class="card">
   <?= csrf_field() ?>
   <div class="grid" style="grid-template-columns:2fr 2fr 1fr">

@@ -13,7 +13,7 @@ $hidden = ['site_url', 'hms_params'];
   <?php foreach ($groups as $g => $rows):
     $rows = array_filter($rows, fn($r) => $r['type'] !== 'secret' && !in_array($r['key'], $hidden, true)); if (!$rows) continue; ?>
     <div class="card"><h2><?= e($groupNames[$g] ?? 'Diğer') ?></h2>
-      <?php foreach ($rows as $r): $k = $r['key']; $v = (string)$r['value']; $label = $names[$k] ?? ($r['label'] ?: ucfirst(str_replace('_', ' ', $k))); ?>
+      <?php foreach ($rows as $r): $k = $r['key']; $v = (string)$r['value']; $label = $names[$k] ?? ($r['label'] ?: ucfirst(str_replace('_', ' ', $k))); if ($k === 'hms_booking_url') continue; /* Rezervasyon sistemi ekranında */ ?>
         <?php if ($k === 'verification'): $codes = json_decode($v, true) ?: []; ?>
           <?php foreach ($codes as $engine => $code): ?><label for="v-<?= e($engine) ?>"><?= e(ucfirst((string)$engine)) ?> doğrulama kodu</label><input id="v-<?= e($engine) ?>" type="text" name="verify[<?= e($engine) ?>]" value="<?= e($code) ?>"><?php endforeach ?>
         <?php elseif ($k === 'alternate_names'): ?>
@@ -24,7 +24,6 @@ $hidden = ['site_url', 'hms_params'];
         <?php else: ?>
           <label for="s-<?= e($k) ?>"><?= e($label) ?></label><input id="s-<?= e($k) ?>" type="text" name="s[<?= e($k) ?>]" value="<?= e($v) ?>">
         <?php endif ?>
-        <?php if ($k === 'hms_booking_url'): ?><p class="hint">Boşsa misafir talep formu doldurur ve talep “Talepler” bölümüne düşer.</p><?php endif ?>
       <?php endforeach ?>
     </div>
   <?php endforeach ?>

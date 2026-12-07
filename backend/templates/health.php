@@ -6,7 +6,6 @@ $tally = array_count_values(array_column($checks, 'level'));
 ?>
 <header class="head"><div><h1>Site sağlığı</h1><p class="muted">Rapor tarihi: <?= date('d.m.Y H:i') ?></p></div>
   <div class="row noprint"><a class="btn ghost" href="?indir=1">Raporu indir</a><button class="btn ghost" type="button" onclick="print()">Yazdır</button></div></header>
-<?php require __DIR__ . '/tabs_health.php'; ?>
 <div class="grid">
   <div class="card stat"><b><?= $score ?>/100</b><span>Genel puan</span></div>
   <div class="card stat"><b><?= (int)($tally['ok'] ?? 0) ?></b><span>Sorunsuz</span></div>

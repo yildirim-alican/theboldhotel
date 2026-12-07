@@ -12,7 +12,7 @@ import PostCard from '../components/PostCard.astro';
 import Landmarks from '../components/Landmarks.astro';
 import WorldMap from '../components/WorldMap.astro';
 import heroClips from '../data/hero-clips.json';
-import { rooms, places, pathFor, pathIn, pageText, settings as S } from '../lib/data';
+import { rooms, places, ordered, pathFor, pathIn, pageText, settings as S } from '../lib/data';
 import { orderedPosts } from '../lib/posts';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('home', lang);
@@ -53,6 +53,7 @@ const about = tr
       text: 'We opened in 2019 with thirty-six rooms and seven room types. Ever since, we have offered every guest, whatever the reason, a comfortable, safe and peaceful stay. A different Istanbul every time you come; the same care every time you return. We are at your service to be an address worth returning to and telling about.',
       globe: 'A world map: photographs of Istanbul fill the land of each continent and region; Istanbul is marked with a gold point.',
     };
+const sections = ordered('home_sections', ['about', 'rooms', 'facilities', 'location', 'landmarks', 'blog', 'faq']);
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <!-- 1 · HERO -->
@@ -77,68 +78,74 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </section>
 
 
-<!-- 2 · OTEL: dev rakam + bindirmeli fotoğraf kolajı + oda tipi dizini -->
-<section class="sec on-stone about" aria-labelledby="about-title">
-  <div class="about__grid">
-    <div class="wrap about__copy" data-reveal>
-      <p class="about__seal"><span>{about.seal}</span></p>
-      <h2 id="about-title" class="about__lead">{about.lead}</h2>
-      <p class="about__text">{about.text}</p>
-    </div>
-    <div class="about__map" data-reveal><WorldMap label={about.globe} /></div>
-  </div>
-</section>
-
-<!-- 3 · ODA ŞERİDİ: ≥ 900 px'te bölüm sabitlenir, aşağı kaydırdıkça kartlar sağa akar; diğer durumlarda kaydırılabilir şerit -->
-<section class="hs on-stone-low" data-hscroll aria-labelledby="rooms-title">
-  <div class="hs__stage">
-    <div class="wrap hs__head">
-      <h2 id="rooms-title">{tr ? 'Oda tipleri' : 'Room types'}</h2>
-      <a class="link" href={pathFor('rooms', lang)}><span>{tr ? 'Tümünü karşılaştır' : 'Compare all'}</span></a>
-    </div>
-    <div class="hs__view" tabindex="0" role="group" aria-label={tr ? 'Oda tipleri' : 'Room types'} data-hs-view>
-      <div class="hs__track" data-hs-track>{showcase.map((r) => <div class="hs__item"><RoomCard room={r} lang={lang} /></div>)}</div>
-    </div>
-    <div class="wrap hs__meta" aria-hidden="true">
-      <span class="hs__bar"><i data-hs-bar></i></span>
-      <span class="hs__count"><b data-hs-now>01</b> / {pad(showcase.length)}</span>
-    </div>
-  </div>
-</section>
-
-<!-- 4 · KONAKLAMA (mermer bant) -->
-<Facilities lang={lang} />
-
-<!-- 5 · KONUM -->
-<section class="sec on-stone" aria-labelledby="loc-title">
-  <div class="wrap">
-    <SectionHead id="loc-title" title={tr ? 'Konum' : 'Location'}>
-      <a class="link" href={pathFor('location', lang)}><span>{tr ? 'Konum ve ulaşım' : 'Location & getting here'}</span></a>
-    </SectionHead>
-    <div class="split loc__split">
-      <MapFacade lang={lang} compact />
-      <div class="loc__side">
-        <ol class="walk" role="list">{walk.map((p) => <li><strong>~{p.walk_min}<small>{tr ? 'dk' : 'min'}</small></strong><span>{p[lang]}</span></li>)}</ol>
+<!-- 2+ · Bölümlerin sırası ve görünürlüğü panelden (Menü ve sıralama) ayarlanır. -->
+{sections.map((key) => ({
+  about: (
+    <section class="sec on-stone about" aria-labelledby="about-title">
+      <div class="about__grid">
+        <div class="wrap about__copy" data-reveal>
+          <p class="about__seal"><span>{about.seal}</span></p>
+          <h2 id="about-title" class="about__lead">{about.lead}</h2>
+          <p class="about__text">{about.text}</p>
+        </div>
+        <div class="about__map" data-reveal><WorldMap label={about.globe} /></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- 6 · İSTANBUL SİMGELERİ (sanatsal galeri) -->
-<Landmarks lang={lang} />
-
-<!-- 7 · BLOG, SSS -->
-{journal.length > 0 && (
-  <section class="sec on-stone" aria-labelledby="jr-title" data-city-seen>
-    <div class="wrap">
-      <SectionHead id="jr-title" title="Blog">
-        <a class="link" href={pathFor('blog', lang)}><span>{tr ? 'Tüm yazılar' : 'All articles'}</span></a>
-      </SectionHead>
-      <div class="grid-cards">{journal.map((p) => <PostCard post={p} lang={lang} />)}</div>
-    </div>
-  </section>
-)}
-<section class="sec on-stone-low"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>
+    </section>
+  ),
+  rooms: (
+    <section class="hs on-stone-low" data-hscroll aria-labelledby="rooms-title">
+      <div class="hs__stage">
+        <div class="wrap hs__head">
+          <h2 id="rooms-title">{tr ? 'Oda tipleri' : 'Room types'}</h2>
+          <a class="link" href={pathFor('rooms', lang)}><span>{tr ? 'Tümünü karşılaştır' : 'Compare all'}</span></a>
+        </div>
+        <div class="hs__view" tabindex="0" role="group" aria-label={tr ? 'Oda tipleri' : 'Room types'} data-hs-view>
+          <div class="hs__track" data-hs-track>{showcase.map((r) => <div class="hs__item"><RoomCard room={r} lang={lang} /></div>)}</div>
+        </div>
+        <div class="wrap hs__meta" aria-hidden="true">
+          <span class="hs__bar"><i data-hs-bar></i></span>
+          <span class="hs__count"><b data-hs-now>01</b> / {pad(showcase.length)}</span>
+        </div>
+      </div>
+    </section>
+  ),
+  facilities: (
+    <Facilities lang={lang} />
+  ),
+  location: (
+    <section class="sec on-stone" aria-labelledby="loc-title">
+      <div class="wrap">
+        <SectionHead id="loc-title" title={tr ? 'Konum' : 'Location'}>
+          <a class="link" href={pathFor('location', lang)}><span>{tr ? 'Konum ve ulaşım' : 'Location & getting here'}</span></a>
+        </SectionHead>
+        <div class="split loc__split">
+          <MapFacade lang={lang} compact />
+          <div class="loc__side">
+            <ol class="walk" role="list">{walk.map((p) => <li><strong>~{p.walk_min}<small>{tr ? 'dk' : 'min'}</small></strong><span>{p[lang]}</span></li>)}</ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  ),
+  landmarks: (
+    <Landmarks lang={lang} />
+  ),
+  blog: (
+    journal.length > 0 && (
+      <section class="sec on-stone" aria-labelledby="jr-title" data-city-seen>
+        <div class="wrap">
+          <SectionHead id="jr-title" title="Blog">
+            <a class="link" href={pathFor('blog', lang)}><span>{tr ? 'Tüm yazılar' : 'All articles'}</span></a>
+          </SectionHead>
+          <div class="grid-cards">{journal.map((p) => <PostCard post={p} lang={lang} />)}</div>
+        </div>
+      </section>
+    )
+  ),
+  faq: (
+    <section class="sec on-stone-low"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>
+  ),
+}[key]))}
 
 <style>
   .hero { position: relative; min-block-size: 100vh; min-block-size: 100svh; display: flex; align-items: center; overflow: clip; }   /* alt köşe yuvarlaması yok; içerik dikey olarak ortalı */

@@ -40,6 +40,9 @@ final class Admin
             'diller' => self::languages($post),
             'sayfalar' => self::pages($post),
             'odalar' => self::rooms($post),
+            'yapi' => Structure::layoutScreen($post),
+            'sss' => Structure::faqScreen($post),
+            'rezervasyon' => Structure::reservationScreen($post),
             'medya' => self::media($post),
             'medya/dosya' => self::mediaFile(),
             'yonlendirmeler' => self::redirects($post),
@@ -388,13 +391,25 @@ final class Admin
         $u = Auth::require('rooms');
         $id = (string)($_GET['id'] ?? $_POST['id'] ?? '');
         $lang = (string)($_GET['lang'] ?? $_POST['lang'] ?? 'tr');
+        $action = (string)($_POST['action'] ?? '');
+        if ($post && $action !== '') {
+            if ($u['role'] === 'translator') { flash('Bu işlem için yetkiniz yok.', 'err'); redirect('/admin/odalar'); }
+            if ($action === 'sort') { Structure::reorderRooms(array_values(array_filter((array)($_POST['order'] ?? []), 'is_string'))); flash('Oda sırası kaydedildi.'); }
+            if ($action === 'delete' && Structure::deleteRoom($id)) flash('Oda kaldırıldı. Eski adresi Odalar sayfasına yönlendirildi.');
+            if ($action === 'add') {
+                [$ok, $result] = Structure::addRoom((string)($_POST['name_tr'] ?? ''), (string)($_POST['name_en'] ?? ''));
+                if ($ok) { flash('Oda eklendi. Fotoğraf ve bilgileri tamamlayıp Yayınla.'); redirect("/admin/odalar?id=$result&lang=tr"); }
+                flash($result, 'err');
+            }
+            redirect('/admin/odalar');
+        }
         if ($post && $id) {
             $f = fn($k, $max) => mb_substr(trim((string)($_POST[$k] ?? '')), 0, $max);
             $new = ['name' => $f('name', 120), 'title' => $f('title', 120), 'description' => $f('description', 320), 'summary' => $f('summary', 2000), 'highlight' => $f('highlight', 160), 'view' => $f('view', 80)];
             q('REPLACE INTO tbh_room_translations (room_id, lang, name, title, description, summary, highlight, view) VALUES (?,?,?,?,?,?,?,?)', [$id, $lang, ...array_values($new)]);
             if ($u['role'] !== 'translator' && isset($_POST['size_m2'])) {
                 $size = trim((string)($_POST['size_m2'] ?? ''));
-                q('UPDATE tbh_rooms SET size_m2 = ?, occupancy_min = ?, occupancy_max = ?, occupancy_extra = ?, hms_code = ?, bed = ?, verified = ? WHERE id = ?', [$size === '' ? null : (float)$size, (int)$_POST['occupancy_min'], (int)$_POST['occupancy_max'], max(0, min(3, (int)($_POST['occupancy_extra'] ?? 0))), mb_substr(trim((string)($_POST['hms_code'] ?? '')), 0, 40) ?: null, in_array($_POST['bed'] ?? '', ['single', 'twin', 'double', 'king', 'double_or_twin'], true) ? $_POST['bed'] : null, (int)!empty($_POST['verified']), $id]);
+                q('UPDATE tbh_rooms SET size_m2 = ?, occupancy_min = ?, occupancy_max = ?, occupancy_extra = ?, bed = ?, verified = ? WHERE id = ?', [$size === '' ? null : (float)$size, (int)$_POST['occupancy_min'], (int)$_POST['occupancy_max'], max(0, min(3, (int)($_POST['occupancy_extra'] ?? 0))), in_array($_POST['bed'] ?? '', ['single', 'twin', 'double', 'king', 'double_or_twin'], true) ? $_POST['bed'] : null, (int)!empty($_POST['verified']), $id]);
             }
             if ($u['role'] !== 'translator' && q('SELECT 1 FROM tbh_rooms WHERE id = ?', [$id])->fetchColumn()) {
                 if (isset($_POST['amenities_sent'])) {
@@ -434,7 +449,13 @@ final class Admin
                 'room' => q('SELECT * FROM tbh_rooms WHERE id = ?', [$id])->fetch(),
                 'row' => q('SELECT * FROM tbh_room_translations WHERE room_id = ? AND lang = ?', [$id, $lang])->fetch() ?: []]);
         }
-        render('rooms', ['title' => 'Odalar', 'list' => q('SELECT r.*, t.name, (SELECT COUNT(*) FROM tbh_room_media m WHERE m.room_id = r.id) AS media_count FROM tbh_rooms r LEFT JOIN tbh_room_translations t ON t.room_id = r.id AND t.lang = "tr" ORDER BY r.sort')->fetchAll(), 'langs' => $langs]);
+        $list = q('SELECT r.*, t.name, (SELECT COUNT(*) FROM tbh_room_media m WHERE m.room_id = r.id) AS media_count FROM tbh_rooms r LEFT JOIN tbh_room_translations t ON t.room_id = r.id AND t.lang = "tr" ORDER BY r.sort')->fetchAll();
+        foreach ($list as &$r) {
+            $m = q('SELECT m.id, m.folder FROM tbh_room_media rm JOIN tbh_media m ON m.id = rm.media_id WHERE rm.room_id = ? ORDER BY rm.sort LIMIT 1', [$r['id']])->fetch();
+            $r['cover'] = $m && Labels::hasMedia($m['id'], $m['folder']) ? Labels::thumb($m['folder'], $m['id']) : null;
+        }
+        unset($r);
+        render('rooms', ['title' => 'Odalar', 'list' => $list, 'langs' => $langs]);
     }
 
     private static function media(bool $post): never

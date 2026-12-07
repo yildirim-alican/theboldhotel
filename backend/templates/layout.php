@@ -1,12 +1,15 @@
 <?php
 use TBH\Auth;
 $u = Auth::user();
-// Menü grupları: [adres, etiket, modül|null (herkese açık), ek aktif yollar]
+// Menü: başlık => sekmeler [adres, etiket, modül]. Başlık, yetki olan ilk sekmeye gider; diğerleri sayfanın üstünde sekme olur.
 $menu = [
-    'Genel' => [['/admin/', 'Genel bakış', 'dashboard'], ['/admin/talepler', 'Talepler', 'leads']],
-    'İçerik' => [['/admin/sayfalar', 'Sayfalar', 'pages'], ['/admin/odalar', 'Odalar', 'rooms'], ['/admin/blog', 'Blog ve kampanyalar', 'posts'], ['/admin/medya', 'Görseller', 'media'], ['/admin/mekanlar', 'İstanbul simgeleri', 'landmarks']],
-    'İzleme' => [['/admin/saglik', 'Site sağlığı', 'dashboard', ['/admin/404', '/admin/yonlendirmeler']], ['/admin/ai-gorunurluk', 'Yapay zekâ görünürlüğü', 'ai']],
-    'Yönetim' => [['/admin/ayarlar', 'Otel bilgileri', 'settings'], ['/admin/diller', 'Diller', 'settings'], ['/admin/kanallar', 'Satış kanalları', 'channels'], ['/admin/entegrasyonlar', 'Bağlantılar', 'integrations'], ['/admin/kullanicilar', 'Kullanıcılar', 'users'], ['/admin/denetim', 'İşlem geçmişi', 'settings']],
+    'Özet' => [['/admin/', 'Özet', 'dashboard']],
+    'Talepler' => [['/admin/talepler', 'Talepler', 'leads']],
+    'Site içeriği' => [['/admin/sayfalar', 'Sayfalar', 'pages'], ['/admin/yapi', 'Menü ve sıralama', 'pages'], ['/admin/sss', 'Sık sorulanlar', 'pages'], ['/admin/medya', 'Görseller', 'media'], ['/admin/mekanlar', 'İstanbul simgeleri', 'landmarks']],
+    'Blog' => [['/admin/blog', 'Blog ve kampanyalar', 'posts']],
+    'Odalar ve rezervasyon' => [['/admin/odalar', 'Odalar', 'rooms'], ['/admin/rezervasyon', 'Rezervasyon sistemi', 'channels'], ['/admin/kanallar', 'Satış kanalları', 'channels']],
+    'Site sağlığı' => [['/admin/saglik', 'Rapor', 'dashboard'], ['/admin/404', 'Bulunamayan sayfalar', 'notfound'], ['/admin/yonlendirmeler', 'Yönlendirmeler', 'redirects'], ['/admin/ai-gorunurluk', 'Arama ve yapay zekâ', 'ai']],
+    'Ayarlar' => [['/admin/ayarlar', 'Otel bilgileri', 'settings'], ['/admin/diller', 'Diller', 'settings'], ['/admin/entegrasyonlar', 'Bağlantılar', 'integrations'], ['/admin/kullanicilar', 'Kullanıcılar', 'users'], ['/admin/denetim', 'İşlem geçmişi', 'settings']],
 ];
 $current = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $f = flash();
@@ -53,13 +56,17 @@ label.check{display:flex;gap:8px;align-items:center;font-weight:400}.checkgrid{d
 .actions{position:sticky;bottom:0;background:linear-gradient(transparent,var(--stone) 35%);padding:14px 0;margin:0}.card .actions{background:linear-gradient(transparent,var(--paper) 35%)}
 .toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.editor{min-height:340px;max-height:65vh;overflow:auto;padding:12px 16px;border:1px solid var(--line-strong);border-radius:var(--r);background:#fff}.editor img{max-width:220px;border-radius:var(--r)}.editor h2{text-transform:none;letter-spacing:0;font-size:20px;color:var(--ink)}
 @media print{.side,.noprint{display:none!important}.shell{display:block}main{padding:0;max-width:none}body{background:#fff}}
+.split.even{grid-template-columns:repeat(2,minmax(0,1fr))}.side nav>a{padding:12px 22px;font-weight:500}
+.sortable{list-style:none;margin:10px 0;padding:0}.sortable li{display:flex;gap:10px;align-items:center;padding:9px 12px;margin-bottom:6px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}.sortable li.drag{opacity:.5;border-style:dashed}
+.sortable .grow{flex:1;min-width:0}.sortable .grow b,.sortable .grow .muted{display:block}.sortable li>label.check{flex:1;margin:0}.grip{cursor:grab;color:var(--ink-muted)}
+.sortable img,.noimg{width:96px;height:64px;object-fit:cover;border-radius:8px;flex:none}.noimg{display:grid;place-items:center;background:var(--stone-low);font-size:11px;color:var(--ink-muted)}
 /* Giriş ekranı */
 .bare{min-height:100vh;display:grid;place-items:center;padding:28px 16px;background:radial-gradient(56rem 34rem at 88% 0%,rgba(201,162,74,.22),transparent 70%),radial-gradient(44rem 30rem at 0% 100%,rgba(201,162,74,.10),transparent 70%),var(--marble);color:var(--on-marble)}
 .login{inline-size:min(440px,100%);display:grid;gap:22px;justify-items:center}.login .logo{inline-size:min(260px,70%);block-size:auto}.login .logo-fallback{font:700 28px "Fraunces",Georgia,serif;letter-spacing:.06em;color:var(--gold-bright)}
 .login .card{inline-size:100%;margin:0;padding:28px 26px;color:var(--ink);border-radius:28px 28px 16px 16px;box-shadow:0 30px 60px -34px rgba(0,0,0,.6)}
 .login .card h1{font-size:24px;text-align:center;margin-bottom:6px}.login .lead{margin:0 0 6px;text-align:center;color:var(--ink-muted);font-size:14px}.login .btn{inline-size:100%;padding:12px 18px;text-align:center}
 .login .foot{font-size:12px;color:rgba(243,238,226,.7);text-align:center;max-inline-size:34ch}
-@media(max-width:860px){.shell{grid-template-columns:1fr;align-content:start}.side{position:static;height:auto;padding:14px 0}.side .brand{padding-bottom:0}.burger{display:block}.side nav{display:none}.side nav.open{display:block}main{padding:16px;min-width:0}.split{grid-template-columns:minmax(0,1fr)}table{display:block;overflow-x:auto}.checks li{flex-wrap:wrap}}
+@media(max-width:860px){.shell{grid-template-columns:1fr;align-content:start}.side{position:static;height:auto;padding:14px 0}.side .brand{padding-bottom:0}.burger{display:block}.side nav{display:none}.side nav.open{display:block}main{padding:16px;min-width:0}.split,.split.even{grid-template-columns:minmax(0,1fr)}.sortable li{flex-wrap:wrap}table{display:block;overflow-x:auto}.checks li{flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -75,11 +82,10 @@ label.check{display:flex;gap:8px;align-items:center;font-weight:400}.checkgrid{d
   <aside class="side">
     <div class="brand"><span>THE BOLD · PANEL</span><button type="button" class="burger" aria-expanded="false" aria-controls="menu">Menü</button></div>
     <nav id="menu" aria-label="Panel menüsü">
-      <?php foreach ($menu as $group => $items): $items = array_filter($items, fn($i) => $i[2] === null || Auth::can($i[2])); if (!$items) continue; ?>
-        <p class="group"><?= e($group) ?></p>
-        <?php foreach ($items as $i): [$href, $label] = $i; $on = $current === $href || in_array($current, $i[3] ?? [], true) || ($href !== '/admin/' && str_starts_with((string)$current, $href)); ?>
-          <a href="<?= e($href) ?>" class="<?= $on ? 'on' : '' ?>" <?= $on ? 'aria-current="page"' : '' ?>><?= e($label) ?></a>
-        <?php endforeach ?>
+      <?php $tabs = []; foreach ($menu as $group => $items): $items = array_values(array_filter($items, fn($i) => Auth::can($i[2]))); if (!$items) continue;
+        $on = false; foreach ($items as [$href]) if ($current === $href || ($href !== '/admin/' && str_starts_with((string)$current, $href . '/'))) { $on = true; $active = $href; }
+        if ($on && count($items) > 1) $tabs = $items; ?>
+        <a href="<?= e($items[0][0]) ?>" class="<?= $on ? 'on' : '' ?>" <?= $on ? 'aria-current="page"' : '' ?>><?= e($group) ?></a>
       <?php endforeach ?>
       <div class="me"><?= e($u['name'] ?? '') ?><br><a href="/admin/hesabim">Hesabım</a> · <a href="/admin/cikis">Çıkış</a></div>
     </nav>
@@ -87,6 +93,7 @@ label.check{display:flex;gap:8px;align-items:center;font-weight:400}.checkgrid{d
   <main>
     <div class="topbar noprint"><a href="<?= e(TBH\Labels::site('/')) ?>" target="_blank" rel="noopener">Siteyi görüntüle ↗</a><?php if (Auth::can('publish')): ?><a class="btn sm gold" href="/admin/yayinla">Yayınla</a><?php endif ?></div>
     <?php if ($f): ?><div class="flash <?= e($f[0]) ?>" role="status"><?= e($f[1]) ?></div><?php endif ?>
+    <?php if ($tabs): ?><nav class="tabs noprint" aria-label="Bölüm"><?php foreach ($tabs as [$href, $label]): ?><a href="<?= e($href) ?>" class="<?= $href === $active ? 'on' : '' ?>" <?= $href === $active ? 'aria-current="page"' : '' ?>><?= e($label) ?></a><?php endforeach ?></nav><?php endif ?>
     <?= $content ?>
   </main>
 </div>
@@ -98,6 +105,17 @@ document.querySelectorAll('[data-filter]').forEach(box => box.addEventListener('
   const q = box.value.toLocaleLowerCase('tr');
   document.querySelectorAll(box.dataset.filter).forEach(row => { row.hidden = !(row.textContent + [...row.querySelectorAll('input[type=text]')].map(i => i.value).join(' ')).toLocaleLowerCase('tr').includes(q); });
 }));
+// Sıralanabilir listeler: oklar veya sürükle bırak
+document.querySelectorAll('[data-sortable]').forEach(list => {
+  let drag = null;
+  list.addEventListener('click', e => { const b = e.target.closest('[data-move]'); if (!b) return; const li = b.closest('li');
+    const other = b.dataset.move === '-1' ? li.previousElementSibling : li.nextElementSibling;
+    if (other) { b.dataset.move === '-1' ? other.before(li) : other.after(li); b.focus(); } });
+  list.addEventListener('dragstart', e => { drag = e.target.closest('li'); drag.classList.add('drag'); });
+  list.addEventListener('dragover', e => { const li = e.target.closest('li'); if (!drag || !li) return; e.preventDefault();
+    if (li !== drag) { const r = li.getBoundingClientRect(); e.clientY < r.top + r.height / 2 ? li.before(drag) : li.after(drag); } });
+  list.addEventListener('dragend', () => { drag?.classList.remove('drag'); drag = null; });
+});
 // Canlı karakter sayaçları: data-count="title|description"
 document.querySelectorAll('[data-count]').forEach(el => {
   const out = document.getElementById(el.id + '-c'); const kind = el.dataset.count;

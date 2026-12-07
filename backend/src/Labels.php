@@ -10,7 +10,7 @@ final class Labels
     public const TARGET = ['staging' => 'Önizleme', 'production' => 'Canlı site'];
     public const PAGE_STATUS = ['draft' => 'Taslak', 'llm' => 'Otomatik çeviri', 'reviewed' => 'Gözden geçirildi', 'approved' => 'Onaylı'];
     private const ACTIONS = ['create' => 'ekledi', 'update' => 'güncelledi', 'delete' => 'sildi', 'upsert' => 'kaydetti', 'deactivate' => 'kapattı', 'toggle' => 'değiştirdi', 'anonymize' => 'anonimleştirdi', 'publish' => 'yayınladı', 'login' => 'giriş yaptı'];
-    private const ENTITIES = ['page' => 'Sayfa', 'room' => 'Oda', 'post' => 'Yazı', 'media' => 'Görsel', 'setting' => 'Otel bilgisi', 'redirect' => 'Yönlendirme', 'lead' => 'Talep', 'user' => 'Kullanıcı', 'language' => 'Dil', 'channel' => 'Satış kanalı', 'channel_map' => 'Oda eşlemesi', 'build' => 'Yayın', 'landmark' => 'İstanbul simgesi', 'integration' => 'Bağlantı'];
+    private const ENTITIES = ['page' => 'Sayfa', 'room' => 'Oda', 'post' => 'Yazı', 'media' => 'Görsel', 'setting' => 'Otel bilgisi', 'redirect' => 'Yönlendirme', 'lead' => 'Talep', 'user' => 'Kullanıcı', 'language' => 'Dil', 'channel' => 'Satış kanalı', 'channel_map' => 'Oda eşlemesi', 'build' => 'Yayın', 'landmark' => 'İstanbul simgesi', 'integration' => 'Bağlantı', 'faq' => 'Soru'];
 
     /** @return array<string,string> oda kimliği => Türkçe ad */
     public static function rooms(): array

@@ -21,7 +21,6 @@
       <div><label for="omin">En az kişi</label><input id="omin" type="number" name="occupancy_min" value="<?= e($room['occupancy_min']) ?>"></div>
       <div><label for="omax">En çok kişi</label><input id="omax" type="number" name="occupancy_max" value="<?= e($room['occupancy_max']) ?>"></div>
       <div><label for="oextra">Talep üzerine ek kişi</label><input id="oextra" type="number" min="0" max="3" name="occupancy_extra" value="<?= e($room['occupancy_extra'] ?? 0) ?>"></div>
-      <div><label for="hms">Rezervasyon sistemindeki oda kodu</label><input id="hms" type="text" name="hms_code" value="<?= e($room['hms_code'] ?? '') ?>"></div>
     </div>
     <label class="check"><input type="checkbox" name="verified" value="1" <?= !empty($room['verified']) ? 'checked' : '' ?>> Büyüklük, yatak ve fotoğraflar otelce doğrulandı</label>
   </div>
@@ -40,5 +39,9 @@
   <?php endif ?>
   <p class="actions"><button class="btn gold" type="submit">Kaydet</button></p>
 </form>
-<div><?php require __DIR__ . '/connections.php'; ?></div>
+<div><?php require __DIR__ . '/connections.php'; ?>
+<?php if ($full): ?><form method="post" action="/admin/odalar" class="card" onsubmit="return confirm('Oda siteden kaldırılacak ve bilgileri silinecek. Devam edilsin mi?')">
+  <?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= e($id) ?>">
+  <h2>Odayı kaldır</h2><p class="hint">Sayfa adresi Odalar sayfasına yönlendirilir. Rezervasyon kodu <a href="/admin/rezervasyon">Rezervasyon sistemi</a> ekranından girilir.</p>
+  <button class="btn ghost" type="submit">Odayı kaldır</button></form><?php endif ?></div>
 </div>

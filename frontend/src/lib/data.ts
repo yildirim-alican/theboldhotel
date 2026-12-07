@@ -30,12 +30,19 @@ export const landmarks: any[] = (site as any).landmarks ?? [];
 export const faqs: any[] = site.faqs;
 export const media = mediaIndex as Record<string, Media>;
 
+/** Panelde (Menü ve sıralama) belirlenen sıra; kayıt yoksa varsayılan. Listede olmayan öğe gizlidir. */
+export function ordered(setting: 'nav_menu' | 'home_sections', all: string[]): string[] {
+  const saved = settings[setting];
+  return Array.isArray(saved) ? saved.filter((k: string) => all.includes(k)) : all;
+}
+
 export const langInfo = (code: string) => languages.find((l) => l.code === code)!;
 export const routeByKey = (key: string) => routes.find((r) => r.key === key)!;
 
 /** Bir rotanın verilen dildeki yolu: "/", "/odalar/", "/en/rooms/standard-room/". Rota o dilde yoksa anasayfa. */
 export function pathFor(key: string, lang: string): string {
-  return pathIn(key, lang) ?? pathIn('home', lang)!;
+  // Panelden kaldırılan bir odaya verilen bağlantı Odalar sayfasına gider.
+  return pathIn(key, lang) ?? (key.startsWith('room-') ? pathIn('rooms', lang) : null) ?? pathIn('home', lang)!;
 }
 /** Rota o dilde yayında değilse null (ör. yalnızca TR olan blog). */
 export function pathIn(key: string, lang: string): string | null {
