@@ -57,6 +57,17 @@ RewriteRule ^(.*)$ /$1/ [R=301,L]
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
   # GTM container'ı Google Ads (AW-11230636686) içeriyor → googleadservices / doubleclick / googlesyndication izinli olmalı
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://pagead2.googlesyndication.com https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.facebook.com https://www.google-analytics.com https://www.googletagmanager.com https://*.google.com https://www.google.com.tr https://*.gstatic.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net; font-src 'self' data:; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://googleads.g.doubleclick.net https://*.doubleclick.net; frame-src https://www.google.com https://td.doubleclick.net https://www.googletagmanager.com https://challenges.cloudflare.com {{HMS_ORIGIN}}; form-action 'self' {{HMS_ORIGIN}}; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+
+  # --- Panel (/admin): site CSP'si yerine sıkı panel politikası; çift/çelişen başlık bırakılmaz.
+  #     (İç yönlendirme REQUEST_URI'yi /_app/index.php yaptığı için özgün isteğe THE_REQUEST ile bakılır.) ---
+  <If "%{THE_REQUEST} =~ m#^[A-Z]+ /(admin|yonetim)([/?\s])#">
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "no-referrer"
+    Header always set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
+    Header always set Cache-Control "no-store"
+    Header always set X-Robots-Tag "noindex, nofollow"
+  </If>
+  Header always unset X-Powered-By
 </IfModule>
 
 # --- MIME ve sıkıştırma ---

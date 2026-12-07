@@ -7,9 +7,21 @@ final class Admin
 {
     public static function dispatch(string $path): never
     {
+        // Ağ katmanı kısıtı: ADMIN_IP_ALLOWLIST doluysa panel yalnızca bu IP/CIDR'lerden açılır (boşsa kısıt yok).
+        $allow = array_filter(array_map('trim', explode(',', (string)env('ADMIN_IP_ALLOWLIST', ''))));
+        if ($allow && !ip_in_list(client_ip(), $allow)) {
+            security_log('admin_ip_blocked', ['path' => $path]);
+            http_response_code(403);
+            header('Cache-Control: no-store');
+            exit('Erişim reddedildi.');
+        }
         start_session();
         header('X-Frame-Options: DENY');
-        header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'");
+        header('X-Content-Type-Options: nosniff');
+        header('Referrer-Policy: no-referrer');
+        header('Cross-Origin-Opener-Policy: same-origin');
+        header('Cross-Origin-Resource-Policy: same-origin');
+        header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'");
         header('Cache-Control: no-store');
         header('X-Robots-Tag: noindex, nofollow');
         $post = $_SERVER['REQUEST_METHOD'] === 'POST';

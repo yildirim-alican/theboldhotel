@@ -42,10 +42,18 @@ final class Totp
     /** ±1 adım (30 sn) saat kaymasına izin verir. */
     public static function verify(string $secret, string $code): bool
     {
+        return self::verifyStep($secret, $code) !== null;
+    }
+
+    /** Kod geçerliyse eşleşen 30 sn adım numarasını (replay koruması için) döndürür, değilse null. */
+    public static function verifyStep(string $secret, string $code, ?int $now = null): ?int
+    {
         $code = preg_replace('/\D/', '', $code);
-        if (strlen($code) !== 6) return false;
-        foreach ([-1, 0, 1] as $w) if (hash_equals(self::code($secret, time() + $w * 30), $code)) return true;
-        return false;
+        if (strlen($code) !== 6) return null;
+        $now ??= time();
+        $hit = null;
+        foreach ([-1, 0, 1] as $w) if (hash_equals(self::code($secret, $now + $w * 30), $code)) $hit = intdiv($now + $w * 30, 30);
+        return $hit;
     }
 
     public static function uri(string $secret, string $account, string $issuer = 'The Bold Hotel Panel'): string

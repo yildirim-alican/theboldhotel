@@ -8,6 +8,10 @@ on:
     inputs:
       target: { type: choice, options: [staging, production], default: staging }
 
+# En az yetki: iş akışı yalnızca depoyu okur (yayın sunucu sırlarıyla yapılır)
+permissions:
+  contents: read
+
 concurrency:
   group: "deploy-${{ github.event.client_payload.target || inputs.target || 'production' }}"
   cancel-in-progress: false
@@ -51,6 +55,7 @@ jobs:
       - name: Yükle (SSH rsync → atomik geçiş)
         env:
           SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
           SSH_HOST: ${{ vars.DEPLOY_HOST }}
           SSH_USER: ${{ vars.DEPLOY_USER }}
           REMOTE_DIR: ${{ vars.DEPLOY_DIR }}

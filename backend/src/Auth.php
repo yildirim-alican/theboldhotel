@@ -98,6 +98,7 @@ final class Auth
         $email = mb_strtolower(trim($email));
         if (!rate_limit('login:' . client_ip(), 10, 900)) { self::logAttempt($email, false, 'rate_limited'); return 'Çok fazla deneme. 15 dakika sonra tekrar deneyin.'; }
         $u = q('SELECT * FROM tbh_users WHERE email = ? AND active = 1', [$email])->fetch();
+        if (!$u) password_verify($password, self::dummyHash());   // kullanıcı yokken de aynı süre harcanır (zamanlama ile hesap keşfi engellenir)
         if ($u && $u['locked_until'] && strtotime($u['locked_until']) > time()) { self::logAttempt($email, false, 'locked'); return 'Hesap geçici olarak kilitli. Daha sonra deneyin.'; }
         if (!$u || !password_verify($password, $u['password_hash'])) {
             if ($u) {
@@ -105,6 +106,7 @@ final class Auth
                 q('UPDATE tbh_users SET failed_logins = ?, locked_until = IF(? >= 5, DATE_ADD(NOW(), INTERVAL 15 MINUTE), NULL) WHERE id = ?', [$fails, $fails, $u['id']]);
             }
             self::logAttempt($email, false, 'bad_password');
+            security_log('login_failed', ['reason' => 'bad_password', 'known' => (bool)$u]);
             usleep(random_int(200000, 500000));
             return 'E-posta veya parola hatalı.';
         }
@@ -117,6 +119,27 @@ final class Auth
         return null;
     }
 
+    /** Saklanan TOTP sırrını çözer ("enc1:" önekliyse APP_KEY ile; eski kayıtlar düz Base32). */
+    public static function totpSecret(?string $stored): ?string
+    {
+        if ($stored === null || $stored === '') return null;
+        if (!str_starts_with($stored, 'enc1:')) return $stored;
+        try { return Secrets::decrypt(substr($stored, 5))['s'] ?? null; } catch (\Throwable) { return null; }
+    }
+
+    /** TOTP sırrını veritabanına şifreli yazmak için hazırlar (APP_KEY yoksa düz bırakır; üretimde audit uyarır). */
+    public static function sealTotp(string $secret): string
+    {
+        return Secrets::available() ? 'enc1:' . Secrets::encrypt(['s' => $secret]) : $secret;
+    }
+
+    /** Gerçek (geçerli) bir argon2id özeti: kullanıcı bulunamasa da doğrulama maliyeti ödenir. */
+    private static function dummyHash(): string
+    {
+        static $h = null;
+        return $h ??= password_hash(bin2hex(random_bytes(8)), PASSWORD_ARGON2ID);
+    }
+
     public static function pendingUser(): ?array
     {
         if (empty($_SESSION['pending_uid'])) return null;
@@ -125,9 +148,20 @@ final class Auth
 
     public static function completeMfa(array $u, string $code, ?string $newSecret = null): bool
     {
-        $secret = $newSecret ?? $u['totp_secret'];
-        if (!$secret || !Totp::verify($secret, $code)) { self::logAttempt($u['email'], false, 'bad_totp'); return false; }
-        if ($newSecret) q('UPDATE tbh_users SET totp_secret = ? WHERE id = ?', [$newSecret, $u['id']]);
+        // 2FA kaba kuvvet koruması: kullanıcı ve IP başına 15 dk'da 8 deneme (6 haneli kod = 1.000.000 olasılık)
+        if (!rate_limit('mfa:u' . $u['id'], 8, 900) || !rate_limit('mfa:ip:' . client_ip(), 20, 900)) {
+            security_log('mfa_rate_limited', ['uid' => (int)$u['id']]);
+            return false;
+        }
+        $secret = $newSecret ?? self::totpSecret($u['totp_secret']);
+        $step = $secret ? Totp::verifyStep($secret, $code) : null;
+        // Replay: aynı (ya da daha eski) 30 sn adımı bir kez kullanılmışsa kabul edilmez
+        if ($step === null || (!$newSecret && $u['totp_last_step'] !== null && $step <= (int)$u['totp_last_step'])) {
+            self::logAttempt($u['email'], false, 'bad_totp');
+            security_log('mfa_failed', ['uid' => (int)$u['id']]);
+            return false;
+        }
+        q('UPDATE tbh_users SET totp_secret = ?, totp_last_step = ? WHERE id = ?', [$newSecret ? self::sealTotp($newSecret) : $u['totp_secret'], $step, $u['id']]);
         session_regenerate_id(true);
         unset($_SESSION['pending_uid'], $_SESSION['totp_setup']);
         $_SESSION['uid'] = (int)$u['id'];
@@ -138,6 +172,7 @@ final class Auth
         q('UPDATE tbh_users SET failed_logins = 0, locked_until = NULL, last_login_at = NOW() WHERE id = ?', [$u['id']]);
         self::logAttempt($u['email'], true, 'ok');
         audit('login', 'user', (string)$u['id']);
+        security_log('login_ok', ['uid' => (int)$u['id']]);
         return true;
     }
 

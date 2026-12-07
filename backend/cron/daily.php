@@ -19,6 +19,7 @@ $cmd = sprintf('mysqldump --single-transaction --default-character-set=utf8mb4 -
     escapeshellarg(env('DB_HOST', '127.0.0.1')), escapeshellarg(env('DB_PORT', '3306')), escapeshellarg(env('DB_USER', 'root')), escapeshellarg(env('DB_NAME', 'theboldhotel')), escapeshellarg($file));
 putenv('MYSQL_PWD=' . env('DB_PASS', ''));
 exec($cmd, $o, $code);
+if (is_file($file)) @chmod($file, 0600);   // yedek yalnızca sahibi tarafından okunur
 $log($code === 0 ? "Yedek: $file" : "Yedek alınamadı (kod $code) — hosting panelinin yedek özelliğini kullanın.");
 foreach (glob("$dir/db-*.sql.gz") as $old) if (filemtime($old) < strtotime('-30 days')) unlink($old);
 
@@ -30,3 +31,13 @@ $log("Anonimleştirilen talep: $n");
 // 4) Temizlik
 q('DELETE FROM tbh_rate_limits WHERE window_start < NOW() - INTERVAL 1 DAY');
 q('DELETE FROM tbh_not_found_log WHERE last_seen < NOW() - INTERVAL 180 DAY AND hits < 3');
+
+// 5) Güvenlik günlükleri: giriş denemeleri 180 gün, oturum kayıtları 90 gün; security.log 5 MB'ı aşarsa döndür (5 arşiv)
+q('DELETE FROM tbh_login_attempts WHERE created_at < NOW() - INTERVAL 180 DAY');
+q('DELETE FROM tbh_user_sessions WHERE (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL 90 DAY) OR last_seen_at < NOW() - INTERVAL 90 DAY');
+$sl = TBH_ROOT . '/storage/security.log';
+if (is_file($sl) && filesize($sl) > 5 * 1024 * 1024) {
+    for ($i = 4; $i >= 1; $i--) if (is_file("$sl.$i")) @rename("$sl.$i", "$sl." . ($i + 1));
+    @rename($sl, "$sl.1");
+    @touch($sl); @chmod($sl, 0600);
+}

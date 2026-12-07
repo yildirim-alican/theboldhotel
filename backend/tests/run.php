@@ -115,4 +115,32 @@ check('e-posta: SMTP oturumu tamamlanır', $ok && str_contains($log, 'MAIL FROM:
 check('e-posta: SMTP kimlik doğrulama', str_contains($log, 'C: AUTH LOGIN') && str_contains($log, 'S: 235 ok'));
 @unlink($rec); @unlink($rec . '.ready');
 
+// --- Güvenlik: IP kısıtı, TOTP replay, sır şifreleme ---
+check('ip_in_list: CIDR içinde', ip_in_list('10.1.2.3', ['10.0.0.0/8']));
+check('ip_in_list: CIDR dışında', !ip_in_list('11.1.2.3', ['10.0.0.0/8']));
+check('ip_in_list: tam eşleşme', ip_in_list('203.0.113.7', ['203.0.113.7']));
+check('ip_in_list: /20 sınırı', ip_in_list('173.245.63.255', ['173.245.48.0/20']) && !ip_in_list('173.245.64.0', ['173.245.48.0/20']));
+check('ip_in_list: IPv6', ip_in_list('2606:4700::1', ['2606:4700::/32']) && !ip_in_list('2606:4701::1', ['2606:4700::/32']));
+check('ip_in_list: v4/v6 karışmaz', !ip_in_list('2606:4700::1', ['10.0.0.0/8']));
+check('ip_in_list: geçersiz giriş reddedilir', !ip_in_list('abc', ['10.0.0.0/8']) && !ip_in_list('10.0.0.1', ['abc']));
+$_SERVER['REMOTE_ADDR'] = '198.51.100.9'; $_SERVER['HTTP_CF_CONNECTING_IP'] = '203.0.113.50';
+check('client_ip: güvenilmeyen kaynaktan gelen CF başlığı yok sayılır (sahtecilik)', client_ip() === '198.51.100.9');
+$_SERVER['REMOTE_ADDR'] = '173.245.48.5';
+check('client_ip: Cloudflare kaynağında başlığa güvenilir', client_ip() === '203.0.113.50');
+$_SERVER['HTTP_CF_CONNECTING_IP'] = 'bozuk';
+check('client_ip: geçersiz başlık yok sayılır', client_ip() === '173.245.48.5');
+unset($_SERVER['HTTP_CF_CONNECTING_IP']);
+
+$sec = TBH\Totp::secret(); $t = 1_900_000_010;
+$c = TBH\Totp::code($sec, $t);
+check('TOTP: geçerli kodun adımı döner', TBH\Totp::verifyStep($sec, $c, $t) === intdiv($t, 30));
+check('TOTP: ±1 adım kayması kabul', TBH\Totp::verifyStep($sec, $c, $t + 30) === intdiv($t, 30));
+check('TOTP: 2 adım sonra reddedilir', TBH\Totp::verifyStep($sec, $c, $t + 90) === null);
+check('TOTP: hatalı biçim reddedilir', TBH\Totp::verifyStep($sec, '12345', $t) === null);
+putenv('APP_KEY=' . base64_encode(random_bytes(32)));
+$sealed = TBH\Auth::sealTotp($sec);
+check('TOTP sırrı şifreli saklanır', str_starts_with($sealed, 'enc1:') && !str_contains($sealed, $sec) && TBH\Auth::totpSecret($sealed) === $sec);
+check('TOTP: eski düz kayıt okunur', TBH\Auth::totpSecret($sec) === $sec);
+putenv('APP_KEY');
+
 exit($fail ? 1 : 0);

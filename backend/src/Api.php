@@ -150,7 +150,7 @@ final class Api
     public static function health(): never
     {
         try { q('SELECT 1'); $dbOk = true; } catch (\Throwable) { $dbOk = false; }
-        json_out(['ok' => $dbOk, 'db' => $dbOk, 'php' => PHP_VERSION, 'time' => date('c')], $dbOk ? 200 : 503);
+        json_out(['ok' => $dbOk, 'time' => date('c')], $dbOk ? 200 : 503);   // sürüm bilgisi sızdırılmaz
     }
 
     /** Apache ErrorDocument 404 → buraya. Önce DB'deki redirect'ler, sonra kayıt + statik 404 sayfası. */

@@ -3,8 +3,12 @@
 # Panel (_app) ve kullanıcı yüklemeleri korunur. Son 5 sürüm rollback için saklanır.
 set -euo pipefail
 : "${SSH_KEY:?}" "${SSH_HOST:?}" "${SSH_USER:?}" "${REMOTE_DIR:?}"
-mkdir -p ~/.ssh && echo "$SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
-SSH="ssh -i ~/.ssh/deploy -o StrictHostKeyChecking=accept-new"
+# Sunucu parmak izi GitHub secret'ında sabitlenir (DEPLOY_KNOWN_HOSTS = `ssh-keyscan -t ed25519 HOST` çıktısı, güvenli kanaldan doğrulanmış).
+# accept-new ilk bağlantıda ortadaki adam (MITM) saldırısına açıktı; strict + pinned known_hosts bunu kapatır.
+: "${KNOWN_HOSTS:?DEPLOY_KNOWN_HOSTS secret'ı tanımlı olmalı}"
+umask 077
+mkdir -p ~/.ssh && echo "$SSH_KEY" > ~/.ssh/deploy && echo "$KNOWN_HOSTS" > ~/.ssh/known_hosts && chmod 600 ~/.ssh/deploy ~/.ssh/known_hosts
+SSH="ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
 REL="releases/$(date +%Y%m%d%H%M%S)-${GITHUB_SHA:0:7}"
 
 $SSH "$SSH_USER@$SSH_HOST" "mkdir -p ~/tbh/$REL"
