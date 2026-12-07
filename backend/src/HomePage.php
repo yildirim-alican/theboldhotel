@@ -19,6 +19,8 @@ final class HomePage
         'faq' => ['Sık sorulan sorular', 'inbox', 'Açılır soru ve yanıtlar', ['title' => ['Başlık', 1]]],
         'contact' => ['İletişim', 'inbox', 'Telefon, e-posta, adres ve iletişim sayfası bağlantısı', ['title' => ['Başlık', 1], 'text' => ['Açıklama', 3], 'link' => ['Düğme yazısı', 1]]],
     ];
+    public const HERO = ['slogan' => ['Slogan ({1} ve {2} değişen kelimelerin yeri)', 1], 'words1' => ['{1} için kelimeler (her satıra bir tane)', 6], 'words2' => ['{2} için kelimeler (her satıra bir tane)', 6]];
+
     /** Kayıt yokken sitede görünen bölümler; iletişim istenirse açılır. */
     public const DEFAULT_ON = ['about', 'rooms', 'facilities', 'location', 'landmarks', 'blog', 'faq'];
     private const LANGS = ['tr' => 'Türkçe', 'en' => 'English'];
@@ -44,6 +46,12 @@ final class HomePage
         return $out;
     }
 
+    /** Video kitaplığı (sıra: varsayılan oynatma sırası). */
+    private static function clips(): array
+    {
+        return json_decode((string)file_get_contents(TBH_ROOT . '/data/hero-clips.json'), true) ?: [];
+    }
+
     private static function setting(string $key, array $value): void
     {
         q('REPLACE INTO tbh_settings (`key`, `value`, `type`, `group`) VALUES (?,?,"json","site")', [$key, json_encode($value, JSON_UNESCAPED_UNICODE)]);
@@ -65,12 +73,12 @@ final class HomePage
         $def = self::defaults();
         $saved = self::saved();
         $text = [];
-        foreach (self::MODULES as $key => $m) $text[$key] = array_merge($def[$lang][$key] ?? [], $saved[$lang][$key] ?? []);
+        foreach (['hero' => null] + self::MODULES as $key => $m) $text[$key] = array_merge($def[$lang][$key] ?? [], $saved[$lang][$key] ?? []);
         $faqs = q('SELECT f.id, t.question, p.faq_id IS NOT NULL AS `on` FROM tbh_faqs f JOIN tbh_faq_translations t ON t.faq_id = f.id AND t.lang = ?
             LEFT JOIN tbh_faq_pages p ON p.faq_id = f.id AND p.route_key = "home" ORDER BY p.faq_id IS NULL, p.sort, f.sort, f.id', [$lang])->fetchAll();
         render('home_modules', ['title' => 'Ana sayfa', 'lang' => $lang, 'names' => self::LANGS, 'order' => self::order(), 'text' => $text,
             'opts' => array_merge($def['opts'], $saved['opts'] ?? []), 'picks' => $saved[$lang]['blog']['picks'] ?? [], 'translator' => $translator,
-            'rooms' => Labels::rooms(), 'faqs' => $faqs,
+            'rooms' => Labels::rooms(), 'faqs' => $faqs, 'clips' => self::clips(),
             'places' => q('SELECT p.id, t.name, p.walk_min FROM tbh_places p JOIN tbh_place_translations t ON t.place_id = p.id AND t.lang = "tr" WHERE p.verified = 1 AND p.walk_min > 0 AND p.walk_min < 20 ORDER BY p.sort')->fetchAll(),
             'posts' => q('SELECT slug, title FROM tbh_posts WHERE lang = ? AND status = "published" ORDER BY published_at DESC, id DESC', [$lang])->fetchAll(),
             'media' => q('SELECT id, folder FROM tbh_media ORDER BY folder, id')->fetchAll()]);
@@ -83,7 +91,7 @@ final class HomePage
         $saved = self::saved();
         $keep = $saved[$lang]['blog']['picks'] ?? [];
         $saved[$lang] = [];
-        foreach (self::MODULES as $key => $m) {
+        foreach (['hero' => [3 => self::HERO]] + self::MODULES as $key => $m) {
             foreach ($m[3] as $field => [, $rows]) {
                 $v = trim(str_replace("\r", '', (string)($_POST['t'][$key][$field] ?? '')));
                 $v = mb_substr($rows === 1 ? str_replace("\n", ' ', $v) : $v, 0, 2000);
@@ -105,6 +113,16 @@ final class HomePage
             'blog_count' => in_array($count, [3, 6], true) ? $count : 3,
         ];
         if ($picks = array_slice($strings('picks'), 0, 6)) $saved[$lang]['blog']['picks'] = $picks;
+        $library = array_column(self::clips(), 'file');
+        $clips = array_values(array_intersect($strings('clips'), $library)); // formdaki sıra korunur
+        $videos = array_filter(array_map('trim', explode("\n", (string)($_POST['hero_videos'] ?? ''))), fn($v) => preg_match('#^/media/[\w./-]+\.mp4$#', $v) && !str_contains($v, '..'));
+        $photos = array_values(array_filter($strings('hero_photos'), fn($id) => (bool)q('SELECT 1 FROM tbh_media WHERE id = ?', [$id])->fetchColumn()));
+        $saved['opts'] += [
+            'hero_mode' => ($_POST['hero_mode'] ?? '') === 'photo' ? 'photo' : 'video',
+            'hero_clips' => $clips === $library ? null : $clips,
+            'hero_videos' => implode("\n", $videos),
+            'hero_photos' => $photos,
+        ];
         self::setting('home_content', array_filter($saved));
 
         $all = array_keys(self::MODULES);

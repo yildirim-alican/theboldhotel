@@ -68,8 +68,8 @@ const others = postsFor(lang).filter((p) => p.slug !== post.slug).slice(0, 3);
       </aside>
     </div>
   </article>
-  {relRoom && <section class="sec sec--tight on-stone-low"><div class="wrap post__rel"><RoomCard room={relRoom} lang={lang} /></div></section>}
-  <section class="sec on-stone">
+  {relRoom && <section class="sec sec--tight on-stone-low" aria-label={tr ? 'İlgili oda' : 'Related room'}><div class="wrap post__rel"><RoomCard room={relRoom} lang={lang} /></div></section>}
+  <section class="sec on-stone" aria-label={tr ? 'Diğer yazılar' : 'More stories'}>
     <div class="wrap stack" style="--stack: var(--space-5)">
       <h2 class="title-md">{tr ? 'Diğer yazılar' : 'More stories'}</h2>
       <ul class="more" role="list">{others.map((o) => <li><a href={o.url}><span class="eyebrow">{kindLabel(o.kind, lang)}</span>{o.title}</a></li>)}</ul>

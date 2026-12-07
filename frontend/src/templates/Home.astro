@@ -11,10 +11,9 @@ import SectionHead from '../components/SectionHead.astro';
 import PostCard from '../components/PostCard.astro';
 import Landmarks from '../components/Landmarks.astro';
 import WorldMap from '../components/WorldMap.astro';
-import heroClips from '../data/hero-clips.json';
 import { rooms, places, ordered, pathFor, pathIn, pageText, settings as S } from '../lib/data';
 import { orderedPosts } from '../lib/posts';
-import { homeText, homeOpts, homePicks } from '../lib/home';
+import { homeText, homeOpts, homePicks, heroBackground } from '../lib/home';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('home', lang);
 const tr = lang === 'tr';
@@ -27,24 +26,15 @@ const chosen = all.filter((p: any) => picks.includes(p.slug));
 const journal = (chosen.length ? chosen : all).slice(0, homeOpts.blog_count);
 // Fotoğrafı olan odalar önce (yer tutucular sonda)
 const showcase = rooms.filter((r) => !homeOpts.rooms_hidden.includes(r.id)).sort((a, b) => (b.images?.length ? 1 : 0) - (a.images?.length ? 1 : 0));
-// ── Marka cümleleri (docs/icerik.md): ana başlık ve alt satırda değişen kelimeler. Gerçek metin (ilk kelime) HTML'de durur, diğerleri yalnızca görsel katmandır.
-const hero = tr
-  ? {
-      parts: ['Her ', 0, ' ', 1, ' değer bir İstanbul.'] as (string | number)[],
-      slots: [
-        ['konaklamanızda', 'yolculuğunuzda', 'ziyaretinizde', 'dönüşünüzde', 'gelişinizde', 'seyahatinizde', 'tatilinizde', 'kaçamağınızda', 'misafirliğinizde'],
-        ['anlatmaya', 'paylaşmaya', 'hatırlamaya', 'dönmeye', 'önermeye', 'yaşamaya', 'özlemeye', 'tanımaya', 'sevmeye', 'biriktirmeye'],
-      ],
-      bans: [['dönüşünüzde', 'dönmeye']],
-    }
-  : {
-      parts: ['Every ', 0, ', an Istanbul worth ', 1, '.'] as (string | number)[],
-      slots: [
-        ['stay', 'journey', 'visit', 'return', 'arrival', 'holiday', 'weekend', 'trip', 'getaway'],
-        ['telling', 'sharing', 'remembering', 'reliving', 'recommending', 'returning to', 'missing', 'loving', 'treasuring'],
-      ],
-      bans: [['return', 'returning to']],
-    };
+// ── Marka cümlesi (panel: Ana sayfa → Kapak). {1} ve {2} değişen kelime yuvalarıdır; ilk kelime gerçek metin olarak HTML'de durur.
+const slogan = h('hero');
+const slots = [slogan.words1, slogan.words2].map((w) => w.split('\n').map((x) => x.trim()).filter(Boolean));
+const hero = {
+  parts: slogan.slogan.split(/(\{[12]\})/).map((x) => (/^\{[12]\}$/.test(x) ? Number(x[1]) - 1 : x)) as (string | number)[],
+  slots,
+  bans: tr ? [['dönüşünüzde', 'dönmeye']] : [['return', 'returning to']],
+};
+const bg = heroBackground();
 const about = h('about');
 const globe = tr
   ? 'Dünya haritası: kıtaların ve bölgelerin kara parçalarında İstanbul fotoğrafları; İstanbul altın bir noktayla işaretli.'
@@ -55,9 +45,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <!-- 1 · HERO -->
 <section class="hero on-marble" aria-labelledby="hero-title">
-  <img class="hero__poster" src="/media/hero/the-bold-hotel-istanbul-bogaz-kiz-kulesi-dron-poster.jpg" width="1280" height="720" alt="" fetchpriority="high" decoding="async" />
+  {bg.videos.length === 0 && bg.photos.length > 0
+    ? <Picture id={bg.photos[0]} lang={lang} sizes="100vw" class="hero__poster" eager decorative />
+    : <img class="hero__poster" src="/media/hero/the-bold-hotel-istanbul-bogaz-kiz-kulesi-dron-poster.jpg" width="1280" height="720" alt="" fetchpriority="high" decoding="async" />}
+  {bg.photos.length > 0 && (
+    <div class="hero__slides" data-hero-slides data-auto={bg.videos.length === 0 ? '' : undefined} aria-hidden="true">
+      {bg.photos.map((id) => <Picture id={id} lang={lang} sizes="100vw" class="hero__slide" decorative />)}
+    </div>
+  )}
   <div class="hero__clips" data-hero-clips aria-hidden="true">
-    {heroClips.map((c) => <video class="hero__clip" muted playsinline preload="none" tabindex="-1" data-hold={c.hold} data-webm={`/media/hero/${c.file}.webm`} data-mp4={`/media/hero/${c.file}.mp4`}></video>)}
+    {bg.videos.map((v) => <video class="hero__clip" muted playsinline preload="none" tabindex="-1" data-hold={v.hold} data-webm={v.webm} data-mp4={v.mp4}></video>)}
   </div>
   <div class="hero__shade"></div>
   <div class="wrap hero__inner">
@@ -140,7 +137,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     )
   ),
   faq: (
-    <section class="sec on-stone-low"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} title={h('faq').title} /></div></section>
+    <div class="sec on-stone-low"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} title={h('faq').title} /></div></div>
   ),
   contact: (
     <section class="sec on-stone" aria-labelledby="ct-title">
@@ -164,7 +161,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .hero :global(.hero__img), .hero :global(.hero__img img) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
   /* İstanbul klipleri: fotoğrafın üstünde, gölgenin altında; sırası gelen klip yumuşakça belirir */
   .hero__clips { position: absolute; inset: 0; }
-  .hero__poster { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .hero .hero__poster, .hero :global(.hero__poster), .hero :global(.hero__poster img), .hero__slides, .hero__slides :global(.hero__slide), .hero__slides :global(img) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .hero__slides :global(.hero__slide) { opacity: 0; transition: opacity var(--d-hero) ease; }
+  .hero__slides :global(.hero__slide.is-on) { opacity: 1; }
   /* Sinematik geçiş: yeni klip hafif yakından başlayıp yavaşça geri çekilirken önceki klip yumuşakça söner */
   .hero__clip { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0; scale: 1.08; transition: opacity var(--d-hero) ease; }
   .hero__clip.is-on { opacity: 1; scale: 1; transition: opacity var(--d-hero) ease, scale var(--d-drift) var(--ease-out); }
@@ -191,7 +190,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .hero__cue { animation: hero-fade var(--d-4) ease calc(var(--stagger) * 8) both; }
     @supports (animation-timeline: scroll()) {
       .hero__inner { animation: hero-away linear both; animation-timeline: scroll(root); animation-range: 0 70svh; }
-      .hero__poster, .hero__clips { animation: hero-drift linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+      .hero :global(.hero__poster), .hero__clips, .hero__slides { animation: hero-drift linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
     }
   }
   @keyframes hero-in { from { opacity: 0; translate: 0 var(--space-5); } to { opacity: 1; translate: 0 0; } }

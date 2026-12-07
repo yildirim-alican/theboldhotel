@@ -21,7 +21,7 @@ const channels = [
 </PageHero>
 
 {shows('contact.channels') && (
-<section class="sec sec--tight on-stone">
+<section class="sec sec--tight on-stone" aria-label={tr ? 'İletişim kanalları' : 'Ways to reach us'}>
   <div class="wrap bento">
     {channels.map((c) => (
       <a class="stat ch" href={c.href} target={c.ext ? '_blank' : undefined} rel={c.ext ? 'noopener' : undefined} data-track={c.track} data-loc="contact">
@@ -34,7 +34,7 @@ const channels = [
 </section>
 )}
 
-<section class="sec sec--tight on-stone-low">
+<section class="sec sec--tight on-stone-low" aria-label={tr ? 'İletişim formu' : 'Contact form'}>
   <div class="wrap split split--even">
     <div class="stack" style="--stack: var(--space-5)">
       <h2 class="title-md">{tr ? 'Size nasıl yardımcı olabiliriz?' : 'How can we help?'}</h2>
@@ -46,7 +46,7 @@ const channels = [
   </div>
 </section>
 
-{faqsFor(routeKey).length > 0 && <section class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>}
+{faqsFor(routeKey).length > 0 && <div class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></div>}
 <style>
   .ch__i { --bi: 1.6rem; color: var(--ink); }
   .ch { text-decoration: none; align-items: center; text-align: center; gap: var(--space-2); }

@@ -1,10 +1,13 @@
 <?php use TBH\{HomePage, Labels}; $off = $translator ? 'disabled' : ''; ?>
-<header class="head"><div><p class="crumb"><a href="/admin/sayfalar">Sayfalar</a> /</p><h1>Ana sayfa</h1><p class="muted">Bölümleri sürükleyin, açıp kapatın, “Düzenle” ile içeriğini değiştirin. Kapak her zaman en üsttedir.</p></div>
-  <span class="row"><a class="btn ghost" href="/admin/sayfalar?key=home&lang=<?= e($lang) ?>">Kapak ve arama metni</a><a class="btn ghost" href="<?= e(Labels::site(Labels::path('home', $lang))) ?>" target="_blank" rel="noopener"><?= icon('eye') ?> Görüntüle</a></span></header>
+<header class="head"><div><p class="crumb"><a href="/admin/sayfalar">Sayfalar</a> /</p><h1>Ana sayfa</h1><p class="muted">Bölümleri sürükleyin, açıp kapatın, “Düzenle” ile içeriğini değiştirin. Sayfa yukarıdan aşağıya üç parçadır: kapak, bölümler, alt bilgi.</p></div>
+  <span class="row"><a class="btn ghost" href="/admin/sayfalar?key=home&lang=<?= e($lang) ?>">Arama sonucu metni</a><a class="btn ghost" href="<?= e(Labels::site(Labels::path('home', $lang))) ?>" target="_blank" rel="noopener"><?= icon('eye') ?> Görüntüle</a></span></header>
 <nav class="tabs" aria-label="Ana sayfanın dilleri"><?php foreach ($names as $code => $name): ?><a class="<?= $code === $lang ? 'on' : '' ?>" href="/admin/anasayfa?lang=<?= $code ?>"><?= e($name) ?></a><?php endforeach ?></nav>
 
 <form method="post" action="/admin/anasayfa">
   <?= csrf_field() ?><input type="hidden" name="lang" value="<?= e($lang) ?>">
+  <h2 class="zone">1 · Üst alan: kapak</h2>
+  <?php require __DIR__ . '/home_hero.php'; ?>
+  <h2 class="zone">2 · İçerik bölümleri</h2>
   <ol class="modules" data-sortable>
   <?php foreach ($order as $key => $on): [$name, $ico, $what, $fields] = HomePage::MODULES[$key]; ?>
     <li class="module">
@@ -64,5 +67,7 @@
     </li>
   <?php endforeach ?>
   </ol>
+  <h2 class="zone">3 · Alt alan</h2>
+  <div class="module"><div class="module__bar"><span class="module__ico"><?= icon('page') ?></span><div class="grow"><b>Alt bilgi</b><span class="muted">Adres, telefon, sosyal bağlantılar ve menü; her sayfada aynıdır</span></div><a class="btn sm ghost" href="/admin/ayarlar">Otel bilgileri</a><a class="btn sm ghost" href="/admin/yapi">Menü</a></div></div>
   <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></div>
 </form>

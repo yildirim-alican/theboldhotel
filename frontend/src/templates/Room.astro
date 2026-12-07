@@ -25,7 +25,7 @@ const others = rooms.filter((x) => x.id !== roomId).sort((a, b) => (b.images.len
     {r.images.slice(3).map((id: string) => <div data-lightbox="room" hidden><Picture id={id} lang={lang} sizes="100vw" /></div>)}
   </div>
 
-  <section class="sec on-stone">
+  <section class="sec on-stone" aria-label={tr ? 'Oda bilgileri' : 'Room details'}>
     <div class="wrap room-grid">
       <div class="stack" style="--stack: var(--space-8)">
         <div>
@@ -65,10 +65,10 @@ const others = rooms.filter((x) => x.id !== roomId).sort((a, b) => (b.images.len
     </div>
   </section>
 
-  {faqsFor(routeKey).length > 0 && <section class="sec on-stone-low"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>}
+  {faqsFor(routeKey).length > 0 && <div class="sec on-stone-low"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></div>}
 
   {shows('room.others') && (
-  <section class="sec on-stone">
+  <section class="sec on-stone" aria-label={tr ? 'Diğer odalar' : 'Other rooms'}>
     <div class="wrap">
       <SectionHead title={tr ? 'Diğer odalar' : 'Other rooms'} />
       <div class="grid-cards">{others.map((o) => <RoomCard room={o} lang={lang} />)}</div>

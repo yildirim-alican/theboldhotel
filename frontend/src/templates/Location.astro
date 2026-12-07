@@ -25,7 +25,7 @@ const steps = tr ? [
   <a class="btn btn--outline btn--arrow" href={`https://www.google.com/maps/dir/?api=1&destination=${S.lat},${S.lng}`} target="_blank" rel="noopener" data-track="click_directions" data-loc="location_hero">{t(lang, 'cta.directions')}</a>
 </PageHero>
 
-<section class="sec sec--tight on-stone">
+<section class="sec sec--tight on-stone" aria-label={tr ? 'Harita ve yürüme mesafeleri' : 'Map and walking distances'}>
   <div class="wrap loc">
     <MapFacade lang={lang} />
     {shows('location.walk') && (
@@ -37,7 +37,7 @@ const steps = tr ? [
 </section>
 
 {shows('location.transport') && (
-<section class="sec on-marble">
+<section class="sec on-marble" aria-label={tr ? 'Otele nasıl gelinir?' : 'How do I get to the hotel?'}>
   <div class="wrap">
     <SectionHead title={tr ? 'Otele nasıl gelinir?' : 'How do I get to the hotel?'} />
     <ol class="bento bento--quad ways" role="list">
@@ -47,7 +47,7 @@ const steps = tr ? [
 </section>
 )}
 
-{faqsFor(routeKey).length > 0 && <section class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>}
+{faqsFor(routeKey).length > 0 && <div class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></div>}
 <style>
   .loc { display: grid; gap: var(--space-7); justify-items: center; }
   .loc :global(.mf) { inline-size: min(100%, 64rem); }

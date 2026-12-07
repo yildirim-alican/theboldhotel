@@ -1,5 +1,10 @@
 {
   "tr": {
+    "hero": {
+      "slogan": "Her {1} {2} değer bir İstanbul.",
+      "words1": "konaklamanızda\nyolculuğunuzda\nziyaretinizde\ndönüşünüzde\ngelişinizde\nseyahatinizde\ntatilinizde\nkaçamağınızda\nmisafirliğinizde",
+      "words2": "anlatmaya\npaylaşmaya\nhatırlamaya\ndönmeye\nönermeye\nyaşamaya\nözlemeye\ntanımaya\nsevmeye\nbiriktirmeye"
+    },
     "about": {
       "seal": "2019’dan beri",
       "lead": "Dünyanın neresinden gelirseniz gelin, yolunuz İstanbul’da kesişir.",
@@ -19,6 +24,11 @@
     "contact": { "title": "İletişim", "text": "Sorularınız ve rezervasyon için resepsiyonumuz her saat açık.", "link": "İletişim sayfası" }
   },
   "en": {
+    "hero": {
+      "slogan": "Every {1}, an Istanbul worth {2}.",
+      "words1": "stay\njourney\nvisit\nreturn\narrival\nholiday\nweekend\ntrip\ngetaway",
+      "words2": "telling\nsharing\nremembering\nreliving\nrecommending\nreturning to\nmissing\nloving\ntreasuring"
+    },
     "about": {
       "seal": "Since 2019",
       "lead": "Wherever in the world you come from, your road crosses in Istanbul.",
@@ -37,5 +47,5 @@
     "faq": { "title": "Frequently asked questions" },
     "contact": { "title": "Contact", "text": "Our front desk is open at every hour for questions and bookings.", "link": "Contact page" }
   },
-  "opts": { "rooms_hidden": [], "places_hidden": ["mayadroom"], "facilities_photo": "dis-cephe-aksam-01", "blog_count": 3 }
+  "opts": { "rooms_hidden": [], "places_hidden": ["mayadroom"], "facilities_photo": "dis-cephe-aksam-01", "blog_count": 3, "hero_mode": "video", "hero_clips": null, "hero_videos": "", "hero_photos": ["dis-cephe-aksam-01"] }
 }

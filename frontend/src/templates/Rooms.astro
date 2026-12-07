@@ -43,7 +43,7 @@ const ordered = rooms.slice().sort((a, b) => (b.images?.length ? 1 : 0) - (a.ima
   </div>
 </section>
 )}
-{faqsFor(routeKey).length > 0 && <section class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>}
+{faqsFor(routeKey).length > 0 && <div class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></div>}
 <style>
   .rooms-bar { padding-block-end: var(--space-6); }
   .all-hotel { margin-block-start: var(--space-6); }

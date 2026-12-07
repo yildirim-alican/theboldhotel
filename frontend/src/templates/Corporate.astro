@@ -185,7 +185,7 @@ const guarantee = tr
   </div>
 </section>
 
-<section class="sec on-stone-low">
+<section class="sec on-stone-low" aria-label={tr ? 'Neden The Bold Hotel Şişli' : 'Why The Bold Hotel Şişli'}>
   <div class="wrap">
     <SectionHead title={tr ? 'Neden The Bold Hotel Şişli' : 'Why The Bold Hotel Şişli'}
       lead={tr ? 'Ortaklarımızın misafirleri için önemli olan dört konu.' : 'Four things that matter to our partners’ guests.'} />
@@ -215,7 +215,7 @@ const guarantee = tr
 </section>
 
 {audiences.map((a, i) => (
-  <section class:list={['sec', i % 2 ? 'on-stone' : 'on-stone-low']} id={a.id}>
+  <section class:list={['sec', i % 2 ? 'on-stone' : 'on-stone-low']} id={a.id} aria-label={a.title}>
     <div class:list={['wrap split', i % 2 ? 'split--rev' : null]}>
       <div class="row__media card__media" data-reveal><Picture id={a.img} lang={lang} sizes="(min-width: 900px) 58vw, 100vw" decorative /></div>
       <div class="stack aud" style="--stack: var(--space-4)" data-reveal>
@@ -286,7 +286,7 @@ const guarantee = tr
   </div>
 </section>
 
-{faqsFor(routeKey).length > 0 && <section class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>}
+{faqsFor(routeKey).length > 0 && <div class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></div>}
 
 <style>
   .small { font-size: var(--t-1); }

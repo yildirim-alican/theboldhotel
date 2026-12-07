@@ -18,7 +18,7 @@ const others = policies.filter((p) => p.slug !== policy.slug);
 ---
 <Base routeKey="policy" lang={lang} page={page}>
   <PageHero title={policy.title} lang={lang} />
-  <section class="sec sec--tight on-stone">
+  <section class="sec sec--tight on-stone" aria-label="Politika metni">
     <div class="wrap pol-grid">
       <article class="prose" set:html={policy.body} />
       <aside class="panel on-marble">
