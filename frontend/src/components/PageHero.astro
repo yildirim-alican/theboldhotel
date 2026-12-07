@@ -20,5 +20,10 @@ const { title, lead, image, lang } = Astro.props;
   .ph__act { margin-block-start: var(--space-3); }
   .ph__img { aspect-ratio: 2.618 / 1; margin-block-start: calc(var(--sec) / var(--phi)); border-radius: var(--r-panel); background: var(--surface-high); }
   .ph__img :global(picture), .ph__img :global(img) { inline-size: 100%; block-size: 100%; object-fit: cover; }
-  @media (max-width: 599px) { .ph__img { aspect-ratio: 1.618 / 1; } }
+  @media (max-width: 599px) {
+    .ph__img { aspect-ratio: 1.618 / 1; }
+    /* Dar ekranda çok satırlı giriş metni sola yaslı okunur */
+    .ph__inner { justify-items: start; text-align: start; }
+    .ph .lead { margin-inline: 0; }
+  }
 </style>

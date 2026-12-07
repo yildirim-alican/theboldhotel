@@ -51,6 +51,7 @@
     --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
     --font-body: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
     /* Modüler ölçek: oran 1.2 (360 px) → 1.25 (1440 px); gövde 16 → 17 px. Aralarda akışkan (clamp). */
+    --t-label: 0.75rem;   /* büyük harfli alan etiketi; bundan küçük yazı yok */
     --t-1: 0.8125rem;
     --t-2: 0.9375rem;
     --t-3: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);

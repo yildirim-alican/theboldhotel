@@ -36,7 +36,7 @@
   .steps p { color: var(--fg-muted); }
 
   /* Uzun metin (yazı, politika) */
-  .prose { font-size: var(--t-3); line-height: 1.75; max-inline-size: 40em; text-wrap: pretty; hyphens: manual; }
+  .prose { font-size: var(--t-3); line-height: 1.75; max-inline-size: 33em; text-wrap: pretty; hyphens: manual; }
   .prose > p:first-child { font-size: var(--t-4); line-height: 1.6; }   /* yazının girişi: biraz daha iri, editoryal açılış */
   .prose strong { font-weight: 600; }
   .prose h2 { text-wrap: balance; }

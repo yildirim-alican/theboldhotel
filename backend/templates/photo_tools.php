@@ -4,9 +4,9 @@
 .pm__grid li{position:relative;border-radius:var(--r);overflow:hidden;cursor:grab;background:var(--soft)}.pm__grid li.drag{opacity:.4}
 .pm__grid img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .pm[data-cover] .pm__grid li:first-child{grid-column:span 2;grid-row:span 2}.pm[data-cover] .pm__grid li:first-child img{height:100%}
-.pm[data-cover] .pm__grid li:first-child::after{content:"Kapak";position:absolute;top:6px;left:6px;background:var(--gold);color:var(--ink);font:600 11px system-ui;padding:2px 8px;border-radius:999px}
-.pm__acts{position:absolute;inset:auto 4px 4px auto;display:flex;gap:4px}.pm__acts button{width:30px;height:30px;border:0;border-radius:6px;background:rgba(255,255,255,.93);cursor:pointer;font:600 18px/1 system-ui;color:var(--ink)}
-.pm .row .picker-btn{width:auto;padding:5px 12px;border-style:solid;font:600 12.5px system-ui}
+.pm[data-cover] .pm__grid li:first-child::after{content:"Kapak";position:absolute;top:6px;left:6px;background:var(--gold);color:var(--ink);font:600 var(--f-xs) system-ui;padding:2px 8px;border-radius:999px}
+.pm__acts{position:absolute;inset:auto 4px 4px auto;display:flex;gap:4px}.pm__acts button{width:30px;height:30px;border:0;border-radius:6px;background:rgba(255,255,255,.93);cursor:pointer;font:600 var(--f-lg)/1 system-ui;color:var(--ink)}
+.pm .row .picker-btn{width:auto;padding:5px 12px;border-style:solid;font:600 var(--f-sm) system-ui}
 dialog.up{width:min(720px,94vw);max-height:92dvh;border:0;border-radius:var(--r-card);padding:18px 20px;background:var(--paper)}dialog.up::backdrop{background:rgba(28,33,39,.6)}dialog.up h2{margin:0}
 .up canvas{display:block;max-width:100%;max-height:44dvh;margin:10px auto;border-radius:var(--r);cursor:move;touch-action:none;background:var(--soft)}
 </style>

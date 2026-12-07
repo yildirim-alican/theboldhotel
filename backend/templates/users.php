@@ -36,7 +36,7 @@ $can = fn(string $role) => implode(', ', array_map(fn($m) => $mods[$m] ?? $m, ar
 <?php if ($notice): ?>
   <div class="flash warn" role="alert">
     <b>Geçici parola oluşturuldu — yalnızca bir kez gösterilir.</b><br>
-    Kullanıcı: <code><?= e($notice['email']) ?></code> · Parola: <code style="font-size:16px;letter-spacing:.06em"><?= e($notice['password']) ?></code><br>
+    Kullanıcı: <code><?= e($notice['email']) ?></code> · Parola: <code style="font-size:var(--f-lg);letter-spacing:.06em"><?= e($notice['password']) ?></code><br>
     <span class="muted">Güvenli bir kanaldan iletin. İlk girişte parola değiştirilmesi ve iki adımlı doğrulama kurulumu zorunludur.</span>
   </div>
 <?php endif ?>
