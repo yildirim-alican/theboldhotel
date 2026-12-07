@@ -89,6 +89,14 @@ final class Api
     {
         self::requireToken('EXPORT_TOKEN');
         $what = $_GET['what'] ?? 'site';
+        if ($what === 'upload') {
+            $file = Uploads::path((string)($_GET['id'] ?? ''));
+            if (!$file) json_out(['error' => 'not_found'], 404);
+            header('Content-Type: image/jpeg');
+            header('Content-Length: ' . filesize($file));
+            readfile($file);
+            exit;
+        }
         json_out(match ($what) {
             'media' => SiteRepository::exportMedia(),
             'redirects' => Redirects::all(),

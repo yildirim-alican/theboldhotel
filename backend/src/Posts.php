@@ -16,7 +16,7 @@ final class Posts
         if (isset($_GET['id'])) {
             $row = $id ? (q('SELECT * FROM tbh_posts WHERE id = ?', [$id])->fetch() ?: []) : ['kind' => 'guide', 'status' => 'draft', 'lang' => 'tr'];
             render('post_edit', ['title' => $id ? 'Yazıyı düzenle' : 'Yeni yazı', 'row' => $row, 'kinds' => self::KINDS, 'statuses' => self::STATUS,
-                'media' => q('SELECT id, folder FROM tbh_media ORDER BY folder, id')->fetchAll(),
+                'media' => array_values(array_filter(q('SELECT id, folder FROM tbh_media ORDER BY folder = "uploads" DESC, folder, id')->fetchAll(), fn($m) => Labels::hasMedia($m['id'], $m['folder']))),
                 'rooms' => q('SELECT r.id, t.name FROM tbh_rooms r LEFT JOIN tbh_room_translations t ON t.room_id = r.id AND t.lang = "tr" ORDER BY r.sort')->fetchAll()]);
         }
         render('posts', ['title' => 'Blog', 'kinds' => self::KINDS, 'statuses' => self::STATUS,

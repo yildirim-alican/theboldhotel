@@ -19,3 +19,6 @@ frontend/lh*.json
 
 # Ham fotoğraf kaynakları (8K, ~600 MB): depoya girmez; optimize çıktılar public/media altındadır (bkz. docs/medya.md)
 frontend/media-source/
+
+# Yayın sırasında üretilen panel yüklemeleri
+frontend/public/media/panel/

@@ -43,11 +43,12 @@ final class Labels
     }
 
     /** Sitede dosyası bulunmayan eski görsel kayıtları listelerde gösterilmez. */
-    public static function hasMedia(string $id): bool { return !self::mediaIndex() || isset(self::mediaIndex()[$id]); }
+    public static function hasMedia(string $id, string $folder = ''): bool { return $folder === Uploads::FOLDER || !self::mediaIndex() || isset(self::mediaIndex()[$id]); }
 
     /** Küçük önizleme adresi. Dosya adları kimlikten farklı olabildiği için derlemenin yayınladığı dizin okunur. */
     public static function thumb(string $folder, string $id): string
     {
+        if ($folder === Uploads::FOLDER && !isset(self::mediaIndex()[$id])) return '/admin/medya/dosya?id=' . rawurlencode($id);
         $base = self::mediaIndex()[$id] ?? "/media/$folder/the-bold-hotel-sisli-$id";
         return rtrim((string)env('MEDIA_PREVIEW_BASE', ''), '/') . "$base-480.webp";
     }

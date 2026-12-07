@@ -41,6 +41,7 @@ final class Admin
             'sayfalar' => self::pages($post),
             'odalar' => self::rooms($post),
             'medya' => self::media($post),
+            'medya/dosya' => self::mediaFile(),
             'yonlendirmeler' => self::redirects($post),
             '404' => self::notFound($post),
             'talepler' => self::leads($post),
@@ -424,7 +425,8 @@ final class Admin
             $folders = q('SELECT DISTINCT m.folder FROM tbh_room_media r JOIN tbh_media m ON m.id = r.media_id WHERE r.room_id = ?', [$id])->fetchAll(\PDO::FETCH_COLUMN);
             $images = [];
             foreach (q('SELECT id, folder FROM tbh_media ORDER BY folder, id')->fetchAll() as $m) {
-                if (!isset($used[$m['id']]) && !in_array($m['folder'], $folders, true)) continue;
+                if (!isset($used[$m['id']]) && !in_array($m['folder'], $folders, true) && $m['folder'] !== Uploads::FOLDER) continue;
+                if (!Labels::hasMedia($m['id'], $m['folder'])) continue;
                 $images[] = ['id' => $m['id'], 'pos' => $used[$m['id']] ?? null, 'src' => Labels::thumb($m['folder'], $m['id'])];
             }
             usort($images, fn($a, $b) => ($a['pos'] ?? 999) <=> ($b['pos'] ?? 999));
@@ -438,6 +440,18 @@ final class Admin
     private static function media(bool $post): never
     {
         $u = Auth::require('media');
+        if ($post && ($_POST['action'] ?? '') === 'upload') {
+            if ($u['role'] === 'translator') { flash('Fotoğraf yükleme yetkiniz yok.', 'err'); redirect('/admin/medya'); }
+            [$ok, $result] = Uploads::store($_FILES['photo'] ?? [], trim((string)($_POST['alt_tr'] ?? '')), trim((string)($_POST['alt_en'] ?? '')));
+            $ok ? flash('Fotoğraf yüklendi. Oda veya yazıda seçip Yayınla.') : flash($result, 'err');
+            redirect('/admin/medya' . ($ok ? '#m-' . $result : ''));
+        }
+        if ($post && ($_POST['action'] ?? '') === 'delete') {
+            if ($u['role'] === 'translator') redirect('/admin/medya');
+            $err = Uploads::delete((string)($_POST['id'] ?? ''));
+            $err ? flash($err, 'err') : flash('Fotoğraf silindi.');
+            redirect('/admin/medya');
+        }
         if ($post) {
             $id = (string)($_POST['id'] ?? '');
             foreach ((array)($_POST['alt'] ?? []) as $lang => $alt) {
@@ -457,7 +471,20 @@ final class Admin
         foreach (q('SELECT * FROM tbh_media_translations') as $t) $alts[$t['media_id']][$t['lang']] = $t['alt'];
         $usage = [];
         foreach (q('SELECT room_id, media_id FROM tbh_room_media') as $r) $usage[$r['media_id']][] = "oda:{$r['room_id']}";
-        render('media', ['title' => 'Görseller', 'items' => array_filter(q('SELECT * FROM tbh_media ORDER BY folder, id')->fetchAll(), fn($m) => Labels::hasMedia($m['id'])), 'alts' => $alts, 'langs' => $langs, 'usage' => $usage]);
+        render('media', ['title' => 'Görseller', 'items' => array_filter(q('SELECT * FROM tbh_media ORDER BY folder = "uploads" DESC, created_at DESC, folder, id')->fetchAll(), fn($m) => Labels::hasMedia($m['id'], $m['folder'])), 'alts' => $alts, 'langs' => $langs, 'usage' => $usage]);
+    }
+
+    /** Henüz yayınlanmamış yüklemelerin panel önizlemesi (dosya web kökü dışında durur). */
+    private static function mediaFile(): never
+    {
+        Auth::requireLogin();
+        $file = Uploads::path((string)($_GET['id'] ?? ''));
+        if (!$file) { http_response_code(404); exit; }
+        header('Content-Type: image/jpeg');
+        header('Cache-Control: private, max-age=3600');
+        header('Content-Length: ' . filesize($file));
+        readfile($file);
+        exit;
     }
 
     private static function redirects(bool $post): never

@@ -23,6 +23,10 @@ if (is_file($file)) @chmod($file, 0600);   // yedek yalnızca sahibi tarafından
 $log($code === 0 ? "Yedek: $file" : "Yedek alınamadı (kod $code) — hosting panelinin yedek özelliğini kullanın.");
 foreach (glob("$dir/db-*.sql.gz") as $old) if (filemtime($old) < strtotime('-30 days')) unlink($old);
 
+// Panelden yüklenen fotoğraflar yedek klasörüne kopyalanır
+if (!is_dir("$dir/uploads")) @mkdir("$dir/uploads", 0750, true);
+foreach (glob(TBH_ROOT . '/storage/uploads/*.jpg') ?: [] as $photo) if (!is_file("$dir/uploads/" . basename($photo))) @copy($photo, "$dir/uploads/" . basename($photo));
+
 // 3) KVKK: 2 yıldan eski talepleri anonimleştir
 $n = q("UPDATE tbh_leads SET name = 'Anonim', contact = '-', email = NULL, company = NULL, payload = NULL, notes = NULL, ip_hash = NULL, anonymized_at = NOW()
         WHERE anonymized_at IS NULL AND created_at < NOW() - INTERVAL 2 YEAR")->rowCount();
