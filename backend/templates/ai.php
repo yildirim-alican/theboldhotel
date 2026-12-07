@@ -5,7 +5,7 @@
   <div class="grid">
     <div><label for="d">Tarih</label><input id="d" type="date" name="checked_on" value="<?= date('Y-m-d') ?>"></div>
     <div><label for="en">Asistan</label><select id="en" name="engine"><?php foreach (['ChatGPT', 'Perplexity', 'Gemini', 'AI Overviews', 'Copilot', 'Claude', 'Yandex Alice'] as $x): ?><option><?= $x ?></option><?php endforeach ?></select></div>
-    <div><label for="lg">Dil</label><input id="lg" type="text" name="lang" value="tr"></div>
+    <div><label for="lg">Dil</label><select id="lg" name="lang"><option value="tr">Türkçe</option><option value="en">İngilizce</option></select></div>
     <div><label for="pos">Sıra (varsa)</label><input id="pos" type="number" name="position" min="1"></div>
   </div>
   <label for="qq">Soru</label><input id="qq" type="text" name="query" list="targets" required placeholder="Mecidiyeköy'de jakuzili otel önerir misin?">

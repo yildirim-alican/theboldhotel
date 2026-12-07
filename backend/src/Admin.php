@@ -54,6 +54,8 @@ final class Admin
             'kullanicilar' => Users::screen($post),
             'hesabim' => Users::account($post),
             'mekanlar' => Landmarks::screen($post),
+            'noktalar' => Catalog::places($post),
+            'olanaklar' => Catalog::amenities($post),
             'yayinla' => self::publish($post),
             'denetim' => self::auditLog(),
             default => (function () { http_response_code(404); exit('Bulunamadı'); })(),

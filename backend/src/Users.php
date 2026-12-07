@@ -5,43 +5,49 @@ namespace TBH;
 /** Panel: kullanıcı yönetimi (yalnızca yönetici) ve "Hesabım" (herkes: parola, oturumlar). Her POST: CSRF + yetki + denetim izi. */
 final class Users
 {
-    /** /admin/kullanicilar — liste, ekle, düzenle, kilit aç, parola sıfırla, oturumları sonlandır. */
+    /** /admin/kullanicilar — liste, ekle, düzenle, sil, kilit aç, parola sıfırla, oturumları sonlandır. */
     public static function screen(bool $post): never
     {
         $me = Auth::require('users');
         $roles = Auth::roles();
         $notice = null;
         if ($post) {
-            $action = (string)($_POST['action'] ?? '');
+            $action = (string)($_POST['do'] ?? $_POST['action'] ?? '');
             $id = (int)($_POST['id'] ?? 0);
             $target = $id ? q('SELECT * FROM tbh_users WHERE id = ?', [$id])->fetch() : null;
             if ($action === 'create') {
                 $email = mb_strtolower(trim((string)($_POST['email'] ?? '')));
                 $name = trim((string)($_POST['name'] ?? ''));
                 $role = (string)($_POST['role'] ?? '');
-                $lang = trim((string)($_POST['translator_lang'] ?? '')) ?: null;
-                if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $name === '' || !isset($roles[$role])) flash('E-posta, ad ve rol geçerli olmalı.', 'err');
+                if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $name === '' || !isset($roles[$role]) || $role === 'translator') flash('E-posta, ad ve rol geçerli olmalı.', 'err');
                 elseif (q('SELECT 1 FROM tbh_users WHERE email = ?', [$email])->fetchColumn()) flash('Bu e-posta ile bir kullanıcı zaten var.', 'err');
-                elseif ($role === 'translator' && !$lang) flash('Çevirmen için dil seçin.', 'err');
                 else {
                     $temp = Auth::temporaryPassword();
-                    q('INSERT INTO tbh_users (email, name, password_hash, must_change_password, role, translator_lang, created_by) VALUES (?,?,?,?,?,?,?)',
-                        [$email, mb_substr($name, 0, 120), password_hash($temp, PASSWORD_ARGON2ID), 1, $role, $role === 'translator' ? $lang : null, $me['id']]);
+                    q('INSERT INTO tbh_users (email, name, password_hash, must_change_password, role, created_by) VALUES (?,?,?,?,?,?)',
+                        [$email, mb_substr($name, 0, 120), password_hash($temp, PASSWORD_ARGON2ID), 1, $role, $me['id']]);
                     audit('create', 'user', $email, null, ['role' => $role]);
                     $notice = ['email' => $email, 'password' => $temp];
                 }
             } elseif ($target && $action === 'update') {
                 $role = (string)($_POST['role'] ?? '');
                 $active = !empty($_POST['active']) ? 1 : 0;
-                $lang = trim((string)($_POST['translator_lang'] ?? '')) ?: null;
-                if (!isset($roles[$role])) flash('Geçersiz rol.', 'err');
+                $name = mb_substr(trim((string)($_POST['name'] ?? '')), 0, 120) ?: $target['name'];
+                if (!isset($roles[$role]) || ($role === 'translator' && $target['role'] !== 'translator')) flash('Geçersiz rol.', 'err');
                 elseif ((int)$target['id'] === (int)$me['id'] && ($role !== 'admin' || !$active)) flash('Kendi yönetici rolünüzü veya hesabınızı kapatamazsınız.', 'err');
                 elseif (self::wouldRemoveLastAdmin($target, $role, $active)) flash('Sistemde en az bir etkin yönetici kalmalı.', 'err');
                 else {
-                    q('UPDATE tbh_users SET role = ?, active = ?, translator_lang = ? WHERE id = ?', [$role, $active, $role === 'translator' ? $lang : null, $id]);
+                    q('UPDATE tbh_users SET name = ?, role = ?, active = ?, translator_lang = IF(? = "translator", translator_lang, NULL) WHERE id = ?', [$name, $role, $active, $role, $id]);
                     if (!$active) Auth::revokeSessions($id);
                     audit('update', 'user', (string)$id, ['role' => $target['role'], 'active' => (int)$target['active']], ['role' => $role, 'active' => $active]);
                     flash('Kullanıcı güncellendi.');
+                }
+            } elseif ($target && $action === 'delete') {
+                if ((int)$target['id'] === (int)$me['id']) flash('Kendi hesabınızı silemezsiniz.', 'err');
+                elseif (self::wouldRemoveLastAdmin($target, '', 0)) flash('Sistemde en az bir etkin yönetici kalmalı.', 'err');
+                else {
+                    q('DELETE FROM tbh_users WHERE id = ?', [$id]); // oturumlar silinir; işlem geçmişi kalır
+                    audit('delete', 'user', $target['email'], ['role' => $target['role']]);
+                    flash('Kullanıcı silindi.');
                 }
             } elseif ($target && $action === 'unlock') {
                 q('UPDATE tbh_users SET failed_logins = 0, locked_until = NULL WHERE id = ?', [$id]);
@@ -70,8 +76,10 @@ final class Users
         $users = q('SELECT u.*, (SELECT COUNT(*) FROM tbh_user_sessions s WHERE s.user_id = u.id AND s.revoked_at IS NULL AND s.last_seen_at > NOW() - INTERVAL 15 MINUTE) AS live_sessions FROM tbh_users u ORDER BY u.active DESC, u.role, u.name')->fetchAll();
         $matrix = Auth::permissions();
         $attempts = q('SELECT email, ip, success, reason, created_at FROM tbh_login_attempts ORDER BY id DESC LIMIT 15')->fetchAll();
-        $langs = q('SELECT code, name FROM tbh_languages ORDER BY sort')->fetchAll();
-        render('users', ['title' => 'Kullanıcılar', 'users' => $users, 'roles' => $roles, 'matrix' => $matrix, 'attempts' => $attempts, 'langs' => $langs, 'notice' => $notice, 'me' => $me]);
+        $edit = null;
+        if (isset($_GET['id']) && !$post) foreach ($users as $u) if ((int)$u['id'] === (int)$_GET['id']) $edit = $u;
+        if (isset($_GET['id']) && !$post && (int)$_GET['id'] === 0) $edit = ['id' => 0, 'name' => '', 'email' => '', 'role' => 'editor', 'active' => 1];
+        render('users', ['title' => 'Kullanıcılar', 'users' => $users, 'roles' => $roles, 'matrix' => $matrix, 'attempts' => $attempts, 'edit' => $edit, 'notice' => $notice, 'me' => $me]);
     }
 
     /** Hedef işlem sonunda etkin yönetici kalmayacaksa true. */

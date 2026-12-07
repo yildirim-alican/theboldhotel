@@ -40,9 +40,10 @@
           <?php elseif ($key === 'location'): ?>
             <h3>Listelenen yakın noktalar</h3>
             <?php foreach ($places as $p): ?><label class="check"><input type="checkbox" name="places[]" value="<?= e($p['id']) ?>" <?= in_array($p['id'], $opts['places_hidden'], true) ? '' : 'checked' ?> <?= $off ?>> <?= e($p['name']) ?> <span class="muted">~<?= (int)$p['walk_min'] ?> dk</span></label><?php endforeach ?>
+            <a class="btn sm ghost" href="/admin/noktalar"><?= icon('edit') ?> Nokta ekle veya düzenle</a>
           <?php elseif ($key === 'landmarks'): ?>
             <h3>İçerik</h3><p class="hint">Mozaikteki yerler, fotoğraflar ve notlar ayrı ekrandan yönetilir.</p>
-            <a class="btn sm ghost" href="/admin/mekanlar"><?= icon('edit') ?> İstanbul simgeleri</a>
+            <a class="btn sm ghost" href="/admin/mekanlar"><?= icon('edit') ?> İstanbul rehberi</a>
           <?php elseif ($key === 'blog'): ?>
             <label for="blog_count">Gösterilecek yazı sayısı</label>
             <select id="blog_count" name="blog_count" <?= $off ?>><?php foreach ([3, 6] as $n): ?><option value="<?= $n ?>" <?= (int)$opts['blog_count'] === $n ? 'selected' : '' ?>><?= $n ?> yazı</option><?php endforeach ?></select>

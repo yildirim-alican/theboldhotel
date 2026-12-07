@@ -4,16 +4,18 @@ $labels = ['tr' => 'Türkçe', 'en' => 'English'];
 $byGroup = [];
 foreach ($list as $l) $byGroup[$l['collection'] ?? 'icon'][] = $l;
 ?>
-<?php if ($group !== null): $g = $groups[$group]; ?>
+<?php if ($group !== null): $isNew = $group === 'yeni'; $g = $groups[$group] ?? ['tr' => ['title' => '', 'lead' => ''], 'en' => ['title' => '', 'lead' => '']]; ?>
 <p class="crumb"><a href="/admin/mekanlar">İstanbul rehberi</a> /</p>
 <form method="post" action="/admin/mekanlar" class="card" data-modal-form>
   <?= csrf_field() ?><input type="hidden" name="action" value="group"><input type="hidden" name="group" value="<?= e($group) ?>">
-  <h2>Grup: <?= e($g['tr']['title']) ?></h2>
+  <h2><?= $isNew ? 'Yeni grup' : 'Grup: ' . e($g['tr']['title']) ?></h2>
   <div class="split even"><?php foreach ($labels as $c => $name): ?>
-    <div><label for="gt-<?= $c ?>">Grup adı (<?= $name ?>)</label><input id="gt-<?= $c ?>" type="text" name="title[<?= $c ?>]" value="<?= e($g[$c]['title']) ?>" maxlength="80">
+    <div><label for="gt-<?= $c ?>">Grup adı (<?= $name ?>)</label><input id="gt-<?= $c ?>" type="text" name="title[<?= $c ?>]" value="<?= e($g[$c]['title']) ?>" maxlength="80" required>
       <label for="gl-<?= $c ?>">Kısa açıklama</label><textarea id="gl-<?= $c ?>" name="lead[<?= $c ?>]" rows="2" maxlength="200"><?= e($g[$c]['lead']) ?></textarea></div>
   <?php endforeach ?></div>
-  <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button><a class="btn ghost" href="/admin/mekanlar" data-close>Vazgeç</a></div>
+  <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button>
+    <?php if (!$isNew && !in_array($group, $builtin, true)): ?><button class="btn danger" name="delete" value="1" onclick="return confirm('Grup silinsin mi?')" formnovalidate>Grubu sil</button><?php endif ?>
+    <a class="btn ghost" href="/admin/mekanlar" data-close>Vazgeç</a></div>
 </form>
 
 <?php elseif ($edit): $r = $edit['row']; ?>
@@ -41,7 +43,7 @@ foreach ($list as $l) $byGroup[$l['collection'] ?? 'icon'][] = $l;
 
 <?php else: ?>
 <header class="head"><div><h1>İstanbul rehberi</h1><p class="muted">Ana sayfadaki “İstanbul’da nereye?” bölümü. Bir yere tıklayın; sırayı ve grubu sürükleyerek değiştirin.</p></div>
-  <span class="row"><input type="search" class="search" placeholder="Yer ara" aria-label="Yer ara" data-filter=".places li"><a class="btn gold" href="?id=yeni-yer" data-modal><?= icon('plus') ?> Yeni yer</a></span></header>
+  <span class="row"><input type="search" class="search" placeholder="Yer ara" aria-label="Yer ara" data-filter=".places li"><a class="btn ghost" href="?group=yeni" data-modal><?= icon('plus') ?> Yeni grup</a><a class="btn gold" href="?id=yeni-yer" data-modal><?= icon('plus') ?> Yeni yer</a></span></header>
 <form method="post">
   <?= csrf_field() ?><input type="hidden" name="action" value="arrange">
   <ol class="modules" data-sortable>

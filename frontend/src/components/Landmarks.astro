@@ -14,8 +14,10 @@ const saved: any = S.landmark_groups ?? {};
 const text: any = (groupDefaults as any)[lang] ?? groupDefaults.en;
 const SPANS: Record<string, number[]> = { near: [7, 5, 5, 7, 6, 6, 12], business: [7, 5, 6, 6, 12], icon: [4, 4, 4, 3, 5, 4, 6, 6, 6, 6, 6, 6], smart: [7, 5, 6, 6] };
 const groups = ((saved.order ?? groupDefaults.order) as string[])
-  .map((key) => ({ key, ...text[key], ...(saved[lang]?.[key] ?? {}), spans: SPANS[key] ?? [], items: all.filter((l) => (l.collection ?? 'icon') === key) }))
-  .filter((g) => g.items.length);
+  .map((key) => ({ key, ...text[key], ...(saved[lang]?.[key] ?? {}), items: all.filter((l) => (l.collection ?? 'icon') === key) }))
+  .filter((g) => g.items.length && g.title)
+  // Panelden eklenen gruplarda satırlar ikişer dolar; tek kalan karo satırı kaplar
+  .map((g) => ({ ...g, spans: SPANS[g.key] ?? g.items.map((_: any, i: number, a: any[]) => (i === a.length - 1 && i % 2 === 0 ? 12 : [7, 5, 6, 6][i % 4])) }));
 const tones = ['marble', 'sand', 'ink', 'gold'];
 // Açık/parlak gökyüzü fotoğraflarında başlık ve not okunurluğu için daha güçlü üst örtü
 const STRONG_SCRIM = new Set(['trump-towers']);
@@ -83,7 +85,7 @@ const imgOf = (l: any) => { const m = l.media && media[l.media]; return m ? { sr
 <style>
   .lm__head { display: grid; justify-items: center; text-align: center; gap: var(--space-3); margin-block-end: var(--space-8); }
   .lm__head .lead { max-inline-size: 36em; margin: 0; }
-  .lm__group[data-k='near'], .lm__group[data-k='business'], .lm__group[data-k='smart'] { --h: 21rem; }
+  .lm__group:not([data-k='icon']) { --h: 21rem; }
   /* Fotoğrafçı adı: sağ altta küçük etiket (karoyla birlikte hareket eder); yalnızca ad; lisans türü yazılmaz, bağlantı kaynağa gider */
   .lm__by { position: absolute; z-index: 3; inset-block-end: var(--space-3); inset-inline-end: var(--space-3); max-inline-size: 46%; display: flex; gap: var(--space-2); align-items: baseline; padding: 0.2rem 0.6rem; border-radius: var(--r-pill); background: color-mix(in srgb, var(--marble) 55%, transparent); color: var(--on-marble); font-size: 0.6875rem; line-height: 1.3; text-decoration: none; white-space: nowrap; pointer-events: auto; }
   .lm__tile .lm__by span { overflow: hidden; text-overflow: ellipsis; text-transform: none; letter-spacing: 0; color: inherit; font-size: inherit; }

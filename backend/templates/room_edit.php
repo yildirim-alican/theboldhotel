@@ -24,6 +24,7 @@
     <label class="check"><input type="checkbox" name="verified" value="1" <?= !empty($room['verified']) ? 'checked' : '' ?>> Büyüklük, yatak ve fotoğraflar otelce doğrulandı</label>
   </div>
   <div class="card"><h2>Olanaklar</h2>
+    <p class="hint">Listede olmayan olanak <a href="/admin/olanaklar">Olanaklar</a> ekranından eklenir.</p>
     <input type="hidden" name="amenities_sent" value="1">
     <div class="checkgrid"><?php foreach ($amenities as $a): ?><label class="check"><input type="checkbox" name="amenities[]" value="<?= e($a['id']) ?>" <?= $a['on'] ? 'checked' : '' ?>> <?= e($a['name']) ?></label><?php endforeach ?></div>
   </div>
