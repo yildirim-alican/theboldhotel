@@ -113,7 +113,7 @@ final class Admin
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
             fputcsv($out, ['Bölüm', 'Durum', 'Kontrol', 'Açıklama']);
-            foreach ($checks as $c) fputcsv($out, [$c['group'], ['ok' => 'İyi', 'warn' => 'Dikkat', 'bad' => 'Sorun'][$c['level']], $c['title'], $c['detail']]);
+            foreach ($checks as $c) fputcsv($out, [$c['group'], ['ok' => 'İyi', 'warn' => 'Dikkat', 'bad' => 'Sorun', 'later' => 'Sonra'][$c['level']], $c['title'], $c['detail']]);
             exit;
         }
         render('health', ['title' => 'Site sağlığı', 'checks' => $checks, 'score' => Health::score($checks), 'probe' => isset($_GET['olc']) ? Health::probe() : null]);

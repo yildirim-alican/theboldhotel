@@ -1,6 +1,6 @@
 <?php
 use TBH\{Auth, Labels};
-$todo = array_values(array_filter($checks, fn($c) => $c['level'] !== 'ok'));
+$todo = array_values(array_filter($checks, fn($c) => !in_array($c['level'], ['ok', 'later'], true)));
 usort($todo, fn($a, $b) => ($a['level'] === 'bad' ? 0 : 1) <=> ($b['level'] === 'bad' ? 0 : 1));
 $max = max(1, ...array_values($days));
 ?>

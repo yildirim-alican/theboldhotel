@@ -131,7 +131,8 @@ final class Structure
             $desc = $lang === 'tr' ? "$name, Mecidiyeköy Şişli'de $hotel'de. 7/24 resepsiyon, metroya yürüme mesafesi; müsaitlik ve rezervasyon için bize ulaşın."
                 : "$name at $hotel in Mecidiyeköy, Istanbul. 24/7 reception and walking distance to the metro; contact us for availability and booking.";
             q('INSERT INTO tbh_room_translations (room_id, lang, name, title, description, summary, highlight, view) VALUES (?,?,?,?,?,?,"","")',
-                [$id, $lang, $name, Seo::title($name . ($lang === 'tr' ? ' Şişli' : ' in Sisli')), Seo::description($desc), $summary]);
+                [$id, $lang, $name, Seo::title($name . ($lang === 'tr' ? ' Şişli' : ' in Sisli')),
+                    Seo::description($desc . ($lang === 'tr' ? ' Konforlu ve güvenli konaklama.' : ' A comfortable and safe stay.')), $summary]);
         }
         audit('create', 'room', $id);
         return [true, $id];

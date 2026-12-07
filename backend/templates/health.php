@@ -1,5 +1,5 @@
 <?php
-$levels = ['ok' => ['İyi', 'good'], 'warn' => ['Dikkat', 'warn'], 'bad' => ['Sorun', 'bad']];
+$levels = ['ok' => ['İyi', 'good'], 'warn' => ['Dikkat', 'warn'], 'bad' => ['Sorun', 'bad'], 'later' => ['Sonra', '']];
 $groups = [];
 foreach ($checks as $c) $groups[$c['group']][] = $c;
 $tally = array_count_values(array_column($checks, 'level'));

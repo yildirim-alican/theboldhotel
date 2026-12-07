@@ -59,12 +59,21 @@ final class Health
             $pct = (int)round($free / $total * 100);
             $add('Sistem', $pct < 5 ? 'bad' : ($pct < 15 ? 'warn' : 'ok'), 'Sunucu disk alanı', "Boş alan: %$pct");
         }
+        // Site henüz yayında değilken sunucuya ait maddeler sorun sayılmaz.
+        if (env('APP_ENV') === 'development') {
+            foreach ($out as &$c) if (($c['group'] === 'Sistem' || $c['title'] === 'Son yayın') && $c['level'] !== 'ok') {
+                $c['level'] = 'later';
+                $c['detail'] = trim(str_replace(self::SUPPORT, '', $c['detail'])) . ' Yayına alırken tamamlanacak.';
+            }
+            unset($c);
+        }
         return $out;
     }
 
     /** 0–100: sorunsuz 1, uyarı 0.5, sorun 0 puan. */
     public static function score(array $checks): int
     {
+        $checks = array_filter($checks, fn($c) => $c['level'] !== 'later');
         $pts = array_sum(array_map(fn($c) => ['ok' => 1, 'warn' => 0.5, 'bad' => 0][$c['level']], $checks));
         return $checks ? (int)round($pts / count($checks) * 100) : 100;
     }

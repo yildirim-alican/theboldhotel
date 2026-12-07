@@ -3,7 +3,7 @@
 import Picture from '../components/Picture.astro';
 import FAQ from '../components/FAQ.astro';
 import PageHero from '../components/PageHero.astro';
-import { media, pageText, pathFor } from '../lib/data';
+import { media, pageText, pathFor, rooms } from '../lib/data';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('gallery', lang);
 const tr = lang === 'tr';
@@ -18,15 +18,22 @@ const groups: [string, string, string[]][] = [
   ['jakuzi', 'Deluxe Jacuzzi', ['rooms/jakuzili-lux-suit']],
 ];
 const all = Object.entries(media);
+// Panelden eklenen odaların fotoğrafları yukarıdaki klasörlerde değilse kendi başlığıyla listelenir.
+const folders = groups.flatMap(([, , p]) => p);
+const extra = rooms.map((r) => ({ id: `oda-${r.id}`, name: r.i18n[lang]?.name, ids: (r.images ?? []).filter((i: string) => media[i] && !folders.some((p) => media[i].folder.startsWith(p))) }))
+  .filter((r) => r.name && r.ids.length);
+const sections = [
+  ...groups.map(([id, name, prefixes]) => ({ id, name, items: all.filter(([, m]) => prefixes.some((p) => m.folder.startsWith(p))) })),
+  ...extra.map((r) => ({ id: r.id, name: r.name, items: r.ids.map((i: string) => [i, media[i]] as const) })),
+].filter((s) => s.items.length > 0);
 ---
 <PageHero title={tx.h1} lead={tx.summary} lang={lang} />
 <nav class="wrap g-nav" aria-label={tr ? 'Galeri bölümleri' : 'Gallery sections'}>
-  {groups.map(([id, name]) => <a class="chip" href={`#${id}`}>{name}</a>)}
+  {sections.map(({ id, name }) => <a class="chip" href={`#${id}`}>{name}</a>)}
 </nav>
 <div class="on-stone">
-{groups.map(([id, name, prefixes]) => {
-  const items = all.filter(([, m]) => prefixes.some((p) => m.folder.startsWith(p)));
-  return items.length > 0 && (
+{sections.map(({ id, name, items }) => {
+  return (
     <section class="sec sec--tight g-sec" id={id} aria-labelledby={`h-${id}`}>
       <div class="wrap">
         <div class="g-head"><h2 id={`h-${id}`}>{name}</h2></div>

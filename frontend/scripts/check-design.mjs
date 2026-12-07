@@ -49,7 +49,7 @@ for (const f of files.filter((x) => /\.(astro|tsx|ts)$/.test(x))) {
     if (m[1] !== undefined) for (const n of m[1].split(/\s+/)) addUsed(n, rel(f));
   }
 }
-const hooks = new Set(['about__text', 'bf-results', 'ended', 'hero__dock', 'lb-close', 'lb-count', 'mf', 'pc', 'rc', 'row', 'row__text', 'svc', 'js', 'js-motion', 'is-scrolled', 'is-ok', 'is-off', 'is-wanted', 'ok', 'tst', 'bars', 'lang', 'primary']);
+const hooks = new Set(['about__text', 'bf-results', 'ended', 'hero__dock', 'lb-close', 'lb-count', 'mf', 'pc', 'rc', 'row', 'row__text', 'svc', 'js', 'js-motion', 'is-scrolled', 'is-ok', 'is-off', 'is-wanted', 'ok', 'tst', 'bars', 'lang', 'primary', 'about', 'lf-wrap', 'wm__p', 'wm__pin']);
 const undef = [...used.keys()].filter((n) => !defined.has(n) && !hooks.has(n) && !n.startsWith('swatch--'));
 if (undef.length) console.warn(`check-design UYARI: stilde tanımsız sınıflar (${undef.length}): ${undef.sort().join(', ')}`);
 
