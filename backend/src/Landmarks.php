@@ -51,7 +51,8 @@ final class Landmarks
             foreach (q('SELECT * FROM tbh_landmark_translations WHERE landmark_id = ?', [$id]) as $t) $tx[$t['lang']] = $t;
             $edit = ['id' => $id, 'row' => $row ?: ['art' => 'hagia', 'category' => 'monument', 'collection' => 'icon', 'verified' => 1, 'active' => 1, 'sort' => 99, 'media_id' => null], 'tx' => $tx, 'isNew' => !$row];
         }
-        $media = q('SELECT id FROM tbh_media ORDER BY id')->fetchAll(\PDO::FETCH_COLUMN);
+        $media = [];
+        foreach (q('SELECT id, folder FROM tbh_media ORDER BY folder, id')->fetchAll() as $m) if (Labels::hasMedia($m['id'], $m['folder'])) $media[$m['id']] = Labels::thumb($m['folder'], $m['id']);
         $list = q('SELECT l.*, t.name, t.district FROM tbh_landmarks l LEFT JOIN tbh_landmark_translations t ON t.landmark_id = l.id AND t.lang = "tr" ORDER BY l.sort, l.id')->fetchAll();
         render('landmarks', ['title' => 'İstanbul simgeleri', 'list' => $list, 'langs' => $langs, 'edit' => $edit, 'arts' => self::ARTS, 'categories' => self::CATEGORIES, 'collections' => self::COLLECTIONS, 'media' => $media]);
     }

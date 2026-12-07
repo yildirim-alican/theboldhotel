@@ -60,6 +60,12 @@ label.check{display:flex;gap:8px;align-items:center;font-weight:400}.checkgrid{d
 .sortable{list-style:none;margin:10px 0;padding:0}.sortable li{display:flex;gap:10px;align-items:center;padding:9px 12px;margin-bottom:6px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}.sortable li.drag{opacity:.5;border-style:dashed}
 .sortable .grow{flex:1;min-width:0}.sortable .grow b,.sortable .grow .muted{display:block}.sortable li>label.check{flex:1;margin:0}.grip{cursor:grab;color:var(--ink-muted)}
 .sortable img,.noimg{width:96px;height:64px;object-fit:cover;border-radius:8px;flex:none}.noimg{display:grid;place-items:center;background:var(--stone-low);font-size:11px;color:var(--ink-muted)}
+.picker-btn{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px dashed var(--line-strong);border-radius:var(--r);background:#fff;cursor:pointer;font:inherit;text-align:left;width:100%}.picker-btn img{width:96px;height:64px;object-fit:cover;border-radius:8px}
+.toolbar .picker-btn{width:auto;padding:5px 12px;border:1px solid var(--ink);border-radius:999px;font:600 12px system-ui}
+dialog.picker{width:min(920px,94vw);max-height:86vh;border:0;border-radius:var(--r-card);padding:18px;background:var(--paper)}dialog.picker::backdrop{background:rgba(28,33,39,.55)}
+.picker-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.picker-grid button{padding:4px;border:2px solid transparent;border-radius:var(--r);background:none;cursor:pointer;font-size:11px;color:var(--ink-muted)}.picker-grid button:hover,.picker-grid button[aria-pressed=true]{border-color:var(--gold)}.picker-grid img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block}
+.thumbs.sortable{margin:10px 0}.thumbs.sortable li{display:block;padding:6px;margin:0;cursor:grab}.thumbs.sortable img{width:100%;height:auto}.thumbs.sortable li:has(input:not(:checked)){opacity:.55}
+.toolbar{position:sticky;top:0;z-index:2;background:var(--paper);padding:6px 0}.toolbar .sep{width:1px;background:var(--line);margin:0 4px}
 /* Giriş ekranı */
 .bare{min-height:100vh;display:grid;place-items:center;padding:28px 16px;background:radial-gradient(56rem 34rem at 88% 0%,rgba(201,162,74,.22),transparent 70%),radial-gradient(44rem 30rem at 0% 100%,rgba(201,162,74,.10),transparent 70%),var(--marble);color:var(--on-marble)}
 .login{inline-size:min(440px,100%);display:grid;gap:22px;justify-items:center}.login .logo{inline-size:min(260px,70%);block-size:auto}.login .logo-fallback{font:700 28px "Fraunces",Georgia,serif;letter-spacing:.06em;color:var(--gold-bright)}
@@ -113,8 +119,29 @@ document.querySelectorAll('[data-sortable]').forEach(list => {
     if (other) { b.dataset.move === '-1' ? other.before(li) : other.after(li); b.focus(); } });
   list.addEventListener('dragstart', e => { drag = e.target.closest('li'); drag.classList.add('drag'); });
   list.addEventListener('dragover', e => { const li = e.target.closest('li'); if (!drag || !li) return; e.preventDefault();
-    if (li !== drag) { const r = li.getBoundingClientRect(); e.clientY < r.top + r.height / 2 ? li.before(drag) : li.after(drag); } });
+    if (li !== drag) { const r = li.getBoundingClientRect(); (list.dataset.sortable === 'grid' ? e.clientX < r.left + r.width / 2 : e.clientY < r.top + r.height / 2) ? li.before(drag) : li.after(drag); } });
   list.addEventListener('dragend', () => { drag?.classList.remove('drag'); drag = null; });
+});
+// Fotoğraf seçici: <select data-photo> yerine küçük resimli, aranabilir pencere
+document.querySelectorAll('select[data-photo]').forEach(sel => {
+  const btn = Object.assign(document.createElement('button'), { type: 'button', className: 'picker-btn' });
+  const dlg = Object.assign(document.createElement('dialog'), { className: 'picker' });
+  dlg.setAttribute('aria-label', 'Fotoğraf seç');
+  dlg.innerHTML = '<div class="head"><input type="search" class="search" placeholder="Fotoğraf ara" aria-label="Fotoğraf ara"><span class="row"><a href="/admin/medya" target="_blank">Yeni fotoğraf yükle ↗</a><button type="button" class="btn sm ghost" data-close>Kapat</button></span></div><div class="picker-grid"></div>';
+  const grid = dlg.querySelector('.picker-grid'), search = dlg.querySelector('input');
+  const label = () => { const o = sel.selectedOptions[0]; btn.replaceChildren();
+    if (o?.dataset.thumb) btn.append(Object.assign(new Image(), { src: o.dataset.thumb, alt: '' }));
+    btn.append(o?.dataset.thumb ? o.textContent + ' · değiştir' : sel.options[0].textContent); };
+  const fill = () => grid.replaceChildren(...[...sel.options].filter(o => o.textContent.toLocaleLowerCase('tr').includes(search.value.toLocaleLowerCase('tr'))).map(o => {
+    const b = Object.assign(document.createElement('button'), { type: 'button' }); b.setAttribute('aria-pressed', o.value === sel.value);
+    if (o.dataset.thumb) b.append(Object.assign(new Image(), { src: o.dataset.thumb, alt: '', loading: 'lazy' }));
+    b.append(o.textContent);
+    b.addEventListener('click', () => { sel.value = o.value; dlg.close(); label(); sel.dispatchEvent(new Event('change')); label(); });
+    return b; }));
+  btn.addEventListener('click', () => { search.value = ''; fill(); dlg.showModal(); });
+  search.addEventListener('input', fill);
+  dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+  sel.hidden = true; sel.after(btn); document.body.append(dlg); label();
 });
 // Canlı karakter sayaçları: data-count="title|description"
 document.querySelectorAll('[data-count]').forEach(el => {

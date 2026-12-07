@@ -24,7 +24,7 @@
     <div><label for="lm-col">Bölüm</label><select id="lm-col" name="collection"><?php foreach ($collections as $k => $label): ?><option value="<?= e($k) ?>" <?= $k === ($r['collection'] ?? 'icon') ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach ?></select></div>
     <div><label for="lm-sort">Sıra</label><input id="lm-sort" type="number" name="sort" value="<?= (int)$r['sort'] ?>" min="0" max="999"></div>
   </div>
-  <label for="lm-media">Fotoğraf (isteğe bağlı)</label><select id="lm-media" name="media_id"><option value="">Çizim kullanılsın</option><?php foreach ($media as $m): ?><option value="<?= e($m) ?>" <?= ($r['media_id'] ?? '') === $m ? 'selected' : '' ?>><?= e(str_replace('-', ' ', $m)) ?></option><?php endforeach ?></select>
+  <label for="lm-media">Fotoğraf (isteğe bağlı)</label><select id="lm-media" name="media_id" data-photo><option value="">Çizim kullanılsın</option><?php foreach ($media as $m => $thumb): ?><option value="<?= e($m) ?>" data-thumb="<?= e($thumb) ?>" <?= ($r['media_id'] ?? '') === $m ? 'selected' : '' ?>><?= e(str_replace('-', ' ', $m)) ?></option><?php endforeach ?></select>
   <div class="row" style="margin-top:10px">
     <label class="row" style="margin:0;font-weight:400"><input type="checkbox" name="verified" value="1" <?= $r['verified'] ? 'checked' : '' ?>> bilgiler doğrulandı</label>
     <label class="row" style="margin:0;font-weight:400"><input type="checkbox" name="active" value="1" <?= $r['active'] ? 'checked' : '' ?>> etkin</label>

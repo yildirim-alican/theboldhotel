@@ -12,11 +12,12 @@ $pretty = fn(array $m) => str_replace('-', ' ', $m['id']);
     <label for="title">Başlık</label><input id="title" type="text" name="title" value="<?= e($row['title'] ?? '') ?>" required>
     <label id="body-label">Yazı</label>
     <div class="toolbar" role="toolbar" aria-label="Biçimlendirme">
-      <?php foreach (['p' => 'Paragraf', 'h2' => 'Başlık', 'h3' => 'Alt başlık', 'bold' => 'Kalın', 'italic' => 'Eğik', 'insertUnorderedList' => 'Liste', 'link' => 'Bağlantı', 'unlink' => 'Bağlantıyı kaldır'] as $cmd => $t): ?><button type="button" class="btn sm ghost" data-cmd="<?= $cmd ?>"><?= $t ?></button><?php endforeach ?>
-      <select id="insert-image" aria-label="Yazıya görsel ekle" style="width:auto"><option value="">Görsel ekle…</option><?php foreach ($media as $m): ?><option value="<?= e($m['id']) ?>"><?= e($pretty($m)) ?></option><?php endforeach ?></select>
+      <?php foreach (['p' => 'Paragraf', 'h2' => 'Başlık', 'h3' => 'Alt başlık', '|1', 'bold' => 'Kalın', 'italic' => 'Eğik', 'link' => 'Bağlantı', 'unlink' => 'Bağlantıyı kaldır', '|2', 'insertUnorderedList' => 'Liste', 'insertOrderedList' => 'Numaralı liste', 'blockquote' => 'Alıntı', '|3', 'undo' => '↶ Geri al', 'redo' => '↷ Yinele'] as $cmd => $t): ?><?php if (is_int($cmd)): ?><span class="sep"></span><?php else: ?><button type="button" class="btn sm ghost" data-cmd="<?= $cmd ?>"><?= $t ?></button><?php endif ?><?php endforeach ?>
+      <select id="insert-image" data-photo aria-label="Yazıya görsel ekle"><option value="">Görsel ekle…</option><?php foreach ($media as $m): ?><option value="<?= e($m['id']) ?>" data-thumb="<?= e($images[$m['id']]) ?>"><?= e($pretty($m)) ?></option><?php endforeach ?></select>
     </div>
     <div class="editor" id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="body-label"></div>
     <textarea id="body" name="body" hidden><?= e($row['body'] ?? '') ?></textarea>
+    <p class="hint" id="words"></p>
     <p class="hint">İlk paragrafta konuyu, kimin için olduğunu ve varsa tarihleri 2–3 cümlede net yazın.</p>
     <label for="seo_title">Arama sonucu başlığı</label><input id="seo_title" type="text" name="seo_title" data-count="title" value="<?= e($row['seo_title'] ?? '') ?>"><div id="seo_title-c" class="counter"></div>
     <label for="description">Arama sonucu açıklaması</label><textarea id="description" name="description" data-count="description" rows="3"><?= e($row['description'] ?? '') ?></textarea><div id="description-c" class="counter"></div>
@@ -29,8 +30,7 @@ $pretty = fn(array $m) => str_replace('-', ' ', $m['id']);
     <div class="card">
       <label for="status">Durum</label><select id="status" name="status"><?php foreach ($statuses as $k => $v): ?><option value="<?= $k ?>" <?= ($row['status'] ?? '') === $k ? 'selected' : '' ?>><?= $v ?></option><?php endforeach ?></select>
       <label for="kind">Tür</label><select id="kind" name="kind"><?php foreach ($kinds as $k => $v): ?><option value="<?= $k ?>" <?= ($row['kind'] ?? '') === $k ? 'selected' : '' ?>><?= $v ?></option><?php endforeach ?></select>
-      <label for="cover">Kapak görseli</label><select id="cover" name="cover"><option value="">Seçin</option><?php foreach ($media as $m): ?><option value="<?= e($m['id']) ?>" <?= ($row['cover'] ?? '') === $m['id'] ? 'selected' : '' ?>><?= e($pretty($m)) ?></option><?php endforeach ?></select>
-      <img id="cover-preview" alt="" style="display:none;width:100%;margin-top:8px;border-radius:10px">
+      <label for="cover">Kapak görseli</label><select id="cover" name="cover" data-photo><option value="">Kapak fotoğrafı seçin</option><?php foreach ($media as $m): ?><option value="<?= e($m['id']) ?>" data-thumb="<?= e($images[$m['id']]) ?>" <?= ($row['cover'] ?? '') === $m['id'] ? 'selected' : '' ?>><?= e($pretty($m)) ?></option><?php endforeach ?></select>
       <label for="related_room">İlgili oda</label><select id="related_room" name="related_room"><option value="">Yok</option><?php foreach ($rooms as $r): ?><option value="<?= e($r['id']) ?>" <?= ($row['related_room'] ?? '') === $r['id'] ? 'selected' : '' ?>><?= e($r['name']) ?></option><?php endforeach ?></select>
     </div>
     <div class="card" id="campaign">
@@ -55,17 +55,23 @@ $pretty = fn(array $m) => str_replace('-', ' ', $m['id']);
   editor.append(...doc.body.childNodes);
   document.execCommand('defaultParagraphSeparator', false, 'p');
   let touched = false;
-  editor.addEventListener('input', () => touched = true);
+  const words = () => { const n = (editor.innerText.match(/\S+/g) || []).length; document.getElementById('words').textContent = n + ' sözcük · yaklaşık ' + Math.max(1, Math.round(n / 200)) + ' dk okuma'; };
+  editor.addEventListener('input', () => { touched = true; words(); });
+  words();
+  let caret = null;
+  document.addEventListener('selectionchange', () => { const s = getSelection(); if (s.rangeCount && editor.contains(s.anchorNode)) caret = s.anchorNode; });
   document.querySelectorAll('[data-cmd]').forEach(b => b.addEventListener('mousedown', e => {
     e.preventDefault(); editor.focus(); const c = b.dataset.cmd; touched = true;
-    if (['p', 'h2', 'h3'].includes(c)) document.execCommand('formatBlock', false, c);
+    if (['p', 'h2', 'h3', 'blockquote'].includes(c)) document.execCommand('formatBlock', false, c);
     else if (c === 'link') { const url = prompt('Bağlantı adresi (https://… veya /sayfa/)'); if (url && /^(https:\/\/|\/|mailto:|tel:)/.test(url)) document.execCommand('createLink', false, url); }
     else document.execCommand(c);
   }));
   document.getElementById('insert-image').addEventListener('change', e => {
     const id = e.target.value; if (!id) return; e.target.value = '';
     const img = Object.assign(document.createElement('img'), { src: images[id], alt: '' }); img.dataset.media = id;
-    const p = document.createElement('p'); p.append(img); editor.append(p); touched = true;
+    const p = document.createElement('p'); p.append(img);
+    let at = caret; while (at && at.parentNode !== editor) at = at.parentNode;   // imlecin bulunduğu bloğun altına
+    at ? at.after(p) : editor.append(p); touched = true;
   });
   // Düz metin yapıştır: dış kaynaklardan biçim kalıntısı gelmesin
   editor.addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); });
@@ -77,9 +83,8 @@ $pretty = fn(array $m) => str_replace('-', ' ', $m['id']);
     copy.querySelectorAll('i').forEach(b => { const s = document.createElement('em'); s.append(...b.childNodes); b.replaceWith(s); });
     body.value = copy.innerHTML;
   });
-  const cover = document.getElementById('cover'), preview = document.getElementById('cover-preview');
   const kind = document.getElementById('kind'), campaign = document.getElementById('campaign');
-  const sync = () => { preview.src = images[cover.value] || ''; preview.style.display = cover.value ? 'block' : 'none'; campaign.hidden = kind.value !== 'campaign'; };
-  cover.addEventListener('change', sync); kind.addEventListener('change', sync); sync();
+  const sync = () => { campaign.hidden = kind.value !== 'campaign'; };
+  kind.addEventListener('change', sync); sync();
 })();
 </script>

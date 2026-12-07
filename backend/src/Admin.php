@@ -419,8 +419,6 @@ final class Admin
                 }
                 if (isset($_POST['images_sent'])) {
                     $chosen = array_values(array_filter((array)($_POST['images'] ?? []), 'is_string'));
-                    $pos = fn($m) => (int)($_POST['pos'][$m] ?? 0) ?: 999;
-                    usort($chosen, fn($a, $b) => $pos($a) <=> $pos($b));
                     q('DELETE FROM tbh_room_media WHERE room_id = ?', [$id]);
                     $n = 0;
                     foreach ($chosen as $mid) if (q('SELECT 1 FROM tbh_media WHERE id = ?', [$mid])->fetchColumn()) q('INSERT INTO tbh_room_media (room_id, media_id, sort) VALUES (?,?,?)', [$id, $mid, $n++]);

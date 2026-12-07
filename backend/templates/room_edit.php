@@ -29,12 +29,12 @@
     <div class="checkgrid"><?php foreach ($amenities as $a): ?><label class="check"><input type="checkbox" name="amenities[]" value="<?= e($a['id']) ?>" <?= $a['on'] ? 'checked' : '' ?>> <?= e($a['name']) ?></label><?php endforeach ?></div>
   </div>
   <div class="card"><h2>Fotoğraflar</h2>
-    <p class="hint">Sitede görünecek fotoğrafları işaretleyin. Sıra numarası küçük olan önce gösterilir.</p>
+    <p class="hint">Sitede görünecek fotoğrafları işaretleyin ve sürükleyerek sıralayın; ilk sıradaki kapak olur. <a href="/admin/medya" target="_blank">Yeni fotoğraf yükle ↗</a></p>
     <input type="hidden" name="images_sent" value="1">
-    <div class="thumbs"><?php foreach ($images as $m): ?>
-      <div><img src="<?= e($m['src']) ?>" alt="<?= e($m['id']) ?>" loading="lazy" width="160" height="107">
-        <span class="row"><input type="checkbox" name="images[]" value="<?= e($m['id']) ?>" aria-label="<?= e($m['id']) ?> göster" <?= $m['pos'] ? 'checked' : '' ?>><input type="number" min="1" name="pos[<?= e($m['id']) ?>]" value="<?= e($m['pos']) ?>" aria-label="Sıra"></span></div>
-    <?php endforeach ?></div>
+    <ul class="thumbs sortable" data-sortable="grid"><?php foreach ($images as $m): ?>
+      <li draggable="true"><img src="<?= e($m['src']) ?>" alt="<?= e($m['id']) ?>" loading="lazy" width="160" height="107">
+        <span class="row"><label class="check"><input type="checkbox" name="images[]" value="<?= e($m['id']) ?>" aria-label="<?= e($m['id']) ?> göster" <?= $m['pos'] ? 'checked' : '' ?>> göster</label><button type="button" class="btn sm ghost" data-move="-1" aria-label="Öne al">←</button><button type="button" class="btn sm ghost" data-move="1" aria-label="Geriye al">→</button></span></li>
+    <?php endforeach ?></ul>
   </div>
   <?php endif ?>
   <p class="actions"><button class="btn gold" type="submit">Kaydet</button></p>
