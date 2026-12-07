@@ -14,7 +14,8 @@
     "media:build": "node scripts/build-media.mjs",
     "media:rebuild": "node scripts/build-media.mjs --force",
     "fetch:content": "node scripts/fetch-content.mjs",
-    "world:build": "node scripts/build-world.mjs"
+    "world:build": "node scripts/build-world.mjs",
+    "check": "astro check"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.6",
@@ -25,11 +26,13 @@
     "three": "^0.170.0"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@types/three": "^0.170.0",
     "d3-geo": "^3.1.2",
     "node-html-parser": "^9.0.7",
     "sharp": "^0.35.5",
     "topojson-client": "^3.1.0",
+    "typescript": "^6.0.3",
     "world-atlas": "^2.0.2"
   }
 }

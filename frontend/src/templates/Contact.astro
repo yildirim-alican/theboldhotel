@@ -10,9 +10,9 @@ const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('contact', lang);
 const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t(lang, 'common.helloIWouldLike'))}`;
 const channels = [
-  { k: t(lang, 'common.phone'), v: S.phone_display, href: `tel:${S.phone}`, track: 'click_call', icon: 'phone' },
-  { k: 'WhatsApp', v: S.phone_display, href: wa, track: 'click_whatsapp', ext: true, icon: 'whatsapp' },
-  { k: t(lang, 'common.email'), v: S.email, href: `mailto:${S.email}`, track: 'click_email', icon: 'mail' },
+  { k: t(lang, 'common.phone'), v: S.phone_display, href: `tel:${S.phone}`, track: 'click_call', icon: 'phone' as const },
+  { k: 'WhatsApp', v: S.phone_display, href: wa, track: 'click_whatsapp', ext: true, icon: 'whatsapp' as const },
+  { k: t(lang, 'common.email'), v: S.email, href: `mailto:${S.email}`, track: 'click_email', icon: 'mail' as const },
 ];
 ---
 <PageHero title={tx.h1} lead={tx.summary} lang={lang}>

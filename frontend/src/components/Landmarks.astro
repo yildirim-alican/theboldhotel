@@ -40,7 +40,7 @@ const imgOf = (l: any) => { const m = l.media && media[l.media]; return m ? { sr
         <div class="lm__group" data-k={g.key}>
           <div class="lm__gh"><h3>{g.title}</h3><p>{g.lead}</p></div>
           <ul class="lm__grid" role="list">
-            {g.items.map((l, i) => {
+            {g.items.map((l: any, i: number) => {
               const tone = tones[(n++) % tones.length];
               return (
                 <li class={`lm__tile lm__tile--${tone}`} style={`--span:${g.spans[i] ?? 4}`} data-scrim={STRONG_SCRIM.has(l.id) ? 'strong' : undefined}>
