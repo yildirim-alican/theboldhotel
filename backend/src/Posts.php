@@ -32,9 +32,21 @@ final class Posts
         $status = array_key_exists($_POST['status'] ?? '', self::STATUS) ? $_POST['status'] : 'draft';
         $data = [
             'slug' => $slug, 'kind' => $kind, 'title' => $s('title', 200), 'seo_title' => $s('seo_title', 120), 'description' => $s('description', 320),
+            'tags' => $s('tags', 300) ?: null,
             'body' => self::sanitize(str_replace("\r\n", "\n", (string)($_POST['body'] ?? ''))), 'cover' => $s('cover', 120) ?: null, 'related_room' => $s('related_room', 30) ?: null,
             'valid_from' => $date('valid_from'), 'valid_to' => $date('valid_to'), 'promo_code' => $s('promo_code', 60) ?: null, 'terms' => $s('terms', 3000) ?: null, 'status' => $status,
         ];
+        // Boş bırakılan arama başlığı, açıklaması ve etiketler yazıdan üretilir.
+        if ($data['title'] !== '') {
+            $data['seo_title'] = $data['seo_title'] ?: Seo::title($data['title']);
+            $data['description'] = $data['description'] ?: Seo::description($data['body']);
+            $data['tags'] = $data['tags'] ?: Seo::tags($data['title'], $data['body']);
+        }
+        if (isset($_POST['autofill'])) {
+            flash('Boş alanlar dolduruldu. Gözden geçirip Kaydet.');
+            $_SESSION['post_draft'] = $data + ['id' => $id];
+            redirect('/admin/blog?id=' . $id);
+        }
         $errors = [];
         if ($slug === '' || $data['title'] === '') $errors[] = 'Başlık zorunlu.';
         if ($kind === 'campaign' && !$data['valid_to']) $errors[] = 'Kampanyalar için bitiş tarihi zorunlu (süresi geçen kampanya otomatik "sona erdi" olur).';
@@ -42,16 +54,16 @@ final class Posts
         if ($status === 'published' && (!meta_len_ok($data['seo_title'], 'title') || !meta_len_ok($data['description'], 'description'))) $errors[] = 'Yayın için arama başlığı 50–60, açıklama 140–160 karakter olmalı.';
         if ($status === 'published' && !$data['cover']) $errors[] = 'Yayın için kapak görseli seçin.';
         if (q('SELECT 1 FROM tbh_posts WHERE slug = ? AND id <> ?', [$slug, $id])->fetch()) $errors[] = 'Bu sayfa adresi başka bir yazıda kullanılıyor.';
-        if ($errors) { flash(implode(' ', $errors), 'err'); $_SESSION['post_draft'] = $data; redirect('/admin/blog?id=' . $id); }
+        if ($errors) { flash(implode(' ', $errors), 'err'); $_SESSION['post_draft'] = $data + ['id' => $id]; redirect('/admin/blog?id=' . $id); }
         if ($id) {
             $old = q('SELECT slug, status, published_at FROM tbh_posts WHERE id = ?', [$id])->fetch();
-            q('UPDATE tbh_posts SET slug=?, kind=?, title=?, seo_title=?, description=?, body=?, cover=?, related_room=?, valid_from=?, valid_to=?, promo_code=?, terms=?, status=?, published_at = COALESCE(published_at, IF(? = "published", NOW(), NULL)) WHERE id = ?',
+            q('UPDATE tbh_posts SET slug=?, kind=?, title=?, seo_title=?, description=?, tags=?, body=?, cover=?, related_room=?, valid_from=?, valid_to=?, promo_code=?, terms=?, status=?, published_at = COALESCE(published_at, IF(? = "published", NOW(), NULL)) WHERE id = ?',
                 [...array_values($data), $status, $id]);
             if ($old && $old['slug'] !== $slug && $old['status'] === 'published') {
                 q('INSERT IGNORE INTO tbh_redirects (source, target, code, note) VALUES (?,?,301,?)', ["/the-bold-hotel/{$old['slug']}/", "/the-bold-hotel/$slug/", 'Yazı adresi değişikliği (otomatik)']);
             }
         } else {
-            q('INSERT INTO tbh_posts (slug, kind, title, seo_title, description, body, cover, related_room, valid_from, valid_to, promo_code, terms, status, published_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?, IF(? = "published", NOW(), NULL))',
+            q('INSERT INTO tbh_posts (slug, kind, title, seo_title, description, tags, body, cover, related_room, valid_from, valid_to, promo_code, terms, status, published_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?, IF(? = "published", NOW(), NULL))',
                 [...array_values($data), $status]);
             $id = (int)db()->lastInsertId();
         }

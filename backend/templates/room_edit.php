@@ -10,7 +10,7 @@
     <label for="summary">Kısa tanıtım</label><textarea id="summary" name="summary" rows="4"><?= e($row['summary'] ?? '') ?></textarea>
     <label for="highlight">Öne çıkan cümle</label><input id="highlight" type="text" name="highlight" value="<?= e($row['highlight'] ?? '') ?>">
     <label for="view">Manzara</label><input id="view" type="text" name="view" value="<?= e($row['view'] ?? '') ?>">
-    <label for="title">Arama sonucu başlığı</label><input id="title" type="text" name="title" data-count="title" value="<?= e($row['title'] ?? '') ?>" required><div id="title-c" class="counter"></div>
+    <label for="title">Arama sonucu başlığı</label><input id="title" type="text" name="title" data-count="title" value="<?= e($row['title'] ?? '') ?>" placeholder="Boş bırakırsanız otomatik oluşturulur"><div id="title-c" class="counter"></div>
     <label for="description">Arama sonucu açıklaması</label><textarea id="description" name="description" data-count="description" rows="3"><?= e($row['description'] ?? '') ?></textarea><div id="description-c" class="counter"></div>
   </div>
   <?php if ($full): ?>

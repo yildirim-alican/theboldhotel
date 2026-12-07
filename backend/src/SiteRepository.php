@@ -259,7 +259,7 @@ final class SiteRepository
                 'valid_from' => $p['valid_from'], 'valid_to' => $p['valid_to'], 'promo_code' => $p['promo_code'], 'terms' => $p['terms'],
                 'words' => str_word_count(strip_tags($p['body'])) ?: count(preg_split('/\s+/u', trim(strip_tags($p['body'])))),
                 'merged_from' => json_decode($p['merged_from'] ?? '[]', true), 'body' => $p['body'],
-            ];
+            ] + (!empty($p['tags']) ? ['keywords' => array_values(array_filter(array_map('trim', explode(',', $p['tags']))))] : []);
         }
         return $out;
     }

@@ -77,7 +77,7 @@ export function postGraph(post: any, crumbs: { name: string; url: string }[], la
   return { '@context': 'https://schema.org', '@graph': [
     ...baseNodes(lang),
     { '@type': 'BlogPosting', '@id': url + '#article', mainEntityOfPage: url, url, headline: post.title, description: post.description,
-      inLanguage: lang, datePublished: post.published, dateModified: post.modified, wordCount: post.words,
+      inLanguage: lang, datePublished: post.published, dateModified: post.modified, wordCount: post.words, keywords: post.keywords,
       abstract: post.summary, articleSection: post.cluster, isAccessibleForFree: true,
       image: post.cover ? img(post.cover, lang) : undefined, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID },
       about: { '@id': HOTEL_ID }, isPartOf: { '@id': SITE_ID }, breadcrumb: { '@id': url + '#breadcrumb' },

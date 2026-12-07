@@ -8,8 +8,8 @@
   <label for="h1">Sayfa başlığı (ziyaretçinin gördüğü)</label><input id="h1" type="text" name="h1" value="<?= e($row['h1'] ?? '') ?>" required>
   <label for="summary">Kısa tanıtım</label><textarea id="summary" name="summary" rows="5"><?= e($row['summary'] ?? '') ?></textarea>
   <p class="hint">Kim, ne, nerede sorularını 2–3 cümlede yanıtlayın.</p>
-  <label for="title">Arama sonucu başlığı</label><input id="title" type="text" name="title" data-count="title" value="<?= e($row['title'] ?? '') ?>" required><div id="title-c" class="counter"></div>
-  <label for="description">Arama sonucu açıklaması</label><textarea id="description" name="description" data-count="description" rows="3" required><?= e($row['description'] ?? '') ?></textarea><div id="description-c" class="counter"></div>
+  <label for="title">Arama sonucu başlığı</label><input id="title" type="text" name="title" data-count="title" value="<?= e($row['title'] ?? '') ?>" placeholder="Boş bırakırsanız otomatik oluşturulur"><div id="title-c" class="counter"></div>
+  <label for="description">Arama sonucu açıklaması</label><textarea id="description" name="description" data-count="description" rows="3" placeholder="Boş bırakırsanız kısa tanıtımdan oluşturulur"><?= e($row['description'] ?? '') ?></textarea><div id="description-c" class="counter"></div>
   <?php if ($key !== 'home'): ?>
   <details><summary>Sayfa adresini değiştir</summary>
     <label for="slug">Sayfa adresi</label><input id="slug" type="text" name="slug" value="<?= e($slug) ?>">

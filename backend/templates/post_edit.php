@@ -21,6 +21,9 @@ $pretty = fn(array $m) => str_replace('-', ' ', $m['id']);
     <p class="hint">İlk paragrafta konuyu, kimin için olduğunu ve varsa tarihleri 2–3 cümlede net yazın.</p>
     <label for="seo_title">Arama sonucu başlığı</label><input id="seo_title" type="text" name="seo_title" data-count="title" value="<?= e($row['seo_title'] ?? '') ?>"><div id="seo_title-c" class="counter"></div>
     <label for="description">Arama sonucu açıklaması</label><textarea id="description" name="description" data-count="description" rows="3"><?= e($row['description'] ?? '') ?></textarea><div id="description-c" class="counter"></div>
+    <label for="tags">Etiketler</label><input id="tags" type="text" name="tags" value="<?= e($row['tags'] ?? '') ?>" placeholder="virgülle ayırın: mecidiyeköy otel, jakuzili oda">
+    <p class="hint" id="hashtags"></p>
+    <p><button class="btn sm ghost" type="submit" name="autofill" value="1" formnovalidate>Boş alanları otomatik doldur</button> <span class="hint">Başlık, açıklama, etiket ve adres yazıdan üretilir.</span></p>
     <details><summary>Sayfa adresi</summary>
       <label for="slug">Adresin son bölümü</label><input id="slug" type="text" name="slug" value="<?= e($row['slug'] ?? '') ?>" placeholder="Boş bırakırsanız başlıktan üretilir">
       <p class="hint">Yayındaki bir yazının adresi değişirse eski adres otomatik yönlendirilir.</p>
@@ -83,6 +86,10 @@ $pretty = fn(array $m) => str_replace('-', ' ', $m['id']);
     copy.querySelectorAll('i').forEach(b => { const s = document.createElement('em'); s.append(...b.childNodes); b.replaceWith(s); });
     body.value = copy.innerHTML;
   });
+  const tags = document.getElementById('tags');
+  const hash = () => { const t = tags.value.split(',').map(x => x.trim()).filter(Boolean).map(x => '#' + x.split(/\s+/).map(w => w.charAt(0).toLocaleUpperCase('tr') + w.slice(1)).join(''));
+    document.getElementById('hashtags').textContent = t.length ? 'Sosyal medya için: ' + t.join(' ') : ''; };
+  tags.addEventListener('input', hash); hash();
   const kind = document.getElementById('kind'), campaign = document.getElementById('campaign');
   const sync = () => { campaign.hidden = kind.value !== 'campaign'; };
   kind.addEventListener('change', sync); sync();

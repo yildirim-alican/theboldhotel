@@ -312,10 +312,12 @@ final class Admin
         if ($post && $key) {
             $f = fn($k, $max) => mb_substr(trim((string)($_POST[$k] ?? '')), 0, $max);
             $new = ['title' => $f('title', 120), 'description' => $f('description', 320), 'h1' => $f('h1', 200), 'summary' => $f('summary', 2000), 'status' => in_array($_POST['status'] ?? '', ['draft', 'llm', 'reviewed', 'approved'], true) ? $_POST['status'] : 'draft'];
+            $new['title'] = $new['title'] ?: Seo::title($new['h1']);
+            $new['description'] = $new['description'] ?: Seo::description($new['summary']);
             $old = q('SELECT title, description, h1, summary, status FROM tbh_page_translations WHERE route_key = ? AND lang = ?', [$key, $lang])->fetch() ?: null;
             q('REPLACE INTO tbh_page_translations (route_key, lang, title, description, h1, summary, status, updated_by) VALUES (?,?,?,?,?,?,?,?)', [$key, $lang, ...array_values($new), $u['id']]);
             if (isset($_POST['slug'])) {
-                $slug = trim(preg_replace('#[^a-z0-9/-]+#', '-', mb_strtolower(trim((string)$_POST['slug']))), '-/');
+                $slug = implode('/', array_filter(array_map([Uploads::class, 'slug'], explode('/', (string)$_POST['slug']))));
                 $oldSlug = q('SELECT slug FROM tbh_route_slugs WHERE route_key = ? AND lang = ?', [$key, $lang])->fetchColumn();
                 if ($key !== 'home' && $slug !== '' && $slug !== $oldSlug) {
                     q('REPLACE INTO tbh_route_slugs (route_key, lang, slug) VALUES (?,?,?)', [$key, $lang, $slug]);
@@ -406,6 +408,8 @@ final class Admin
         if ($post && $id) {
             $f = fn($k, $max) => mb_substr(trim((string)($_POST[$k] ?? '')), 0, $max);
             $new = ['name' => $f('name', 120), 'title' => $f('title', 120), 'description' => $f('description', 320), 'summary' => $f('summary', 2000), 'highlight' => $f('highlight', 160), 'view' => $f('view', 80)];
+            $new['title'] = $new['title'] ?: Seo::title($new['name'] . ($lang === 'tr' ? ' Şişli' : ' in Sisli'));
+            $new['description'] = $new['description'] ?: Seo::description($new['summary']);
             q('REPLACE INTO tbh_room_translations (room_id, lang, name, title, description, summary, highlight, view) VALUES (?,?,?,?,?,?,?,?)', [$id, $lang, ...array_values($new)]);
             if ($u['role'] !== 'translator' && isset($_POST['size_m2'])) {
                 $size = trim((string)($_POST['size_m2'] ?? ''));
@@ -572,7 +576,18 @@ final class Admin
 
     private static function ai(bool $post): never
     {
-        Auth::require('ai');
+        $u = Auth::require('ai');
+        if ($post && isset($_POST['keyword_delete'])) {
+            q('DELETE FROM tbh_keywords WHERE id = ?', [(int)$_POST['keyword_delete']]);
+            flash('Hedef soru kaldırıldı.');
+            redirect('/admin/ai-gorunurluk');
+        }
+        if ($post && ($_POST['action'] ?? '') === 'keyword') {
+            $text = mb_substr(trim((string)($_POST['query'] ?? '')), 0, 250);
+            if ($text !== '') q('INSERT IGNORE INTO tbh_keywords (cluster, lang, query, target_route) VALUES ("ozel",?,?,?)', [mb_substr((string)($_POST['lang'] ?? 'tr'), 0, 10), $text, mb_substr((string)($_POST['target_route'] ?? 'home'), 0, 60)]);
+            flash('Hedef soru eklendi.');
+            redirect('/admin/ai-gorunurluk');
+        }
         if ($post) {
             q('INSERT INTO tbh_ai_visibility_checks (checked_on, engine, lang, query, mentioned, position, cited_url, note) VALUES (?,?,?,?,?,?,?,?)', [
                 $_POST['checked_on'] ?: date('Y-m-d'), mb_substr((string)$_POST['engine'], 0, 40), mb_substr((string)$_POST['lang'], 0, 10), mb_substr((string)$_POST['query'], 0, 250),
@@ -583,7 +598,8 @@ final class Admin
         }
         $trend = q('SELECT DATE_FORMAT(checked_on, "%Y-%m") m, engine, ROUND(AVG(mentioned)*100) rate, COUNT(*) n FROM tbh_ai_visibility_checks GROUP BY m, engine ORDER BY m DESC, engine')->fetchAll();
         render('ai', ['title' => 'Yapay zekâ görünürlüğü', 'list' => q('SELECT * FROM tbh_ai_visibility_checks ORDER BY checked_on DESC, id DESC LIMIT 200')->fetchAll(), 'trend' => $trend,
-            'keywords' => q('SELECT * FROM tbh_keywords ORDER BY cluster, lang')->fetchAll()]);
+            'keywords' => q('SELECT k.*, (SELECT c.mentioned FROM tbh_ai_visibility_checks c WHERE c.query = k.query ORDER BY c.checked_on DESC, c.id DESC LIMIT 1) AS last FROM tbh_keywords k ORDER BY k.cluster, k.lang')->fetchAll(),
+            'routes' => q('SELECT route_key FROM tbh_routes ORDER BY sort')->fetchAll(\PDO::FETCH_COLUMN)]);
     }
 
     private static function publish(bool $post): never
