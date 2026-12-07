@@ -89,7 +89,8 @@ final class Service
                 default => 'unknown',
             };
             $url = null; $channel = null;
-            if ($mode === 'live' && $hit && $provider) {
+            // Rezervasyon köprüsü açıkken misafir dışarı yönlendirilmez: talep siteden alınır ve HMS'ye düşer
+            if ($mode === 'live' && $hit && $provider && !\TBH\HmsReservations::active()) {
                 $url = $provider->bookingUrl($code, $checkin, $checkout, $adults, $children, $lang, $promo);
             } elseif ($down && $status !== 'sold_out' && $fits) {
                 $t = self::safely(fn() => Registry::failoverTarget($r['id'], $checkin, $checkout, $adults, $children, $lang));

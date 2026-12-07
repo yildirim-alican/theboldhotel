@@ -60,16 +60,16 @@ const T = tr
   @container (max-width: 31rem) { .ab__row { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <script>
+  import { today, addDays } from '../lib/local-date';
   document.querySelectorAll<HTMLFormElement>('[data-availability-bar]').forEach((form) => {
     const T = JSON.parse(form.dataset.t || '{}');
     const lang = form.dataset.lang || 'tr';
     const live = form.querySelector<HTMLElement>('[data-live]')!;
-    const iso = (d: Date) => d.toISOString().slice(0, 10);
     const ci = form.elements.namedItem('checkin') as HTMLInputElement;
     const co = form.elements.namedItem('checkout') as HTMLInputElement;
-    ci.min = iso(new Date()); ci.value = iso(new Date());
-    co.min = iso(new Date(Date.now() + 864e5)); co.value = iso(new Date(Date.now() + 864e5));
-    ci.addEventListener('change', () => { co.min = ci.value; if (co.value <= ci.value) co.value = iso(new Date(+new Date(ci.value) + 864e5)); });
+    ci.min = ci.value = today();
+    co.min = co.value = addDays(today(), 1);
+    ci.addEventListener('change', () => { co.min = ci.value; if (co.value <= ci.value) co.value = addDays(ci.value, 1); });
     const nightsEl = form.querySelector<HTMLElement>('[data-nights]');
     const showNights = () => {
       if (!nightsEl || !ci.value || !co.value) return;

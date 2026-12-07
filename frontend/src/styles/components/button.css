@@ -1,7 +1,7 @@
 /* Buton: 3 tip — filled (altın, yalnızca birincil rezervasyon) · tonal · text. Durum katmanı Material 3 gibi. */
 @layer components {
   .btn {
-    --_bg: transparent; --_fg: currentColor; --_bd: var(--line-strong);
+    --_bg: transparent; --_fg: currentColor; --_bd: color-mix(in srgb, currentColor 32%, transparent);
     position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-3);
     min-block-size: var(--tap); padding-inline: var(--space-5);
     border: 1px solid var(--_bd); border-radius: var(--r-pill); background: var(--_bg); color: var(--_fg);
@@ -17,7 +17,7 @@
 
   .btn--filled { --_bg: var(--gold); --_fg: var(--on-gold); --_bd: var(--gold); }
   .btn--tonal { --_bg: color-mix(in srgb, var(--fg) 8%, transparent); --_bd: transparent; }
-  .btn--outline { --_bd: var(--line-strong); }
+  .btn--outline { --_bd: color-mix(in srgb, currentColor 32%, transparent); } /* zemine uyar: koyu mermerde de görünür */
   .btn--text { --_bd: transparent; padding-inline: var(--space-2); }
   .btn--sm { min-block-size: 2.5rem; padding-inline: var(--space-4); font-size: var(--t-1); }
   .btn--block { inline-size: 100%; }

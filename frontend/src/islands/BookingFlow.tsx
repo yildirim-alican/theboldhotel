@@ -2,6 +2,7 @@
 // Canlı müsaitlik alınamazsa "talep modu": misafir seçimini bırakır, otel teyit eder (yanıltıcı "müsait" gösterilmez).
 import { useEffect, useRef, useState } from 'preact/hooks';
 import './booking-flow.css';
+import { today, addDays } from '../lib/local-date';
 
 type Room = { id: string; name: string; capacity: number; facts: string[] };
 type Result = { id: string; name: string; fits: boolean; capacity: number; status: 'available' | 'sold_out' | 'unknown' | 'unmapped'; left: number | null; total: number | null; currency: string | null; booking_url: string | null };
@@ -15,7 +16,8 @@ const L: Record<string, Record<string, string>> = {
     altTitle: '{room} seçtiğiniz tarihlerde dolu. Size uygun müsait odalar:', reqTitle: 'Canlı müsaitlik şu an alınamadı. Oda tercihinizi bırakın; ekibimiz müsaitliği teyit edip size dönsün.',
     cachedTitle: 'Otel sistemine şu an ulaşılamıyor. Gösterilen müsaitlik son bilinen duruma göredir ve kesin değildir; rezervasyonu tamamlarken güncel müsaitlik teyit edilir.', viaChannel: 'Rezervasyon {ch} üzerinden tamamlanır',
     test: 'Test verisi — HMS bağlantısı kurulunca gerçek müsaitlik gösterilir', change: 'Tarihleri değiştir', name: 'Ad soyad', phone: 'Telefon / WhatsApp', email: 'E-posta',
-    consent: 'KVKK aydınlatma metnini okudum; talebim için iletişime geçilmesini kabul ediyorum.', sent: 'Talebiniz alındı. Ekibimiz müsaitliği teyit edip size dönecek.',
+    consent: 'KVKK aydınlatma metnini okudum; talebim için iletişime geçilmesini kabul ediyorum.', sent: 'Talebiniz alındı. Rezervasyonunuz henüz kesinleşmedi; resepsiyonumuz sizinle iletişime geçip doğrulayacak.',
+    pendingNote: 'Bu bir rezervasyon talebidir; resepsiyonumuz sizinle iletişime geçip doğruladığında kesinleşir.',
     error: 'Gönderilemedi. Lütfen WhatsApp veya telefonla ulaşın.', close: 'Kapat', whatsapp: 'WhatsApp', call: 'Ara', back: 'Geri', total: 'toplam', breakfast: 'Fiyatlar sadece oda içindir; kontinental kahvaltı ayrıca ücretlendirilir.',
     why: 'Direkt rezervasyonda aracı komisyonu yoktur; özel istekleriniz önceden hazırlanır.', datesErr: 'Lütfen geçerli tarihler seçin.' },
   en: { title: 'Book your stay', checkin: 'Check-in', checkout: 'Check-out', adults: 'Adults', children: 'Children', promo: 'Offer / partner code', search: 'Show availability',
@@ -24,20 +26,19 @@ const L: Record<string, Record<string, string>> = {
     altTitle: '{room} is sold out for your dates. Available rooms that fit your party:', reqTitle: 'Live availability is not reachable right now. Leave your room choice and our team will confirm availability.',
     cachedTitle: 'The hotel system is not reachable right now. Availability shown is the last known state and is not guaranteed; it is confirmed when you complete the booking.', viaChannel: 'Booking is completed on {ch}',
     test: 'Test data — real availability appears once HMS is connected', change: 'Change dates', name: 'Full name', phone: 'Phone / WhatsApp', email: 'Email',
-    consent: 'I have read the privacy notice and agree to be contacted about my request.', sent: 'Request received. Our team will confirm availability and get back to you.',
+    consent: 'I have read the privacy notice and agree to be contacted about my request.', sent: 'Request received. Your booking is not confirmed yet; our reception will contact you to confirm it.',
+    pendingNote: 'This is a booking request. It is confirmed once our reception has contacted you.',
     error: 'Could not send. Please reach us by WhatsApp or phone.', close: 'Close', whatsapp: 'WhatsApp', call: 'Call', back: 'Back', total: 'total', breakfast: 'Rates are room only; continental breakfast is charged separately.',
     why: 'Booking direct means no middleman commission, and special requests are prepared in advance.', datesErr: 'Please choose valid dates.' },
 };
-const iso = (d: Date) => d.toISOString().slice(0, 10);
 const push = (o: object) => (window as any).dataLayer?.push(o);
 
 export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
   const T = L[lang] ?? L.en;
   const tt = (k: string, v: Record<string, string | number> = {}) => T[k].replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''));
-  const today = new Date(); const tomorrow = new Date(Date.now() + 864e5);
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<'search' | 'results' | 'request' | 'sent'>('search');
-  const [q, setQ] = useState({ checkin: iso(today), checkout: iso(tomorrow), adults: 2, children: 0, promo: '', room: '' });
+  const [q, setQ] = useState({ checkin: today(), checkout: addDays(today(), 1), adults: 2, children: 0, promo: '', room: '' });
   const [resp, setResp] = useState<Resp | null>(null);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState('');
@@ -134,7 +135,7 @@ export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
         {step === 'search' && (
           <form class="bf-form" onSubmit={(e) => { e.preventDefault(); search(); }}>
             <div class="bf-row">
-              <label class="field">{T.checkin}<input type="date" required min={iso(today)} value={q.checkin} onInput={setQv('checkin')} /></label>
+              <label class="field">{T.checkin}<input type="date" required min={today()} value={q.checkin} onInput={setQv('checkin')} /></label>
               <label class="field">{T.checkout}<input type="date" required min={q.checkin} value={q.checkout} onInput={setQv('checkout')} /></label>
             </div>
             <div class="bf-row">
@@ -203,6 +204,7 @@ export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
             <label class="bf-check"><input type="checkbox" required checked={f.consent} onChange={setFv('consent')} /> <span>{T.consent}</span></label>
             {err && <p class="bf-err" role="alert">{err}</p>}
             <button class="btn btn--filled" type="submit">{T.request}</button>
+            <p class="bf-note">{T.pendingNote}</p>
           </form>
         )}
 

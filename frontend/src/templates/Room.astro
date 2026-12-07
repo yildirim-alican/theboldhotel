@@ -94,12 +94,12 @@ const others = rooms.filter((x) => x.id !== roomId).sort((a, b) => (b.images.len
   .bc-note { font-size: var(--t-1); }
 </style>
 <script>
+  import { today, addDays } from '../lib/local-date';
   document.querySelectorAll<HTMLFormElement>('[data-room-search]').forEach((form) => {
-    const iso = (d: Date) => d.toISOString().slice(0, 10);
     const ci = form.elements.namedItem('checkin') as HTMLInputElement;
     const co = form.elements.namedItem('checkout') as HTMLInputElement;
-    ci.min = ci.value = iso(new Date()); co.min = co.value = iso(new Date(Date.now() + 864e5));
-    ci.addEventListener('change', () => { co.min = ci.value; if (co.value <= ci.value) co.value = iso(new Date(+new Date(ci.value) + 864e5)); });
+    ci.min = ci.value = today(); co.min = co.value = addDays(today(), 1);
+    ci.addEventListener('change', () => { co.min = ci.value; if (co.value <= ci.value) co.value = addDays(ci.value, 1); });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const d = Object.fromEntries(new FormData(form).entries());
