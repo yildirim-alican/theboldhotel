@@ -5,7 +5,7 @@ $u = Auth::user();
 $menu = [
     'Özet' => [['/admin/', 'Özet', 'dashboard']],
     'Talepler' => [['/admin/talepler', 'Talepler', 'leads']],
-    'Site içeriği' => [['/admin/sayfalar', 'Sayfalar', 'pages'], ['/admin/anasayfa', 'Ana sayfa', 'pages'], ['/admin/yapi', 'Menü', 'pages'], ['/admin/sss', 'Sık sorulanlar', 'pages'], ['/admin/medya', 'Görseller', 'media'], ['/admin/mekanlar', 'İstanbul simgeleri', 'landmarks']],
+    'Site içeriği' => [['/admin/sayfalar', 'Sayfalar', 'pages'], ['/admin/anasayfa', 'Ana sayfa', 'pages'], ['/admin/yapi', 'Menü', 'pages'], ['/admin/sss', 'Sık sorulanlar', 'pages'], ['/admin/medya', 'Görseller', 'media'], ['/admin/mekanlar', 'İstanbul rehberi', 'landmarks']],
     'Blog' => [['/admin/blog', 'Blog', 'posts']],
     'Odalar ve rezervasyon' => [['/admin/odalar', 'Odalar', 'rooms'], ['/admin/rezervasyon', 'Rezervasyon sistemi', 'channels'], ['/admin/kanallar', 'Satış kanalları', 'channels']],
     'Site sağlığı' => [['/admin/saglik', 'Rapor', 'dashboard'], ['/admin/404', 'Bulunamayan sayfalar', 'notfound'], ['/admin/yonlendirmeler', 'Yönlendirmeler', 'redirects'], ['/admin/ai-gorunurluk', 'Arama ve yapay zekâ', 'ai']],
@@ -95,6 +95,10 @@ details.menu{margin:0;display:inline-block;text-align:left}details.menu>summary{
 .thumbs.sortable{margin:10px 0}.thumbs.sortable li{display:block;padding:6px;margin:0;cursor:grab}.thumbs.sortable img{width:100%;height:auto}.thumbs.sortable li:has(input:not(:checked)){opacity:.55}
 .zone{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 8px}.module__grid .thumbs.scrolllist{max-height:420px}.modules{list-style:none;margin:0;padding:0}.module{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);margin-bottom:10px}.module.drag{opacity:.5;border-style:dashed}.module:has(>.module__bar>.switch:not(:checked)) .module__bar>.grow,.module:has(>.module__bar>.switch:not(:checked)) .module__ico{opacity:.5}.module__bar{display:flex;gap:10px;align-items:center;padding:12px 14px}.module__bar .grow{flex:1;min-width:0}.module__bar .grow b,.module__bar .grow .muted{display:block}.module__ico{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:var(--r);background:var(--soft);color:var(--marble)}.module__body{margin:0;border-top:1px solid var(--line)}.module__body>summary{padding:9px 16px;cursor:pointer;font-weight:600;font-size:13px}.module__body[open]>summary{border-bottom:1px solid var(--line)}.module__grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;padding:6px 16px 16px}.scrolllist{max-height:280px;overflow:auto;margin:8px 0}.pickrow{display:flex;gap:6px;align-items:center}.pickrow label{flex:1}@media(max-width:860px){.module__grid{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.module__bar{flex-wrap:wrap}.module__bar .grow{flex-basis:calc(100% - 90px)}}
 .userform{flex-wrap:nowrap;gap:6px}.userform select{width:auto;min-width:0;max-width:130px;margin:0}@media(max-width:1100px){.userform{flex-wrap:wrap}}.userform label{margin:0}summary b{cursor:pointer}details.card>summary{cursor:pointer}details.card[open]>summary{margin-bottom:12px}
+.places{list-style:none;margin:0;padding:8px;display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));border-top:1px solid var(--line);min-height:20px}.places li{display:flex;gap:10px;align-items:center;padding:6px 10px 6px 6px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);cursor:pointer}.places li.drag{opacity:.5;border-style:dashed}.places img,.places .noimg{width:56px;height:42px}.places a.grow{flex:1;min-width:0;text-decoration:none;color:inherit}.places a.grow b,.places a.grow span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-row]{cursor:pointer}[data-row]:hover{border-color:var(--line-strong)}tr[data-row]:hover td{background:var(--soft)}
+@media(hover:hover) and (pointer:fine){.sortable:not(.thumbs) li:not(:hover):not(:focus-within) [data-move],.modules>li:not(:hover):not(:focus-within)>.module__bar [data-move]{opacity:0}.sortable li:not(:hover):not(:focus-within) .danger,tr:not(:hover):not(:focus-within) .acts .danger{opacity:.35}}
+dialog.sheet{width:min(760px,94vw);max-height:90vh;max-height:90dvh;padding:0;border:0;border-radius:var(--r-card);background:var(--paper)}dialog.sheet::backdrop{background:rgba(28,33,39,.55)}dialog.sheet .card{margin:0;border:0}dialog.sheet .actions{margin-bottom:-18px}
 .picker-btn{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px dashed var(--line-strong);border-radius:var(--r);background:#fff;cursor:pointer;font:inherit;text-align:left;width:100%}.picker-btn img{width:96px;height:64px;object-fit:cover;border-radius:6px}
 .toolbar{display:flex;gap:4px;flex-wrap:wrap;position:sticky;top:0;z-index:2;background:var(--paper);padding:6px 0}.toolbar .sep{width:1px;background:var(--line);margin:0 4px}.toolbar .picker-btn{width:auto;padding:5px 10px;border:1px solid var(--line-strong);font:600 12.5px system-ui}
 .editor{min-height:340px;max-height:65vh;overflow:auto;padding:12px clamp(12px,2vw,20px);border:1px solid var(--line-strong);border-radius:var(--r);background:#fff;font-size:15.5px;line-height:1.7;overflow-wrap:anywhere}.editor img{max-width:min(260px,100%);border-radius:var(--r)}.editor h2{font-size:20px}.editor h3{color:var(--ink);font-size:16px}
@@ -163,7 +167,7 @@ document.querySelectorAll('[data-sortable]').forEach(list => {
   list.addEventListener('dragend', () => { drag?.classList.remove('drag'); drag = null; });
 });
 // Fotoğraf seçici: <select data-photo> yerine küçük resimli, aranabilir pencere
-document.querySelectorAll('select[data-photo]').forEach(sel => {
+const photoPicker = sel => {
   const btn = Object.assign(document.createElement('button'), { type: 'button', className: 'picker-btn' });
   const dlg = Object.assign(document.createElement('dialog'), { className: 'picker' });
   dlg.setAttribute('aria-label', 'Fotoğraf seç');
@@ -182,7 +186,43 @@ document.querySelectorAll('select[data-photo]').forEach(sel => {
   search.addEventListener('input', fill);
   dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
   sel.hidden = true; sel.after(btn); document.body.append(dlg); label();
+};
+document.querySelectorAll('select[data-photo]').forEach(photoPicker);
+// Pencerede düzenleme: data-modal bağlantısının sayfasındaki [data-modal-form] açılır; JS yoksa normal sayfa olarak çalışır
+document.addEventListener('click', async e => {
+  const link = e.target.closest('a[data-modal]');
+  if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const page = new DOMParser().parseFromString(await (await fetch(link.href)).text(), 'text/html');
+  const form = page.querySelector('[data-modal-form]');
+  if (!form) { location.href = link.href; return; }
+  const dlg = Object.assign(document.createElement('dialog'), { className: 'sheet' });
+  dlg.append(document.adoptNode(form)); document.body.append(dlg);
+  dlg.querySelectorAll('select[data-photo]').forEach(photoPicker);
+  dlg.querySelector('[data-close]')?.addEventListener('click', ev => { ev.preventDefault(); dlg.close(); });
+  dlg.addEventListener('close', () => dlg.remove());
+  dlg.showModal();
 });
+// Satıra tıklamak düzenlemeyi açar (düğme, bağlantı ve kutular kendi işini yapar)
+document.addEventListener('click', e => {
+  if (e.target.closest('a,button,input,select,textarea,label,summary,.grip')) return;
+  const row = e.target.closest('[data-row], main tr, .sortable li');
+  row?.querySelector('[data-edit]')?.click();
+});
+document.querySelectorAll('[data-edit]').forEach(a => a.closest('tr, li')?.setAttribute('data-row', ''));
+// Rehber: yerler gruplar arasında sürüklenir; gizli alan adı bulunduğu gruba göre güncellenir
+(() => {
+  let drag = null;
+  document.querySelectorAll('.places').forEach(list => {
+    list.addEventListener('dragstart', e => { drag = e.target.closest('li'); drag.classList.add('drag'); e.stopPropagation(); e.dataTransfer.setData('text/plain', ''); });
+    list.addEventListener('dragover', e => { if (!drag) return; e.preventDefault(); e.stopPropagation();
+      const li = e.target.closest('.places li');
+      if (!li) list.append(drag); else if (li !== drag) { const r = li.getBoundingClientRect(); e.clientX < r.left + r.width / 2 ? li.before(drag) : li.after(drag); } });
+    list.addEventListener('dragend', e => { e.stopPropagation(); if (!drag) return; drag.classList.remove('drag');
+      drag.querySelector('input[type=hidden]').name = 'items[' + drag.closest('.places').dataset.group + '][]';
+      drag.closest('form').dispatchEvent(new Event('change')); drag = null; });
+  });
+})();
 // Telefonda tablolar kart görünümüne geçer: her hücre sütun başlığını etiket olarak taşır
 document.querySelectorAll('main table').forEach(t => {
   const head = [...t.querySelectorAll('tr')].find(r => r.querySelector('th'));

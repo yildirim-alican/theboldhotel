@@ -1,0 +1,44 @@
+{
+  "order": [
+    "near",
+    "business",
+    "icon",
+    "smart"
+  ],
+  "tr": {
+    "near": {
+      "title": "Yakın çevre",
+      "lead": "Alışveriş, sahne ve semt rotaları."
+    },
+    "business": {
+      "title": "İş merkezleri",
+      "lead": "Şişli ve Büyükdere hattındaki kuleler ve alışveriş merkezleri."
+    },
+    "icon": {
+      "title": "Şehrin ikonları",
+      "lead": "İlk kez gelenlerin ilk rotası."
+    },
+    "smart": {
+      "title": "Akıllı tercihler",
+      "lead": "Kısa bir geçişle ulaşılan keyifli duraklar."
+    }
+  },
+  "en": {
+    "near": {
+      "title": "Around the hotel",
+      "lead": "Shopping, stage and neighbourhood routes."
+    },
+    "business": {
+      "title": "Business centres",
+      "lead": "Towers and shopping centres along Şişli and Büyükdere."
+    },
+    "icon": {
+      "title": "City icons",
+      "lead": "The first route for first-time visitors."
+    },
+    "smart": {
+      "title": "Smart picks",
+      "lead": "Easy, rewarding stops a short ride away."
+    }
+  }
+}

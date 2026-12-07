@@ -4,19 +4,18 @@
 import LandmarkArt from './LandmarkArt.astro';
 import Picture from './Picture.astro';
 import { homeText } from '../lib/home';
+import groupDefaults from '../../../backend/data/landmark-groups.json';
 import { landmarks, media, settings as S } from '../lib/data';
 const { lang } = Astro.props as { lang: string };
 const tr = lang === 'tr';
-// Yakın çevre sırası ve Trump Towers'ın bu gruba alınması (veriye dokunmadan): Trump Towers, Cevahir, Zorlu Center, sonra diğerleri
-const NEAR_FIRST = ['trump-towers', 'cevahir-avm', 'zorlu-center'];
-const all = landmarks.filter((l) => l.verified !== false && l[lang]).map((l) => (NEAR_FIRST.includes(l.id) ? { ...l, collection: 'near' } : l));
-const rank = (l: any) => { const i = NEAR_FIRST.indexOf(l.id); return i < 0 ? NEAR_FIRST.length : i; };
-const groups = [
-  { key: 'near', title: tr ? 'Yakın çevre' : 'Around the hotel', lead: tr ? 'Alışveriş, sahne ve semt rotaları.' : 'Shopping, stage and neighbourhood routes.', spans: [7, 5, 5, 7, 6, 6, 12] },
-  { key: 'business', title: tr ? 'İş merkezleri' : 'Business centres', lead: tr ? 'Şişli ve Büyükdere hattındaki kuleler ve alışveriş merkezleri.' : 'Towers and shopping centres along Şişli and Büyükdere.', spans: [7, 5, 6, 6, 12] },
-  { key: 'icon', title: tr ? 'Şehrin ikonları' : 'City icons', lead: tr ? 'İlk kez gelenlerin ilk rotası.' : 'The first route for first-time visitors.', spans: [4, 4, 4, 3, 5, 4, 6, 6, 6, 6, 6, 6] },
-  { key: 'smart', title: tr ? 'Akıllı tercihler' : 'Smart picks', lead: tr ? 'Kısa bir geçişle ulaşılan keyifli duraklar.' : 'Easy, rewarding stops a short ride away.', spans: [7, 5, 6, 6] },
-].map((g) => ({ ...g, items: all.filter((l) => (l.collection ?? 'icon') === g.key).sort((a, b) => (g.key === 'near' ? rank(a) - rank(b) : 0)) })).filter((g) => g.items.length);
+// Grup adları, açıklamaları ve sırası panelden (İstanbul rehberi); yerlerin grubu ve sırası veriden gelir.
+const all = landmarks.filter((l) => l.verified !== false && l[lang]);
+const saved: any = S.landmark_groups ?? {};
+const text: any = (groupDefaults as any)[lang] ?? groupDefaults.en;
+const SPANS: Record<string, number[]> = { near: [7, 5, 5, 7, 6, 6, 12], business: [7, 5, 6, 6, 12], icon: [4, 4, 4, 3, 5, 4, 6, 6, 6, 6, 6, 6], smart: [7, 5, 6, 6] };
+const groups = ((saved.order ?? groupDefaults.order) as string[])
+  .map((key) => ({ key, ...text[key], ...(saved[lang]?.[key] ?? {}), spans: SPANS[key] ?? [], items: all.filter((l) => (l.collection ?? 'icon') === key) }))
+  .filter((g) => g.items.length);
 const tones = ['marble', 'sand', 'ink', 'gold'];
 // Açık/parlak gökyüzü fotoğraflarında başlık ve not okunurluğu için daha güçlü üst örtü
 const STRONG_SCRIM = new Set(['trump-towers']);

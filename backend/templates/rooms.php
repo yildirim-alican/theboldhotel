@@ -6,7 +6,7 @@
     <li draggable="<?= $can ? 'true' : 'false' ?>"><?php if ($can): ?><span class="grip" aria-hidden="true"><?= icon('grip') ?></span><input type="hidden" name="order[]" value="<?= e($r['id']) ?>"><?php endif ?>
       <?php if ($r['cover']): ?><img src="<?= e($r['cover']) ?>" alt="" width="96" height="64" loading="lazy"><?php else: ?><span class="noimg">Fotoğraf yok</span><?php endif ?>
       <div class="grow"><b><?= e($r['name']) ?></b><span class="muted"><?= $r['size_m2'] !== null ? e((float)$r['size_m2']) . ' m² · ' : '' ?><?= e($r['occupancy_min']) ?>–<?= e($r['occupancy_max']) ?> kişi · <?= (int)$r['media_count'] ?> fotoğraf</span></div>
-      <a class="btn sm ghost" href="?id=<?= e($r['id']) ?>&lang=tr"><?= icon('edit') ?> Düzenle</a>
+      <a class="btn icon ghost" href="?id=<?= e($r['id']) ?>&lang=tr" data-edit title="Düzenle" aria-label="Düzenle"><?= icon('edit') ?></a>
       <?php if ($can): ?><button type="button" class="btn icon ghost" data-move="-1" aria-label="Yukarı"><?= icon('up') ?></button><button type="button" class="btn icon ghost" data-move="1" aria-label="Aşağı"><?= icon('down') ?></button>
       <button class="btn icon danger" type="submit" form="room-del" name="id" value="<?= e($r['id']) ?>" title="Odayı kaldır" aria-label="<?= e($r['name']) ?> odasını kaldır"><?= icon('trash') ?></button><?php endif ?></li>
     <?php endforeach ?>

@@ -14,7 +14,7 @@ $canDelete = TBH\Auth::user()['role'] !== 'translator';
     <td><?= e($kinds[$p['kind']]) ?></td>
     <td><span class="pill <?= $tone($p['status']) ?>"><?= e($statuses[$p['status']]) ?></span></td>
     <td class="muted"><?= e(Labels::when($p['updated_at'])) ?></td>
-    <td class="acts"><a class="btn sm ghost" href="/admin/blog?id=<?= (int)$p['id'] ?>"><?= icon('edit') ?> Düzenle</a>
+    <td class="acts"><a class="btn icon ghost" href="/admin/blog?id=<?= (int)$p['id'] ?>" data-edit title="Düzenle" aria-label="Düzenle"><?= icon('edit') ?></a>
       <?php if ($p['status'] === 'published'): ?><a class="btn icon ghost" href="<?= e(Labels::site(TBH\SiteRepository::postUrl($p['lang'], $p['slug']))) ?>" target="_blank" rel="noopener" title="Sitede görüntüle" aria-label="Sitede görüntüle"><?= icon('eye') ?></a><?php endif ?>
       <?php if ($canDelete): ?><form method="post" onsubmit="return confirm('Bu yazı kalıcı olarak silinsin mi?')"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$p['id'] ?>"><button class="btn icon danger" name="action" value="delete" title="Sil" aria-label="Sil"><?= icon('trash') ?></button></form><?php endif ?></td>
   </tr>

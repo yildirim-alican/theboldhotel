@@ -1,45 +1,71 @@
-<header class="head"><div><h1>İstanbul simgeleri</h1><p class="muted">Ana sayfadaki "İstanbul'da nereye?" bölümü. Yalnızca "doğrulandı" işaretli kayıtlar sitede görünür.</p></div>
-  <?php if (!$edit): ?><span class="row"><input type="search" class="search" placeholder="Simge ara" aria-label="Simge ara" data-filter="#lmlist tbody tr"><a class="btn gold" href="?id=yeni-simge"><?= icon('plus') ?> Yeni simge</a></span><?php endif ?></header>
-<?php if (!$edit): ?>
+<?php
+/** İstanbul rehberi: sitedeki gruplar ve içindeki yerler. Düzenlemeler pencerede açılır; sıra ve görünürlük tek düğmeyle kaydedilir. */
+$labels = ['tr' => 'Türkçe', 'en' => 'English'];
+$byGroup = [];
+foreach ($list as $l) $byGroup[$l['collection'] ?? 'icon'][] = $l;
+?>
+<?php if ($group !== null): $g = $groups[$group]; ?>
+<p class="crumb"><a href="/admin/mekanlar">İstanbul rehberi</a> /</p>
+<form method="post" action="/admin/mekanlar" class="card" data-modal-form>
+  <?= csrf_field() ?><input type="hidden" name="action" value="group"><input type="hidden" name="group" value="<?= e($group) ?>">
+  <h2>Grup: <?= e($g['tr']['title']) ?></h2>
+  <div class="split even"><?php foreach ($labels as $c => $name): ?>
+    <div><label for="gt-<?= $c ?>">Grup adı (<?= $name ?>)</label><input id="gt-<?= $c ?>" type="text" name="title[<?= $c ?>]" value="<?= e($g[$c]['title']) ?>" maxlength="80">
+      <label for="gl-<?= $c ?>">Kısa açıklama</label><textarea id="gl-<?= $c ?>" name="lead[<?= $c ?>]" rows="2" maxlength="200"><?= e($g[$c]['lead']) ?></textarea></div>
+  <?php endforeach ?></div>
+  <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button><a class="btn ghost" href="/admin/mekanlar" data-close>Vazgeç</a></div>
+</form>
 
-<table id="lmlist">
-  <thead><tr><th>Sıra</th><th>Simge</th><th>Çizim</th><th>Durum</th><th></th></tr></thead><tbody>
-  <?php foreach ($list as $l): ?>
-  <tr style="<?= $l['active'] ? '' : 'opacity:.5' ?>"><td><?= (int)$l['sort'] ?></td>
-    <td><b><?= e($l['name'] ?? $l['id']) ?></b><br><span class="muted"><?= e($l['district'] ?? '') ?></span></td>
-    <td><?= e($arts[$l['art']] ?? $l['art']) ?></td>
-    <td><?= $l['verified'] ? '<span class="pill good">doğrulandı</span>' : '<span class="pill bad">doğrulanmadı</span>' ?></td>
-    <td class="acts"><a class="btn sm ghost" href="?id=<?= e(rawurlencode($l['id'])) ?>"><?= icon('edit') ?> Düzenle</a><form method="post" onsubmit="return confirm('Bu simge silinsin mi?')"><?= csrf_field() ?><button class="btn icon danger" name="delete" value="<?= e($l['id']) ?>" title="Sil" aria-label="Sil"><?= icon('trash') ?></button></form></td></tr>
-  <?php endforeach ?>
-</tbody></table>
-<?php endif ?>
-
-<?php if ($edit): $r = $edit['row']; ?>
-<form method="post" class="card">
+<?php elseif ($edit): $r = $edit['row']; ?>
+<p class="crumb"><a href="/admin/mekanlar">İstanbul rehberi</a> /</p>
+<form method="post" action="/admin/mekanlar" class="card" data-modal-form>
   <?= csrf_field() ?>
-  <h2 style="margin-top:0"><?= $edit['isNew'] ? 'Yeni simge' : e($edit['tx']['tr']['name'] ?? $edit['id']) ?></h2>
-  <div class="grid" style="grid-template-columns:2fr 1.5fr 1.5fr 1.5fr 1fr">
-    <div><label for="lm-id">Kısa ad (adres için)</label><input id="lm-id" type="text" name="id" value="<?= e($edit['id']) ?>" <?= $edit['isNew'] ? '' : 'readonly' ?> required pattern="[a-z0-9]+(-[a-z0-9]+)*"></div>
-    <div><label for="lm-art">Çizim</label><select id="lm-art" name="art"><?php foreach ($arts as $k => $label): ?><option value="<?= e($k) ?>" <?= $k === $r['art'] ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach ?></select></div>
-    <div><label for="lm-cat">Kategori</label><select id="lm-cat" name="category"><?php foreach ($categories as $k => $label): ?><option value="<?= e($k) ?>" <?= $k === $r['category'] ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach ?></select></div>
-    <div><label for="lm-col">Bölüm</label><select id="lm-col" name="collection"><?php foreach ($collections as $k => $label): ?><option value="<?= e($k) ?>" <?= $k === ($r['collection'] ?? 'icon') ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach ?></select></div>
-    <div><label for="lm-sort">Sıra</label><input id="lm-sort" type="number" name="sort" value="<?= (int)$r['sort'] ?>" min="0" max="999"></div>
-  </div>
-  <label for="lm-media">Fotoğraf (isteğe bağlı)</label><select id="lm-media" name="media_id" data-photo><option value="">Çizim kullanılsın</option><?php foreach ($media as $m => $thumb): ?><option value="<?= e($m) ?>" data-thumb="<?= e($thumb) ?>" <?= ($r['media_id'] ?? '') === $m ? 'selected' : '' ?>><?= e(str_replace('-', ' ', $m)) ?></option><?php endforeach ?></select>
-  <div class="row" style="margin-top:10px">
-    <label class="row" style="margin:0;font-weight:400"><input type="checkbox" name="verified" value="1" <?= $r['verified'] ? 'checked' : '' ?>> bilgiler doğrulandı</label>
-    <label class="row" style="margin:0;font-weight:400"><input type="checkbox" name="active" value="1" <?= $r['active'] ? 'checked' : '' ?>> etkin</label>
-  </div>
-  <?php foreach ($langs as $l): $t = $edit['tx'][$l['code']] ?? []; ?>
-  <h2><?= e($l['name']) ?> <span class="muted">(<?= e($l['code']) ?>)</span></h2>
-  <div class="grid" style="grid-template-columns:2fr 1.5fr">
-    <div><label for="n-<?= e($l['code']) ?>">Ad</label><input id="n-<?= e($l['code']) ?>" type="text" name="name[<?= e($l['code']) ?>]" value="<?= e($t['name'] ?? '') ?>" maxlength="120"></div>
-    <div><label for="d-<?= e($l['code']) ?>">Semt</label><input id="d-<?= e($l['code']) ?>" type="text" name="district[<?= e($l['code']) ?>]" value="<?= e($t['district'] ?? '') ?>" maxlength="80"></div>
-  </div>
-  <label for="t-<?= e($l['code']) ?>">Kısa not</label><input id="t-<?= e($l['code']) ?>" type="text" name="note[<?= e($l['code']) ?>]" value="<?= e($t['note'] ?? '') ?>" maxlength="240">
-  <?php endforeach ?>
+  <?php if ($edit['isNew']): ?><input type="hidden" name="new" value="1"><?php else: ?><input type="hidden" name="id" value="<?= e($edit['id']) ?>"><?php endif ?>
+  <h2><?= $edit['isNew'] ? 'Yeni yer' : e($edit['tx']['tr']['name'] ?? $edit['id']) ?></h2>
+  <div class="split even"><?php foreach ($langs as $l): $c = $l['code']; $t = $edit['tx'][$c] ?? []; ?>
+    <div><label for="n-<?= e($c) ?>">Ad (<?= e($l['name']) ?>)</label><input id="n-<?= e($c) ?>" type="text" name="name[<?= e($c) ?>]" value="<?= e($t['name'] ?? '') ?>" maxlength="120" <?= $c === 'tr' ? 'required' : '' ?>>
+      <label for="d-<?= e($c) ?>">Semt</label><input id="d-<?= e($c) ?>" type="text" name="district[<?= e($c) ?>]" value="<?= e($t['district'] ?? '') ?>" maxlength="80">
+      <label for="t-<?= e($c) ?>">Kısa not</label><textarea id="t-<?= e($c) ?>" name="note[<?= e($c) ?>]" rows="2" maxlength="240"><?= e($t['note'] ?? '') ?></textarea></div>
+  <?php endforeach ?></div>
+  <label for="lm-col">Grup</label><select id="lm-col" name="collection"><?php foreach ($groups as $k => $g): ?><option value="<?= e($k) ?>" <?= $k === ($r['collection'] ?? 'icon') ? 'selected' : '' ?>><?= e($g['tr']['title']) ?></option><?php endforeach ?></select>
+  <label for="lm-media">Fotoğraf</label><select id="lm-media" name="media_id" data-photo><option value="">Çizim kullanılsın</option><?php foreach ($media as $m => $thumb): ?><option value="<?= e($m) ?>" data-thumb="<?= e($thumb) ?>" <?= ($r['media_id'] ?? '') === $m ? 'selected' : '' ?>><?= e(str_replace('-', ' ', $m)) ?></option><?php endforeach ?></select>
+  <label class="check"><input type="checkbox" name="verified" value="1" <?= $r['verified'] ? 'checked' : '' ?>> Bilgiler doğrulandı (doğrulanmayan yer sitede görünmez)</label>
+  <details><summary>Gelişmiş: fotoğraf yokken kullanılan çizim</summary>
+    <div class="split even"><div><label for="lm-art">Çizim</label><select id="lm-art" name="art"><?php foreach ($arts as $k => $label): ?><option value="<?= e($k) ?>" <?= $k === $r['art'] ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach ?></select></div>
+      <div><label for="lm-cat">Kategori</label><select id="lm-cat" name="category"><?php foreach ($categories as $k => $label): ?><option value="<?= e($k) ?>" <?= $k === $r['category'] ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach ?></select></div></div>
+  </details>
   <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button>
-    <?php if (!$edit['isNew']): ?><button class="btn danger" name="delete" value="<?= e($edit['id']) ?>" onclick="return confirm('Bu simge silinsin mi?')" formnovalidate>Sil</button><?php endif ?>
-    <a class="btn ghost" href="/admin/mekanlar">Vazgeç</a></div>
+    <?php if (!$edit['isNew']): ?><button class="btn danger" name="delete" value="<?= e($edit['id']) ?>" onclick="return confirm('Bu yer silinsin mi?')" formnovalidate>Sil</button><?php endif ?>
+    <a class="btn ghost" href="/admin/mekanlar" data-close>Vazgeç</a></div>
+</form>
+
+<?php else: ?>
+<header class="head"><div><h1>İstanbul rehberi</h1><p class="muted">Ana sayfadaki “İstanbul’da nereye?” bölümü. Bir yere tıklayın; sırayı ve grubu sürükleyerek değiştirin.</p></div>
+  <span class="row"><input type="search" class="search" placeholder="Yer ara" aria-label="Yer ara" data-filter=".places li"><a class="btn gold" href="?id=yeni-yer" data-modal><?= icon('plus') ?> Yeni yer</a></span></header>
+<form method="post">
+  <?= csrf_field() ?><input type="hidden" name="action" value="arrange">
+  <ol class="modules" data-sortable>
+  <?php foreach ($groups as $key => $g): $items = $byGroup[$key] ?? []; ?>
+    <li class="module">
+      <div class="module__bar"><span class="grip" draggable="true" title="Grubu taşı"><?= icon('grip') ?></span>
+        <div class="grow"><b><?= e($g['tr']['title']) ?> <span class="pill"><?= count($items) ?></span></b><span class="muted"><?= e($g['tr']['lead']) ?></span></div>
+        <input type="hidden" name="groups[]" value="<?= e($key) ?>">
+        <button type="button" class="btn icon ghost" data-move="-1" aria-label="Grubu yukarı al"><?= icon('up') ?></button><button type="button" class="btn icon ghost" data-move="1" aria-label="Grubu aşağı al"><?= icon('down') ?></button>
+        <a class="btn icon ghost" href="?group=<?= e($key) ?>" data-modal title="Grup adını düzenle" aria-label="<?= e($g['tr']['title']) ?> grubunu düzenle"><?= icon('edit') ?></a></div>
+      <ul class="places" data-group="<?= e($key) ?>">
+        <?php foreach ($items as $l): $thumb = $media[$l['media_id'] ?? ''] ?? null; ?>
+        <li draggable="true" data-row>
+          <?php if ($thumb): ?><img src="<?= e($thumb) ?>" alt="" loading="lazy" width="56" height="42"><?php else: ?><span class="noimg">çizim</span><?php endif ?>
+          <a class="grow" href="?id=<?= e(rawurlencode($l['id'])) ?>" data-modal data-edit><b><?= e($l['name'] ?? $l['id']) ?></b><span class="muted"><?= e($l['district'] ?? '') ?></span></a>
+          <?php if (!$l['verified']): ?><span class="pill warn">doğrulanmadı</span><?php endif ?>
+          <input type="hidden" name="items[<?= e($key) ?>][]" value="<?= e($l['id']) ?>">
+          <input type="checkbox" class="switch" name="show[]" value="<?= e($l['id']) ?>" aria-label="<?= e($l['name'] ?? $l['id']) ?> sitede göster" <?= $l['active'] ? 'checked' : '' ?>>
+        </li>
+        <?php endforeach ?>
+      </ul>
+    </li>
+  <?php endforeach ?>
+  </ol>
+  <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></div>
 </form>
 <?php endif ?>

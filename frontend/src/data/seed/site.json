@@ -1155,21 +1155,21 @@
   "_todo": "Otelden/HMS’den doğrulanacak: Single/Twin/King/Triple için m², yatak düzeni (Triple), oda fotoğrafları ve tüm tiplerin hms_code değeri. Deluxe = eski Suit (kullanıcı onayı 2026-11-24).",
   "landmarks": [
     {
-      "id": "zorlu-center",
+      "id": "trump-towers",
       "art": "zorlu",
       "collection": "near",
       "verified": true,
       "tr": {
-        "name": "Zorlu Center",
-        "district": "Beşiktaş",
-        "note": "Alışveriş, sahne sanatları ve yeme-içme tek adreste."
+        "name": "Trump Towers",
+        "district": "Şişli",
+        "note": "Kuleleri ve alışveriş merkeziyle bilinen karma yapı."
       },
       "en": {
-        "name": "Zorlu Center",
-        "district": "Beşiktaş",
-        "note": "Shopping, performing arts and dining at one address."
+        "name": "Trump Towers",
+        "district": "Şişli",
+        "note": "A mixed-use complex known for its towers and shopping mall."
       },
-      "media": "ist-zorlu-center"
+      "media": "ist-trump-towers"
     },
     {
       "id": "cevahir-avm",
@@ -1187,6 +1187,23 @@
         "note": "One of the best-known shopping addresses on the Mecidiyeköy–Şişli line."
       },
       "media": "ist-cevahir-avm"
+    },
+    {
+      "id": "zorlu-center",
+      "art": "zorlu",
+      "collection": "near",
+      "verified": true,
+      "tr": {
+        "name": "Zorlu Center",
+        "district": "Beşiktaş",
+        "note": "Alışveriş, sahne sanatları ve yeme-içme tek adreste."
+      },
+      "en": {
+        "name": "Zorlu Center",
+        "district": "Beşiktaş",
+        "note": "Shopping, performing arts and dining at one address."
+      },
+      "media": "ist-zorlu-center"
     },
     {
       "id": "nisantasi",
@@ -1238,23 +1255,6 @@
         "district": "Şişli",
         "note": "Shopping and office towers along Büyükdere Avenue."
       }
-    },
-    {
-      "id": "trump-towers",
-      "art": "zorlu",
-      "collection": "business",
-      "verified": true,
-      "tr": {
-        "name": "Trump Towers",
-        "district": "Şişli",
-        "note": "Kuleleri ve alışveriş merkeziyle bilinen karma yapı."
-      },
-      "en": {
-        "name": "Trump Towers",
-        "district": "Şişli",
-        "note": "A mixed-use complex known for its towers and shopping mall."
-      },
-      "media": "ist-trump-towers"
     },
     {
       "id": "metrocity",
