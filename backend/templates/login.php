@@ -8,4 +8,4 @@
   <label for="password">Parola</label><input id="password" type="password" name="password" required autocomplete="current-password">
   <p style="margin-block-end:0"><button class="btn gold" type="submit">Devam</button></p>
 </form>
-<p class="muted" style="text-align:center;margin-block-end:0">Giriş, ikinci adımda doğrulayıcı uygulama kodu (TOTP) ister.</p>
+<?php if (!$dev): ?><p class="muted" style="text-align:center;margin-block-end:0">Giriş, ikinci adımda doğrulayıcı uygulama kodu (TOTP) ister.</p><?php endif ?>

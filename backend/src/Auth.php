@@ -141,6 +141,26 @@ final class Auth
         return true;
     }
 
+    /** Yerel geliştirmede 2FA kurmamış kullanıcı için kod istenmez; üretimde 2FA zorunludur. */
+    public static function mfaOptional(array $u): bool
+    {
+        return env('APP_ENV') === 'development' && !$u['totp_secret'];
+    }
+
+    public static function signInWithoutMfa(array $u): void
+    {
+        session_regenerate_id(true);
+        unset($_SESSION['pending_uid'], $_SESSION['totp_setup']);
+        $_SESSION['uid'] = (int)$u['id'];
+        $_SESSION['mfa'] = true;
+        $token = bin2hex(random_bytes(32));
+        $_SESSION['stoken'] = $token;
+        q('INSERT INTO tbh_user_sessions (token_hash, user_id, ip, user_agent) VALUES (?,?,?,?)', [hash('sha256', $token), $u['id'], client_ip(), mb_substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 250)]);
+        q('UPDATE tbh_users SET failed_logins = 0, locked_until = NULL, last_login_at = NOW() WHERE id = ?', [$u['id']]);
+        self::logAttempt($u['email'], true, 'ok');
+        audit('login', 'user', (string)$u['id']);
+    }
+
     public static function logout(): void
     {
         if (!empty($_SESSION['stoken'])) q('UPDATE tbh_user_sessions SET revoked_at = NOW() WHERE token_hash = ? AND revoked_at IS NULL', [hash('sha256', (string)$_SESSION['stoken'])]);

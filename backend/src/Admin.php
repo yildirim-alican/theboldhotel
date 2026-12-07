@@ -55,6 +55,7 @@ final class Admin
     private static function mfa(bool $post): never
     {
         $u = Auth::pendingUser() ?? redirect('/admin/giris');
+        if (Auth::mfaOptional($u)) { Auth::signInWithoutMfa($u); redirect('/admin/'); }
         $setup = !$u['totp_secret'];
         if ($setup) $_SESSION['totp_setup'] ??= Totp::secret();
         $error = null;
