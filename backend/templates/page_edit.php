@@ -1,7 +1,7 @@
-<?php use TBH\Labels; $path = Labels::path($key, $lang); ?>
+<?php use TBH\Labels; $live = (bool)array_filter($langs, fn($l) => $l['code'] === $lang && $l['active']); $path = Labels::path($key, $lang); ?>
 <header class="head"><div><p class="crumb"><a href="/admin/sayfalar">Sayfalar</a> /</p><h1><?= e(Labels::route($key)) ?></h1></div>
-  <a class="btn ghost" href="<?= e(Labels::site($path)) ?>" target="_blank" rel="noopener">Sayfayı görüntüle</a></header>
-<nav class="tabs"><?php foreach ($langs as $l): if (!$l['active'] && $l['code'] !== $lang) continue; ?><a class="<?= $l['code'] === $lang ? 'on' : '' ?>" href="?key=<?= e($key) ?>&lang=<?= e($l['code']) ?>"><?= e($l['name']) ?></a><?php endforeach ?></nav>
+  <?php if ($live): ?><a class="btn ghost" href="<?= e(Labels::site($path)) ?>" target="_blank" rel="noopener">Sayfayı görüntüle</a><?php endif ?></header>
+<?php $base = '/admin/sayfalar?key=' . rawurlencode($key) . '&lang='; require __DIR__ . '/langbar.php'; ?>
 <div class="split">
 <form method="post" class="card" action="/admin/sayfalar">
   <?= csrf_field() ?><input type="hidden" name="key" value="<?= e($key) ?>"><input type="hidden" name="lang" value="<?= e($lang) ?>">
@@ -10,7 +10,7 @@
   <p class="hint">Kim, ne, nerede sorularını 2–3 cümlede yanıtlayın.</p>
   <label for="title">Arama sonucu başlığı</label><input id="title" type="text" name="title" data-count="title" value="<?= e($row['title'] ?? '') ?>" placeholder="Boş bırakırsanız otomatik oluşturulur"><div id="title-c" class="counter"></div>
   <label for="description">Arama sonucu açıklaması</label><textarea id="description" name="description" data-count="description" rows="3" placeholder="Boş bırakırsanız kısa tanıtımdan oluşturulur"><?= e($row['description'] ?? '') ?></textarea><div id="description-c" class="counter"></div>
-  <?php if ($key !== 'home'): ?>
+  <?php if ($key !== 'home' && $live): ?>
   <details><summary>Sayfa adresini değiştir</summary>
     <label for="slug">Sayfa adresi</label><input id="slug" type="text" name="slug" value="<?= e($slug) ?>">
     <p class="hint">Eski adres otomatik olarak yenisine yönlendirilir. Google sıralamasını korumak için gerekmedikçe değiştirmeyin.</p>

@@ -349,6 +349,7 @@ final class Admin
         $key = (string)($_GET['key'] ?? $_POST['key'] ?? '');
         $lang = (string)($_GET['lang'] ?? $_POST['lang'] ?? 'tr');
         if ($u['role'] === 'translator' && $lang !== $u['translator_lang']) { http_response_code(403); exit('Yalnızca atandığınız dili düzenleyebilirsiniz.'); }
+        if (!q('SELECT 1 FROM tbh_languages WHERE code = ?', [$lang])->fetchColumn()) redirect('/admin/sayfalar');
         if ($post && $key && ($_POST['action'] ?? '') === 'blocks') {
             if ($u['role'] !== 'translator') { Structure::saveBlocks((string)q('SELECT template FROM tbh_routes WHERE route_key = ?', [$key])->fetchColumn(), (array)($_POST['show'] ?? [])); flash('Sayfa yapısı kaydedildi. Siteye yansıması için Yayınla.'); }
             redirect('/admin/sayfalar?key=' . rawurlencode($key) . '&lang=' . rawurlencode($lang));
@@ -356,14 +357,14 @@ final class Admin
         if ($post && $key) {
             $f = fn($k, $max) => mb_substr(trim((string)($_POST[$k] ?? '')), 0, $max);
             $new = ['title' => $f('title', 120), 'description' => $f('description', 320), 'h1' => $f('h1', 200), 'summary' => $f('summary', 2000), 'status' => in_array($_POST['status'] ?? '', ['draft', 'llm', 'reviewed', 'approved'], true) ? $_POST['status'] : 'draft'];
-            $new['title'] = $new['title'] ?: Seo::title($new['h1']);
+            $new['title'] = $new['title'] ?: (in_array($lang, ['tr', 'en'], true) ? Seo::title($new['h1'], $lang) : mb_substr($new['h1'], 0, 60));
             $new['description'] = $new['description'] ?: Seo::description($new['summary']);
             $old = q('SELECT title, description, h1, summary, status FROM tbh_page_translations WHERE route_key = ? AND lang = ?', [$key, $lang])->fetch() ?: null;
             q('REPLACE INTO tbh_page_translations (route_key, lang, title, description, h1, summary, status, updated_by) VALUES (?,?,?,?,?,?,?,?)', [$key, $lang, ...array_values($new), $u['id']]);
             if (isset($_POST['slug'])) {
                 $slug = implode('/', array_filter(array_map([Uploads::class, 'slug'], explode('/', (string)$_POST['slug']))));
                 $oldSlug = q('SELECT slug FROM tbh_route_slugs WHERE route_key = ? AND lang = ?', [$key, $lang])->fetchColumn();
-                if ($key !== 'home' && $slug !== '' && $slug !== $oldSlug) {
+                if ($key !== 'home' && $slug !== '' && $oldSlug !== false && $slug !== $oldSlug) {
                     q('REPLACE INTO tbh_route_slugs (route_key, lang, slug) VALUES (?,?,?)', [$key, $lang, $slug]);
                     $prefix = q('SELECT prefix FROM tbh_languages WHERE code = ?', [$lang])->fetchColumn();
                     $mk = fn($s) => '/' . trim(($prefix ? "$prefix/" : '') . $s, '/') . '/';
@@ -375,6 +376,7 @@ final class Admin
             $warn = [];
             if (!meta_len_ok($new['title'], 'title')) $warn[] = 'arama başlığı önerilen uzunlukta değil';
             if (!meta_len_ok($new['description'], 'description')) $warn[] = 'arama açıklaması önerilen uzunlukta değil';
+            if (!q('SELECT active FROM tbh_languages WHERE code = ?', [$lang])->fetchColumn()) $warn = [];
             flash('Kaydedildi.' . ($warn ? ' Uyarı: ' . implode(', ', $warn) . ' — düzeltilmeden yayın yapılamayabilir.' : ''), $warn ? 'warn' : 'ok');
             redirect("/admin/sayfalar?key=$key&lang=$lang");
         }
@@ -384,17 +386,16 @@ final class Admin
             $row = q('SELECT * FROM tbh_page_translations WHERE route_key = ? AND lang = ?', [$key, $lang])->fetch() ?: [];
             $src = q('SELECT * FROM tbh_page_translations WHERE route_key = ? AND lang = "tr"', [$key])->fetch() ?: [];
             $slug = q('SELECT slug FROM tbh_route_slugs WHERE route_key = ? AND lang = ?', [$key, $lang])->fetchColumn();
-            render('page_edit', ['tpl' => (string)q('SELECT template FROM tbh_routes WHERE route_key = ?', [$key])->fetchColumn(), 'conn' => self::connections($key), 'title' => Labels::route($key), 'key' => $key, 'lang' => $lang, 'row' => $row, 'src' => $src, 'langs' => $langs, 'slug' => $slug]);
+            render('page_edit', ['tpl' => (string)q('SELECT template FROM tbh_routes WHERE route_key = ?', [$key])->fetchColumn(), 'conn' => self::connections($key), 'title' => Labels::route($key), 'key' => $key, 'lang' => $lang, 'row' => $row, 'src' => $src, 'langs' => $langs, 'slug' => $slug,
+                'have' => q('SELECT lang FROM tbh_page_translations WHERE route_key = ?', [$key])->fetchAll(\PDO::FETCH_COLUMN)]);
         }
-        render('pages', ['title' => 'Sayfalar', 'rows' => self::pageMap($langs)]);
+        render('pages', ['title' => 'Sayfalar', 'rows' => self::pageMap()]);
     }
 
-    /** Sayfa listesi: dil durumu, bağlantılı içerik sayıları ve uyarılar. Oda sayfaları oda kaydından düzenlenir. */
-    private static function pageMap(array $langs): array
+    /** Sayfa listesi: bağlantılı içerik sayıları ve uyarılar. Oda sayfaları oda kaydından düzenlenir. */
+    private static function pageMap(): array
     {
-        $status = $roomLang = $issues = [];
-        foreach (q('SELECT route_key, lang, status FROM tbh_page_translations') as $p) $status[$p['route_key']][$p['lang']] = $p['status'];
-        foreach (q('SELECT room_id, lang FROM tbh_room_translations') as $t) $roomLang[$t['room_id']][$t['lang']] = true;
+        $issues = [];
         foreach (self::metaIssues() as $i) $issues[$i['k']][] = strtoupper($i['lang']) . ': ' . $i['msg'];
         $posts = array_column(q('SELECT related_route, COUNT(*) n FROM tbh_posts WHERE related_route IS NOT NULL GROUP BY related_route')->fetchAll(), 'n', 'related_route');
         $faqs = array_column(q('SELECT route_key, COUNT(*) n FROM tbh_faq_pages GROUP BY route_key')->fetchAll(), 'n', 'route_key');
@@ -408,9 +409,7 @@ final class Admin
             if (!empty($posts[$key])) $links[] = $posts[$key] . ' blog yazısı';
             if (!empty($faqs[$key])) $links[] = $faqs[$key] . ' sık sorulan soru';
             if ($room && !empty($photos[$room])) $links[] = $photos[$room] . ' fotoğraf';
-            $l = [];
-            foreach ($langs as $lang) if ($lang['active']) $l[$lang['code']] = $room ? (isset($roomLang[$room][$lang['code']]) ? 'ready' : null) : ($status[$key][$lang['code']] ?? null);
-            $rows[] = ['key' => $key, 'child' => (bool)$room, 'path' => Labels::path($key), 'langs' => $l, 'links' => $links, 'issues' => $issues[$key] ?? [],
+            $rows[] = ['key' => $key, 'child' => (bool)$room, 'path' => Labels::path($key), 'links' => $links, 'issues' => $issues[$key] ?? [],
                 'edit' => $room ? '/admin/odalar?id=' . rawurlencode($room) . '&lang=' : '/admin/sayfalar?key=' . rawurlencode($key) . '&lang='];
         }
         return $rows;
@@ -438,6 +437,7 @@ final class Admin
         $id = (string)($_GET['id'] ?? $_POST['id'] ?? '');
         $lang = (string)($_GET['lang'] ?? $_POST['lang'] ?? 'tr');
         $action = (string)($_POST['action'] ?? '');
+        if (!q('SELECT 1 FROM tbh_languages WHERE code = ?', [$lang])->fetchColumn()) redirect('/admin/odalar');
         if ($post && $action !== '') {
             if ($u['role'] === 'translator') { flash('Bu işlem için yetkiniz yok.', 'err'); redirect('/admin/odalar'); }
             if ($action === 'blocks') {
@@ -457,7 +457,7 @@ final class Admin
         if ($post && $id) {
             $f = fn($k, $max) => mb_substr(trim((string)($_POST[$k] ?? '')), 0, $max);
             $new = ['name' => $f('name', 120), 'title' => $f('title', 120), 'description' => $f('description', 320), 'summary' => $f('summary', 2000), 'highlight' => $f('highlight', 160), 'view' => $f('view', 80)];
-            $new['title'] = $new['title'] ?: Seo::title($new['name'] . ($lang === 'tr' ? ' Şişli' : ' in Sisli'));
+            $new['title'] = $new['title'] ?: (in_array($lang, ['tr', 'en'], true) ? Seo::title($new['name'] . ($lang === 'tr' ? ' Şişli' : ' in Sisli'), $lang) : mb_substr($new['name'], 0, 60));
             $new['description'] = $new['description'] ?: Seo::description($new['summary']);
             q('REPLACE INTO tbh_room_translations (room_id, lang, name, title, description, summary, highlight, view) VALUES (?,?,?,?,?,?,?,?)', [$id, $lang, ...array_values($new)]);
             if ($u['role'] !== 'translator' && isset($_POST['size_m2'])) {
@@ -497,6 +497,7 @@ final class Admin
             }
             usort($images, fn($a, $b) => ($a['pos'] ?? 999) <=> ($b['pos'] ?? 999));
             render('room_edit', ['amenities' => $amenities, 'images' => $images, 'conn' => self::connections('room-' . $id), 'title' => Labels::rooms()[$id] ?? 'Oda', 'id' => $id, 'lang' => $lang, 'langs' => $langs,
+                'have' => q('SELECT lang FROM tbh_room_translations WHERE room_id = ?', [$id])->fetchAll(\PDO::FETCH_COLUMN),
                 'room' => q('SELECT * FROM tbh_rooms WHERE id = ?', [$id])->fetch(),
                 'row' => q('SELECT * FROM tbh_room_translations WHERE room_id = ? AND lang = ?', [$id, $lang])->fetch() ?: []]);
         }
