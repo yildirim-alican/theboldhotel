@@ -65,8 +65,8 @@ const streets = geo.roadLabels.filter((l: any) => !/viyad/i.test(l.t)).slice(0, 
         <text y={-40 * u} text-anchor="middle">{S.hotel_name}</text>
       </g>
     </svg>
-    <a class="mf-attr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">{geo.attribution}</a>
     </div>
+    <a class="mf-attr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">{geo.attribution}</a>
     <div class="mf-info">
       <p class="mf-addr">{S.street}<br />{S.postal_code} {S.district}, {S.city}</p>
       <div class="mf-actions">
@@ -108,7 +108,7 @@ const streets = geo.roadLabels.filter((l: any) => !/viyad/i.test(l.t)).slice(0, 
   @keyframes mf-pulse { 0% { scale: 0.6; opacity: 0.5; } 100% { scale: 3.4; opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .mf-art .me .pulse { animation: none; scale: 1.8; opacity: 0.25; } }
 
-  .mf-attr { position: absolute; inset-block-start: var(--space-3); inset-inline-end: var(--space-4); z-index: 1; font-size: var(--t-1); color: var(--on-marble-muted); text-decoration: none; }
+  .mf-attr { display: block; text-align: end; padding: var(--space-2) var(--space-4) 0; font-size: var(--t-1); color: var(--on-marble-muted); text-decoration: none; }
   @media (hover: hover) and (pointer: fine) { .mf-attr:hover { color: var(--on-marble); text-decoration: underline; } }
   .mf-info { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); padding: var(--space-4) var(--space-5) var(--space-5); }
   .mf-addr { font-family: var(--font-display); font-size: var(--t-4); font-weight: 600; line-height: 1.25; margin: 0; }
@@ -126,6 +126,7 @@ const streets = geo.roadLabels.filter((l: any) => !/viyad/i.test(l.t)).slice(0, 
       f.src = m.dataset.src!; f.title = m.dataset.title!; f.loading = 'lazy'; f.allowFullscreen = true;
       f.referrerPolicy = 'no-referrer-when-downgrade'; f.width = '100%'; f.height = '450';
       const frame = m.querySelector('.mf-map')!; frame.innerHTML = ''; frame.appendChild(f);
+      m.querySelector('.mf-attr')?.remove(); // canlı haritada çizimin atfı geçersiz
       (window as any).dataLayer?.push({ event: 'map_load' });
     });
   });

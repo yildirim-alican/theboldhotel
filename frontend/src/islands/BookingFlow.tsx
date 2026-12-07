@@ -11,7 +11,7 @@ type Props = { lang: string; rooms: Room[]; whatsapp: string; phone: string };
 
 const L: Record<string, Record<string, string>> = {
   tr: { title: 'Rezervasyon', checkin: 'Giriş', checkout: 'Çıkış', adults: 'Yetişkin', children: 'Çocuk', promo: 'Kampanya / partner kodu', search: 'Müsaitliği göster',
-    loading: 'Müsaitlik kontrol ediliyor…', nights: 'gece', guests: 'kişi', available: 'Müsait', left: 'Son {n} oda', soldOut: 'Bu tarihlerde dolu', noFit: '{n} kişiye kadar',
+    loading: 'Müsaitlik kontrol ediliyor…', nights: 'gece', night1: 'gece', guests: 'kişi', guest1: 'kişi', noFit1: '1 kişiye kadar', available: 'Müsait', left: 'Son {n} oda', soldOut: 'Bu tarihlerde dolu', noFit: '{n} kişiye kadar',
     unknown: 'Müsaitlik ekibimizce teyit edilecek', unmapped: 'Müsaitlik ekibimizce teyit edilecek', select: 'Seç', book: 'Rezervasyona devam', request: 'Talep gönder',
     altTitle: '{room} seçtiğiniz tarihlerde dolu. Size uygun müsait odalar:', reqTitle: 'Canlı müsaitlik şu an alınamadı. Oda tercihinizi bırakın; ekibimiz müsaitliği teyit edip size dönsün.',
     cachedTitle: 'Otel sistemine şu an ulaşılamıyor. Gösterilen müsaitlik son bilinen duruma göredir ve kesin değildir; rezervasyonu tamamlarken güncel müsaitlik teyit edilir.', viaChannel: 'Rezervasyon {ch} üzerinden tamamlanır',
@@ -21,7 +21,7 @@ const L: Record<string, Record<string, string>> = {
     error: 'Gönderilemedi. Lütfen WhatsApp veya telefonla ulaşın.', close: 'Kapat', whatsapp: 'WhatsApp', call: 'Ara', back: 'Geri', total: 'toplam', breakfast: 'Fiyatlar sadece oda içindir; kontinental kahvaltı ayrıca ücretlendirilir.',
     why: 'Direkt rezervasyonda aracı komisyonu yoktur; özel istekleriniz önceden hazırlanır.', datesErr: 'Lütfen geçerli tarihler seçin.' },
   en: { title: 'Book your stay', checkin: 'Check-in', checkout: 'Check-out', adults: 'Adults', children: 'Children', promo: 'Offer / partner code', search: 'Show availability',
-    loading: 'Checking availability…', nights: 'nights', guests: 'guests', available: 'Available', left: 'Only {n} left', soldOut: 'Sold out for these dates', noFit: 'Up to {n} guests',
+    loading: 'Checking availability…', nights: 'nights', night1: 'night', guests: 'guests', guest1: 'guest', noFit1: 'Up to 1 guest', available: 'Available', left: 'Only {n} left', soldOut: 'Sold out for these dates', noFit: 'Up to {n} guests',
     unknown: 'Availability confirmed by our team', unmapped: 'Availability confirmed by our team', select: 'Select', book: 'Continue to booking', request: 'Send request',
     altTitle: '{room} is sold out for your dates. Available rooms that fit your party:', reqTitle: 'Live availability is not reachable right now. Leave your room choice and our team will confirm availability.',
     cachedTitle: 'The hotel system is not reachable right now. Availability shown is the last known state and is not guaranteed; it is confirmed when you complete the booking.', viaChannel: 'Booking is completed on {ch}',
@@ -161,7 +161,7 @@ export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
         {step === 'results' && (
           <div class="bf-results" aria-live="polite">
             <button type="button" class="bf-summary" onClick={() => setStep('search')}>
-              <span>{showDay(q.checkin, lang)} → {showDay(q.checkout, lang)} · {resp?.nights ?? ''} {T.nights} · {q.adults + q.children} {T.guests}</span><span class="bf-link">{T.change}</span>
+              <span>{showDay(q.checkin, lang)} → {showDay(q.checkout, lang)} · {resp?.nights ?? ''} {resp?.nights === 1 ? T.night1 : T.nights} · {q.adults + q.children} {q.adults + q.children === 1 ? T.guest1 : T.guests}</span><span class="bf-link">{T.change}</span>
             </button>
             {loading && <p class="bf-loading">{T.loading}</p>}
             {!loading && resp && (
@@ -181,7 +181,7 @@ export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
                           <p class="bf-rname">{r.name}</p>
                           <p class="bf-rfacts">{roomInfo(r.id)?.facts.join(' · ')}</p>
                           <p class="bf-status">
-                            {!r.fits ? tt('noFit', { n: r.capacity })
+                            {!r.fits ? (r.capacity === 1 ? T.noFit1 : tt('noFit', { n: r.capacity }))
                               : r.status === 'sold_out' ? T.soldOut
                               : pending ? T.unknown
                               : r.left !== null && r.left <= 2 ? tt('left', { n: r.left }) : T.available}
@@ -204,7 +204,7 @@ export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
         {step === 'request' && (
           <form class="bf-form" onSubmit={sendRequest}>
             <button type="button" class="bf-summary" onClick={() => setStep('results')}>
-              <span>{roomInfo(picked)?.name} · {showDay(q.checkin, lang)} → {showDay(q.checkout, lang)} · {q.adults + q.children} {T.guests}</span><span class="bf-link">{T.back}</span>
+              <span>{roomInfo(picked)?.name} · {showDay(q.checkin, lang)} → {showDay(q.checkout, lang)} · {q.adults + q.children} {q.adults + q.children === 1 ? T.guest1 : T.guests}</span><span class="bf-link">{T.back}</span>
             </button>
             <label class="field">{T.name}<input type="text" required autocomplete="name" value={f.name} onInput={setFv('name')} /></label>
             <label class="field">{T.phone}<input type="tel" required autocomplete="tel" value={f.contact} onInput={setFv('contact')} /></label>
