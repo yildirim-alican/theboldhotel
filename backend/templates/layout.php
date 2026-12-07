@@ -73,7 +73,21 @@ label.check{display:flex;gap:9px;align-items:center;font-weight:400;margin:6px 0
 input.switch{appearance:none;width:36px;height:20px;border-radius:999px;background:var(--line-strong);position:relative;cursor:pointer;transition:background .15s;flex:none;margin:0}input.switch::after{content:"";position:absolute;inset:2px auto 2px 2px;width:16px;border-radius:50%;background:#fff;transition:translate .15s}input.switch:checked{background:var(--marble)}input.switch:checked::after{translate:16px 0}
 .map{list-style:none;margin:0;padding:0;counter-reset:s}.map li{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);margin-bottom:6px;background:var(--paper);counter-increment:s}.map li::before{content:counter(s);font:600 12px system-ui;color:var(--muted);width:20px;text-align:center;flex:none}.map li>div{flex:1;min-width:0}.map li b,.map li .muted{display:block}.map li.fixed{background:var(--soft)}.map li:has(input.switch:not(:checked)) b{color:var(--muted);text-decoration:line-through}
 .thumbs{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(160px,45%),1fr));margin-top:10px}.thumbs img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r)}
-.actions{position:sticky;bottom:0;z-index:3;display:flex;gap:8px;flex-wrap:wrap;background:linear-gradient(transparent,var(--bg) 40%);padding:16px 0 10px;margin:0}.card .actions{background:linear-gradient(transparent,var(--paper) 40%)}
+/* Kaydet çubuğu: formun altında sabit; ana işlem en sağda (DOM'da ilk sırada), silme en solda */
+.actions{position:sticky;bottom:0;z-index:3;display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0;padding:12px 0;background:var(--bg);border-top:1px solid var(--line)}
+.actions .btn.gold,.actions .btn:not(.ghost):not(.danger){min-width:132px}.actions .danger{margin-right:auto}.actions .muted{margin-right:auto}
+.card>.actions{margin:16px -20px -18px;padding:12px 20px;background:var(--paper);border-radius:0 0 var(--r-card) var(--r-card)}form.card+.card,form+form.card{margin-top:16px}
+/* Ziyaretçi bölümü */
+.visitors{margin:28px 0 8px}.visitors>.head h2{margin:0}.visitors .grid{margin-bottom:16px}.visitors .grid+*{margin-top:0}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:var(--r);overflow:hidden;background:var(--paper)}.seg a{padding:6px 12px;font-size:12.5px;font-weight:600;text-decoration:none;color:var(--muted)}.seg a+a{border-left:1px solid var(--line)}.seg a.on{background:var(--marble);color:var(--on-marble)}
+.delta{display:block;font:600 12px system-ui;font-style:normal;margin-top:2px}.delta.up{color:var(--ok)}.delta.down{color:var(--err)}
+.legend{font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--gold);margin:0 4px 0 10px}.legend i.u{background:var(--marble)}
+.chart{display:flex;gap:2px;height:180px;align-items:stretch}.chart>div{flex:1;min-width:0;display:flex;flex-direction:column}.chart span{flex:1;position:relative}.chart i{position:absolute;bottom:0;left:8%;right:8%;background:var(--gold);border-radius:3px 3px 0 0}.chart i.u{left:28%;right:28%;background:var(--marble)}.chart small{height:18px;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));align-items:start}.cols>.card{margin:0}.cols h3,.visitors .card>h3{margin-top:0}
+.rank{list-style:none;margin:0;padding:0}.rank li{display:flex;justify-content:space-between;gap:10px;padding:5px 8px;margin-bottom:3px;border-radius:6px;background:linear-gradient(90deg,#f3ead3 var(--w),transparent var(--w))}.rank b{font-variant-numeric:tabular-nums}
+td form.row select{width:auto;min-width:130px}td form.row label{margin:0}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+details.menu{margin:0;display:inline-block;text-align:left}details.menu>summary{list-style:none}details.menu>div{display:grid;gap:6px;margin-top:6px}
 .sortable{list-style:none;margin:10px 0;padding:0}.sortable li{display:flex;gap:10px;align-items:center;padding:9px 12px;margin-bottom:6px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}.sortable li.drag{opacity:.5;border-style:dashed}
 .sortable .grow{flex:1;min-width:0}.sortable .grow b,.sortable .grow .muted{display:block}.sortable li>label.check{flex:1;margin:0}.grip{display:inline-flex;cursor:grab;color:var(--muted)}
 .sortable img,.noimg{width:88px;height:60px;object-fit:cover;border-radius:6px;flex:none}.noimg{display:grid;place-items:center;background:var(--soft);font-size:11px;color:var(--muted)}
@@ -172,6 +186,22 @@ document.querySelectorAll('main table').forEach(t => {
   if (!head || t.classList.contains('facts')) return;
   const names = [...head.cells].map(c => c.textContent.trim()); head.classList.add('th'); t.classList.add('stack');
   t.querySelectorAll('tr').forEach(r => { if (r !== head) [...r.cells].forEach((c, i) => { if (names[i] && !c.classList.contains('acts')) c.dataset.label = names[i]; }); });
+});
+// Kaydedilmemiş değişiklik uyarısı ve Ctrl+S: yalnızca kaydet çubuğu olan formlarda
+document.querySelectorAll('form').forEach(form => {
+  if (!form.querySelector('.actions')) return;
+  let dirty = false;
+  const mark = () => { dirty = true; };
+  form.addEventListener('input', mark); form.addEventListener('change', mark);
+  form.addEventListener('click', e => { if (e.target.closest('[data-move]')) mark(); });
+  form.addEventListener('submit', () => { dirty = false; });
+  addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+});
+document.addEventListener('keydown', e => {
+  if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 's') return;
+  const form = document.activeElement?.closest('form') || document.querySelector('main form .actions')?.closest('form');
+  const button = form?.querySelector('.actions .btn');
+  if (button) { e.preventDefault(); button.click(); }
 });
 // Canlı karakter sayaçları: data-count="title|description"
 document.querySelectorAll('[data-count]').forEach(el => {

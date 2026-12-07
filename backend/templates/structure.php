@@ -14,5 +14,5 @@
       </ol></section>
     <?php endforeach ?>
   </div>
-  <p class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></p>
+  <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></div>
 </form>

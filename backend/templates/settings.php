@@ -27,5 +27,5 @@ $hidden = ['site_url', 'hms_params'];
       <?php endforeach ?>
     </div>
   <?php endforeach ?>
-  <p class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></p>
+  <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></div>
 </form>

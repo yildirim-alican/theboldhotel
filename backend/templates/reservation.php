@@ -15,5 +15,5 @@ $mapped = count(array_filter($rooms, fn($r) => $r['hms_code'])); ?>
     <table><tr><th>Oda</th><th>Sistemdeki kod</th></tr>
       <?php foreach ($rooms as $r): ?><tr><td><b><?= e($r['name']) ?></b></td><td><input type="text" name="code[<?= e($r['id']) ?>]" value="<?= e($r['hms_code']) ?>" maxlength="40" aria-label="<?= e($r['name']) ?> kodu"></td></tr><?php endforeach ?></table></div>
   <div class="card"><h2>3 · Yedek satış kanalları</h2><p>Rezervasyon sistemi yanıt vermezse misafir, açık olan kanaldaki otel sayfanıza yönlendirilir. <a href="/admin/kanallar">Kanalları yönet</a></p></div>
-  <p class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></p>
+  <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></div>
 </form>

@@ -11,14 +11,14 @@
       <button class="btn icon danger" type="submit" form="room-del" name="id" value="<?= e($r['id']) ?>" title="Odayı kaldır" aria-label="<?= e($r['name']) ?> odasını kaldır"><?= icon('trash') ?></button><?php endif ?></li>
     <?php endforeach ?>
   </ol>
-  <?php if ($can): ?><p><button class="btn ghost" type="submit"><?= icon('check') ?> Sıralamayı kaydet</button></p><?php endif ?>
+  <?php if ($can): ?><div class="actions"><button class="btn ghost" type="submit"><?= icon('check') ?> Sıralamayı kaydet</button></div><?php endif ?>
 </form>
 <?php if ($can): ?>
 <form method="post" action="/admin/odalar" class="card"><?= csrf_field() ?><input type="hidden" name="action" value="add">
   <h2>Yeni oda tipi</h2>
   <div class="split even"><div><label for="ntr">Oda adı (Türkçe)</label><input id="ntr" type="text" name="name_tr" required maxlength="120"></div><div><label for="nen">Oda adı (İngilizce)</label><input id="nen" type="text" name="name_en" required maxlength="120"></div></div>
   <p class="hint">Sayfa adresi ve arama metinleri otomatik oluşturulur; sonraki ekranda fotoğraf, olanak ve açıklamaları tamamlayın.</p>
-  <p><button class="btn gold" type="submit"><?= icon('plus') ?> Odayı ekle</button></p>
+  <div class="actions"><button class="btn gold" type="submit"><?= icon('plus') ?> Odayı ekle</button></div>
 </form>
 <?php endif ?>
 <?php if ($can): ?><form method="post" action="/admin/odalar" id="room-del" onsubmit="return confirm('Oda siteden kaldırılacak ve bilgileri silinecek. Devam edilsin mi?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"></form><?php endif ?>

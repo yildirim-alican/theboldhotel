@@ -56,7 +56,7 @@ $pretty = fn(array $m) => str_replace('-', ' ', $m['id']);
       <label for="pc">Kampanya kodu</label><input id="pc" type="text" name="promo_code" value="<?= e($row['promo_code'] ?? '') ?>">
       <label for="terms">Koşullar (sitede görünür)</label><textarea id="terms" name="terms" rows="5"><?= e($row['terms'] ?? '') ?></textarea>
     </div>
-    <p class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></p>
+    <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></div>
   </div>
 </form>
 <?php if (!empty($row['id']) && TBH\Auth::user()['role'] !== 'translator'): ?><form method="post" onsubmit="return confirm('Bu yazı kalıcı olarak silinsin mi?')"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$row['id'] ?>"><button class="btn danger" name="action" value="delete"><?= icon('trash') ?> Yazıyı sil</button></form><?php endif ?>

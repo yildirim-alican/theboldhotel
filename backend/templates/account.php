@@ -9,7 +9,7 @@
   <label for="new">Yeni parola</label><input id="new" type="password" name="new" required minlength="<?= (int)$minLen ?>" autocomplete="new-password">
   <p class="muted" style="margin:4px 0 0">En az <?= (int)$minLen ?> karakter; en az bir harf ve bir rakam; e-posta adınızı içermemeli.</p>
   <label for="cnf">Yeni parola (tekrar)</label><input id="cnf" type="password" name="confirm" required minlength="<?= (int)$minLen ?>" autocomplete="new-password">
-  <p><button class="btn gold" type="submit">Parolayı değiştir</button></p>
+  <div class="actions"><button class="btn gold" type="submit">Parolayı değiştir</button></div>
 </form>
 
 <h2>Açık oturumlarım</h2>
@@ -20,4 +20,4 @@
     <td><?= $s['token_hash'] === $currentHash ? '<span class="pill good">bu oturum</span>' : '' ?></td></tr>
   <?php endforeach ?>
 </table>
-<form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="revoke_others"><p><button class="btn ghost" type="submit">Diğer oturumları kapat</button></p></form>
+<form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="revoke_others"><div class="actions"><button class="btn ghost" type="submit">Diğer oturumları kapat</button></div></form>

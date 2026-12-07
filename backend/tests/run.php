@@ -107,6 +107,23 @@ try {
     Mailer::smtp('info@theboldhotel.com', ['info@theboldhotel.com'], Mailer::build('info@theboldhotel.com', 'The Bold Hotel', ['info@theboldhotel.com'], 'Merhaba', 'Gövde', null),
         ['host' => '127.0.0.1', 'port' => $port, 'secure' => 'none', 'user' => 'info@theboldhotel.com', 'pass' => 'x', 'timeout' => 5, 'ehlo' => 'test.local']);
     $ok = true;
+// Ziyaretçi raporu: Google yanıtının ayrıştırılması (ağ yok)
+$r = TBH\Analytics::range('hafta', new DateTimeImmutable('2026-12-07'));
+check('Analytics: 12 haftalık dilim', count($r['buckets']) === 12 && array_key_last($r['buckets']) === 202650 && $r['prevTo'] < $r['from']);
+check('Analytics: 12 aylık ve 5 yıllık dilim', count(TBH\Analytics::range('ay')['buckets']) === 12 && count(TBH\Analytics::range('yil')['buckets']) === 5);
+$today = date('Ymd');
+$row = fn(array $d, array $m) => ['dimensionValues' => array_map(fn($v) => ['value' => (string)$v], $d), 'metricValues' => array_map(fn($v) => ['value' => (string)$v], $m)];
+$calls = 0;
+$data = TBH\Analytics::build('gun', function (array $req) use ($row, $today, &$calls) {
+    return ++$calls === 1
+        ? [['rows' => [$row([$today], [4, 9])]], ['rows' => [$row([], [4, 5, 9, 61.4])]], [], ['rows' => [$row(['TR', 'Turkey'], [3])]], []]
+        : [['rows' => [$row(['/odalar/'], [7, 3])]], ['rows' => [$row(['Direct'], [5])]], ['rows' => [$row(['mobile'], [4])]]];
+});
+check('Analytics: iki toplu istek', $calls === 2);
+check('Analytics: seri, toplam ve boş dönem', end($data['series'])['views'] === 9 && $data['series'][0]['views'] === 0 && $data['totals']['duration'] === 61 && $data['previous']['users'] === 0);
+check('Analytics: sayfa, kaynak, cihaz adları', $data['pages'][0] === ['/odalar/', 7, 3] && $data['sources'][0][0] === 'Doğrudan' && $data['devices'][0][0] === 'Telefon' && $data['countries'][0][1] === 3);
+check('Analytics: değişim yüzdesi', TBH\Analytics::change(150, 100) === 50 && TBH\Analytics::change(5, 0) === null);
+
 } catch (Throwable $e) { echo '  (smtp) ' . $e->getMessage() . "
 "; }
 proc_close($srv);

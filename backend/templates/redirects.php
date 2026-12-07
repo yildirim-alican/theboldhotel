@@ -7,7 +7,7 @@
     <div><label for="code">Tür</label><select id="code" name="code"><option value="301">Kalıcı</option><option value="302">Geçici</option><option value="410">Sayfa kaldırıldı (yeni adres boş)</option></select></div>
   </div>
   <label for="note">Not</label><input id="note" type="text" name="note">
-  <p><button class="btn gold" type="submit">Ekle / güncelle</button></p>
+  <div class="actions"><button class="btn gold" type="submit">Ekle / güncelle</button></div>
 </form>
 <table>
   <tr><th>Eski adres</th><th>Yeni adres</th><th>Tür</th><th>Kullanım</th><th>Son</th><th>Not</th><th></th></tr>

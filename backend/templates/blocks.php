@@ -11,5 +11,5 @@ $off = TBH\Structure::hidden(); $can = TBH\Auth::user()['role'] !== 'translator'
       <?php if ($key === null): ?><span title="Her zaman görünür" class="muted"><?= icon('lock') ?></span><?php else: ?><input type="checkbox" class="switch" name="show[]" value="<?= e($key) ?>" aria-label="<?= e($name) ?> göster" <?= in_array("$template.$key", $off, true) ? '' : 'checked' ?> <?= $can ? '' : 'disabled' ?>><?php endif ?></li>
     <?php endforeach ?>
   </ol>
-  <?php if ($can): ?><p><button class="btn ghost" type="submit"><?= icon('check') ?> Yapıyı kaydet</button></p><?php endif ?>
+  <?php if ($can): ?><div class="actions"><button class="btn ghost" type="submit"><?= icon('check') ?> Yapıyı kaydet</button></div><?php endif ?>
 </form>

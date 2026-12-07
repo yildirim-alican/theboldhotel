@@ -27,7 +27,7 @@ foreach ($providers as $k => $def) $byGroup[$def['group']][$k] = $def;
           <button class="btn gold" name="action" value="google_start" <?= $googleReady ? '' : 'disabled' ?>><?= $st === 'connected' ? 'Yeniden bağlan' : 'Google ile bağlan' ?></button>
           <?php if ($st !== 'disconnected'): ?>
             <button class="btn ghost" name="action" value="test">Bağlantıyı test et</button>
-            <button class="btn ghost" name="action" value="disconnect" onclick="return confirm('Google bağlantısı kesilsin mi?')">Bağlantıyı kes</button>
+            <button class="btn danger" name="action" value="disconnect" onclick="return confirm('Google bağlantısı kesilsin mi?')">Bağlantıyı kes</button>
           <?php endif ?>
         </form>
         <?php if (!$googleReady): ?><p class="muted">Google bağlantısı henüz hazırlanmadı. Teknik destek ekibine iletin.</p><?php endif ?>
@@ -42,11 +42,11 @@ foreach ($providers as $k => $def) $byGroup[$def['group']][$k] = $def;
               <input id="f-<?= e($k . '-' . $f['key']) ?>" type="text" name="f[<?= e($f['key']) ?>]" value="<?= e($r['cfg'][$f['key']] ?? '') ?>" placeholder="<?= e($f['placeholder'] ?? '') ?>" autocomplete="off">
             <?php endif ?>
           <?php endforeach ?>
-          <div class="row" style="margin-top:12px">
+          <div class="actions">
             <button class="btn gold" name="action" value="save"><?= $st === 'disconnected' ? 'Bağlan' : 'Kaydet' ?></button>
             <?php if ($st !== 'disconnected'): ?>
               <button class="btn ghost" name="action" value="test">Bağlantıyı test et</button>
-              <button class="btn ghost" name="action" value="disconnect" onclick="return confirm('Bağlantı kesilsin mi? Kimlikler ve saklanan gizli alanlar silinir.')">Bağlantıyı kes</button>
+              <button class="btn danger" name="action" value="disconnect" onclick="return confirm('Bağlantı kesilsin mi? Kimlikler ve saklanan gizli alanlar silinir.')">Bağlantıyı kes</button>
             <?php endif ?>
           </div>
         </form>

@@ -18,7 +18,7 @@
   <?php endif ?>
   <label for="status">Durum</label>
   <select id="status" name="status"><?php foreach (Labels::PAGE_STATUS as $v => $t): ?><option value="<?= $v ?>" <?= ($row['status'] ?? 'draft') === $v ? 'selected' : '' ?>><?= $t ?></option><?php endforeach ?></select>
-  <p class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></p>
+  <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></div>
 </form>
 <div>
   <div class="card"><h2>Google'da görünümü</h2>

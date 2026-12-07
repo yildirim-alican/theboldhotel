@@ -8,7 +8,7 @@
   <label for="alt_tr">Açıklama (Türkçe)</label><input id="alt_tr" type="text" name="alt_tr" required maxlength="250" placeholder="The Bold Hotel Şişli lobisinde akşam ışığında oturma köşesi">
   <label for="alt_en">Açıklama (İngilizce, isteğe bağlı)</label><input id="alt_en" type="text" name="alt_en" maxlength="250">
   <p class="hint">Yalnızca otele ait ya da kullanım hakkı sizde olan fotoğrafları yükleyin. Tanınabilen misafirlerin izni olmalı.</p>
-  <p><button class="btn gold" type="submit">Yükle</button> <span id="upload-state" class="muted" role="status"></span></p>
+  <div class="actions"><button class="btn gold" type="submit">Yükle</button> <span id="upload-state" class="muted" role="status"></span></div>
 </form>
 <script>
 // Fotoğraf gönderilmeden önce tarayıcıda küçültülür (en fazla 2400 px, JPEG); konum gibi gizli bilgiler de böylece silinir.

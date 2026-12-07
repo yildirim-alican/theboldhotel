@@ -16,7 +16,7 @@
     <div><label for="nu-role">Rol</label><select id="nu-role" name="role"><?php foreach ($roles as $k => $label): ?><option value="<?= e($k) ?>" <?= $k === 'editor' ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach ?></select></div>
     <div><label for="nu-lang">Çevirmen dili</label><select id="nu-lang" name="translator_lang"><option value="">—</option><?php foreach ($langs as $l): ?><option value="<?= e($l['code']) ?>"><?= e(strtoupper($l['code'])) ?></option><?php endforeach ?></select></div>
   </div>
-  <p><button class="btn gold" type="submit">Oluştur ve geçici parola üret</button></p>
+  <div class="actions"><button class="btn gold" type="submit">Oluştur ve geçici parola üret</button></div>
 </form>
 
 <table>
@@ -41,13 +41,14 @@
     <td class="muted"><?= $u['last_login_at'] ? e($u['last_login_at']) : '—' ?></td>
     <td><?= (int)$u['live_sessions'] ?></td>
     <td>
-      <form method="post" class="row">
-        <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$u['id'] ?>">
+      <details class="menu"><summary class="btn sm ghost">İşlemler</summary>
+      <form method="post">
+        <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$u['id'] ?>"><div class="row">
         <?php if ($locked): ?><button class="btn sm ghost" name="action" value="unlock">Kilidi aç</button><?php endif ?>
         <button class="btn sm ghost" name="action" value="reset" onclick="return confirm('Geçici parola üretilsin ve oturumlar sonlandırılsın mı?')">Parolayı sıfırla</button>
         <button class="btn sm ghost" name="action" value="reset_2fa" onclick="return confirm('İki adımlı doğrulama sıfırlansın mı?')">İki adımı sıfırla</button>
         <button class="btn sm ghost" name="action" value="revoke">Oturumları kapat</button>
-      </form>
+      </div></form></details>
     </td>
   </tr>
   <?php endforeach ?>

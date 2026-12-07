@@ -96,11 +96,51 @@ final class Admin
         $perDay = array_column(q('SELECT DATE(created_at) d, COUNT(*) c FROM tbh_leads WHERE created_at > CURDATE() - INTERVAL 14 DAY GROUP BY d')->fetchAll(), 'c', 'd');
         $days = [];
         for ($i = 13; $i >= 0; $i--) { $d = date('Y-m-d', strtotime("-$i days")); $days[$d] = (int)($perDay[$d] ?? 0); }
+        $period = array_key_exists($_GET['donem'] ?? '', Analytics::PERIODS) ? $_GET['donem'] : 'gun';
+        $visits = Analytics::report($period, isset($_GET['yenile']));
+        if (isset($_GET['indir']) && $visits['data']) self::visitorsCsv($period, $visits['data']);
+        $setup = Analytics::setup();
+        $ideas = self::ideas();
         $checks = Health::checks();
         $score = Health::score($checks);
         $activity = q('SELECT a.action, a.entity, a.created_at, u.name FROM tbh_audit_log a LEFT JOIN tbh_users u ON u.id = a.user_id ORDER BY a.id DESC LIMIT 6')->fetchAll();
         $topQueries = q('SELECT query, SUM(clicks) c, SUM(impressions) i, ROUND(AVG(position),1) p FROM tbh_gsc_metrics WHERE `date` > CURDATE() - INTERVAL 28 DAY AND query <> "" GROUP BY query ORDER BY c DESC, i DESC LIMIT 10')->fetchAll();
-        render('dashboard', compact('u', 'stats', 'days', 'checks', 'score', 'activity', 'topQueries') + ['title' => 'Genel bakış']);
+        render('dashboard', compact('u', 'stats', 'days', 'checks', 'score', 'activity', 'topQueries', 'period', 'visits', 'setup', 'ideas') + ['title' => 'Genel bakış']);
+    }
+
+    private static function visitorsCsv(string $period, array $d): never
+    {
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename="ziyaretciler-' . $period . '-' . date('Y-m-d') . '.csv"');
+        $out = fopen('php://output', 'w');
+        fwrite($out, "\xEF\xBB\xBF");
+        // Hücre =, +, -, @ ile başlarsa tablolama programı formül sayar
+        $put = fn(array $row) => fputcsv($out, array_map(fn($v) => is_string($v) && preg_match('/^[=+\-@]/', $v) ? "'$v" : $v, $row));
+        $put(['Dönem', 'Ziyaretçi', 'Görüntüleme']);
+        foreach ($d['series'] as $p) $put([$p['label'], $p['users'], $p['views']]);
+        foreach (['pages' => ['Sayfa', 'Görüntüleme', 'Ziyaretçi'], 'countries' => ['Ülke', 'Ziyaretçi'], 'cities' => ['Şehir', 'Ziyaretçi'], 'sources' => ['Kaynak', 'Ziyaret'], 'devices' => ['Cihaz', 'Ziyaretçi']] as $key => $head) {
+            $put([]);
+            $put($head);
+            foreach ($d[$key] as $row) $put($row);
+        }
+        exit;
+    }
+
+    /** İçerikten çıkan somut iyileştirme önerileri. @return list<array{0:string,1:string,2:string,3:string}> */
+    private static function ideas(): array
+    {
+        $n = fn(string $sql) => (int)q($sql)->fetchColumn();
+        $out = [];
+        if (Auth::can('posts')) {
+            if ($c = $n("SELECT COUNT(*) FROM tbh_posts WHERE status = 'draft'")) $out[] = ["$c taslak yazı bekliyor", 'Tamamlayıp yayınlayın veya silin.', '/admin/blog', 'Blogu aç'];
+            if ($c = $n("SELECT COUNT(*) FROM tbh_posts p WHERE p.lang = 'tr' AND p.status = 'published' AND NOT EXISTS (SELECT 1 FROM tbh_posts t WHERE t.translation_of = p.id)")) $out[] = ["$c yazının İngilizcesi yok", 'Yabancı misafirler bu yazıları bulamaz.', '/admin/blog', 'Blogu aç'];
+            $soon = q("SELECT id, title, valid_to FROM tbh_posts WHERE kind = 'campaign' AND status = 'published' AND valid_to BETWEEN CURDATE() AND CURDATE() + INTERVAL 14 DAY ORDER BY valid_to LIMIT 1")->fetch();
+            if ($soon) $out[] = ['Kampanya bitmek üzere', $soon['title'] . ' · son gün ' . Labels::when($soon['valid_to']), '/admin/blog?id=' . (int)$soon['id'], 'Düzenle'];
+        }
+        if (Auth::can('rooms') && ($c = $n('SELECT COUNT(*) FROM (SELECT r.id FROM tbh_rooms r LEFT JOIN tbh_room_media m ON m.room_id = r.id GROUP BY r.id HAVING COUNT(m.media_id) < 4) x'))) $out[] = ["$c odada dörtten az fotoğraf var", 'Banyo ve genel görünüm fotoğrafı eklemek kararı kolaylaştırır.', '/admin/odalar', 'Odaları aç'];
+        $weak = q('SELECT query, SUM(impressions) i FROM tbh_gsc_metrics WHERE `date` > CURDATE() - INTERVAL 28 DAY AND query <> "" GROUP BY query HAVING i >= 50 AND SUM(clicks) / i < 0.01 ORDER BY i DESC LIMIT 1')->fetch();
+        if ($weak) $out[] = ['Görünüp tıklanmayan arama', '“' . $weak['query'] . '” için ' . (int)$weak['i'] . ' gösterim, tıklama çok az. İlgili sayfanın arama başlığını güçlendirin.', '/admin/sayfalar', 'Sayfaları aç'];
+        return $out;
     }
 
     private static function health(): never

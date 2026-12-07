@@ -37,8 +37,8 @@
   </div>
   <label for="t-<?= e($l['code']) ?>">Kısa not</label><input id="t-<?= e($l['code']) ?>" type="text" name="note[<?= e($l['code']) ?>]" value="<?= e($t['note'] ?? '') ?>" maxlength="240">
   <?php endforeach ?>
-  <p class="row"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button>
-    <?php if (!$edit['isNew']): ?><button class="btn ghost" name="delete" value="<?= e($edit['id']) ?>" onclick="return confirm('Bu simge silinsin mi?')" formnovalidate>Sil</button><?php endif ?>
-    <a href="/admin/mekanlar">İptal</a></p>
+  <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button>
+    <?php if (!$edit['isNew']): ?><button class="btn danger" name="delete" value="<?= e($edit['id']) ?>" onclick="return confirm('Bu simge silinsin mi?')" formnovalidate>Sil</button><?php endif ?>
+    <a class="btn ghost" href="/admin/mekanlar">Vazgeç</a></div>
 </form>
 <?php endif ?>

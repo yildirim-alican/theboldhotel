@@ -39,7 +39,7 @@ $failovers = array_values(array_filter($channels, fn($c) => $c['role'] === 'fail
         <input id="ws-<?= e($c['code']) ?>" type="password" name="webhook_secret" autocomplete="new-password" <?= $secretsReady ? '' : 'disabled' ?>>
       </details>
       <?php endif ?>
-      <div class="row" style="margin-top:10px">
+      <div class="actions">
         <button class="btn gold" name="action" value="save">Kaydet</button>
         <button class="btn ghost" name="action" value="toggle_down" onclick="return confirm('<?= $c['manual_down'] ? 'Kanal yeniden devreye alınsın mı?' : 'Bu kanal arızalı/bakımda işaretlensin mi? Müsaitlik yedek kanallara düşer.' ?>')"><?= $c['manual_down'] ? 'Devreye al' : 'Arızalı işaretle' ?></button>
         <?php if ($isPrimary): ?>
@@ -65,6 +65,6 @@ $failovers = array_values(array_filter($channels, fn($c) => $c['role'] === 'fail
       </tr>
     <?php endforeach ?>
   </table>
-  <p><button class="btn gold" type="submit">Eşlemeyi kaydet</button></p>
+  <div class="actions"><button class="btn gold" type="submit">Eşlemeyi kaydet</button></div>
 </form>
 
