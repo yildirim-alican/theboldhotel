@@ -664,7 +664,7 @@ final class Admin
             redirect('/admin/ai-gorunurluk');
         }
         $trend = q('SELECT DATE_FORMAT(checked_on, "%Y-%m") m, engine, ROUND(AVG(mentioned)*100) rate, COUNT(*) n FROM tbh_ai_visibility_checks GROUP BY m, engine ORDER BY m DESC, engine')->fetchAll();
-        render('ai', ['title' => 'Yapay zekâ görünürlüğü', 'list' => q('SELECT * FROM tbh_ai_visibility_checks ORDER BY checked_on DESC, id DESC LIMIT 200')->fetchAll(), 'trend' => $trend,
+        render('ai', ['title' => 'Arama ve yapay zekâ', 'list' => q('SELECT * FROM tbh_ai_visibility_checks ORDER BY checked_on DESC, id DESC LIMIT 200')->fetchAll(), 'trend' => $trend,
             'keywords' => q('SELECT k.*, (SELECT c.mentioned FROM tbh_ai_visibility_checks c WHERE c.query = k.query ORDER BY c.checked_on DESC, c.id DESC LIMIT 1) AS last FROM tbh_keywords k ORDER BY k.cluster, k.lang')->fetchAll(),
             'routes' => q('SELECT route_key FROM tbh_routes ORDER BY sort')->fetchAll(\PDO::FETCH_COLUMN)]);
     }

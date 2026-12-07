@@ -1,5 +1,5 @@
 <?php
-$groupNames = ['nap' => 'İletişim ve adres', 'hotel' => 'Otel bilgileri', 'booking' => 'Rezervasyon', 'maps' => 'Harita', 'tracking' => 'Ölçüm', 'verification' => 'Arama motoru doğrulama', 'site' => 'Site', 'general' => 'Genel'];
+$groupNames = ['nap' => 'İletişim ve adres', 'hotel' => 'Konaklama', 'booking' => 'Rezervasyon', 'maps' => 'Harita', 'tracking' => 'Ölçüm', 'verification' => 'Arama motoru doğrulama', 'site' => 'Site', 'general' => 'Genel'];
 $names = ['hotel_name' => 'Otel adı', 'hotel_short' => 'Kısa ad', 'alternate_names' => 'Diğer adlar (her satıra bir tane)', 'street' => 'Sokak ve numara', 'district' => 'Semt ve ilçe', 'city' => 'Şehir', 'postal_code' => 'Posta kodu', 'country' => 'Ülke kodu',
     'phone' => 'Telefon (arama için, bitişik)', 'phone_display' => 'Telefon (sitede görünen)', 'whatsapp' => 'WhatsApp numarası', 'email' => 'E-posta', 'instagram' => 'Instagram adresi', 'lat' => 'Enlem', 'lng' => 'Boylam',
     'checkin_time' => 'Giriş saati', 'checkout_time' => 'Çıkış saati', 'number_of_rooms' => 'Oda sayısı', 'price_range' => 'Fiyat aralığı', 'breakfast_included' => 'Kahvaltı fiyata dahil',
@@ -12,20 +12,20 @@ $hidden = ['site_url', 'hms_params', 'hms_booking_url']; // rezervasyon adresi k
   <?= csrf_field() ?>
   <?php foreach ($groups as $g => $rows):
     $rows = array_filter($rows, fn($r) => $r['type'] !== 'secret' && !in_array($r['key'], $hidden, true)); if (!$rows) continue; ?>
-    <div class="card"><h2><?= e($groupNames[$g] ?? 'Diğer') ?></h2>
+    <div class="card"><h2><?= e($groupNames[$g] ?? 'Diğer') ?></h2><div class="fields">
       <?php foreach ($rows as $r): $k = $r['key']; $v = (string)$r['value']; $label = $names[$k] ?? ($r['label'] ?: ucfirst(str_replace('_', ' ', $k)));  ?>
         <?php if ($k === 'verification'): $codes = json_decode($v, true) ?: []; ?>
-          <?php foreach ($codes as $engine => $code): ?><label for="v-<?= e($engine) ?>"><?= e(ucfirst((string)$engine)) ?> doğrulama kodu</label><input id="v-<?= e($engine) ?>" type="text" name="verify[<?= e($engine) ?>]" value="<?= e($code) ?>"><?php endforeach ?>
+          <?php foreach ($codes as $engine => $code): ?><div><label for="v-<?= e($engine) ?>"><?= e(ucfirst((string)$engine)) ?> doğrulama kodu</label><input id="v-<?= e($engine) ?>" type="text" name="verify[<?= e($engine) ?>]" value="<?= e($code) ?>"></div><?php endforeach ?>
         <?php elseif ($k === 'alternate_names'): ?>
-          <label for="names"><?= e($label) ?></label><textarea id="names" name="names" rows="4"><?= e(implode("\n", json_decode($v, true) ?: [])) ?></textarea>
+          <div><label for="names"><?= e($label) ?></label><textarea id="names" name="names" rows="4"><?= e(implode("\n", json_decode($v, true) ?: [])) ?></textarea></div>
         <?php elseif ($r['type'] === 'json'): continue; ?>
         <?php elseif ($r['type'] === 'bool'): ?>
-          <label for="s-<?= e($k) ?>"><?= e($label) ?></label><select id="s-<?= e($k) ?>" name="s[<?= e($k) ?>]"><option value="">Belirtilmedi</option><option value="1" <?= $v === '1' ? 'selected' : '' ?>>Evet</option><option value="0" <?= $v === '0' ? 'selected' : '' ?>>Hayır</option></select>
+          <div><label for="s-<?= e($k) ?>"><?= e($label) ?></label><select id="s-<?= e($k) ?>" name="s[<?= e($k) ?>]"><option value="">Belirtilmedi</option><option value="1" <?= $v === '1' ? 'selected' : '' ?>>Evet</option><option value="0" <?= $v === '0' ? 'selected' : '' ?>>Hayır</option></select></div>
         <?php else: ?>
-          <label for="s-<?= e($k) ?>"><?= e($label) ?></label><input id="s-<?= e($k) ?>" type="text" name="s[<?= e($k) ?>]" value="<?= e($v) ?>">
+          <div><label for="s-<?= e($k) ?>"><?= e($label) ?></label><input id="s-<?= e($k) ?>" type="text" name="s[<?= e($k) ?>]" value="<?= e($v) ?>"></div>
         <?php endif ?>
       <?php endforeach ?>
-    </div>
+    </div></div>
   <?php endforeach ?>
   <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></div>
 </form>

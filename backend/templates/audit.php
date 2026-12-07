@@ -1,4 +1,5 @@
 <h1>İşlem geçmişi</h1>
+<p class="muted">Panelde yapılan son 300 işlem.</p>
 <table>
   <tr><th>Zaman</th><th>Kim</th><th>Ne yaptı</th><th>Nerede</th></tr>
   <?php foreach ($list as $a): ?>

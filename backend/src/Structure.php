@@ -64,7 +64,7 @@ final class Structure
         $nav = [];
         foreach (self::order('nav_menu', self::NAV) as $k => $on) $nav[$k] = [Labels::route($k), $on];
         render('structure', ['title' => 'Menü', 'lists' => [
-            'nav_menu' => ['Site menüsü', 'Üst ve mobil menüdeki sayfalar. İşareti kaldırılan sayfa menüde görünmez; adresi çalışmaya devam eder.', $nav],
+            'nav_menu' => ['Site menüsü', 'Üst ve mobil menüdeki sayfalar. Kapatılan sayfa menüde görünmez; adresi çalışmaya devam eder.', $nav],
         ]]);
     }
 

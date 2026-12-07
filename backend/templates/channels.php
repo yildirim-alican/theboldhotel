@@ -10,11 +10,13 @@ $failovers = array_values(array_filter($channels, fn($c) => $c['role'] === 'fail
   $isPrimary = $c['role'] === 'primary';
   $state = $c['manual_down'] ? 'Elle arızalı' : ($c['breaker_state'] === 'closed' ? 'Sağlıklı' : $breakerLabel[$c['breaker_state']]);
   $good = !$c['manual_down'] && $c['breaker_state'] === 'closed';
+  // Bağlantı bilgisi girilmemiş sistem "sağlıklı" sayılmaz
+  $missing = $isPrimary && !TBH\Availability\HmsProvider::configured();
 ?>
   <div class="card" id="ch-<?= e($c['code']) ?>">
     <div class="row" style="justify-content:space-between">
       <strong><?= e($c['label']) ?> <span class="muted">(<?= $isPrimary ? 'birincil' : 'yedek' ?>)</span></strong>
-      <span><span class="pill <?= !$c['enabled'] ? '' : ($good ? 'good' : 'bad') ?>"><?= $c['enabled'] ? e($state) : 'Kapalı' ?></span></span>
+      <span><span class="pill <?= !$c['enabled'] || $missing ? '' : ($good ? 'good' : 'bad') ?>"><?= !$c['enabled'] ? 'Kapalı' : ($missing ? 'Bağlı değil' : e($state)) ?></span></span>
     </div>
     <?php if ($isPrimary): ?>
       <p class="muted">Son başarılı bağlantı: <?= e(TBH\Labels::when($c['last_ok_at'])) ?></p>
@@ -25,7 +27,7 @@ $failovers = array_values(array_filter($channels, fn($c) => $c['role'] === 'fail
     <form method="post">
       <?= csrf_field() ?><input type="hidden" name="channel" value="<?= e($c['code']) ?>">
       <div class="row">
-        <label style="margin:0"><input type="checkbox" name="enabled" value="1" <?= $c['enabled'] ? 'checked' : '' ?>> Etkin</label>
+        <label style="margin:0"><input type="checkbox" class="switch" name="enabled" value="1" <?= $c['enabled'] ? 'checked' : '' ?>> Etkin</label>
         <label style="margin:0">Öncelik <input type="number" name="priority" min="1" max="999" value="<?= (int)$c['priority'] ?>" style="width:90px"></label>
       </div>
       <?php if (!$isPrimary): ?>

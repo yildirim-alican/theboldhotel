@@ -8,7 +8,7 @@
       <ol class="sortable" data-sortable>
         <?php foreach ($items as $k => [$label, $on]): ?>
         <li draggable="true"><span class="grip" aria-hidden="true"><?= icon('grip') ?></span><input type="hidden" name="order[<?= $key ?>][]" value="<?= e($k) ?>">
-          <label class="check"><input type="checkbox" name="show[<?= $key ?>][]" value="<?= e($k) ?>" <?= $on ? 'checked' : '' ?>> <?= e($label) ?></label>
+          <label class="check"><input type="checkbox" class="switch" name="show[<?= $key ?>][]" value="<?= e($k) ?>" <?= $on ? 'checked' : '' ?>> <?= e($label) ?></label>
           <button type="button" class="btn icon ghost" data-move="-1" aria-label="<?= e($label) ?> yukarı"><?= icon('up') ?></button><button type="button" class="btn icon ghost" data-move="1" aria-label="<?= e($label) ?> aşağı"><?= icon('down') ?></button></li>
         <?php endforeach ?>
       </ol></section>

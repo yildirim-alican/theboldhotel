@@ -81,6 +81,7 @@ details{margin-top:14px}summary{cursor:pointer;font-size:13px;font-weight:600}
 label.check{display:flex;gap:9px;align-items:center;font-weight:400;margin:6px 0;min-height:28px}.checkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));column-gap:14px}
 /* Göster/gizle düğmesi */
 input.switch{appearance:none;width:36px;height:20px;border-radius:999px;background:var(--line-strong);position:relative;cursor:pointer;transition:background .15s;flex:none;margin:0}input.switch::after{content:"";position:absolute;inset:2px auto 2px 2px;width:16px;border-radius:50%;background:#fff;transition:translate .15s}input.switch:checked{background:var(--marble)}input.switch:checked::after{translate:16px 0}
+.toggle{width:36px;height:20px;padding:0;border:0;border-radius:999px;background:var(--line-strong);position:relative;cursor:pointer}.toggle::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:translate .15s}.toggle[aria-checked=true]{background:var(--marble)}.toggle[aria-checked=true]::after{translate:16px 0}.toggle:disabled{opacity:.55;cursor:default}
 .map{list-style:none;margin:0;padding:0;counter-reset:s}.map li{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);margin-bottom:6px;background:var(--paper);counter-increment:s}.map li::before{content:counter(s);font:600 12px system-ui;color:var(--muted);width:20px;text-align:center;flex:none}.map li>div{flex:1;min-width:0}.map li b,.map li .muted{display:block}.map li.fixed{background:var(--soft)}.map li:has(input.switch:not(:checked)) b{color:var(--muted);text-decoration:line-through}
 .thumbs{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(160px,45%),1fr));margin-top:10px}.thumbs img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r)}
 /* Kaydet çubuğu: formun altında sabit; ana işlem en sağda (DOM'da ilk sırada), silme en solda */
@@ -177,8 +178,8 @@ dialog.picker{width:min(920px,94vw);max-height:86vh;max-height:86dvh;border:0;bo
     <span class="where"><?= e($where ?: ($title ?? 'Panel')) ?></span>
     <?php if ($inbox): $waiting = $inbox['counts']['talepler']; $unread = $inbox['counts']['mesajlar']; ?>
     <a class="tool" href="/admin/mesajlar" aria-label="Mesajlar: <?= (int)$unread ?> okunmamış" title="Mesajlar"><?= icon('mail') ?><?php if ($unread): ?><span class="count"><?= (int)$unread ?></span><?php endif ?></a>
-    <details class="drop"><summary class="tool" aria-label="Bildirimler: <?= (int)$waiting ?> yeni rezervasyon talebi"><?= icon('bell') ?><?php if ($waiting): ?><span class="count"><?= (int)$waiting ?></span><?php endif ?></summary>
-      <div><p><b>Rezervasyonlar</b><span class="muted"><?= $waiting ? (int)$waiting . ' talep yanıt bekliyor' : 'Yeni talep yok' ?></span></p>
+    <details class="drop"><summary class="tool" aria-label="Bildirimler: <?= (int)$waiting ?> bekleyen rezervasyon"><?= icon('bell') ?><?php if ($waiting): ?><span class="count"><?= (int)$waiting ?></span><?php endif ?></summary>
+      <div><p><b>Rezervasyonlar</b><span class="muted"><?= $waiting ? (int)$waiting . ' rezervasyon bekliyor' : 'Bekleyen rezervasyon yok' ?></span></p>
         <?php foreach ($inbox['latest'] as $n): ?><a href="/admin/talepler?id=<?= (int)$n['id'] ?>"><?= icon('inbox') ?><span><?= e($n['name']) ?><span class="muted"><?= $n['checkin'] ? e(date('d.m', strtotime($n['checkin'])) . ($n['checkout'] ? ' → ' . date('d.m', strtotime($n['checkout'])) : '') . ' · ') : '' ?><?= e(TBH\Labels::when($n['created_at'])) ?></span></span></a><?php endforeach ?>
         <hr><a href="/admin/talepler">Tüm rezervasyonlar</a></div></details>
     <?php endif ?>

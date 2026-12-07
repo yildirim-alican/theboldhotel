@@ -16,8 +16,8 @@
 <table>
   <tr><th>Cihaz</th><th>IP adresi</th><th>Başlangıç</th><th>Son hareket</th><th></th></tr>
   <?php foreach ($sessions as $s): ?>
-  <tr><td><?php $ua = (string)$s['user_agent']; $br = preg_match('/Edg|OPR|Chrome|Firefox|Safari/', $ua, $m) ? ['Edg' => 'Edge', 'OPR' => 'Opera'][$m[0]] ?? $m[0] : 'Tarayıcı'; $os = preg_match('/Windows|Android|iPhone|iPad|Mac|Linux/', $ua, $n) ? $n[0] : ''; echo e(trim("$br · $os", ' ·')); ?></td><td class="muted"><?= e($s['ip']) ?></td><td class="muted"><?= e($s['created_at']) ?></td><td class="muted"><?= e($s['last_seen_at']) ?></td>
-    <td><?= $s['token_hash'] === $currentHash ? '<span class="pill good">bu oturum</span>' : '' ?></td></tr>
+  <tr><td><?php $ua = (string)$s['user_agent']; $br = preg_match('/Edg|OPR|Chrome|Firefox|Safari/', $ua, $m) ? ['Edg' => 'Edge', 'OPR' => 'Opera'][$m[0]] ?? $m[0] : 'Tarayıcı'; $os = preg_match('/Windows|Android|iPhone|iPad|Mac|Linux/', $ua, $n) ? $n[0] : ''; echo e(trim("$br · $os", ' ·')); ?></td><td class="muted"><?= e($s['ip']) ?></td><td class="muted"><?= e(TBH\Labels::when($s['created_at'])) ?></td><td class="muted"><?= e(TBH\Labels::when($s['last_seen_at'])) ?></td>
+    <td><?= $s['token_hash'] === $currentHash ? '<span class="pill good">Bu oturum</span>' : '' ?></td></tr>
   <?php endforeach ?>
 </table>
 <form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="revoke_others"><div class="actions"><button class="btn ghost" type="submit">Diğer oturumları kapat</button></div></form>

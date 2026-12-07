@@ -1,5 +1,5 @@
 <?php
-$mods = ['*' => 'Her şey', 'dashboard' => 'Genel bakış', 'leads' => 'Rezervasyonlar ve mesajlar', 'partners' => 'İş ortakları', 'pages' => 'Sayfalar', 'faqs' => 'Sık sorulanlar', 'rooms' => 'Odalar', 'places' => 'Yakın noktalar', 'landmarks' => 'İstanbul rehberi', 'posts' => 'Blog', 'media' => 'Görseller', 'redirects' => 'Yönlendirmeler', 'notfound' => 'Bulunamayan sayfalar', 'seo' => 'Arama ayarları', 'ai' => 'Yapay zekâ görünürlüğü'];
+$mods = ['*' => 'Her şey', 'dashboard' => 'Genel bakış', 'leads' => 'Rezervasyonlar ve mesajlar', 'partners' => 'İş ortakları', 'pages' => 'Sayfalar', 'faqs' => 'Sık sorulanlar', 'rooms' => 'Odalar', 'places' => 'Yakın noktalar', 'landmarks' => 'İstanbul rehberi', 'posts' => 'Blog', 'media' => 'Görseller', 'redirects' => 'Yönlendirmeler', 'notfound' => 'Bulunamayan sayfalar', 'seo' => 'Arama ayarları', 'ai' => 'Arama ve yapay zekâ'];
 $can = fn(string $role) => implode(', ', array_map(fn($m) => $mods[$m] ?? $m, array_diff($matrix[$role] ?? [], ['dashboard'])));
 ?>
 <?php if ($edit): $isNew = !$edit['id']; $self = (int)$edit['id'] === (int)$me['id']; $locked = !$isNew && $edit['locked_until'] && strtotime($edit['locked_until']) > time(); ?>
@@ -43,9 +43,9 @@ $can = fn(string $role) => implode(', ', array_map(fn($m) => $mods[$m] ?? $m, ar
 <table><thead><tr><th>Kullanıcı</th><th>Yetki</th><th>Durum</th><th>Son giriş</th><th></th></tr></thead><tbody>
   <?php foreach ($users as $u): $locked = $u['locked_until'] && strtotime($u['locked_until']) > time(); ?>
   <tr>
-    <td><b><?= e($u['name']) ?></b><?= (int)$u['id'] === (int)$me['id'] ? ' <span class="pill">siz</span>' : '' ?><br><span class="muted"><?= e($u['email']) ?></span></td>
+    <td><b><?= e($u['name']) ?></b><?= (int)$u['id'] === (int)$me['id'] ? ' <span class="pill">Siz</span>' : '' ?><br><span class="muted"><?= e($u['email']) ?></span></td>
     <td><?= e($roles[$u['role']] ?? $u['role']) ?></td>
-    <td><?php if ($locked): ?><span class="pill bad">kilitli</span><?php elseif (!$u['active']): ?><span class="pill">kapalı</span><?php elseif ($u['must_change_password'] || !$u['totp_secret']): ?><span class="pill warn">kurulum bekliyor</span><?php else: ?><span class="pill good">etkin</span><?php endif ?></td>
+    <td><?php if ($locked): ?><span class="pill bad">Kilitli</span><?php elseif (!$u['active']): ?><span class="pill">Kapalı</span><?php elseif ($u['must_change_password'] || !$u['totp_secret']): ?><span class="pill warn">Kurulum bekliyor</span><?php else: ?><span class="pill good">Etkin</span><?php endif ?></td>
     <td class="muted"><?= $u['last_login_at'] ? date('d.m.Y H:i', strtotime($u['last_login_at'])) : '—' ?></td>
     <td class="acts"><a class="btn icon ghost" href="?id=<?= (int)$u['id'] ?>" data-modal data-edit aria-label="<?= e($u['name']) ?> düzenle"><?= icon('edit') ?></a></td>
   </tr>
