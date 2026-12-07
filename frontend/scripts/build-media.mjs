@@ -4,7 +4,7 @@
 //   node scripts/build-media.mjs --prune    manifestte olmayan eski çıktıları siler (varsayılan: açık)
 // Girdi : src/data/seed/media.json  →  { id, folder, source | legacy, focus, tr, en, featured }
 // Çıktı : public/media/<folder>/the-bold-hotel-sisli-<id>-{480,960,1600,2400}.{avif,webp} + kanonik .jpg (1600 px, XMP)
-//         src/data/media-index.json (ön yüz indeksi) ve ops/htaccess/redirects-media.conf (eski WordPress URL'leri → yeni görsel)
+//         src/data/media-index.json (ön yüz indeksi)
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -50,19 +50,11 @@ function xmp(item) {
 
 const expected = new Set();            // üretilmesi gereken tüm dosya adları
 const index = {};
-const redirects = [];
 let built = 0, skipped = 0;
 
 for (const item of manifest) {
   const base = item.slug || PREFIX + item.id;   // slug: SEO adı (the-bold-hotel-<konum>-<konu>)
   const dir = path.join(OUT, item.folder);
-  if (item.legacy) {
-    for (const f of [item.legacy, ...(item.legacy_aliases ?? [])]) {
-      const stem = f.replace(/\.(jpe?g)$/i, '');
-      redirects.push([`/wp-content/uploads/2020/11/${f}`, `/media/${item.folder}/${base}.jpg`]);
-      redirects.push([`/wp-content/uploads/2020/11/${stem}-*`, `/media/${item.folder}/${base}.jpg`]);
-    }
-  }
   if (!item.source) {                  // yalnızca eski, işlenmiş çıktı: indeks girdisini koru
     if (prevIndex[item.id]) {
       index[item.id] = { ...prevIndex[item.id], alt: { tr: item.tr, en: item.en }, focus: item.focus || prevIndex[item.id].focus, featured: !!item.featured, folder: item.folder };
@@ -123,10 +115,5 @@ for (const sub of ['rooms', 'hotel']) for (const d of fs.existsSync(path.join(OU
 }
 
 fs.writeFileSync(indexFile, JSON.stringify(index, null, 2) + '\n');
-const conf = redirects.map(([from, to]) => {
-  const rx = '^' + from.slice(1).replace(/[.]/g, '\\.').replace('\\.*', '.*').replace('-*', '-.*') + '$';
-  return `RewriteRule ${rx} ${to} [R=301,L,NC]`;
-}).join('\n');
-fs.writeFileSync(path.resolve(root, '../ops/htaccess/redirects-media.conf'), '# Otomatik üretildi: scripts/build-media.mjs\n' + conf + '\n');
 const bytes = [...expected].reduce((a, n) => { const hit = walk(OUT).find((p) => path.basename(p) === n); return a + (hit ? fs.statSync(hit).size : 0); }, 0);
 console.log(`\n${Object.keys(index).length} görsel · ${built} üretildi, ${skipped} güncel, ${pruned} eski dosya silindi · yayın boyutu ${(bytes / 1048576).toFixed(1)} MB`);

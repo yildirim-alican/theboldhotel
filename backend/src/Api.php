@@ -171,7 +171,7 @@ final class Api
             header('Location: ' . $hit['target'], true, (int)$hit['code']);
             exit;
         }
-        if (!preg_match('#\.(map|ico|php)$#', $path) && mb_strlen($path) < 500) {
+        if (!preg_match('#^/(wp-|cgi-bin|vendor|phpmyadmin|\.)|xmlrpc|\.(map|ico|php|env|sql|bak|zip|aspx?)$#i', $path) && mb_strlen($path) < 500) {
             q('INSERT INTO tbh_not_found_log (path, referrer, user_agent) VALUES (?,?,?) ON DUPLICATE KEY UPDATE hits = hits + 1, last_seen = NOW(), referrer = VALUES(referrer)',
                 [$path, mb_substr($_SERVER['HTTP_REFERER'] ?? '', 0, 500) ?: null, mb_substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 255)]);
         }

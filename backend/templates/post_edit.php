@@ -7,7 +7,6 @@ foreach ($versions as $code => $v) if ($v['id'] === (int)($row['id'] ?? 0)) $lan
 $pretty = fn(array $m) => str_replace('-', ' ', $m['id']);
 ?>
 <header class="head"><div><p class="crumb"><a href="/admin/blog">Blog</a> /</p><h1><?= e($title) ?></h1></div></header>
-<?php if (!empty($row['slug']) && ($row['status'] ?? '') === 'published') $viewUrl = TBH\Labels::site(TBH\SiteRepository::postUrl($lang, $row['slug'])); ?>
 <?php if ($root): ?>
 <div class="langbar">
   <nav class="tabs" aria-label="Yazının dilleri">
@@ -29,6 +28,7 @@ $pretty = fn(array $m) => str_replace('-', ' ', $m['id']);
     <label for="title">Başlık</label><input id="title" type="text" name="title" value="<?= e($row['title'] ?? '') ?>" required>
     <label for="summary">Kısa yanıt (yazının başında görünür)</label><textarea id="summary" name="summary" rows="3" maxlength="600"><?= e($row['summary'] ?? '') ?></textarea>
     <label id="body-label">Yazı</label>
+    <p class="hint">Bağlantıyı gideceği sayfayı anlatan sözcüklere verin (“burada” yazmayın). Sayfa altındaki ilgili yazılar otomatik seçilir; aynı adrese ikinci bağlantı ve yer adlarının harita bağlantıları da otomatik düzenlenir.</p>
     <div class="toolbar" role="toolbar" aria-label="Biçimlendirme">
       <?php foreach (['p' => 'Paragraf', 'h2' => 'Başlık', 'h3' => 'Alt başlık', '|1', 'bold' => 'Kalın', 'italic' => 'Eğik', 'link' => 'Bağlantı', 'unlink' => 'Bağlantıyı kaldır', '|2', 'insertUnorderedList' => 'Liste', 'insertOrderedList' => 'Numaralı liste', 'blockquote' => 'Alıntı', '|3', 'undo' => '↶ Geri al', 'redo' => '↷ Yinele'] as $cmd => $t): ?><?php if (is_int($cmd)): ?><span class="sep"></span><?php else: ?><button type="button" class="btn sm ghost" data-cmd="<?= $cmd ?>"><?= $t ?></button><?php endif ?><?php endforeach ?>
       <select id="insert-image" data-photo aria-label="Yazıya görsel ekle"><option value="">Görsel ekle…</option><?php foreach ($media as $m): ?><option value="<?= e($m['id']) ?>" data-thumb="<?= e($images[$m['id']]) ?>"><?= e($pretty($m)) ?></option><?php endforeach ?></select>

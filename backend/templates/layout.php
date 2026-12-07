@@ -39,7 +39,7 @@ p{margin:8px 0}h1+p{margin-top:0;margin-bottom:18px;max-width:70ch}
 .side .me{margin-top:14px;padding-top:12px;border-top:1px solid rgba(243,238,226,.16)}.side .me p{padding:0 12px;margin:0 0 6px;font-size:12px;color:rgba(243,238,226,.6)}
 .burger{display:none;background:none;border:1px solid rgba(243,238,226,.35);color:var(--on-marble);border-radius:var(--r);padding:8px 10px;cursor:pointer}
 main{padding:14px clamp(14px,3vw,36px) 40px;width:100%;max-width:1240px;margin-inline:auto;min-width:0}main>*{min-width:0}
-.bar{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line);margin-bottom:22px;min-height:49px}.bar>.tabs{flex:1;min-width:0;border:0;margin:0;align-self:flex-end}.bar>.tabs a{padding-block:14px}.bar__acts{display:flex;gap:8px;flex:none;padding-bottom:6px;align-self:center}
+.bar{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line);margin-bottom:22px;min-height:49px}.bar>.tabs{flex:1;min-width:0;border:0;margin:0;align-self:flex-end}.bar>.tabs a{padding-block:14px}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:20px}.tabs a{flex:none;padding:9px 13px;text-decoration:none;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;font-weight:500}.tabs a:hover{color:var(--ink)}.tabs a.on{border-color:var(--gold);color:var(--ink);font-weight:600}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);padding:18px 20px;margin-bottom:16px}.card>h2:first-child,.card>.head h2{margin-top:0}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr))}.grid>.card{margin:0}.grid+*{margin-top:16px}.fields{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));align-items:end}
@@ -118,7 +118,7 @@ dialog.picker{width:min(920px,94vw);max-height:86vh;max-height:86dvh;border:0;bo
 @media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr);align-content:start}.side{position:sticky;top:0;z-index:20;height:auto;max-height:100dvh;padding:8px 10px}.side .brand{padding:0 4px}.burger{display:inline-flex}.side nav{display:none;padding-top:8px}.side nav.open{display:block}main{padding:14px 14px 32px}.split,.split.even{grid-template-columns:minmax(0,1fr)}.toolbar{position:static}}
 /* Telefon: tablolar kart listesine döner, dokunma alanları büyür */
 @media(max-width:700px){table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}table.stack{background:none;border:0}table.stack thead,table.stack tr.th{display:none}table.stack tr{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);margin-bottom:10px;padding:6px 0}table.stack td{border:0;padding:5px 14px;text-align:left}table.stack td[data-label]{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:right}table.stack td[data-label]::before{content:attr(data-label);flex:none;font-size:12px;font-weight:600;color:var(--muted);text-align:left}table.stack td[data-label]:first-child{display:block;text-align:left}table.stack td[data-label]:first-child::before{content:none}table.stack td:empty{display:none}table.stack td.acts{display:block;white-space:normal;padding-top:8px}table.stack td.acts>*{margin:0 6px 0 0}.child{padding-left:14px!important}
- .btn,.btn.sm{min-height:40px}.btn.icon{width:40px}.sortable li{flex-wrap:wrap}.modules .module__bar [data-move]{min-height:36px;width:32px}.checks li{flex-wrap:wrap}.card{padding:14px}input,select,textarea{font-size:16px!important}.search{max-width:none}.bar{flex-wrap:wrap;gap:0}.bar>.tabs{flex-basis:100%;order:2;border-top:1px solid var(--line)}.bar__acts{width:100%;padding:0 0 8px}.bar__acts .btn{flex:1}.head>.row{flex-wrap:wrap;width:100%}.head>.btn{width:100%}}
+ .btn,.btn.sm{min-height:40px}.btn.icon{width:40px}.sortable li{flex-wrap:wrap}.modules .module__bar [data-move]{min-height:36px;width:32px}.checks li{flex-wrap:wrap}.card{padding:14px}input,select,textarea{font-size:16px!important}.search{max-width:none}.bar{flex-wrap:wrap;gap:0}.bar>.tabs{flex-basis:100%}.head>.row{flex-wrap:wrap;width:100%}.head>.btn{width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -139,14 +139,13 @@ dialog.picker{width:min(920px,94vw);max-height:86vh;max-height:86dvh;border:0;bo
         if ($on && count($items) > 1) $tabs = $items; ?>
         <a href="<?= e($items[0][0]) ?>" class="<?= $on ? 'on' : '' ?>" title="<?= e($group) ?>" <?= $on ? 'aria-current="page"' : '' ?>><?= icon($icons[$group]) ?><span class="label"><?= e($group) ?></span></a>
       <?php endforeach ?>
-      <div class="me"><p><?= e($u['name'] ?? '') ?></p><a href="/admin/hesabim" title="Hesabım"><?= icon('user') ?><span class="label">Hesabım</span></a><a href="/admin/cikis" title="Çıkış"><?= icon('logout') ?><span class="label">Çıkış</span></a></div>
+      <div class="me"><p><?= e($u['name'] ?? '') ?></p><?php if (Auth::can('publish')): ?><a href="/admin/yayinla" title="Yayınla"><?= icon('publish') ?><span class="label">Yayınla</span></a><?php endif ?><a href="/admin/hesabim" title="Hesabım"><?= icon('user') ?><span class="label">Hesabım</span></a><a href="/admin/cikis" title="Çıkış"><?= icon('logout') ?><span class="label">Çıkış</span></a></div>
     </nav>
   </aside>
   <main>
     <?php if (!$tabs && isset($active)) foreach ($menu as $items) foreach ($items as $i) if ($i[0] === $active) $tabs = [$i]; // tek ekranlı bölümlerde de aynı çerçeve ?>
     <div class="bar noprint">
       <nav class="tabs" aria-label="Bölüm"><?php foreach ($tabs as [$href, $label]): ?><a href="<?= e($href) ?>" class="<?= $href === $active ? 'on' : '' ?>" <?= $href === $active ? 'aria-current="page"' : '' ?>><?= e($label) ?></a><?php endforeach ?></nav>
-      <div class="bar__acts"><a class="btn sm ghost" href="<?= e($viewUrl ?? TBH\Labels::site('/')) ?>" target="_blank" rel="noopener" title="<?= isset($viewUrl) ? 'Bu sayfayı sitede aç' : 'Siteyi aç' ?>"><?= icon('eye') ?> <span>Görüntüle</span></a><?php if (Auth::can('publish')): ?><a class="btn sm gold" href="/admin/yayinla" title="Değişiklikleri siteye aktar"><?= icon('publish') ?> <span>Yayınla</span></a><?php endif ?></div>
     </div>
     <?php if ($f): ?><div class="flash <?= e($f[0]) ?>" role="status"><?= e($f[1]) ?></div><?php endif ?>
     <?= $content ?>

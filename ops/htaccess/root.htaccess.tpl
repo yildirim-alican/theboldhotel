@@ -24,7 +24,7 @@ RewriteRule ^(composer\.(json|lock)|\.env.*|.*\.sql(\.gz)?)$ - [F,L]
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 RewriteRule ^(admin|yonetim|api)(/.*)?$ _app/index.php [L,QSA]
 
-# --- Yönlendirmeler (panel > Yönlendirmeler + görsel göçü) ---
+# --- Yönlendirmeler (panel > Yönlendirmeler) ---
 {{REDIRECTS}}
 
 # --- Sondaki eğik çizgi standardı (dosya olmayan yollar) ---

@@ -54,7 +54,17 @@ export function linkVenues(html: string, lang: string): string {
   }).join('');
 }
 
-export const renderBody = (html: string, lang: string) => {
+/** Bağlantı standardı: yazı kendine bağlanmaz, aynı sayfaya yalnızca ilk geçtiği yerde bağlanır. */
+export function tidyLinks(html: string, self = ''): string {
+  const seen = new Set<string>(self ? [self] : []);
+  return html.replace(/<a href="(\/[^"]*)">([\s\S]*?)<\/a>/g, (all, url, text) => (seen.has(url) ? text : (seen.add(url), all)));
+}
+
+/** Gövdeye elle yazılmış "İlgili yazılar" listesi gösterilmez; öneriler sayfa altında otomatik üretilir (lib/posts). */
+const MANUAL_RELATED = /<h2>(?:İlgili yazılar|Related articles)<\/h2>\s*<ul>[\s\S]*?<\/ul>/g;
+
+export const renderBody = (source: string, lang: string, self = '') => {
+  const html = tidyLinks(source.replace(MANUAL_RELATED, ''), self);
   const hs = headingsOf(html); let i = 0;
   return linkVenues(html, lang).replace(/<h2>(.*?)<\/h2>/g, (_, inner) => `<h2 id="${hs[i++].id}">${inner}</h2>`)
     .replace(/<img data-media="([^"]+)">/g, (_, id) => pictureHtml(id, lang));

@@ -585,7 +585,9 @@ final class Admin
             }
             redirect('/admin/yonlendirmeler');
         }
-        render('redirects', ['title' => 'Yönlendirmeler', 'list' => q('SELECT * FROM tbh_redirects ORDER BY active DESC, hits DESC, id DESC')->fetchAll(), 'prefill' => (string)($_GET['source'] ?? '')]);
+        render('redirects', ['title' => 'Yönlendirmeler', 'list' => q('SELECT * FROM tbh_redirects ORDER BY active DESC, hits DESC, id DESC')->fetchAll(), 'prefill' => (string)($_GET['source'] ?? ''),
+            'targets' => array_merge(array_map(fn($k) => Labels::path($k), q('SELECT route_key FROM tbh_route_slugs WHERE lang = "tr" ORDER BY route_key')->fetchAll(\PDO::FETCH_COLUMN)),
+                array_map(fn($p) => SiteRepository::postUrl($p['lang'], $p['slug']), q("SELECT lang, slug FROM tbh_posts WHERE status = 'published' ORDER BY lang DESC, published_at DESC")->fetchAll()))]);
     }
 
     private static function notFound(bool $post): never

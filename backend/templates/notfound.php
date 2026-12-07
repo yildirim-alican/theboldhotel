@@ -1,5 +1,5 @@
 <h1>Bulunamayan sayfalar</h1>
-<p class="muted">Ziyaretçilerin açamadığı adresler. “Yönlendir” ile doğru sayfaya bağlayın.</p>
+<p class="muted">Ziyaretçilerin açamadığı adresler. “Yönlendir” ile doğru sayfaya bağlayın. Otomatik bot taramaları listeye alınmaz.</p>
 <table>
   <tr><th>Adres</th><th>Kez</th><th>İlk / son</th><th>Geldiği yer</th><th></th></tr>
   <?php foreach ($list as $r): ?>

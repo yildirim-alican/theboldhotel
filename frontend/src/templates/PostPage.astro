@@ -4,10 +4,10 @@
 import Base, { type PageMeta } from '../layouts/Base.astro';
 import Picture from '../components/Picture.astro';
 import RoomCard from '../components/RoomCard.astro';
-import { postsFor, rooms, pathFor, pageText, routeByKey, media, settings as S } from '../lib/data';
+import { rooms, pathFor, pageText, routeByKey, media, settings as S } from '../lib/data';
 import { postGraph } from '../lib/schema';
 import { renderBody, formatDate, readingMinutes, headingsOf } from '../lib/content';
-import { kindLabel, campaignState, fmtRange } from '../lib/posts';
+import { kindLabel, campaignState, fmtRange, relatedPosts } from '../lib/posts';
 
 const { post, alt = {} } = Astro.props;
 const lang = post.lang ?? 'tr';
@@ -22,7 +22,7 @@ const relRoute = post.related_route ? routeByKey(post.related_route) : null;
 const relRoom = rooms.find((r) => r.id === (post.related_room || relRoute?.room));
 const credit = media[post.cover]?.credit;
 const toc = headingsOf(post.body).filter((h) => !/^(Sık sorulan sorular|Frequently asked questions|İlgili yazılar|Related articles)$/.test(h.text));
-const others = postsFor(lang).filter((p) => p.slug !== post.slug).slice(0, 3);
+const others = relatedPosts(post, lang);
 ---
 <Base routeKey="blog" lang={lang} page={page} ogImage={post.cover}>
   <article>
@@ -53,7 +53,7 @@ const others = postsFor(lang).filter((p) => p.slug !== post.slug).slice(0, 3);
     <div class="wrap post__layout">
       <div class="stack" style="--stack: var(--space-5)">
         {toc.length >= 4 && <nav class="post__toc" aria-label={tr ? 'Bu yazıda' : 'In this article'}><p class="post__toc-t">{tr ? 'Bu yazıda' : 'In this article'}</p><ol>{toc.map((h) => <li><a href={'#' + h.id}>{h.text}</a></li>)}</ol></nav>}
-        <div class="prose" set:html={renderBody(post.body, lang)} />
+        <div class="prose" set:html={renderBody(post.body, lang, post.url)} />
       </div>
       <aside class="panel panel--sticky on-marble" aria-label={tr ? 'Rezervasyon' : 'Booking'}>
         <p class="panel__title">{relRoom ? relRoom.i18n[lang].name : (tr ? 'Odalarımız' : 'Our rooms')}</p>
@@ -69,9 +69,9 @@ const others = postsFor(lang).filter((p) => p.slug !== post.slug).slice(0, 3);
     </div>
   </article>
   {relRoom && <section class="sec sec--tight on-stone-low" aria-label={tr ? 'İlgili oda' : 'Related room'}><div class="wrap post__rel"><RoomCard room={relRoom} lang={lang} /></div></section>}
-  <section class="sec on-stone" aria-label={tr ? 'Diğer yazılar' : 'More stories'}>
+  <section class="sec on-stone" aria-label={tr ? 'İlgili yazılar' : 'Related articles'}>
     <div class="wrap stack" style="--stack: var(--space-5)">
-      <h2 class="title-md">{tr ? 'Diğer yazılar' : 'More stories'}</h2>
+      <h2 class="title-md">{tr ? 'İlgili yazılar' : 'Related articles'}</h2>
       <ul class="more" role="list">{others.map((o) => <li><a href={o.url}><span class="eyebrow">{kindLabel(o.kind, lang)}</span>{o.title}</a></li>)}</ul>
     </div>
   </section>

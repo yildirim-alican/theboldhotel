@@ -11,10 +11,7 @@
     "check:seo": "node scripts/check-seo.mjs",
     "media:build": "node scripts/build-media.mjs",
     "media:rebuild": "node scripts/build-media.mjs --force",
-    "crawl:legacy": "node scripts/crawl-legacy.mjs",
     "fetch:content": "node scripts/fetch-content.mjs",
-    "blog:import": "node scripts/import-blog.mjs",
-    "blog:migrate": "node scripts/migrate-blog.mjs",
     "world:build": "node scripts/build-world.mjs"
   },
   "dependencies": {

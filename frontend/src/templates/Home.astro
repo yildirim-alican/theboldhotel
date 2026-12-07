@@ -23,7 +23,8 @@ const h = (section: string) => homeText(section, lang);
 const picks = homePicks(lang);
 const all = pathIn('blog', lang) ? orderedPosts(lang) : [];
 const chosen = all.filter((p: any) => picks.includes(p.slug));
-const journal = (chosen.length ? chosen : all).slice(0, homeOpts.blog_count);
+// Panelde seçilenler önce gelir; boş kalan yer en yeni yazılarla dolar
+const journal = [...chosen, ...all.filter((p: any) => !chosen.includes(p))].slice(0, homeOpts.blog_count);
 // Fotoğrafı olan odalar önce (yer tutucular sonda)
 const showcase = rooms.filter((r) => !homeOpts.rooms_hidden.includes(r.id)).sort((a, b) => (b.images?.length ? 1 : 0) - (a.images?.length ? 1 : 0));
 // ── Marka cümlesi (panel: Ana sayfa → Kapak). {1} ve {2} değişen kelime yuvalarıdır; ilk kelime gerçek metin olarak HTML'de durur.

@@ -1,4 +1,4 @@
-// .htaccess'i şablondan üretir: panelden gelen yönlendirmeler (JSON) + görsel göçü kuralları.
+// .htaccess'i şablondan üretir: panelden gelen yönlendirmeler (JSON).
 // Kullanım: node ops/deploy/render-htaccess.mjs <redirects.json|-> <çıktı> [--dev]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,6 +13,11 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const rules = [];
 const list = redirectsFile && redirectsFile !== '-' && fs.existsSync(redirectsFile) ? JSON.parse(fs.readFileSync(redirectsFile, 'utf8')) : [];
 for (const r of list) {
+  // Yayındaki bir sayfayı başka yere gönderen kural yazılmaz
+  if (!Number(r.is_regex) && !r.source.includes('?') && r.source !== '/' && fs.existsSync(path.join(path.dirname(outFile), r.source, 'index.html'))) {
+    console.warn(`atlandı (yayında sayfa var): ${r.source}`);
+    continue;
+  }
   let src = r.source, cond = '';
   if (Number(r.is_regex)) src = '^' + src.replace(/^\^?\/?/, '');
   else {
@@ -22,8 +27,6 @@ for (const r of list) {
   }
   rules.push(cond + (Number(r.code) === 410 ? `RewriteRule ${src} - [G,L]` : `RewriteRule ${src} ${r.target}? [R=${r.code},L]`));
 }
-const mediaConf = path.join(root, 'ops/htaccess/redirects-media.conf');
-if (fs.existsSync(mediaConf)) rules.push(fs.readFileSync(mediaConf, 'utf8').split('\n').filter((l) => l.startsWith('RewriteRule')).join('\n'));
 
 let hms = '';
 try { hms = site.settings.hms_booking_url ? new URL(site.settings.hms_booking_url).origin : ''; } catch {}
