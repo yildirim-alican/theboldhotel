@@ -10,7 +10,7 @@
   </div>
   <label class="check"><input type="checkbox" name="verified" value="1" <?= $r['verified'] ? 'checked' : '' ?>> Bilgiler doğrulandı (doğrulanmayan nokta sitede görünmez)</label>
   <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button>
-    <?php if ($edit['id'] !== ''): ?><button class="btn danger" name="delete" value="1" onclick="return confirm('Bu nokta silinsin mi?')" formnovalidate>Sil</button><?php endif ?>
+    <?php if ($edit['id'] !== ''): ?><button class="btn danger" name="delete" value="1" data-confirm="Bu nokta silinsin mi?" formnovalidate>Sil</button><?php endif ?>
     <a class="btn ghost" href="/admin/noktalar" data-close>Vazgeç</a></div>
 </form>
 <?php else: ?>

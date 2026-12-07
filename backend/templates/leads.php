@@ -30,7 +30,7 @@ $day = fn(?string $d) => $d ? date('d.m.Y', strtotime($d)) : '';
   <?php endif ?>
   <label for="notes">Notlar (yalnızca ekip görür)</label><textarea id="notes" name="notes"><?= e($s['notes']) ?></textarea>
   <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button>
-    <button class="btn danger" name="anonymize" value="1" onclick="return confirm('Kişisel veriler kalıcı olarak silinecek. Emin misiniz?')">KVKK: anonimleştir</button>
+    <button class="btn danger" name="anonymize" value="1" data-confirm="Kişisel veriler kalıcı olarak silinecek. Emin misiniz?">KVKK: anonimleştir</button>
     <a class="btn ghost" href="<?= e($link([])) ?>" data-close>Kapat</a></div>
 </form>
 <?php else: ?>

@@ -22,7 +22,7 @@ dialog.up{width:min(720px,94vw);max-height:92dvh;border:0;border-radius:var(--r-
       if (i >= files.length) return;
       let bmp;
       try { bmp = await createImageBitmap(files[i], { imageOrientation: 'from-image' }); }
-      catch { alert(files[i].name + ': dosya açılamadı. JPG, PNG veya WebP seçin.'); return step(files, i + 1); }
+      catch { await tbhAsk({ text: files[i].name + ': dosya açılamadı. JPG, PNG veya WebP seçin.', no: null }); return step(files, i + 1); }
       const dlg = Object.assign(document.createElement('dialog'), { className: 'up' });
       dlg.innerHTML = `<form><h2></h2><canvas></canvas>
         <div class="fields"><div><label>Kırpma oranı<select name="ratio"><option value="1.5">Yatay 3:2 (önerilen)</option><option value="1.7778">Geniş 16:9</option><option value="1.3333">4:3</option><option value="1">Kare</option><option value="0">Kırpma yok</option></select></label></div>

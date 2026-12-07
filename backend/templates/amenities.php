@@ -7,7 +7,7 @@
   <?php if ($edit['id'] === ''): ?><label for="am-scope">Nerede geçerli</label><select id="am-scope" name="scope"><?php foreach ($scopes as $k => $label): ?><option value="<?= e($k) ?>"><?= e($label) ?></option><?php endforeach ?></select><?php endif ?>
   <label class="check"><input type="checkbox" name="verified" value="1" <?= $r['verified'] ? 'checked' : '' ?>> Otelde gerçekten var (işaretsiz olanak sitede görünmez)</label>
   <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button>
-    <?php if ($edit['id'] !== ''): ?><button class="btn danger" name="delete" value="1" onclick="return confirm('<?= $used ? "Bu olanak $used odadan kaldırılacak. " : '' ?>Silinsin mi?')" formnovalidate>Sil</button><?php endif ?>
+    <?php if ($edit['id'] !== ''): ?><button class="btn danger" name="delete" value="1" data-confirm="<?= $used ? "Bu olanak $used odadan kaldırılacak. " : '' ?>Silinsin mi?" formnovalidate>Sil</button><?php endif ?>
     <a class="btn ghost" href="/admin/olanaklar" data-close>Vazgeç</a></div>
 </form>
 <?php else: ?>

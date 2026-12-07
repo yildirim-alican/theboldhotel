@@ -14,7 +14,7 @@ foreach ($list as $l) $byGroup[$l['collection'] ?? 'icon'][] = $l;
       <label for="gl-<?= $c ?>">Kısa açıklama</label><textarea id="gl-<?= $c ?>" name="lead[<?= $c ?>]" rows="2" maxlength="200"><?= e($g[$c]['lead']) ?></textarea></div>
   <?php endforeach ?></div>
   <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button>
-    <?php if (!$isNew && !in_array($group, $builtin, true)): ?><button class="btn danger" name="delete" value="1" onclick="return confirm('Grup silinsin mi?')" formnovalidate>Grubu sil</button><?php endif ?>
+    <?php if (!$isNew && !in_array($group, $builtin, true)): ?><button class="btn danger" name="delete" value="1" data-confirm="Grup silinsin mi?" formnovalidate>Grubu sil</button><?php endif ?>
     <a class="btn ghost" href="/admin/mekanlar" data-close>Vazgeç</a></div>
 </form>
 
@@ -37,7 +37,7 @@ foreach ($list as $l) $byGroup[$l['collection'] ?? 'icon'][] = $l;
       <div><label for="lm-cat">Kategori</label><select id="lm-cat" name="category"><?php foreach ($categories as $k => $label): ?><option value="<?= e($k) ?>" <?= $k === $r['category'] ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach ?></select></div></div>
   </details>
   <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button>
-    <?php if (!$edit['isNew']): ?><button class="btn danger" name="delete" value="<?= e($edit['id']) ?>" onclick="return confirm('Bu yer silinsin mi?')" formnovalidate>Sil</button><?php endif ?>
+    <?php if (!$edit['isNew']): ?><button class="btn danger" name="delete" value="<?= e($edit['id']) ?>" data-confirm="Bu yer silinsin mi?" formnovalidate>Sil</button><?php endif ?>
     <a class="btn ghost" href="/admin/mekanlar" data-close>Vazgeç</a></div>
 </form>
 

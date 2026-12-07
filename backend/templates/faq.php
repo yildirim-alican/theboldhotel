@@ -9,7 +9,7 @@
   <?php endforeach ?></div>
   <h3>Hangi sayfalarda görünsün?</h3>
   <div class="checkgrid"><?php foreach ($routes as $r): ?><label class="check"><input type="checkbox" name="pages[]" value="<?= e($r) ?>" <?= in_array($r, $pages[$edit] ?? [], true) ? 'checked' : '' ?>> <?= e(Labels::route($r)) ?></label><?php endforeach ?></div>
-  <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button><?php if ($edit): ?><button class="btn danger" name="delete" value="1" formnovalidate onclick="return confirm('Bu soru silinsin mi?')">Sil</button><?php endif ?><a class="btn ghost" href="/admin/sss" data-close>Vazgeç</a></div>
+  <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button><?php if ($edit): ?><button class="btn danger" name="delete" value="1" formnovalidate data-confirm="Bu soru silinsin mi?">Sil</button><?php endif ?><a class="btn ghost" href="/admin/sss" data-close>Vazgeç</a></div>
 </form>
 <?php else: ?>
 <form method="post"><?= csrf_field() ?>
@@ -24,5 +24,5 @@
   </ol>
   <div class="actions"><button class="btn gold" type="submit">Sıralamayı kaydet</button></div>
 </form>
-<form method="post" id="faq-del" onsubmit="return confirm('Bu soru silinsin mi?')"><?= csrf_field() ?><input type="hidden" name="delete" value="1"></form>
+<form method="post" id="faq-del" data-confirm="Bu soru silinsin mi?"><?= csrf_field() ?><input type="hidden" name="delete" value="1"></form>
 <?php endif ?>

@@ -21,4 +21,4 @@
   <div class="actions"><button class="btn gold" type="submit"><?= icon('plus') ?> Odayı ekle</button></div>
 </form>
 <?php endif ?>
-<?php if ($can): ?><form method="post" action="/admin/odalar" id="room-del" onsubmit="return confirm('Oda siteden kaldırılacak ve bilgileri silinecek. Devam edilsin mi?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"></form><?php endif ?>
+<?php if ($can): ?><form method="post" action="/admin/odalar" id="room-del" data-confirm="Oda siteden kaldırılacak ve bilgileri silinecek. Devam edilsin mi?"><?= csrf_field() ?><input type="hidden" name="action" value="delete"></form><?php endif ?>

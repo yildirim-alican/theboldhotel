@@ -91,7 +91,15 @@ export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
     document.documentElement.style.overflow = open ? 'hidden' : '';
     if (open) setTimeout(() => dlg.current?.querySelector<HTMLElement>('input,button.bf-x')?.focus(), 60);
     else (opener.current as HTMLElement | null)?.focus?.();
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+      if (e.key !== 'Tab' || !dlg.current) return;
+      // Odak pencerenin içinde döner
+      const items = [...dlg.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([tabindex="-1"]), select, textarea')];
+      if (!items.length) return;
+      const at = items.indexOf(document.activeElement as HTMLElement);
+      if (at === -1 || (e.shiftKey ? at === 0 : at === items.length - 1)) { e.preventDefault(); items[e.shiftKey ? items.length - 1 : 0].focus(); }
+    };
     if (open) addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   }, [open]);

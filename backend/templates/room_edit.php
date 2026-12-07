@@ -36,7 +36,7 @@
   <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></div>
 </form>
 <div><?php $template = 'room'; $action = '/admin/odalar'; $hiddenFields = ['id' => $id, 'lang' => $lang]; require __DIR__ . '/blocks.php'; require __DIR__ . '/connections.php'; ?>
-<?php if ($full): ?><form method="post" action="/admin/odalar" class="card" onsubmit="return confirm('Oda siteden kaldırılacak ve bilgileri silinecek. Devam edilsin mi?')">
+<?php if ($full): ?><form method="post" action="/admin/odalar" class="card" data-confirm="Oda siteden kaldırılacak ve bilgileri silinecek. Devam edilsin mi?">
   <?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= e($id) ?>">
   <h2>Odayı kaldır</h2><p class="hint">Sayfa adresi Odalar sayfasına yönlendirilir. Rezervasyon kodu <a href="/admin/rezervasyon">Rezervasyon sistemi</a> ekranından girilir.</p>
   <button class="btn danger" type="submit"><?= icon('trash') ?> Odayı kaldır</button></form><?php endif ?></div>

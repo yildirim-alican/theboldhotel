@@ -43,7 +43,7 @@ $failovers = array_values(array_filter($channels, fn($c) => $c['role'] === 'fail
       <?php endif ?>
       <div class="actions">
         <button class="btn gold" name="action" value="save">Kaydet</button>
-        <button class="btn ghost" name="action" value="toggle_down" onclick="return confirm('<?= $c['manual_down'] ? 'Kanal yeniden devreye alınsın mı?' : 'Bu kanal arızalı/bakımda işaretlensin mi? Müsaitlik yedek kanallara düşer.' ?>')"><?= $c['manual_down'] ? 'Devreye al' : 'Arızalı işaretle' ?></button>
+        <button class="btn ghost" name="action" value="toggle_down" data-confirm="<?= $c['manual_down'] ? 'Kanal yeniden devreye alınsın mı?' : 'Bu kanal arızalı/bakımda işaretlensin mi? Müsaitlik yedek kanallara düşer.' ?>"><?= $c['manual_down'] ? 'Devreye al' : 'Arızalı işaretle' ?></button>
         <?php if ($isPrimary): ?>
           <button class="btn ghost" name="action" value="reset_breaker" <?= $c['breaker_state'] === 'closed' ? 'disabled' : '' ?>>Yeniden dene</button>
           <button class="btn ghost" name="action" value="sync">Müsaitliği güncelle</button>

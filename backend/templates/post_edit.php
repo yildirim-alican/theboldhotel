@@ -66,7 +66,7 @@ $pretty = fn(array $m) => str_replace('-', ' ', $m['id']);
     <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></div>
   </div>
 </form>
-<?php if (!empty($row['id']) && TBH\Auth::user()['role'] !== 'translator'): ?><form method="post" onsubmit="return confirm('Bu yazı kalıcı olarak silinsin mi?')"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$row['id'] ?>"><button class="btn danger" name="action" value="delete"><?= icon('trash') ?> Yazıyı sil</button></form><?php endif ?>
+<?php if (!empty($row['id']) && TBH\Auth::user()['role'] !== 'translator'): ?><form method="post" data-confirm="Bu yazı kalıcı olarak silinsin mi?"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$row['id'] ?>"><button class="btn danger" name="action" value="delete"><?= icon('trash') ?> Yazıyı sil</button></form><?php endif ?>
 <script>
 (() => {
   const images = <?= json_encode($images, JSON_HEX_TAG | JSON_HEX_AMP) ?>;
@@ -85,7 +85,13 @@ $pretty = fn(array $m) => str_replace('-', ' ', $m['id']);
   document.querySelectorAll('[data-cmd]').forEach(b => b.addEventListener('mousedown', e => {
     e.preventDefault(); editor.focus(); const c = b.dataset.cmd; touched = true;
     if (['p', 'h2', 'h3', 'blockquote'].includes(c)) document.execCommand('formatBlock', false, c);
-    else if (c === 'link') { const url = prompt('Bağlantı adresi (https://… veya /sayfa/)'); if (url && /^(https:\/\/|\/|mailto:|tel:)/.test(url)) document.execCommand('createLink', false, url); }
+    else if (c === 'link') {
+      const sel = getSelection(), range = sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
+      tbhAsk({ text: 'Bağlantı adresi', input: 'https://… veya /sayfa/', yes: 'Bağlantı ekle' }).then(url => {
+        if (!range || !/^(https:\/\/|\/|mailto:|tel:)/.test(url)) return;
+        editor.focus(); sel.removeAllRanges(); sel.addRange(range); document.execCommand('createLink', false, url);
+      });
+    }
     else document.execCommand(c);
   }));
   document.getElementById('insert-image').addEventListener('change', e => {

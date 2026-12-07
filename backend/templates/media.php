@@ -12,7 +12,7 @@
   <?php foreach ($langs as $l): ?><label for="a-<?= e($l['code']) ?>">Açıklama (<?= e($l['name']) ?>)</label><input id="a-<?= e($l['code']) ?>" type="text" name="alt[<?= e($l['code']) ?>]" lang="<?= e($l['code']) ?>" maxlength="250" value="<?= e($alts[$edit][$l['code']] ?? '') ?>"><?php endforeach ?>
   <p class="hint">8–16 kelime idealdir; ekran okuyucular ve Google bunu kullanır.</p>
   <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button>
-    <?php if ($staff): ?><button class="btn danger" name="action" value="delete" formnovalidate onclick="return confirm(<?= e(json_encode(($usage[$edit] ?? []) ? 'Bu fotoğraf şuralardan kaldırılacak: ' . implode(', ', $usage[$edit]) . '. Kalıcı olarak silinsin mi?' : 'Fotoğraf kalıcı olarak silinsin mi?', JSON_UNESCAPED_UNICODE)) ?>)">Sil</button><?php endif ?>
+    <?php if ($staff): ?><button class="btn danger" name="action" value="delete" formnovalidate data-confirm="<?= e(($usage[$edit] ?? []) ? 'Bu fotoğraf şuralardan kaldırılacak: ' . implode(', ', $usage[$edit]) . '. Kalıcı olarak silinsin mi?' : 'Fotoğraf kalıcı olarak silinsin mi?', JSON_UNESCAPED_UNICODE) ?>">Sil</button><?php endif ?>
     <a class="btn ghost" href="/admin/medya" data-close>Vazgeç</a></div>
 </form>
 <?php else: ?>

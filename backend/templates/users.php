@@ -20,13 +20,13 @@ $can = fn(string $role) => implode(', ', array_map(fn($m) => $mods[$m] ?? $m, ar
   <?php else: ?><label class="check"><input type="checkbox" name="active" value="1" <?= $edit['active'] ? 'checked' : '' ?>> Giriş yapabilsin</label>
   <details><summary>Parola ve oturum işlemleri</summary><div class="row">
     <?php if ($locked): ?><button class="btn sm ghost" name="do" value="unlock">Kilidi aç</button><?php endif ?>
-    <button class="btn sm ghost" name="do" value="reset" onclick="return confirm('Geçici parola üretilsin ve oturumlar sonlandırılsın mı?')">Parolayı sıfırla</button>
-    <button class="btn sm ghost" name="do" value="reset_2fa" onclick="return confirm('İki adımlı doğrulama sıfırlansın mı?')">İki adımı sıfırla</button>
+    <button class="btn sm ghost" name="do" value="reset" data-confirm="Geçici parola üretilsin ve oturumlar sonlandırılsın mı?">Parolayı sıfırla</button>
+    <button class="btn sm ghost" name="do" value="reset_2fa" data-confirm="İki adımlı doğrulama sıfırlansın mı?">İki adımı sıfırla</button>
     <button class="btn sm ghost" name="do" value="revoke">Oturumları kapat</button>
   </div></details>
   <?php endif ?>
   <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button>
-    <?php if (!$isNew && !$self): ?><button class="btn danger" name="do" value="delete" onclick="return confirm('Kullanıcı kalıcı olarak silinsin mi? Geri alınamaz.')" formnovalidate>Sil</button><?php endif ?>
+    <?php if (!$isNew && !$self): ?><button class="btn danger" name="do" value="delete" data-confirm="Kullanıcı kalıcı olarak silinsin mi? Geri alınamaz." formnovalidate>Sil</button><?php endif ?>
     <a class="btn ghost" href="/admin/kullanicilar" data-close>Vazgeç</a></div>
 </form>
 

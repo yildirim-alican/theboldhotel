@@ -32,7 +32,7 @@
 <?php foreach ($keywords as $k): ?><tr class="q"><td><?= e($clusters[$k['cluster']] ?? $k['cluster']) ?></td><td><?= e($k['lang']) ?></td><td><?= e($k['query']) ?></td>
   <td><a href="/admin/sayfalar?key=<?= e($k['target_route']) ?>&lang=<?= e($k['lang']) ?>"><?= e(TBH\Labels::route((string)$k['target_route'])) ?></a></td>
   <td><?= $k['last'] === null ? '<span class="pill">ölçülmedi</span>' : ($k['last'] ? '<span class="pill good">anıldı</span>' : '<span class="pill bad">anılmadı</span>') ?></td>
-  <td><button class="btn sm ghost" name="keyword_delete" value="<?= (int)$k['id'] ?>" onclick="return confirm('Bu hedef soru kaldırılsın mı?')">Kaldır</button></td></tr><?php endforeach ?></table></form>
+  <td><button class="btn sm ghost" name="keyword_delete" value="<?= (int)$k['id'] ?>" data-confirm="Bu hedef soru kaldırılsın mı?">Kaldır</button></td></tr><?php endforeach ?></table></form>
 <form method="post" class="card"><?= csrf_field() ?><input type="hidden" name="action" value="keyword">
   <div class="grid"><div><label for="kq">Yeni soru</label><input id="kq" type="text" name="query" required maxlength="250"></div>
     <div><label for="kl">Dil</label><select id="kl" name="lang"><option value="tr">Türkçe</option><option value="en">İngilizce</option></select></div>

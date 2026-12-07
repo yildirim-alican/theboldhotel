@@ -132,6 +132,8 @@ main:has(.dash){max-width:1600px}.health{display:grid;gap:16px;grid-template-col
 .toolbar{display:flex;gap:4px;flex-wrap:wrap;position:sticky;top:0;z-index:2;background:var(--paper);padding:6px 0}.toolbar .sep{width:1px;background:var(--line);margin:0 4px}.toolbar .picker-btn{width:auto;padding:5px 10px;border:1px solid var(--line-strong);font:600 12.5px system-ui}
 .editor{min-height:340px;max-height:65vh;overflow:auto;padding:12px clamp(12px,2vw,20px);border:1px solid var(--line-strong);border-radius:var(--r);background:#fff;font-size:15.5px;line-height:1.7;overflow-wrap:anywhere}.editor img{max-width:min(260px,100%);border-radius:var(--r)}.editor h2{font-size:20px}.editor h3{color:var(--ink);font-size:16px}
 dialog.picker{width:min(920px,94vw);max-height:86vh;max-height:86dvh;border:0;border-radius:var(--r-card);padding:16px;background:var(--paper)}dialog.picker::backdrop{background:rgba(28,33,39,.55)}
+dialog.ask{width:min(420px,92vw);border:0;border-radius:var(--r-card);padding:20px;background:var(--paper)}dialog.ask::backdrop{background:rgba(28,33,39,.55)}dialog.ask p{margin:0 0 14px}dialog.ask input{margin-bottom:14px}dialog.ask .row{justify-content:flex-end}
+html:has(dialog:modal){overflow:hidden}
 .picker-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(150px,45%),1fr))}.picker-grid button{padding:4px;border:2px solid transparent;border-radius:var(--r);background:none;cursor:pointer;font-size:11px;color:var(--muted)}.picker-grid button:hover,.picker-grid button[aria-pressed=true]{border-color:var(--gold)}.picker-grid img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;display:block}
 @media print{.side,.top,.noprint,.bar,.tabs{display:none!important}.shell{display:block}main{padding:0;max-width:none}body{background:#fff}}
 /* Giriş ekranı */
@@ -203,6 +205,37 @@ dialog.picker{width:min(920px,94vw);max-height:86vh;max-height:86dvh;border:0;bo
 <?php endif ?>
 <?php if ($u) require __DIR__ . '/photo_tools.php'; ?>
 <script>
+// Ortak soru penceresi: onay ve tek satır girdi. Esc ve dışına tıklama vazgeçer, odak geldiği yere döner.
+const tbhAsk = ({ text, yes = 'Tamam', no = 'Vazgeç', danger = false, input = null }) => new Promise(done => {
+  const dlg = Object.assign(document.createElement('dialog'), { className: 'ask' });
+  const form = Object.assign(document.createElement('form'), { method: 'dialog' });
+  const p = Object.assign(document.createElement('p'), { textContent: text, id: 'ask-text' });
+  dlg.setAttribute('aria-labelledby', 'ask-text');
+  const field = input === null ? null : Object.assign(document.createElement('input'), { type: 'text', placeholder: input, ariaLabel: text });
+  const row = Object.assign(document.createElement('div'), { className: 'row' });
+  const cancel = no ? Object.assign(document.createElement('button'), { value: 'no', className: 'btn ghost', textContent: no, formNoValidate: true }) : null;
+  const ok = Object.assign(document.createElement('button'), { value: 'yes', className: 'btn ' + (danger ? 'danger' : 'gold'), textContent: yes });
+  row.append(...[cancel, ok].filter(Boolean));
+  form.append(...[p, field, row].filter(Boolean)); dlg.append(form); document.body.append(dlg);
+  // Enter ilk düğmeyi (Vazgeç) çalıştırmasın
+  field?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ok.click(); } });
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close('no'); });
+  dlg.addEventListener('close', () => { const sure = dlg.returnValue === 'yes'; dlg.remove(); done(field ? (sure ? field.value.trim() : '') : sure); });
+  dlg.showModal();
+  (field || (danger && cancel) || ok).focus();
+});
+// data-confirm taşıyan düğme ya da form, onaylanmadan gönderilmez
+document.addEventListener('submit', e => {
+  const form = e.target, button = e.submitter;
+  const text = button?.dataset.confirm || form.dataset.confirm;
+  if (!text || form.dataset.sure) { delete form.dataset.sure; return; }
+  e.preventDefault(); e.stopPropagation();
+  const label = (button?.textContent.trim() || button?.getAttribute('aria-label') || 'Devam et');
+  tbhAsk({ text, yes: label, danger: !!button?.classList.contains('danger') }).then(sure => {
+    if (!sure) return;
+    form.dataset.sure = '1'; form.requestSubmit(button || undefined);
+  });
+}, true);
 // Burger menü: geniş ekranda simge şeridine daralır (tercih hatırlanır), dar ekranda çekmece olarak açılır
 (() => {
   const shell = document.querySelector('.shell'), burger = document.querySelector('.burger');
@@ -279,7 +312,11 @@ document.addEventListener('click', async e => {
   const dlg = Object.assign(document.createElement('dialog'), { className: 'sheet' });
   dlg.append(document.adoptNode(form)); document.body.append(dlg);
   dlg.querySelectorAll('select[data-photo]').forEach(photoPicker);
-  dlg.querySelector('[data-close]')?.addEventListener('click', ev => { ev.preventDefault(); dlg.close(); });
+  let dirty = false;
+  dlg.addEventListener('input', () => { dirty = true; });
+  const leave = async () => { if (!dirty || await tbhAsk({ text: 'Kaydedilmemiş değişiklikler silinsin mi?', yes: 'Sil ve kapat', no: 'Düzenlemeye dön', danger: true })) dlg.close(); };
+  dlg.querySelector('[data-close]')?.addEventListener('click', ev => { ev.preventDefault(); leave(); });
+  dlg.addEventListener('cancel', ev => { if (dirty) { ev.preventDefault(); leave(); } });
   // Açınca okundu sayılan kayıtlarda liste kapanışta tazelenir
   dlg.addEventListener('close', () => { form.hasAttribute('data-refresh') ? location.reload() : dlg.remove(); });
   dlg.showModal();

@@ -1,6 +1,8 @@
 /* Yerleşim: sarmalayıcı, bölüm ritmi (altın oran), yüzey rolleri, simetrik ızgaralar */
 @layer layout {
   .wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+  /* Sağdaki sabit iletişim çubuğu (SideDock) metnin üstüne gelmesin */
+  @media (min-width: 900px) { .wrap { width: min(100% - 2 * 4.75rem, var(--max)); } }
 
   /* Bölüm ritmi: ana boşluk akışkan; sıkı olan = ana / φ; geniş olan = ana × 1.25 */
   :root { --sec: clamp(4rem, 2.4rem + 6.4vw, 8rem); }
