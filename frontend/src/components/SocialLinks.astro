@@ -1,11 +1,11 @@
 ---
+import { t } from '../i18n/ui';
 // Sosyal medya düğmeleri (yalnızca panelde tanımlı olanlar): dairesel ikon düğmeleri. Başlık, mobil menü ve footer'da aynı bileşen.
 import { settings as S } from '../lib/data';
 import BrandIcon from './BrandIcon.astro';
 interface Props { lang: string; class?: string; }
 const { lang, class: cls } = Astro.props;
-const tr = lang === 'tr';
-const wa = S.whatsapp ? `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(tr ? 'Merhaba, The Bold Hotel Şişli hakkında bilgi almak istiyorum.' : 'Hello, I would like some information about The Bold Hotel Şişli.')}` : null;
+const wa = S.whatsapp ? `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t(lang, 'common.helloIWouldLike'))}` : null;
 const items = [
   S.instagram && { k: 'instagram', href: S.instagram, label: 'Instagram', rel: 'noopener me', track: 'click_instagram' },
   wa && { k: 'whatsapp', href: wa, label: 'WhatsApp', rel: 'noopener', track: 'click_whatsapp' },

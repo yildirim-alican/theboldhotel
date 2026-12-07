@@ -1,4 +1,5 @@
 ---
+import { t } from '../i18n/ui';
 // İstanbul rehberi: yakın çevre, şehrin ikonları ve akıllı tercihler. Dengesiz boyutlu bir mozaik (kolaj): tam kadraj illüstrasyon karoları,
 // dört renk dünyası, alt kenarda ad + semt + not. Pencere/kemer kalıbı yok; hareket yalnızca CSS (belirme + hafif yaklaşma).
 import LandmarkArt from './LandmarkArt.astro';
@@ -33,7 +34,7 @@ const imgOf = (l: any) => { const m = l.media && media[l.media]; return m ? { sr
     <div class="wrap">
       <header class="lm__head">
         <h2 id="lm-title">{homeText('landmarks', lang).title}</h2>
-        <p class="lead">{tr ? 'Konaklamanıza eşlik edecek yakın çevre, simge yapılar ve akıllı tercihler.' : 'Nearby spots, landmarks and smart choices to go with your stay.'}</p>
+        <p class="lead">{t(lang, 'landmarks.nearbySpotsLandmarksAnd')}</p>
       </header>
       {groups.map((g) => (
         <div class="lm__group" data-k={g.key}>
@@ -68,16 +69,16 @@ const imgOf = (l: any) => { const m = l.media && media[l.media]; return m ? { sr
     </div>
     <dialog class="lmd" data-lm-dialog aria-modal="true" aria-labelledby="lmd-title" aria-describedby="lmd-note">
       <div class="lmd__grip" aria-hidden="true"></div>
-      <button type="button" class="lmd__x" data-lm-close aria-label={tr ? 'Kapat' : 'Close'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+      <button type="button" class="lmd__x" data-lm-close aria-label={t(lang, 'landmarks.close')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
       <div class="lmd__media" data-lm-media hidden><img alt="" width="640" height="480" decoding="async" /></div>
       <div class="lmd__body">
         <p class="lmd__district" data-lm-district></p>
         <h3 id="lmd-title" data-lm-title></h3>
         <p id="lmd-note" class="lmd__note" data-lm-note></p>
         <a class="btn btn--filled lmd__go" data-lm-go href="#" target="_blank" rel="noopener noreferrer">
-          <span>{tr ? 'Yol tarifi al' : 'Get directions'}</span><span class="visually-hidden">{tr ? ' (Google Haritalar, yeni sekmede açılır)' : ' (Google Maps, opens in a new tab)'}</span>
+          <span>{t(lang, 'common.getDirections')}</span><span class="visually-hidden">{t(lang, 'landmarks.googleMapsOpensIn')}</span>
         </a>
-        <p class="lmd__from">{tr ? 'Başlangıç noktası: ' : 'Starting from '}{S.hotel_name}</p>
+        <p class="lmd__from">{t(lang, 'landmarks.startingFrom')}{S.hotel_name}</p>
       </div>
     </dialog>
   </section>

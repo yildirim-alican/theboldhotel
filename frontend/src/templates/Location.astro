@@ -25,21 +25,21 @@ const steps = tr ? [
   <a class="btn btn--outline btn--arrow" href={`https://www.google.com/maps/dir/?api=1&destination=${S.lat},${S.lng}`} target="_blank" rel="noopener" data-track="click_directions" data-loc="location_hero">{t(lang, 'cta.directions')}</a>
 </PageHero>
 
-<section class="sec sec--tight on-stone" aria-label={tr ? 'Harita ve yürüme mesafeleri' : 'Map and walking distances'}>
+<section class="sec sec--tight on-stone" aria-label={t(lang, 'location.mapAndWalkingDistances')}>
   <div class="wrap loc">
     <MapFacade lang={lang} />
     {shows('location.walk') && (
     <ol class="walk walk--row" role="list">
-      {walk.map((p) => <li><strong>~{p.walk_min}<small>{tr ? 'dk' : 'min'}</small></strong><span>{p[lang]}</span></li>)}
+      {walk.map((p) => <li><strong>~{p.walk_min}<small>{t(lang, 'common.min')}</small></strong><span>{p[lang]}</span></li>)}
     </ol>
     )}
   </div>
 </section>
 
 {shows('location.transport') && (
-<section class="sec on-marble" aria-label={tr ? 'Otele nasıl gelinir?' : 'How do I get to the hotel?'}>
+<section class="sec on-marble" aria-label={t(lang, 'location.howDoIGet')}>
   <div class="wrap">
-    <SectionHead title={tr ? 'Otele nasıl gelinir?' : 'How do I get to the hotel?'} />
+    <SectionHead title={t(lang, 'location.howDoIGet')} />
     <ol class="bento bento--quad ways" role="list">
       {steps.map(([h, code, p]) => <li class="stat" data-reveal><h3>{h}</h3><p class="stat__l">{p}</p></li>)}
     </ol>

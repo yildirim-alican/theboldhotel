@@ -1,10 +1,11 @@
 ---
+import { t } from '../i18n/ui';
 const { lang } = Astro.props as { lang: string };
 const tx = lang === 'tr'
   ? { text: 'Sitemizi geliştirmek ve ölçümleme yapmak için çerezleri kullanırız. Analitik ve reklam çerezleri yalnızca onayınızla çalışır.', accept: 'Kabul et', reject: 'Reddet', analytics: 'Sadece analitik' }
   : { text: 'We use cookies to improve our site and measure performance. Analytics and advertising cookies run only with your consent.', accept: 'Accept all', reject: 'Reject', analytics: 'Analytics only' };
 ---
-<div class="consent on-marble" role="dialog" aria-live="polite" aria-label={lang === 'tr' ? 'Çerez tercihleri' : 'Cookie preferences'} data-consent hidden>
+<div class="consent on-marble" role="dialog" aria-live="polite" aria-label={t(lang, 'consentbanner.cookiePreferences')} data-consent hidden>
   <p>{tx.text}</p>
   <div class="consent-actions">
     <button class="btn btn--sm btn--outline" type="button" data-consent-choice="reject">{tx.reject}</button>

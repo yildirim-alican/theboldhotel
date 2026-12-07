@@ -1,4 +1,5 @@
 ---
+import { t } from '../i18n/ui';
 // Hızlı rezervasyon çubuğu — HMS'e doğrudan bağlı.
 // Tarih/kişi değiştikçe /api/availability (HMS) anlık sorgulanır ve çubuğun altında canlı durum gösterilir.
 // "Müsaitlik" düğmesi rezervasyon çekmecesini sonuç adımında açar (oda kartları, alternatifler, HMS rezervasyon bağlantısı).
@@ -8,15 +9,15 @@ const T = tr
   ? { checking: 'Müsaitlik otel sisteminden sorgulanıyor…', avail: '{n} oda tipi bu tarihlerde müsait', from: 'en uygun {p} / {g} gece', none: 'Bu tarihlerde uygun oda görünmüyor — yakın tarihleri deneyin ya da bize ulaşın.', request: 'Anlık müsaitlik şu an alınamıyor; talebiniz otel ekibine iletilir ve hızla teyit edilir.', test: 'test verisi', see: 'Odaları gör' }
   : { checking: 'Checking availability with the hotel system…', avail: '{n} room types available for these dates', from: 'from {p} for {g} nights', none: 'No suitable rooms for these dates — try nearby dates or contact us.', request: 'Live availability is unavailable right now; your request goes to the hotel team for quick confirmation.', test: 'test data', see: 'See rooms' };
 ---
-<form class:list={['ab', `ab--${variant}`]} data-availability-bar data-lang={lang} data-t={JSON.stringify(T)} aria-label={tr ? 'Müsaitlik sorgula' : 'Check availability'}>
+<form class:list={['ab', `ab--${variant}`]} data-availability-bar data-lang={lang} data-t={JSON.stringify(T)} aria-label={t(lang, 'availabilitybar.checkAvailability')}>
   <div class="ab__row">
-    <label class="ab__f"><span>{tr ? 'Giriş' : 'Check-in'}</span><input type="date" name="checkin" required /></label>
-    <label class="ab__f"><span>{tr ? 'Çıkış' : 'Check-out'}</span><input type="date" name="checkout" required /></label>
-    <div class="ab__f ab__f--nights"><span>{tr ? 'Gece' : 'Nights'}</span><output class="ab__n" data-nights>1</output></div>
-    <label class="ab__f"><span>{tr ? 'Misafir' : 'Guests'}</span>
+    <label class="ab__f"><span>{t(lang, 'common.checkIn')}</span><input type="date" name="checkin" required /></label>
+    <label class="ab__f"><span>{t(lang, 'common.checkOut')}</span><input type="date" name="checkout" required /></label>
+    <div class="ab__f ab__f--nights"><span>{t(lang, 'availabilitybar.nights')}</span><output class="ab__n" data-nights>1</output></div>
+    <label class="ab__f"><span>{t(lang, 'availabilitybar.guests')}</span>
       <select name="adults">{[1, 2, 3].map((n) => <option value={n} selected={n === 2}>{n} {tr ? 'yetişkin' : n === 1 ? 'adult' : 'adults'}</option>)}</select>
     </label>
-    <button class="btn btn--filled btn--arrow ab__go" type="submit">{tr ? 'Rezervasyon' : 'Book now'}</button>
+    <button class="btn btn--filled btn--arrow ab__go" type="submit">{t(lang, 'common.bookNow')}</button>
   </div>
   <p class="ab-live" data-live aria-live="polite" hidden></p>
 </form>

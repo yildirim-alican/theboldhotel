@@ -1,4 +1,5 @@
 ---
+import { t } from '../i18n/ui';
 // Kurumsal: otelin ortaklık sunumu. Sağlık kuruluşları, acenta/tur operatörleri ve şirketler için tek sayfa, tek talep formu.
 // Yalnızca doğrulanmış otel bilgileri kullanılır (docs/otel-bilgileri.md).
 import SectionHead from '../components/SectionHead.astro';
@@ -18,10 +19,10 @@ const metro = min('metro', 7);
 const hospital = walk('florence-nightingale');
 
 const stats = [
-  { v: String(S.number_of_rooms), l: tr ? 'oda' : 'rooms' },
-  { v: String(rooms.length), l: tr ? 'oda tipi, 12–34 m²' : 'room types, 12–34 m²' },
-  { v: '7/24', l: tr ? 'resepsiyon' : 'front desk' },
-  { v: `~${metro}`, l: tr ? 'dk metroya yürüme' : 'min walk to the metro' },
+  { v: String(S.number_of_rooms), l: t(lang, 'corporate.rooms') },
+  { v: String(rooms.length), l: t(lang, 'corporate.roomTypes1234M2') },
+  { v: '7/24', l: t(lang, 'corporate.frontDesk') },
+  { v: `~${metro}`, l: t(lang, 'corporate.minWalkToThe') },
 ];
 
 const why = tr
@@ -41,8 +42,8 @@ const why = tr
 const audiences = [
   {
     id: 'medical', img: 'koridor-01',
-    eyebrow: tr ? 'Sağlık turizmi' : 'Medical tourism',
-    title: tr ? 'Hastane, klinik, estetik ve güzellik merkezleri' : 'Hospitals, clinics, aesthetic and beauty centres',
+    eyebrow: t(lang, 'corporate.medicalTourism'),
+    title: t(lang, 'corporate.hospitalsClinicsAestheticAnd'),
     lead: tr
       ? 'Tedavi, kontrol ya da işlem için İstanbul’a gelen hasta ve refakatçileri için günlük, haftalık ve uzun süreli konaklama.'
       : 'Daily, weekly and long-term stays for patients and companions who come to Istanbul for treatment, a check-up or a procedure.',
@@ -63,12 +64,12 @@ const audiences = [
           'Covered parking, ironing, laundry and dry cleaning (returned in a day)',
           'Continental breakfast (prior notice needed); it can be served in the room',
         ],
-    note: tr ? 'Otel tıbbi hizmet vermez; yalnızca konaklama sunar. Hastalarınızın sağlık bilgisini bizimle paylaşmanız gerekmez.' : 'The hotel does not provide medical services; it offers accommodation only. You do not need to share patients’ health information with us.',
+    note: t(lang, 'corporate.theHotelDoesNot'),
   },
   {
     id: 'agency', img: 'lobi-oturma-salonu-02',
-    eyebrow: tr ? 'Acenta ve turlar' : 'Agents and tours',
-    title: tr ? 'Acentalar, tur operatörleri ve organizatörler' : 'Travel agents, tour operators and organisers',
+    eyebrow: t(lang, 'corporate.agentsAndTours'),
+    title: t(lang, 'corporate.travelAgentsTourOperators'),
     lead: tr
       ? 'Gruplarınızı ve bireysel misafirlerinizi şehrin işlek merkezinde, yedi oda tipine sahip tek bir adreste ağırlayan otel.'
       : 'A hotel with seven room types in the busy centre of the city, for your groups and individual guests alike.',
@@ -92,8 +93,8 @@ const audiences = [
   },
   {
     id: 'corporate', img: 'standart-oda-calisma-masasi-01',
-    eyebrow: tr ? 'Kurumsal anlaşmalar' : 'Corporate agreements',
-    title: tr ? 'Şirketler ve kurumlar' : 'Companies and organisations',
+    eyebrow: t(lang, 'corporate.corporateAgreements'),
+    title: t(lang, 'corporate.companiesAndOrganisations'),
     lead: tr
       ? 'Mecidiyeköy ve Şişli iş merkezlerine yakın konumda, çalışanlarınız ve misafirleriniz için düzenli konaklama.'
       : 'Regular stays for your staff and guests, close to the Mecidiyeköy and Şişli business districts.',
@@ -176,19 +177,19 @@ const guarantee = tr
     };
 ---
 <PageHero title={tx.h1} lead={tx.summary} image="lobi-resepsiyon-02" lang={lang}>
-  <a href="#talep" class="btn btn--filled btn--arrow">{tr ? 'Talep gönder' : 'Send a request'}</a>
+  <a href="#talep" class="btn btn--filled btn--arrow">{t(lang, 'corporate.sendARequest')}</a>
 </PageHero>
 
-<section class="sec sec--tight on-stone" aria-label={tr ? 'Otel bir bakışta' : 'The hotel at a glance'}>
+<section class="sec sec--tight on-stone" aria-label={t(lang, 'corporate.theHotelAtA')}>
   <div class="wrap bento bento--quad">
     {stats.map((s) => <div class="stat stat--n" data-reveal><span class="stat__v">{s.v}</span><span class="stat__l">{s.l}</span></div>)}
   </div>
 </section>
 
-<section class="sec on-stone-low" aria-label={tr ? 'Neden The Bold Hotel Şişli' : 'Why The Bold Hotel Şişli'}>
+<section class="sec on-stone-low" aria-label={t(lang, 'corporate.whyTheBoldHotel')}>
   <div class="wrap">
-    <SectionHead title={tr ? 'Neden The Bold Hotel Şişli' : 'Why The Bold Hotel Şişli'}
-      lead={tr ? 'Ortaklarımızın misafirleri için önemli olan dört konu.' : 'Four things that matter to our partners’ guests.'} />
+    <SectionHead title={t(lang, 'corporate.whyTheBoldHotel')}
+      lead={t(lang, 'corporate.fourThingsThatMatter')} />
     <div class="bento bento--quad">
       {why.map(([h, d]) => <article class="stat" data-reveal><h3 class="stat__t">{h}</h3><p class="stat__l">{d}</p></article>)}
     </div>
@@ -224,7 +225,7 @@ const guarantee = tr
         <p class="lead">{a.lead}</p>
         <ul class="list-check list-check--one">{a.points.map((p) => <li>{p}</li>)}</ul>
         {a.note && <p class="muted small">{a.note}</p>}
-        <a class="btn btn--outline btn--arrow" href="#talep" data-topic={a.id}>{tr ? 'Bu konuda yazın' : 'Write to us about this'}</a>
+        <a class="btn btn--outline btn--arrow" href="#talep" data-topic={a.id}>{t(lang, 'corporate.writeToUsAbout')}</a>
       </div>
     </div>
   </section>
@@ -232,14 +233,14 @@ const guarantee = tr
 
 <section class="sec on-marble" aria-labelledby="steps-h">
   <div class="wrap">
-    <SectionHead id="steps-h" title={tr ? 'Nasıl ilerliyoruz' : 'How we work together'} />
+    <SectionHead id="steps-h" title={t(lang, 'corporate.howWeWorkTogether')} />
     <ol class="steps">{steps.map(([h, d]) => <li><h3>{h}</h3><p>{d}</p></li>)}</ol>
   </div>
 </section>
 
 <section class="sec on-stone" aria-labelledby="rooms-h">
   <div class="wrap">
-    <SectionHead id="rooms-h" title={tr ? 'Odalar ve kapasite' : 'Rooms and capacity'}
+    <SectionHead id="rooms-h" title={t(lang, 'corporate.roomsAndCapacity')}
       lead={tr ? `${S.number_of_rooms} odada yedi oda tipi. Her odada kablosuz internet, klima, TV, özel banyo, çay-kahve seti, çelik kasa ve dikiş kiti var.` : `${S.number_of_rooms} rooms in seven types. Every room has wireless internet, air conditioning, TV, a private bathroom, a tea and coffee set, a safe and a sewing kit.`} />
     <RoomsTable lang={lang} labelledby="rooms-h" neutral />
   </div>
@@ -272,14 +273,14 @@ const guarantee = tr
   <div class="wrap cf">
     <aside class="cf__info on-marble">
       <div class="cf__head">
-      <h2 id="talep-h" class="title-md">{tr ? 'İletişim formu' : 'Contact form'}</h2>
-      <p class="cf__lead">{tr ? 'Konuyu seçin, kısaca yazın; ekibimiz size dönecek. Sağlık bilgisi paylaşmanıza gerek yok.' : 'Choose a topic and tell us briefly; our team will get back to you. You do not need to share health information.'}</p>
+      <h2 id="talep-h" class="title-md">{t(lang, 'common.contactForm')}</h2>
+      <p class="cf__lead">{t(lang, 'corporate.chooseATopicAnd')}</p>
       </div>
       <ul class="direct" role="list">
-        <li><span class="direct__i"><BrandIcon name="phone" /></span><span><span class="direct__k">{tr ? 'Telefon' : 'Phone'}</span><a href={`tel:${S.phone}`}>{S.phone_display}</a></span></li>
+        <li><span class="direct__i"><BrandIcon name="phone" /></span><span><span class="direct__k">{t(lang, 'common.phone')}</span><a href={`tel:${S.phone}`}>{S.phone_display}</a></span></li>
         <li><span class="direct__i"><BrandIcon name="whatsapp" /></span><span><span class="direct__k">WhatsApp</span><a href={`https://wa.me/${S.whatsapp}`} target="_blank" rel="noopener">{S.phone_display}</a></span></li>
-        <li><span class="direct__i"><BrandIcon name="mail" /></span><span><span class="direct__k">{tr ? 'E-posta' : 'Email'}</span><a href={`mailto:${S.email}`}>{S.email}</a></span></li>
-        <li><span class="direct__i"><BrandIcon name="location" /></span><span><span class="direct__k">{tr ? 'Adres' : 'Address'}</span><span class="direct__t">{S.street}, {S.postal_code} {S.district}, {S.city}</span></span></li>
+        <li><span class="direct__i"><BrandIcon name="mail" /></span><span><span class="direct__k">{t(lang, 'common.email')}</span><a href={`mailto:${S.email}`}>{S.email}</a></span></li>
+        <li><span class="direct__i"><BrandIcon name="location" /></span><span><span class="direct__k">{t(lang, 'common.address')}</span><span class="direct__t">{S.street}, {S.postal_code} {S.district}, {S.city}</span></span></li>
       </ul>
     </aside>
     <div class="cf__form"><LeadForm lang={lang} type="partner" /></div>

@@ -1,4 +1,5 @@
 ---
+import { t } from '../i18n/ui';
 // Blog / kampanya / rehber yazıları: WordPress'teki /the-bold-hotel/<slug>/ URL'leri birebir korunur.
 // Kampanya: geçerlilik tarihleri, koşullar, kod rezervasyon akışına taşınır; süresi biten kampanya noindex + "sona erdi".
 import Base, { type PageMeta } from '../layouts/Base.astro';
@@ -11,9 +12,8 @@ import { kindLabel, campaignState, fmtRange, relatedPosts } from '../lib/posts';
 
 const { post, alt = {} } = Astro.props;
 const lang = post.lang ?? 'tr';
-const tr = lang === 'tr';
 const st = campaignState(post);
-const crumbs = [{ name: tr ? 'Ana sayfa' : 'Home', url: '/' }, { name: pageText('blog', 'tr').h1, url: pathFor('blog', lang) }, { name: post.title, url: post.url }];
+const crumbs = [{ name: t(lang, 'common.home'), url: '/' }, { name: pageText('blog', 'tr').h1, url: pathFor('blog', lang) }, { name: post.title, url: post.url }];
 const page: PageMeta = {
   title: post.seo_title, description: post.description, path: post.url, alternates: { [lang]: post.url, ...alt },
   graph: postGraph(post, crumbs, lang), crumbs, ogType: 'article', published: post.published, modified: post.modified, noindex: st === 'ended',
@@ -29,49 +29,49 @@ const others = relatedPosts(post, lang);
     <header class="on-stone post__head">
       <div class="wrap stack" style="--stack: var(--space-4)">
         <p class="post__meta"><span class="chip">{kindLabel(post.kind, lang)}</span>
-          <span>{tr ? 'The Bold Hotel ekibi' : 'The Bold Hotel team'}</span> · <time datetime={post.modified}>{tr ? 'Güncelleme' : 'Updated'} {formatDate(post.modified, lang)}</time> · {readingMinutes(post.words)} {tr ? 'dk okuma' : 'min read'}</p>
+          <span>{t(lang, 'postpage.theBoldHotelTeam')}</span> · <time datetime={post.modified}>{t(lang, 'postpage.updated')} {formatDate(post.modified, lang)}</time> · {readingMinutes(post.words)} {t(lang, 'common.minRead')}</p>
         <h1>{post.title}</h1>
       </div>
     </header>
-    <div class="wrap"><div class="post__cover card__media"><Picture id={post.cover} lang={lang} eager sizes="(min-width: 1280px) 1280px, 100vw" /></div>{credit && <p class="post__credit">{tr ? 'Fotoğraf' : 'Photo'}: <a href={credit.source} rel="noopener">{credit.author}</a> · {credit.license} · Wikimedia Commons</p>}</div>
-    {post.summary && <div class="wrap"><p class="post__summary"><strong>{tr ? 'Kısaca: ' : 'In short: '}</strong>{post.summary}</p></div>}
+    <div class="wrap"><div class="post__cover card__media"><Picture id={post.cover} lang={lang} eager sizes="(min-width: 1280px) 1280px, 100vw" /></div>{credit && <p class="post__credit">{t(lang, 'postpage.photo')}: <a href={credit.source} rel="noopener">{credit.author}</a> · {credit.license} · Wikimedia Commons</p>}</div>
+    {post.summary && <div class="wrap"><p class="post__summary"><strong>{t(lang, 'postpage.inShort')}</strong>{post.summary}</p></div>}
 
     {post.kind === 'campaign' && (
-      <section class="wrap camp" aria-label={tr ? 'Kampanya bilgileri' : 'Offer details'}>
+      <section class="wrap camp" aria-label={t(lang, 'postpage.offerDetails')}>
         <div class="camp__card on-marble">
           <div class="stack" style="--stack: var(--space-2)">
-            <span class="eyebrow">{st === 'ended' ? (tr ? 'Bu kampanya sona erdi' : 'This offer has ended') : st === 'upcoming' ? (tr ? 'Yakında başlıyor' : 'Starting soon') : (tr ? 'Kampanya geçerli' : 'Offer valid')}</span>
+            <span class="eyebrow">{st === 'ended' ? (t(lang, 'postpage.thisOfferHasEnded')) : st === 'upcoming' ? (t(lang, 'postpage.startingSoon')) : (t(lang, 'postpage.offerValid'))}</span>
             {fmtRange(post, lang) && <p class="camp__dates">{fmtRange(post, lang)}</p>}
-            {post.promo_code && <p class="muted">{tr ? 'Kampanya kodu' : 'Offer code'}: <strong class="camp__code">{post.promo_code}</strong></p>}
+            {post.promo_code && <p class="muted">{t(lang, 'postpage.offerCode')}: <strong class="camp__code">{post.promo_code}</strong></p>}
           </div>
-          {st !== 'ended' && <button type="button" class="btn btn--filled btn--arrow" data-open-booking data-loc="campaign" data-room={relRoom?.id} data-promo={post.promo_code}>{tr ? 'Bu kampanyayla rezervasyon' : 'Book with this offer'}</button>}
+          {st !== 'ended' && <button type="button" class="btn btn--filled btn--arrow" data-open-booking data-loc="campaign" data-room={relRoom?.id} data-promo={post.promo_code}>{t(lang, 'postpage.bookWithThisOffer')}</button>}
         </div>
-        {post.terms && <details class="camp__terms"><summary>{tr ? 'Kampanya koşulları' : 'Offer terms'}</summary><p>{post.terms}</p></details>}
+        {post.terms && <details class="camp__terms"><summary>{t(lang, 'postpage.offerTerms')}</summary><p>{post.terms}</p></details>}
       </section>
     )}
 
     <div class="wrap post__layout">
       <div class="stack" style="--stack: var(--space-5)">
-        {toc.length >= 4 && <nav class="post__toc" aria-label={tr ? 'Bu yazıda' : 'In this article'}><p class="post__toc-t">{tr ? 'Bu yazıda' : 'In this article'}</p><ol>{toc.map((h) => <li><a href={'#' + h.id}>{h.text}</a></li>)}</ol></nav>}
+        {toc.length >= 4 && <nav class="post__toc" aria-label={t(lang, 'postpage.inThisArticle')}><p class="post__toc-t">{t(lang, 'postpage.inThisArticle')}</p><ol>{toc.map((h) => <li><a href={'#' + h.id}>{h.text}</a></li>)}</ol></nav>}
         <div class="prose" set:html={renderBody(post.body, lang, post.url)} />
       </div>
-      <aside class="panel panel--sticky on-marble" aria-label={tr ? 'Rezervasyon' : 'Booking'}>
-        <p class="panel__title">{relRoom ? relRoom.i18n[lang].name : (tr ? 'Odalarımız' : 'Our rooms')}</p>
-        <button type="button" class="btn btn--filled btn--arrow" data-open-booking data-loc="post_aside" data-room={relRoom?.id} data-promo={post.promo_code}>{tr ? 'Rezervasyon' : 'Book now'}</button>
-        <a class="btn btn--outline" href={relRoom ? pathFor(relRoom.route, lang) : pathFor('rooms', lang)}>{tr ? 'Odayı incele' : 'View room'}</a>
+      <aside class="panel panel--sticky on-marble" aria-label={t(lang, 'postpage.booking')}>
+        <p class="panel__title">{relRoom ? relRoom.i18n[lang].name : (t(lang, 'postpage.ourRooms'))}</p>
+        <button type="button" class="btn btn--filled btn--arrow" data-open-booking data-loc="post_aside" data-room={relRoom?.id} data-promo={post.promo_code}>{t(lang, 'common.bookNow')}</button>
+        <a class="btn btn--outline" href={relRoom ? pathFor(relRoom.route, lang) : pathFor('rooms', lang)}>{t(lang, 'postpage.viewRoom')}</a>
         <dl class="post__facts">
-          <div><dt>{tr ? 'Giriş / çıkış' : 'Check-in / out'}</dt><dd>{S.checkin_time} / {S.checkout_time}</dd></div>
-          <div><dt>{tr ? 'Metro' : 'Metro'}</dt><dd>{tr ? 'yaklaşık 7 dk yürüme' : 'about 7 min on foot'}</dd></div>
-          <div><dt>{tr ? 'Resepsiyon' : 'Reception'}</dt><dd>7/24</dd></div>
-          <div><dt>{tr ? 'Adres' : 'Address'}</dt><dd>{S.street}, {S.district}</dd></div>
+          <div><dt>{t(lang, 'common.checkInOut')}</dt><dd>{S.checkin_time} / {S.checkout_time}</dd></div>
+          <div><dt>{t(lang, 'postpage.metro')}</dt><dd>{t(lang, 'postpage.about7MinOn')}</dd></div>
+          <div><dt>{t(lang, 'common.reception')}</dt><dd>7/24</dd></div>
+          <div><dt>{t(lang, 'common.address')}</dt><dd>{S.street}, {S.district}</dd></div>
         </dl>
       </aside>
     </div>
   </article>
-  {relRoom && <section class="sec sec--tight on-stone-low" aria-label={tr ? 'İlgili oda' : 'Related room'}><div class="wrap post__rel"><RoomCard room={relRoom} lang={lang} /></div></section>}
-  <section class="sec on-stone" aria-label={tr ? 'İlgili yazılar' : 'Related articles'}>
+  {relRoom && <section class="sec sec--tight on-stone-low" aria-label={t(lang, 'postpage.relatedRoom')}><div class="wrap post__rel"><RoomCard room={relRoom} lang={lang} /></div></section>}
+  <section class="sec on-stone" aria-label={t(lang, 'postpage.relatedArticles')}>
     <div class="wrap stack" style="--stack: var(--space-5)">
-      <h2 class="title-md">{tr ? 'İlgili yazılar' : 'Related articles'}</h2>
+      <h2 class="title-md">{t(lang, 'postpage.relatedArticles')}</h2>
       <ul class="more" role="list">{others.map((o) => <li><a href={o.url}><span class="eyebrow">{kindLabel(o.kind, lang)}</span>{o.title}</a></li>)}</ul>
     </div>
   </section>

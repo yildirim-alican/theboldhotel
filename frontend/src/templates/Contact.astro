@@ -8,12 +8,11 @@ import { pageText, pathFor, settings as S, faqsFor, shows } from '../lib/data';
 import { t } from '../i18n/ui';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('contact', lang);
-const tr = lang === 'tr';
-const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(tr ? 'Merhaba, The Bold Hotel Şişli hakkında bilgi almak istiyorum.' : 'Hello, I would like some information about The Bold Hotel Şişli.')}`;
+const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t(lang, 'common.helloIWouldLike'))}`;
 const channels = [
-  { k: tr ? 'Telefon' : 'Phone', v: S.phone_display, href: `tel:${S.phone}`, track: 'click_call', icon: 'phone' },
+  { k: t(lang, 'common.phone'), v: S.phone_display, href: `tel:${S.phone}`, track: 'click_call', icon: 'phone' },
   { k: 'WhatsApp', v: S.phone_display, href: wa, track: 'click_whatsapp', ext: true, icon: 'whatsapp' },
-  { k: tr ? 'E-posta' : 'Email', v: S.email, href: `mailto:${S.email}`, track: 'click_email', icon: 'mail' },
+  { k: t(lang, 'common.email'), v: S.email, href: `mailto:${S.email}`, track: 'click_email', icon: 'mail' },
 ];
 ---
 <PageHero title={tx.h1} lead={tx.summary} lang={lang}>
@@ -21,7 +20,7 @@ const channels = [
 </PageHero>
 
 {shows('contact.channels') && (
-<section class="sec sec--tight on-stone" aria-label={tr ? 'İletişim kanalları' : 'Ways to reach us'}>
+<section class="sec sec--tight on-stone" aria-label={t(lang, 'contact.waysToReachUs')}>
   <div class="wrap bento">
     {channels.map((c) => (
       <a class="stat ch" href={c.href} target={c.ext ? '_blank' : undefined} rel={c.ext ? 'noopener' : undefined} data-track={c.track} data-loc="contact">
@@ -34,10 +33,10 @@ const channels = [
 </section>
 )}
 
-<section class="sec sec--tight on-stone-low" aria-label={tr ? 'İletişim formu' : 'Contact form'}>
+<section class="sec sec--tight on-stone-low" aria-label={t(lang, 'common.contactForm')}>
   <div class="wrap split split--even">
     <div class="stack" style="--stack: var(--space-5)">
-      <h2 class="title-md">{tr ? 'Size nasıl yardımcı olabiliriz?' : 'How can we help?'}</h2>
+      <h2 class="title-md">{t(lang, 'contact.howCanWeHelp')}</h2>
       <LeadForm lang={lang} type="contact" />
     </div>
     {shows('contact.map') && (

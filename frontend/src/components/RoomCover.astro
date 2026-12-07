@@ -1,14 +1,14 @@
 ---
+import { t } from '../i18n/ui';
 // Oda görseli: odanın kendi fotoğrafı varsa onu, yoksa tasarlanmış tipografik yer tutucuyu gösterir.
 // Kural: başka bir odanın fotoğrafı bu odaymış gibi kullanılmaz (bilgi uydurmama ilkesi).
 import Picture from './Picture.astro';
 interface Props { room: any; lang: string; sizes?: string; eager?: boolean; index?: number; }
 const { room, lang, sizes = '(min-width: 900px) 40vw, 100vw', eager = false, index = 0 } = Astro.props;
 const id = room.images?.[index];
-const tr = lang === 'tr';
 ---
 {id ? <Picture id={id} lang={lang} sizes={sizes} eager={eager} />
-  : <div class="poster" role="img" aria-label={`${room.i18n[lang].name} – ${tr ? 'fotoğraf yakında' : 'photo coming soon'}`}>
+  : <div class="poster" role="img" aria-label={`${room.i18n[lang].name} – ${t(lang, 'roomcover.photoComingSoon2')}`}>
       <span class="poster__no" aria-hidden="true">{room.i18n[lang].name.split(' ')[0]}</span>
-      <span class="poster__tag">{tr ? 'Fotoğraf yakında' : 'Photo coming soon'}</span>
+      <span class="poster__tag">{t(lang, 'roomcover.photoComingSoon')}</span>
     </div>}

@@ -21,11 +21,11 @@ const others = rooms.filter((x) => x.id !== roomId).sort((a, b) => (b.images.len
   <div class="wrap gallery">
     <div class="gallery__main card__media" style={`view-transition-name: room-${r.id}`} data-lightbox={r.images.length ? 'room' : undefined}><RoomCover room={r} lang={lang} eager sizes="(min-width: 900px) 62vw, 100vw" /></div>
     {r.images.slice(1, 3).map((id: string) => <div class="gallery__side card__media" data-lightbox="room"><Picture id={id} lang={lang} sizes="(min-width: 900px) 38vw, 100vw" /></div>)}
-    {r.images.length > 3 && <p class="gallery__more">+{r.images.length - 3} {tr ? 'fotoğraf' : 'photos'}</p>}
+    {r.images.length > 3 && <p class="gallery__more">+{r.images.length - 3} {t(lang, 'room.photos')}</p>}
     {r.images.slice(3).map((id: string) => <div data-lightbox="room" hidden><Picture id={id} lang={lang} sizes="100vw" /></div>)}
   </div>
 
-  <section class="sec on-stone" aria-label={tr ? 'Oda bilgileri' : 'Room details'}>
+  <section class="sec on-stone" aria-label={t(lang, 'room.roomDetails')}>
     <div class="wrap room-grid">
       <div class="stack" style="--stack: var(--space-8)">
         <div>
@@ -37,28 +37,28 @@ const others = rooms.filter((x) => x.id !== roomId).sort((a, b) => (b.images.len
               <tr><th scope="row">{t(lang, 'guests')}</th><td>{occupancyLabel(r, lang)}</td></tr>
               {bedLabel(r.bed, lang) && <tr><th scope="row">{t(lang, 'bed')}</th><td>{bedLabel(r.bed, lang)}</td></tr>}
               {tx.view && <tr><th scope="row">{t(lang, 'view')}</th><td>{tx.view}</td></tr>}
-              <tr><th scope="row">{tr ? 'Giriş / çıkış' : 'Check-in / out'}</th><td>{S.checkin_time} / {S.checkout_time}</td></tr>
-              <tr><th scope="row">{tr ? 'Kahvaltı' : 'Breakfast'}</th><td>{tr ? 'Kontinental; ücretlidir, önceden haber verilir, odaya servis edilebilir' : 'Continental; paid, tell us in advance; can be served in your room'}</td></tr>
+              <tr><th scope="row">{t(lang, 'common.checkInOut')}</th><td>{S.checkin_time} / {S.checkout_time}</td></tr>
+              <tr><th scope="row">{t(lang, 'room.breakfast')}</th><td>{t(lang, 'room.continentalPaidTellUs')}</td></tr>
             </tbody>
           </table>
         </div>
         {shows('room.amenities') && (
         <div>
-          <SectionHead align="start" title={tr ? 'Odada ve otelde' : 'In the room and hotel'} />
+          <SectionHead align="start" title={t(lang, 'room.inTheRoomAnd')} />
           <ul class="list-check">{roomAmenities(r, lang).map((a) => <li>{a}</li>)}{hotelAmenities.map((a) => <li>{a[lang]}</li>)}</ul>
         </div>
         )}
       </div>
       {shows('room.availability') && (
-      <aside class="panel panel--sticky on-marble" aria-label={tr ? 'Müsaitlik' : 'Availability'}>
-        <p class="panel__title">{tr ? 'Müsaitlik' : 'Availability'}</p>
+      <aside class="panel panel--sticky on-marble" aria-label={t(lang, 'room.availability')}>
+        <p class="panel__title">{t(lang, 'room.availability')}</p>
         <form class="bc-form" data-room-search data-room={r.id}>
           <div class="bc-row"><label class="field">{t(lang, 'booking.checkin')}<input type="date" name="checkin" required /></label>
           <label class="field">{t(lang, 'booking.checkout')}<input type="date" name="checkout" required /></label></div>
           <label class="field">{t(lang, 'booking.adults')}<input type="number" name="adults" min="1" max={r.occupancy_max} value={Math.min(2, r.occupancy_max)} /></label>
           <button class="btn btn--filled btn--block" type="submit">{t(lang, 'cta.check')}</button>
         </form>
-        <p class="muted bc-note">{tr ? 'Bu oda doluysa uygun müsait odaları gösteririz.' : 'If this room is sold out, we show available alternatives.'}</p>
+        <p class="muted bc-note">{t(lang, 'room.ifThisRoomIs')}</p>
         <a href={`tel:${S.phone}`} data-track="click_call" data-loc="room">{S.phone_display}</a>
       </aside>
       )}
@@ -68,9 +68,9 @@ const others = rooms.filter((x) => x.id !== roomId).sort((a, b) => (b.images.len
   {faqsFor(routeKey).length > 0 && <div class="sec on-stone-low"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></div>}
 
   {shows('room.others') && (
-  <section class="sec on-stone" aria-label={tr ? 'Diğer odalar' : 'Other rooms'}>
+  <section class="sec on-stone" aria-label={t(lang, 'room.otherRooms')}>
     <div class="wrap">
-      <SectionHead title={tr ? 'Diğer odalar' : 'Other rooms'} />
+      <SectionHead title={t(lang, 'room.otherRooms')} />
       <div class="grid-cards">{others.map((o) => <RoomCard room={o} lang={lang} />)}</div>
     </div>
   </section>

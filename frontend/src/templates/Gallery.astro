@@ -1,4 +1,5 @@
 ---
+import { t } from '../i18n/ui';
 // Galeri: otele ait fotoğraflar alana göre gruplu. Açıklama alt metninde kalır (erişilebilirlik, Google Görseller).
 import Picture from '../components/Picture.astro';
 import FAQ from '../components/FAQ.astro';
@@ -6,19 +7,18 @@ import PageHero from '../components/PageHero.astro';
 import { media, pageText, pathFor, rooms, faqsFor, settings } from '../lib/data';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('gallery', lang);
-const tr = lang === 'tr';
 const all = Object.entries(media);
 // Lobi bölümü panelde Galeri sayfasından, oda bölümleri oda fotoğraflarından yönetilir.
 const hotel: string[] = (settings as any).gallery_hotel ?? all.filter(([, m]) => m.folder.startsWith('hotel/')).map(([id]) => id);
 const shown = new Set<string>();
 const sections = [
-  { id: 'hotel', name: tr ? 'Lobi, resepsiyon ve giriş' : 'Lobby, reception and entrance', ids: hotel },
+  { id: 'hotel', name: t(lang, 'gallery.lobbyReceptionAndEntrance'), ids: hotel },
   ...rooms.map((r) => ({ id: r.id as string, name: r.i18n[lang]?.name, ids: (r.images ?? []) as string[] })),
 ].map((s) => ({ id: s.id, name: s.name, items: s.ids.filter((i) => media[i] && !shown.has(i) && !!shown.add(i)).map((i) => [i, media[i]] as const) }))
   .filter((s) => s.name && s.items.length > 0);
 ---
 <PageHero title={tx.h1} lead={tx.summary} lang={lang} />
-<nav class="wrap g-nav" aria-label={tr ? 'Galeri bölümleri' : 'Gallery sections'}>
+<nav class="wrap g-nav" aria-label={t(lang, 'gallery.gallerySections')}>
   {sections.map(({ id, name }) => <a class="chip" href={`#${id}`}>{name}</a>)}
 </nav>
 <div class="on-stone">

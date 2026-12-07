@@ -10,13 +10,12 @@ import { t } from '../i18n/ui';
 import { rooms, pageText, pathFor, hotelAmenities, faqsFor, shows } from '../lib/data';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('rooms', lang);
-const tr = lang === 'tr';
 const ordered = rooms.slice().sort((a, b) => (b.images?.length ? 1 : 0) - (a.images?.length ? 1 : 0));
 ---
 <PageHero title={tx.h1} lead={tx.summary} lang={lang} />
 <div class="wrap rooms-bar"><AvailabilityBar lang={lang} /></div>
 
-<section class="sec sec--tight on-stone" aria-label={tr ? 'Oda tipleri' : 'Room types'}>
+<section class="sec sec--tight on-stone" aria-label={t(lang, 'rooms.roomTypes')}>
   <div class="wrap rows">
     {ordered.map((r, i) => {
       return (
@@ -36,8 +35,8 @@ const ordered = rooms.slice().sort((a, b) => (b.images?.length ? 1 : 0) - (a.ima
 {shows('rooms.compare') && (
 <section class="sec on-stone-low" aria-labelledby="cmp">
   <div class="wrap">
-    <SectionHead id="cmp" title={tr ? 'Odaları yan yana görün' : 'See the rooms side by side'}
-      lead={tr ? 'Boyut, kapasite, yatak ve donanım; tek tabloda.' : 'Size, capacity, bed and amenities in one table.'} />
+    <SectionHead id="cmp" title={t(lang, 'rooms.seeTheRoomsSide')}
+      lead={t(lang, 'rooms.sizeCapacityBedAnd')} />
     <RoomsTable lang={lang} labelledby="cmp" />
     {shows('rooms.amenities') && <ul class="list-check all-hotel">{hotelAmenities.map((a) => <li>{a[lang]}</li>)}</ul>}
   </div>

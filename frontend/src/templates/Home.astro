@@ -1,4 +1,5 @@
 ---
+import { t } from '../i18n/ui';
 // Anasayfa — akış: hero → otel → oda şeridi (aşağı kaydırırken sağa akar) → konaklama (mermer) → konum → günlük, SSS.
 // Referans kalıp (Aman, The Hoxton): düz dikdörtgen görsel + altında yazı, yatay şerit, ince ilerleme çizgisi, cam yok.
 import Picture from '../components/Picture.astro';
@@ -66,8 +67,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
     <div class="hero__dock"><AvailabilityBar lang={lang} variant="dock" /></div>
   </div>
-  <button type="button" class="hero__cue" data-hero-cue aria-label={tr ? 'Siteyi keşfetmek için aşağı kaydır' : 'Scroll down to explore the site'}>
-    <span class="hero__cue-text" aria-hidden="true">{tr ? 'Keşfet' : 'Explore'}</span>
+  <button type="button" class="hero__cue" data-hero-cue aria-label={t(lang, 'home.scrollDownToExplore')}>
+    <span class="hero__cue-text" aria-hidden="true">{t(lang, 'home.explore')}</span>
     <span class="hero__cue-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 9.5 12 16l6.500-6.500" /></svg></span>
   </button>
 </section>
@@ -116,7 +117,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <div class="split loc__split">
           <MapFacade lang={lang} compact />
           <div class="loc__side">
-            <ol class="walk" role="list">{walk.map((p) => <li><strong>~{p.walk_min}<small>{tr ? 'dk' : 'min'}</small></strong><span>{p[lang]}</span></li>)}</ol>
+            <ol class="walk" role="list">{walk.map((p) => <li><strong>~{p.walk_min}<small>{t(lang, 'common.min')}</small></strong><span>{p[lang]}</span></li>)}</ol>
           </div>
         </div>
       </div>

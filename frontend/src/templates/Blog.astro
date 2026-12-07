@@ -1,4 +1,5 @@
 ---
+import { t } from '../i18n/ui';
 // Blog: kampanyalar + duyurular + rehber tek listede. Filtre çipleri JS ile; JS'siz tüm liste görünür.
 import PageHero from '../components/PageHero.astro';
 import PostCard from '../components/PostCard.astro';
@@ -6,25 +7,24 @@ import { pageText } from '../lib/data';
 import { orderedPosts } from '../lib/posts';
 const { lang } = Astro.props as { lang: string };
 const tx = pageText('blog', lang);
-const tr = lang === 'tr';
 const list = orderedPosts(lang);
 const [lead, ...rest] = list;
 const hasCampaign = list.some((p) => p.kind === 'campaign');
-const chips = [['all', tr ? 'Tümü' : 'All'], ['campaign', tr ? 'Kampanyalar' : 'Offers'], ['announcement', tr ? 'Duyurular' : 'News'], ['guide', tr ? 'Rehber' : 'Guides']]
+const chips = [['all', t(lang, 'blog.all')], ['campaign', t(lang, 'blog.offers')], ['announcement', t(lang, 'blog.news')], ['guide', t(lang, 'blog.guides')]]
   .filter(([k]) => k === 'all' || list.some((p) => p.kind === k));
 ---
 <PageHero title={tx.h1} lead={tx.summary} lang={lang} />
 
-<section class="sec sec--tight on-stone" aria-label={tr ? 'Yazılar' : 'Articles'}>
+<section class="sec sec--tight on-stone" aria-label={t(lang, 'blog.articles')}>
   <div class="wrap">
     <div class="blog-bar">
       {chips.length > 2
-        ? <div class="cluster" role="group" aria-label={tr ? 'Filtre' : 'Filter'} data-chips>{chips.map(([k, l], i) => <button type="button" class="chip" data-filter={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}</div>
-        : <p class="muted">{list.length} {tr ? 'yazı' : 'articles'}</p>}
+        ? <div class="cluster" role="group" aria-label={t(lang, 'blog.filter')} data-chips>{chips.map(([k, l], i) => <button type="button" class="chip" data-filter={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}</div>
+        : <p class="muted">{list.length} {t(lang, 'blog.articles2')}</p>}
     </div>
     {lead && <PostCard post={lead} lang={lang} variant="feature" eager level="h2" />}
     <div class="grid-cards blog-grid">{rest.map((p) => <PostCard post={p} lang={lang} level="h2" />)}</div>
-    {!hasCampaign && <p class="muted camp-note">{tr ? 'Yılbaşı, balayı ve özel gün kampanyaları yayınlandığında burada yer alacak.' : 'New Year, honeymoon and special-day offers will appear here when published.'}</p>}
+    {!hasCampaign && <p class="muted camp-note">{t(lang, 'blog.newYearHoneymoonAnd')}</p>}
   </div>
 </section>
 <style>

@@ -1,7 +1,8 @@
 ---
+import { t } from '../i18n/ui';
 // Sağ altta "yukarı çık" düğmesi: ilk ekranı geçince belirir, kaydırma hareketi azaltılmış kullanıcıda anlıktır.
 const { lang } = Astro.props as { lang: string };
-const label = lang === 'tr' ? 'Sayfanın başına dön' : 'Back to top';
+const label = t(lang, 'scrolltop.backToTop');
 ---
 <button type="button" class="totop" data-totop aria-label={label} title={label} hidden>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.500 6.500" /></svg>

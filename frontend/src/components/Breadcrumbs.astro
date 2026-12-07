@@ -1,8 +1,9 @@
 ---
+import { t } from '../i18n/ui';
 import type { Crumb } from '../lib/data';
 const { items, lang } = Astro.props as { items: Crumb[]; lang: string };
 ---
-<nav class="bc wrap" aria-label={lang === 'tr' ? 'Sayfa konumu' : 'Breadcrumb'}>
+<nav class="bc wrap" aria-label={t(lang, 'breadcrumbs.breadcrumb')}>
   <ol>
     {items.map((b, i) => <li>{i < items.length - 1 ? <a href={b.url}>{b.name}</a> : <span aria-current="page">{b.name}</span>}</li>)}
   </ol>

@@ -1,3 +1,4 @@
+import pages from './pages.json';
 // Arayüz metinleri. Yeni dil eklerken aynı anahtarları doldurun; eksik anahtar EN’e düşer.
 const ui: Record<string, Record<string, string>> = {
   tr: {
@@ -65,6 +66,7 @@ const ui: Record<string, Record<string, string>> = {
     'lastUpdated': 'Last updated',
   },
 };
+// Sayfa ve bileşen metinleri pages.json'da; aynı kurala uyar.
 export function t(lang: string, key: string): string {
-  return ui[lang]?.[key] ?? ui.en[key] ?? key;
+  return ui[lang]?.[key] ?? (pages as typeof ui)[lang]?.[key] ?? ui.en[key] ?? (pages as typeof ui).en[key] ?? key;
 }

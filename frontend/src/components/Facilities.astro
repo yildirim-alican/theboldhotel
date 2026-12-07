@@ -1,29 +1,29 @@
 ---
+import { t } from '../i18n/ui';
 // Slider altı bölüm (mermer): slogan + kısa açıklama, ardından saatler ve ayrıntılar. Tüm blok sayfa eksenine göre ortalı.
 // Yalnızca otelin kendi sitesinde yazan hizmetler ve panelde doğrulanmış saatler.
 import { settings as S, pathFor } from '../lib/data';
 import Picture from './Picture.astro';
 import { homeText, homeOpts } from '../lib/home';
 const { lang } = Astro.props as { lang: string };
-const tr = lang === 'tr';
-const t = homeText('facilities', lang);
-const items = t.items.split('\n').map((x) => x.trim()).filter(Boolean);
+const h = homeText('facilities', lang);
+const items = h.items.split('\n').map((x) => x.trim()).filter(Boolean);
 const info = [
-  [tr ? 'Giriş' : 'Check-in', S.checkin_time],
-  [tr ? 'Çıkış' : 'Check-out', S.checkout_time],
-  [tr ? 'Resepsiyon' : 'Reception', '7/24'],
+  [t(lang, 'common.checkIn'), S.checkin_time],
+  [t(lang, 'common.checkOut'), S.checkout_time],
+  [t(lang, 'common.reception'), '7/24'],
 ].filter(([, v]) => v);
 ---
 <section class="svc on-marble sec" aria-labelledby="svc-title">
   <div class="svc__photo" aria-hidden="true"><Picture id={homeOpts.facilities_photo} lang={lang} sizes="(min-width: 900px) 50vw, 100vw" decorative /></div>
   <div class="wrap svc__inner">
     <header class="svc__head">
-      <h2 id="svc-title">{t.title}</h2>
-      <p class="lead">{t.text}</p>
+      <h2 id="svc-title">{h.title}</h2>
+      <p class="lead">{h.text}</p>
     </header>
     <dl class="svc__times">{info.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     <ul class="list-check svc__list" role="list">{items.map((it) => <li>{it}</li>)}</ul>
-    <a class="link" href={pathFor('contact', lang)}><span>{t.link}</span></a>
+    <a class="link" href={pathFor('contact', lang)}><span>{h.link}</span></a>
   </div>
 </section>
 <style>
