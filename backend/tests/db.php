@@ -6,7 +6,7 @@ require __DIR__ . '/../src/bootstrap.php';
 
 use TBH\Availability\{NotConfigured, Provider, Service};
 use TBH\Channels\{Ari, Registry, Webhook, Worker};
-use TBH\Secrets;
+use TBH\{HmsReservations, Secrets};
 
 $fail = 0;
 function check(string $name, bool $ok): void { global $fail; echo ($ok ? '  ok   ' : '  FAIL ') . $name . "\n"; if (!$ok) $fail++; }
@@ -119,6 +119,28 @@ try {
     $stats = Worker::work(5, $now);
     check('ARI çekimi gece bazlı yazar', $stats['done'] === 1 && Ari::coverage('single', date('Y-m-d', $now), date('Y-m-d', $now + 3 * 86400)) !== null);
     Service::resetProvider();
+
+    // HMS rezervasyon akışı: kapalı bir adrese gönderim, yeniden deneme ve karar bildirimi sırası
+    foreach (['HMS_API_BASE' => 'http://127.0.0.1:9', 'HMS_API_KEY' => 'test', 'HMS_HOTEL_ID' => 'H1', 'HMS_WEBHOOK_SECRET' => str_repeat('s', 32), 'LEAD_NOTIFY_TO' => ''] as $k => $v) putenv("$k=$v");
+    q("INSERT INTO tbh_leads (type, lang, name, contact, checkin, checkout, room, consent_at, ip_hash) VALUES ('booking_request','tr','ZZTEST','+900000000', ?, ?, 'single', NOW(), 'x')", [$ci, $co]);
+    $id = (int)db()->lastInsertId();
+    $lead = fn() => q('SELECT * FROM tbh_leads WHERE id = ?', [$id])->fetch();
+    HmsReservations::queue($id);
+    $l = $lead();
+    check('HMS kapalıyken talep sırada kalır, sonraki deneme ileridedir', $l['hms_state'] === 'queued' && $l['hms_attempts'] == 1 && $l['hms_error'] !== null && $l['hms_next_at'] !== null);
+    check('zamanı gelmeden yeniden denenmez', HmsReservations::flush() === 0 && $lead()['hms_attempts'] == 1);
+    q('UPDATE tbh_leads SET hms_next_at = NOW() - INTERVAL 1 SECOND WHERE id = ?', [$id]);
+    HmsReservations::flush();
+    check('zamanı gelince yeniden denenir', $lead()['hms_attempts'] == 2);
+    $send = function (string $eventId, string $type, int $ts) use ($id) {
+        $body = json_encode(['event_id' => $eventId, 'ts' => $ts, 'type' => $type, 'external_id' => "tbh-$id"]);
+        return HmsReservations::handle($body, hash_hmac('sha256', $body, str_repeat('s', 32)), $now = time());
+    };
+    $t = time();
+    check('kabul bildirimi uygulanır', $send('a', 'reservation.accepted', $t - 20)[1]['status'] === 'ok' && $lead()['status'] === 'won');
+    check('yeni ret kararı kabulün yerini alır', $send('b', 'reservation.rejected', $t - 10)[1]['status'] === 'ok' && $lead()['status'] === 'lost');
+    check('yinelenen bildirim sayılmaz', $send('b', 'reservation.rejected', $t - 10)[1]['status'] === 'duplicate');
+    check('geç gelen eski bildirim kararı ezmez', $send('a', 'reservation.accepted', $t - 20)[1]['status'] === 'stale' && $lead()['status'] === 'lost');
 } finally {
     $pdo->rollBack();
 }

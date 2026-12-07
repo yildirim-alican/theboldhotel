@@ -38,7 +38,11 @@ final class Api
         $date = fn(string $k) => preg_match('/^\d{4}-\d{2}-\d{2}$/', $str($k, 10)) ? $str($k, 10) : null;
         $checkin = $date('checkin'); $checkout = $date('checkout');
         if ($checkin && $checkout && $checkout <= $checkin) $errors[] = 'dates';
-        if ($errors) json_out(['error' => 'validation', 'fields' => $errors], 422);
+        if ($type === 'booking_request') {
+            if (!self::validStay($checkin, $checkout, date('Y-m-d'))) $errors[] = 'dates';
+            if (!q('SELECT 1 FROM tbh_rooms WHERE id = ?', [$str('room', 30)])->fetchColumn()) $errors[] = 'room';
+        }
+        if ($errors) json_out(['error' => 'validation', 'fields' => array_values(array_unique($errors))], 422);
 
         // Bilinen alanlar dışındakiler payload'a (whitelist; sağlık verisi alanı yok)
         $extra = array_intersect_key($in, array_flip(['message']));
@@ -52,9 +56,20 @@ final class Api
             hash('sha256', $ip . env('APP_SALT', 'change-me')),
         ]);
         $id = (int)db()->lastInsertId();
-        Mailer::notifyLead($id);
-        if ($type === 'booking_request') HmsReservations::queue($id);
-        json_out(['ok' => true, 'id' => $id], 201);
+        $forHms = $type === 'booking_request' && HmsReservations::enqueue($id);
+        json_then(['ok' => true, 'id' => $id], 201, function () use ($id, $forHms) {
+            Mailer::notifyLead($id);
+            if ($forHms) HmsReservations::send($id);
+        });
+    }
+
+    /** Rezervasyon talebinin tarihleri: gerçek günler, bugünden önce değil, en çok 60 gece. */
+    public static function validStay(?string $checkin, ?string $checkout, string $today): bool
+    {
+        foreach ([$checkin, $checkout] as $d) {
+            if ($d === null || !preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $d, $m) || !checkdate((int)$m[2], (int)$m[3], (int)$m[1])) return false;
+        }
+        return $checkin >= $today && $checkout > $checkin && (strtotime($checkout) - strtotime($checkin)) <= 60 * 86400;
     }
 
     /** GET /api/availability?checkin=YYYY-MM-DD&checkout=…&adults=2&children=0&lang=tr&room=jacuzzi&promo=… */

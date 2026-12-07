@@ -191,8 +191,14 @@ check('dışa aktarım: PDF yapısı', str_starts_with($pdf, '%PDF-1.4') && str_
 
 $p = TBH\HmsReservations::payload($lead, 'DLX', 'H1');
 check('HMS: talep bekliyor olarak ve oda koduyla gönderilir', $p['external_id'] === 'tbh-7' && $p['status'] === 'pending' && $p['room_code'] === 'DLX' && $p['guest']['email'] === null);
-$event = ['type' => 'reservation.deleted', 'ts' => 1000, 'external_id' => 'tbh-7'];
-check('HMS: silinen kayıt ret sayılır, eski ve bozuk bildirim geçmez', TBH\HmsReservations::parse($event, 1000) === ['id' => 7, 'status' => 'lost']
+$event = ['event_id' => 'e1', 'type' => 'reservation.deleted', 'ts' => 1000, 'external_id' => 'tbh-7'];
+check('HMS: silinen kayıt ret sayılır, eski ve bozuk bildirim geçmez', TBH\HmsReservations::parse($event, 1000) === ['id' => 7, 'status' => 'lost', 'event' => 'e1', 'ts' => 1000]
     && TBH\HmsReservations::parse($event, 5000) === null && TBH\HmsReservations::parse(['external_id' => '7'] + $event, 1000) === null);
+check('HMS: kimliksiz bildirim geçmez', TBH\HmsReservations::parse(['event_id' => ''] + $event, 1000) === null);
+check('HMS: deneme aralığı artar ve bir saatte kalır', TBH\HmsReservations::retryDelay(1) === 60 && TBH\HmsReservations::retryDelay(4) === 900 && TBH\HmsReservations::retryDelay(25) === 3600);
+check('talep tarihleri: eksik, geçmiş, ters, olmayan gün ve uzun konaklama reddedilir', TBH\Api::validStay('2027-03-10', '2027-03-12', '2027-03-10')
+    && !TBH\Api::validStay(null, '2027-03-12', '2027-03-01') && !TBH\Api::validStay('2027-02-27', '2027-03-02', '2027-03-01')
+    && !TBH\Api::validStay('2027-03-12', '2027-03-12', '2027-03-01') && !TBH\Api::validStay('2027-02-30', '2027-03-05', '2027-02-01')
+    && !TBH\Api::validStay('2027-03-01', '2027-06-01', '2027-03-01'));
 
 exit($fail ? 1 : 0);

@@ -113,6 +113,7 @@ export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
     try {
       const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'booking_request', lang, name: f.name, contact: f.contact, email: f.email, consent: f.consent, checkin: q.checkin, checkout: q.checkout, adults: q.adults, children: q.children, room: picked, promo: q.promo, page: location.pathname, utm: location.search, message: resp?.mode === 'live' ? 'availability:live' : 'availability:unconfirmed' }) });
+      if (r.status === 422 && (await r.json().catch(() => null))?.fields?.includes('dates')) { setErr(T.datesErr); setStep('search'); return; }
       if (!r.ok) throw new Error();
       setStep('sent'); push({ event: 'generate_lead', lead_type: 'booking_request', room_type: picked });
     } catch { setErr(T.error); }

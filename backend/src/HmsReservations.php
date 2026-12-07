@@ -19,7 +19,9 @@ use TBH\Channels\Webhook;
  */
 final class HmsReservations
 {
-    private const MAX_ATTEMPTS = 10;
+    private const MAX_ATTEMPTS = 30;                         // artan aralıkla yaklaşık bir gün
+    private const DELAYS = [60, 120, 300, 900, 1800, 3600];  // saniye; son değer tekrarlanır
+    private const ALERT_AT = 5;                              // yaklaşık 20 dakikalık kesintide e-posta
     public const EVENTS = ['reservation.accepted' => 'won', 'reservation.rejected' => 'lost', 'reservation.deleted' => 'lost'];
 
     public static function active(): bool
@@ -45,16 +47,29 @@ final class HmsReservations
         ];
     }
 
-    /** Talebi gönderim sırasına alır ve hemen dener. Hata misafirin form gönderimini bozmaz. */
-    public static function queue(int $id): void
+    /** Talebi gönderim sırasına alır. İlk deneme çağırana aittir; cron aynı anda göndermesin diye bir dakika bekler. */
+    public static function enqueue(int $id): bool
     {
-        if (!self::active()) return;
+        if (!self::active()) return false;
         try {
-            q("UPDATE tbh_leads SET hms_state = 'queued', hms_attempts = 0, hms_error = NULL WHERE id = ? AND type = 'booking_request' AND anonymized_at IS NULL", [$id]);
-            self::send($id);
+            return q("UPDATE tbh_leads SET hms_state = 'queued', hms_attempts = 0, hms_error = NULL, hms_next_at = NOW() + INTERVAL 60 SECOND
+                      WHERE id = ? AND type = 'booking_request' AND anonymized_at IS NULL", [$id])->rowCount() > 0;
         } catch (\Throwable $e) {
             error_log('[tbh] HMS kuyruk: ' . $e->getMessage());
+            return false;
         }
+    }
+
+    /** Sıraya alır ve hemen dener. Hata çağıranın akışını bozmaz. */
+    public static function queue(int $id): void
+    {
+        if (!self::enqueue($id)) return;
+        try { self::send($id); } catch (\Throwable $e) { error_log('[tbh] HMS gönderim: ' . $e->getMessage()); }
+    }
+
+    public static function retryDelay(int $attempt): int
+    {
+        return self::DELAYS[max(1, min($attempt, count(self::DELAYS))) - 1];
     }
 
     public static function send(int $id): bool
@@ -66,17 +81,31 @@ final class HmsReservations
             q("UPDATE tbh_leads SET hms_state = 'sent', hms_ref = ?, hms_error = NULL, hms_synced_at = NOW() WHERE id = ?", [$ref, $id]);
             return true;
         } catch (\Throwable $e) {
-            q('UPDATE tbh_leads SET hms_attempts = hms_attempts + 1, hms_error = ? WHERE id = ?', [mb_substr($e->getMessage(), 0, 200), $id]);
+            $attempt = (int)$lead['hms_attempts'] + 1;
+            q('UPDATE tbh_leads SET hms_attempts = ?, hms_error = ?, hms_next_at = NOW() + INTERVAL ? SECOND WHERE id = ?',
+                [$attempt, mb_substr($e->getMessage(), 0, 200), self::retryDelay($attempt), $id]);
+            if ($attempt === self::ALERT_AT) self::alert($id, $e->getMessage());
             return false;
         }
     }
 
-    /** Dakikalık cron: gönderilemeyenleri yeniden dener. */
+    /** Uyarıda kişisel veri yok; ayrıntı panelde. */
+    private static function alert(int $id, string $error): void
+    {
+        try {
+            if ($to = env('LEAD_NOTIFY_TO')) Mailer::send($to, "[The Bold] Rezervasyon #$id HMS’ye iletilemiyor",
+                "Talep HMS’ye henüz ulaşmadı ($error). Deneme sürüyor; misafirle panelden ilgilenebilirsiniz.\n\nPanel: " . rtrim((string)env('SITE_URL', ''), '/') . '/admin/talepler?id=' . $id);
+        } catch (\Throwable $e) {
+            error_log('[tbh] HMS uyarısı gönderilemedi: ' . $e->getMessage());
+        }
+    }
+
+    /** Dakikalık cron: zamanı gelen gönderilemeyenleri yeniden dener. */
     public static function flush(int $limit = 10): int
     {
         if (!self::active()) return 0;
         $sent = 0;
-        foreach (q("SELECT id FROM tbh_leads WHERE hms_state = 'queued' AND hms_attempts < ? ORDER BY id LIMIT " . $limit, [self::MAX_ATTEMPTS])->fetchAll() as $row) $sent += (int)self::send((int)$row['id']);
+        foreach (q("SELECT id FROM tbh_leads WHERE hms_state = 'queued' AND hms_attempts < ? AND (hms_next_at IS NULL OR hms_next_at <= NOW()) ORDER BY id LIMIT " . $limit, [self::MAX_ATTEMPTS])->fetchAll() as $row) $sent += (int)self::send((int)$row['id']);
         return $sent;
     }
 
@@ -96,12 +125,14 @@ final class HmsReservations
         return mb_substr($id, 0, 80);
     }
 
-    /** Saf doğrulama. @return array{id:int,status:string}|null */
+    /** Saf doğrulama. @return array{id:int,status:string,event:string,ts:int}|null */
     public static function parse(array $event, int $now): ?array
     {
         if (!isset(self::EVENTS[$event['type'] ?? ''], $event['ts']) || abs($now - (int)$event['ts']) > Webhook::MAX_SKEW) return null;
         if (!preg_match('/^tbh-(\d{1,10})$/', (string)($event['external_id'] ?? ''), $m)) return null;
-        return ['id' => (int)$m[1], 'status' => self::EVENTS[$event['type']]];
+        $eventId = $event['event_id'] ?? null;
+        if (!is_string($eventId) || !preg_match('/^[\w.:-]{1,80}$/', $eventId)) return null;
+        return ['id' => (int)$m[1], 'status' => self::EVENTS[$event['type']], 'event' => $eventId, 'ts' => (int)$event['ts']];
     }
 
     /** @return array{0:int,1:array} [HTTP durumu, gövde] */
@@ -112,8 +143,13 @@ final class HmsReservations
         $event = json_decode($body, true);
         $change = is_array($event) ? self::parse($event, $now ?? time()) : null;
         if (!$change) return [422, ['error' => 'invalid']];
-        if (!q("SELECT 1 FROM tbh_leads WHERE id = ? AND type = 'booking_request'", [$change['id']])->fetchColumn()) return [404, ['error' => 'unknown_reservation']];
-        q("UPDATE tbh_leads SET status = ?, hms_state = 'sent', hms_synced_at = NOW() WHERE id = ?", [$change['status'], $change['id']]);
+        $lead = q("SELECT hms_event_id, hms_event_ts FROM tbh_leads WHERE id = ? AND type = 'booking_request'", [$change['id']])->fetch();
+        if (!$lead) return [404, ['error' => 'unknown_reservation']];
+        // Yinelenen ya da daha eski bildirim kararı değiştirmez; 200 dönülür ki HMS yeniden göndermesin
+        if ($lead['hms_event_id'] === $change['event']) return [200, ['status' => 'duplicate']];
+        if ($lead['hms_event_ts'] !== null && $change['ts'] < (int)$lead['hms_event_ts']) return [200, ['status' => 'stale']];
+        q("UPDATE tbh_leads SET status = ?, hms_state = 'sent', hms_error = NULL, hms_synced_at = NOW(), hms_event_id = ?, hms_event_ts = ?
+           WHERE id = ? AND (hms_event_ts IS NULL OR hms_event_ts <= ?)", [$change['status'], $change['event'], $change['ts'], $change['id'], $change['ts']]);
         audit('update', 'lead', (string)$change['id'], null, ['hms' => $event['type']]);
         return [200, ['status' => 'ok']];
     }

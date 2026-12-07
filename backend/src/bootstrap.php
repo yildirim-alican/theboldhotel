@@ -165,6 +165,27 @@ function ip_in_list(string $ip, array $list): bool
  * İstemci IP'si. CF-Connecting-IP / X-Forwarded-For yalnızca bağlantı güvenilir bir proxy'den (Cloudflare ya da
  * TRUSTED_PROXIES) geliyorsa dikkate alınır; aksi halde herkes başlığı sahtelerek hız sınırını ve denetim izini atlatırdı.
  */
+/** JSON yanıtını gönderip bağlantıyı bırakır, sonra işi sürdürür: misafir e-posta ve HMS'yi beklemez. */
+function json_then(mixed $data, int $code, callable $after): never
+{
+    ignore_user_abort(true);
+    $body = (string)json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if (function_exists('apache_setenv')) apache_setenv('no-gzip', '1');
+    while (ob_get_level() > 0) ob_end_clean();
+    http_response_code($code);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    header('Content-Encoding: identity');
+    header('Content-Length: ' . strlen($body));
+    header('Connection: close');
+    echo $body;
+    flush();
+    if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+    elseif (function_exists('litespeed_finish_request')) litespeed_finish_request();
+    try { $after(); } catch (\Throwable $e) { error_log('[tbh] yanıt sonrası iş: ' . $e->getMessage()); }
+    exit;
+}
+
 function client_ip(): string
 {
     $remote = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
