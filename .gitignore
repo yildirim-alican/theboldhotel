@@ -4,6 +4,8 @@ frontend/.astro/
 frontend/src/data/generated/*.json
 backend/.env
 backend/storage/
+# FTP yayın paketleri (npm run paket)
+release/
 *.log
 .DS_Store
 

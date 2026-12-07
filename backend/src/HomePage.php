@@ -67,7 +67,7 @@ final class HomePage
         if ($translator && $lang !== $u['translator_lang']) { http_response_code(403); exit('Yalnızca atandığınız dili düzenleyebilirsiniz.'); }
         if ($post) {
             self::save($lang, $translator);
-            flash('Ana sayfa kaydedildi. Siteye yansıması için Yayınla.');
+            flash('Ana sayfa kaydedildi. Siteye bir sonraki yayında yansır.');
             redirect('/admin/anasayfa?lang=' . $lang);
         }
         $def = self::defaults();

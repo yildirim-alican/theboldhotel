@@ -132,7 +132,7 @@ final class Integrations
             elseif ($def['live']) {
                 $id = $cfg[$def['live']] ?? '';
                 $html = self::fetchLive();
-                if ($id === '' || !str_contains($html, $id)) throw new \RuntimeException("Kimlik canlı sitede görünmüyor. Kaydettikten sonra Yayınla'yı çalıştırın.");
+                if ($id === '' || !str_contains($html, $id)) throw new \RuntimeException("Kimlik canlı sitede görünmüyor. Kaydettikten sonra yeni yayın paketini yükleyin.");
                 $msg = 'Kimlik canlı sitede bulundu.';
             } else $msg = 'Yapılandırma tamam.';
             q('UPDATE tbh_integrations SET status = ?, last_checked_at = NOW(), last_error = NULL WHERE provider = ?', ['connected', $provider]);

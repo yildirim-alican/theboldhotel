@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace TBH;
 
-/** Herkese açık runtime uç noktaları: /api/lead, /api/export, /api/build-callback, /api/health, 404 kaydı. */
+/** Herkese açık runtime uç noktaları: /api/lead, /api/export, /api/health, 404 kaydı. */
 final class Api
 {
     private const LEAD_TYPES = ['booking_request', 'medical', 'agent', 'contact', 'partner'];
@@ -106,17 +106,6 @@ final class Api
         });
     }
 
-    public static function buildCallback(): never
-    {
-        self::requireToken('BUILD_CALLBACK_TOKEN');
-        $in = json_decode(file_get_contents('php://input') ?: '[]', true) ?: [];
-        $status = in_array($in['status'] ?? '', ['running', 'success', 'failed'], true) ? $in['status'] : 'failed';
-        q('UPDATE tbh_build_jobs SET status = ?, commit_sha = ?, log_url = ?, message = ?, finished_at = IF(? IN ("success","failed"), NOW(), NULL) WHERE id = ?',
-            [$status, $in['sha'] ?? null, $in['log_url'] ?? null, mb_substr((string)($in['message'] ?? ''), 0, 500), $status, (int)($in['job_id'] ?? 0)]);
-        if ($status === 'success' && !empty($in['changed_urls']) && is_array($in['changed_urls'])) IndexNow::submit($in['changed_urls']);
-        json_out(['ok' => true]);
-    }
-
     /**
      * GET /api/go?room=&checkin=&checkout=&adults=&children=&lang=&channel=
      * HMS arızasında misafiri yedek kanalın (Booking.com, Expedia …) otel sayfasına, tarihler dolu olarak yönlendirir.
@@ -182,7 +171,7 @@ final class Api
     private static function staticPage(string $name): never
     {
         header('Content-Type: text/html; charset=utf-8');
-        $f = rtrim(env('PUBLIC_DIR', TBH_ROOT . '/../public_html'), '/') . "/$name.html";
+        $f = public_dir() . "/$name.html";
         echo is_file($f) ? file_get_contents($f) : "<!doctype html><title>$name</title><h1>$name</h1><a href=\"/\">The Bold Hotel Şişli</a>";
         exit;
     }

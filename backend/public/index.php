@@ -17,7 +17,6 @@ try {
         $path === '/api/lead' => Api::lead(),
         $path === '/api/availability' => Api::availability(),
         $path === '/api/export' => Api::export(),
-        $path === '/api/build-callback' => Api::buildCallback(),
         $path === '/api/go' => Api::go(),
         $path === '/api/channel-webhook' => Api::channelWebhook(),
         $path === '/api/health' => Api::health(),

@@ -40,7 +40,6 @@ services:
       SMTP_PORT: 1025
       SMTP_SECURE: none
       EXPORT_TOKEN: dev-export-token-0123456789abcdef0123456789
-      BUILD_CALLBACK_TOKEN: dev-callback-token-0123456789abcdef012345678
     ports: ["127.0.0.1:${WEB_PORT:-8080}:80"]
     working_dir: /app
     volumes:

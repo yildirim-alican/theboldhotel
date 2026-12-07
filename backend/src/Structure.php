@@ -12,10 +12,10 @@ final class Structure
         'rooms' => [[null, 'Sayfa başlığı ve tanıtım', 'Bu ekrandaki başlık ve kısa tanıtım', null], [null, 'Oda listesi', 'Odaların sırası ve fotoğrafları', '/admin/odalar'], ['summary', 'Oda kartında tanıtım metni', 'Odanın kısa tanıtımı', '/admin/odalar'], ['button', 'Oda kartında “Detay” düğmesi', 'Oda sayfasına gider', null], ['compare', 'Karşılaştırma tablosu', 'Büyüklük, kapasite, yatak, olanaklar', '/admin/odalar'], ['amenities', 'Otel olanakları listesi', 'Tablonun altında', '/admin/odalar'], ['faq', 'Sık sorulan sorular', 'Bu sayfaya bağlı sorular', '/admin/sss']],
         'room' => [[null, 'Başlık ve fotoğraflar', 'Oda adı, tanıtım, fotoğraf sırası', null], ['facts', 'Oda bilgileri tablosu', 'm², kişi, yatak, giriş/çıkış, kahvaltı', null], ['amenities', 'Olanaklar listesi', 'İşaretlenen olanaklar', null], ['availability', 'Müsaitlik kutusu', 'Rezervasyon ayarları', '/admin/rezervasyon'], ['faq', 'Sık sorulan sorular', 'Bu sayfaya bağlı sorular', '/admin/sss'], ['others', 'Diğer odalar kartları', 'Oda listesi', '/admin/odalar']],
         'location' => [[null, 'Başlık ve harita', 'Adres otel bilgilerinden gelir', '/admin/ayarlar'], ['walk', 'Yürüme mesafeleri', 'Yakındaki noktalar', null], ['transport', 'Otele nasıl gelinir?', 'Havalimanı, metro, metrobüs', null], ['faq', 'Sık sorulan sorular', 'Bu sayfaya bağlı sorular', '/admin/sss']],
-        'contact' => [[null, 'Sayfa başlığı ve tanıtım', 'Bu ekrandaki metinler', null], ['channels', 'İletişim kartları', 'Telefon, e-posta, WhatsApp', '/admin/ayarlar'], [null, 'İletişim formu', 'Gelen mesajlar Talepler’e düşer', '/admin/talepler'], ['map', 'Formun yanındaki harita', 'Adres', '/admin/ayarlar'], ['faq', 'Sık sorulan sorular', 'Bu sayfaya bağlı sorular', '/admin/sss']],
+        'contact' => [[null, 'Sayfa başlığı ve tanıtım', 'Bu ekrandaki metinler', null], ['channels', 'İletişim kartları', 'Telefon, e-posta, WhatsApp', '/admin/ayarlar'], [null, 'İletişim formu', 'Gelen mesajlar Site mesajları’na düşer', '/admin/mesajlar'], ['map', 'Formun yanındaki harita', 'Adres', '/admin/ayarlar'], ['faq', 'Sık sorulan sorular', 'Bu sayfaya bağlı sorular', '/admin/sss']],
         'gallery' => [[null, 'Sayfa başlığı ve tanıtım', 'Bu ekrandaki metinler', null], [null, 'Fotoğraf grupları', 'Görseller', '/admin/medya'], ['faq', 'Sık sorulan sorular', 'Bu sayfaya bağlı sorular', '/admin/sss']],
         'blog' => [[null, 'Sayfa başlığı ve tanıtım', 'Bu ekrandaki metinler', null], [null, 'Yazı kartları', 'Yayındaki yazılar', '/admin/blog'], ['kind', 'Kartta tür etiketi', 'Rehber, Kampanya, Duyuru', null], ['meta', 'Kartta okuma süresi / tarih', 'Yazıdan hesaplanır', null], ['summary', 'Kartta açıklama', 'Yazının arama açıklaması', '/admin/blog']],
-        'corporate' => [[null, 'Kurumsal içerik ve teklif formu', 'Talepler’e düşer', '/admin/talepler'], ['faq', 'Sık sorulan sorular', 'Bu sayfaya bağlı sorular', '/admin/sss']],
+        'corporate' => [[null, 'Kurumsal içerik ve teklif formu', 'Site mesajları’na düşer', '/admin/mesajlar'], ['faq', 'Sık sorulan sorular', 'Bu sayfaya bağlı sorular', '/admin/sss']],
     ];
 
     /** @return list<string> kapalı bölümler ("şablon.bölüm") */
@@ -58,7 +58,7 @@ final class Structure
         if ($post && $u['role'] === 'translator') { flash('Sıralama için yetkiniz yok.', 'err'); redirect('/admin/yapi'); }
         if ($post) {
             self::saveOrder('nav_menu', self::NAV);
-            flash('Sıralama kaydedildi. Siteye yansıması için Yayınla.');
+            flash('Sıralama kaydedildi. Siteye bir sonraki yayında yansır.');
             redirect('/admin/yapi');
         }
         $nav = [];
@@ -102,7 +102,7 @@ final class Structure
             q('DELETE FROM tbh_faq_pages WHERE faq_id = ?', [$id]);
             foreach (array_values(array_intersect($routes, (array)($_POST['pages'] ?? []))) as $n => $route) q('INSERT INTO tbh_faq_pages (faq_id, route_key, sort) VALUES (?,?,?)', [$id, $route, $n]);
             audit('update', 'faq', (string)$id);
-            flash('Soru kaydedildi. Siteye yansıması için Yayınla.');
+            flash('Soru kaydedildi. Siteye bir sonraki yayında yansır.');
             redirect('/admin/sss');
         }
         $pages = $tx = [];
@@ -121,7 +121,7 @@ final class Structure
             q('UPDATE tbh_settings SET `value` = ? WHERE `key` = "hms_booking_url"', [$url]);
             foreach ((array)($_POST['code'] ?? []) as $room => $code) q('UPDATE tbh_rooms SET hms_code = ? WHERE id = ?', [mb_substr(trim((string)$code), 0, 40) ?: null, $room]);
             audit('update', 'setting', 'hms_booking_url');
-            flash('Rezervasyon ayarları kaydedildi. Siteye yansıması için Yayınla.');
+            flash('Rezervasyon ayarları kaydedildi. Siteye bir sonraki yayında yansır.');
             redirect('/admin/rezervasyon');
         }
         render('reservation', ['title' => 'Rezervasyon sistemi',

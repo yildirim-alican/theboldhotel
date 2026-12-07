@@ -4,16 +4,19 @@ $u = Auth::user();
 // Menü: başlık => sekmeler [adres, etiket, modül]. Başlık, yetki olan ilk sekmeye gider; diğerleri sayfanın üstünde sekme olur.
 $menu = [
     'Özet' => [['/admin/', 'Özet', 'dashboard']],
-    'Talepler' => [['/admin/talepler', 'Talepler', 'leads']],
+    'Rezervasyon talepleri' => [['/admin/talepler', 'Rezervasyon talepleri', 'leads']],
+    'Site mesajları' => [['/admin/mesajlar', 'Site mesajları', 'leads']],
     'Site içeriği' => [['/admin/sayfalar', 'Sayfalar', 'pages'], ['/admin/anasayfa', 'Ana sayfa', 'pages'], ['/admin/yapi', 'Menü', 'pages'], ['/admin/sss', 'Sık sorulanlar', 'pages'], ['/admin/medya', 'Görseller', 'media'], ['/admin/mekanlar', 'İstanbul rehberi', 'landmarks'], ['/admin/noktalar', 'Yakın noktalar', 'places']],
     'Blog' => [['/admin/blog', 'Blog', 'posts']],
     'Odalar ve rezervasyon' => [['/admin/odalar', 'Odalar', 'rooms'], ['/admin/olanaklar', 'Olanaklar', 'rooms'], ['/admin/rezervasyon', 'Rezervasyon sistemi', 'channels'], ['/admin/kanallar', 'Satış kanalları', 'channels']],
     'Site sağlığı' => [['/admin/saglik', 'Rapor', 'dashboard'], ['/admin/404', 'Bulunamayan sayfalar', 'notfound'], ['/admin/yonlendirmeler', 'Yönlendirmeler', 'redirects'], ['/admin/ai-gorunurluk', 'Arama ve yapay zekâ', 'ai']],
     'Ayarlar' => [['/admin/ayarlar', 'Otel bilgileri', 'settings'], ['/admin/diller', 'Diller', 'settings'], ['/admin/entegrasyonlar', 'Bağlantılar', 'integrations'], ['/admin/kullanicilar', 'Kullanıcılar', 'users'], ['/admin/denetim', 'İşlem geçmişi', 'settings']],
 ];
-$icons = ['Özet' => 'home', 'Talepler' => 'inbox', 'Site içeriği' => 'page', 'Blog' => 'blog', 'Odalar ve rezervasyon' => 'bed', 'Site sağlığı' => 'pulse', 'Ayarlar' => 'gear'];
+$icons = ['Özet' => 'home', 'Rezervasyon talepleri' => 'inbox', 'Site mesajları' => 'mail', 'Site içeriği' => 'page', 'Blog' => 'blog', 'Odalar ve rezervasyon' => 'bed', 'Site sağlığı' => 'pulse', 'Ayarlar' => 'gear'];
 $current = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $f = flash();
+$inbox = $u && Auth::can('leads') ? TBH\Leads::inbox() : null;
+$badges = $inbox ? ['Rezervasyon talepleri' => $inbox['counts']['talepler'], 'Site mesajları' => $inbox['counts']['mesajlar']] : [];
 ?><!doctype html>
 <html lang="tr">
 <head>
@@ -32,14 +35,22 @@ p{margin:8px 0}h1+p{margin-top:0;margin-bottom:18px;max-width:70ch}
 [hidden]{display:none!important}
 .i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
 .shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh;min-height:100dvh}
-.side{background:var(--marble);color:var(--on-marble);padding:16px 10px;position:sticky;top:0;height:100vh;height:100dvh;overflow:auto}
-.side .brand{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 12px 18px;font:600 11px system-ui;letter-spacing:.2em;color:var(--gold-bright)}
-.side nav a,.side .me a{display:flex;gap:11px;align-items:center;padding:10px 12px;margin-bottom:2px;border-radius:var(--r);color:rgba(243,238,226,.82);text-decoration:none;font-weight:500;transition:background .15s,color .15s}
-.side nav a:hover{background:rgba(255,255,255,.07);color:#fff}.side nav a.on{background:var(--marble-high);color:#fff}.side nav a.on .i{color:var(--gold-bright)}
-.side .me{margin-top:14px;padding-top:12px;border-top:1px solid rgba(243,238,226,.16)}.side .me p{padding:0 12px;margin:0 0 6px;font-size:12px;color:rgba(243,238,226,.6)}
-.burger{display:none;background:none;border:1px solid rgba(243,238,226,.35);color:var(--on-marble);border-radius:var(--r);padding:8px 10px;cursor:pointer}
-main{padding:14px clamp(14px,3vw,36px) 40px;width:100%;max-width:1240px;margin-inline:auto;min-width:0}main>*{min-width:0}
-.bar{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line);margin-bottom:22px;min-height:49px}.bar>.tabs{flex:1;min-width:0;border:0;margin:0;align-self:flex-end}.bar>.tabs a{padding-block:14px}
+.side{background:var(--marble);color:var(--on-marble);padding:12px 10px 20px;position:sticky;top:0;height:100vh;height:100dvh;overflow:auto;z-index:30}
+.side .brand{display:flex;justify-content:center;align-items:center;min-height:52px;margin-bottom:12px}.side .brand img{display:block;max-width:150px;width:100%;height:auto}.side .brand .mini-logo{display:none;width:36px;border-radius:8px}
+.side nav a{display:flex;gap:11px;align-items:center;padding:10px 12px;margin-bottom:2px;border-radius:var(--r);color:rgba(243,238,226,.82);text-decoration:none;font-weight:500;transition:background .15s,color .15s;position:relative}
+.side nav a:hover{background:rgba(255,255,255,.07);color:#fff}.side nav a.on{background:var(--marble-high);color:#fff}.side nav a.on .i{color:var(--gold-bright)}.side nav .label{flex:1}
+.count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--gold);color:var(--ink);font:700 11px system-ui}
+.col{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;height:58px;padding:0 clamp(12px,2vw,24px);background:var(--paper);border-bottom:1px solid var(--line)}
+.top .where{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tool{display:inline-flex;align-items:center;gap:8px;min-width:40px;height:40px;justify-content:center;padding:0 8px;border:1px solid transparent;border-radius:var(--r);background:none;color:var(--ink);font:600 13px system-ui;cursor:pointer;list-style:none;text-decoration:none;position:relative}.tool:hover{background:var(--soft)}.tool::-webkit-details-marker{display:none}
+.tool .count{position:absolute;top:2px;right:0}.avatar{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--marble);color:var(--gold-bright);font:700 13px system-ui}
+.drop{position:relative;margin:0}.drop>div{position:absolute;right:0;top:calc(100% + 8px);width:min(300px,86vw);padding:6px;background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--r-card);box-shadow:0 18px 40px -18px rgba(0,0,0,.4)}
+.drop>div a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:var(--r);text-decoration:none;color:var(--ink);font-weight:500;font-size:13.5px}.drop>div a:hover{background:var(--soft)}.drop>div p{margin:0;padding:8px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}.drop>div p b{display:block}.drop>div a .muted{display:block;font-weight:400;font-size:12px}.drop>div hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.scrim{display:none}
+@media(min-width:861px){.shell.mini{--side:68px}.shell.mini .side{padding-inline:8px}.shell.mini .brand img{display:none}.shell.mini .brand .mini-logo{display:block}.shell.mini .side .label{display:none}.shell.mini .side nav a{justify-content:center;padding:12px 0}.shell.mini .side .count{position:absolute;top:2px;right:2px;min-width:16px;height:16px;font-size:10px}}
+main{padding:18px clamp(14px,3vw,36px) 40px;width:100%;max-width:1240px;margin-inline:auto;min-width:0}main>*{min-width:0}
+.bar{margin-top:-12px;display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line);margin-bottom:22px;min-height:49px}.bar>.tabs{flex:1;min-width:0;border:0;margin:0;align-self:flex-end}.bar>.tabs a{padding-block:14px}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:20px}.tabs a{flex:none;padding:9px 13px;text-decoration:none;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;font-weight:500}.tabs a:hover{color:var(--ink)}.tabs a.on{border-color:var(--gold);color:var(--ink);font-weight:600}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);padding:18px 20px;margin-bottom:16px}.card>h2:first-child,.card>.head h2{margin-top:0}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr))}.grid>.card{margin:0}.grid+*{margin-top:16px}.fields{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));align-items:end}
@@ -102,20 +113,22 @@ details.menu{margin:0;display:inline-block;text-align:left}details.menu>summary{
 @media(hover:hover) and (pointer:fine){.sortable:not(.thumbs) li:not(:hover):not(:focus-within) [data-move],.modules>li:not(:hover):not(:focus-within)>.module__bar [data-move]{opacity:0}.sortable li:not(:hover):not(:focus-within) .danger,tr:not(:hover):not(:focus-within) .acts .danger{opacity:.35}}
 dialog.sheet{width:min(760px,94vw);max-height:90vh;max-height:90dvh;padding:0;border:0;border-radius:var(--r-card);background:var(--paper)}dialog.sheet::backdrop{background:rgba(28,33,39,.55)}dialog.sheet .card{margin:0;border:0}dialog.sheet .actions{margin-bottom:-18px}
 .picker-btn{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px dashed var(--line-strong);border-radius:var(--r);background:#fff;cursor:pointer;font:inherit;text-align:left;width:100%}.picker-btn img{width:96px;height:64px;object-fit:cover;border-radius:6px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;margin-bottom:16px}.filters label{margin:0;flex:1 1 140px;max-width:190px;min-width:0}.filters label.grow{flex:3 1 220px;max-width:none}.filters input,.filters select{display:block;margin-top:5px}.filters .row{min-height:40px}.filters .btn{min-height:40px}.tabs .pill{margin-left:4px}.facts th{background:none}
 .toolbar{display:flex;gap:4px;flex-wrap:wrap;position:sticky;top:0;z-index:2;background:var(--paper);padding:6px 0}.toolbar .sep{width:1px;background:var(--line);margin:0 4px}.toolbar .picker-btn{width:auto;padding:5px 10px;border:1px solid var(--line-strong);font:600 12.5px system-ui}
 .editor{min-height:340px;max-height:65vh;overflow:auto;padding:12px clamp(12px,2vw,20px);border:1px solid var(--line-strong);border-radius:var(--r);background:#fff;font-size:15.5px;line-height:1.7;overflow-wrap:anywhere}.editor img{max-width:min(260px,100%);border-radius:var(--r)}.editor h2{font-size:20px}.editor h3{color:var(--ink);font-size:16px}
 dialog.picker{width:min(920px,94vw);max-height:86vh;max-height:86dvh;border:0;border-radius:var(--r-card);padding:16px;background:var(--paper)}dialog.picker::backdrop{background:rgba(28,33,39,.55)}
 .picker-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(150px,45%),1fr))}.picker-grid button{padding:4px;border:2px solid transparent;border-radius:var(--r);background:none;cursor:pointer;font-size:11px;color:var(--muted)}.picker-grid button:hover,.picker-grid button[aria-pressed=true]{border-color:var(--gold)}.picker-grid img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;display:block}
-@media print{.side,.noprint,.bar,.tabs{display:none!important}.shell{display:block}main{padding:0;max-width:none}body{background:#fff}}
+@media print{.side,.top,.noprint,.bar,.tabs{display:none!important}.shell{display:block}main{padding:0;max-width:none}body{background:#fff}}
 /* Giriş ekranı */
+.captcha{margin-top:16px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r)}.captcha label.check{margin:0 0 8px;font-weight:600}.captcha__row{display:flex;gap:10px;align-items:center;justify-content:space-between}.captcha__row img{display:block;border-radius:var(--r);max-width:100%;height:auto}.captcha__row .btn.sm{inline-size:auto;padding:6px 10px}
 .bare{min-height:100vh;display:grid;place-items:center;padding:28px 16px;background:radial-gradient(56rem 34rem at 88% 0%,rgba(201,162,74,.22),transparent 70%),radial-gradient(44rem 30rem at 0% 100%,rgba(201,162,74,.10),transparent 70%),var(--marble);color:var(--on-marble)}
 .login{inline-size:min(440px,100%);display:grid;gap:22px;justify-items:center}.login .logo{inline-size:min(260px,70%);block-size:auto}.login .logo-fallback{font:700 28px "Fraunces",Georgia,serif;letter-spacing:.06em;color:var(--gold-bright)}
 .login .card{inline-size:100%;margin:0;padding:28px 26px;color:var(--ink);border-radius:28px 28px 16px 16px;box-shadow:0 30px 60px -34px rgba(0,0,0,.6)}
 .login .card h1{font-size:24px;text-align:center;margin-bottom:6px}.login .lead{margin:0 0 6px;text-align:center;color:var(--ink-muted);font-size:14px}.login .btn{inline-size:100%;padding:12px 18px;text-align:center}
 .login .foot{font-size:12px;color:rgba(243,238,226,.7);text-align:center;max-inline-size:34ch}
-/* Tablet ve küçük dizüstü: menü simge şeridine daralır */
-@media(min-width:861px) and (max-width:1100px){:root{--side:68px}.side{padding:16px 8px}.side .brand span,.side .label,.side .me p{display:none}.side nav a,.side .me a{justify-content:center;padding:12px 0}.split{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr);align-content:start}.side{position:sticky;top:0;z-index:20;height:auto;max-height:100dvh;padding:8px 10px}.side .brand{padding:0 4px}.burger{display:inline-flex}.side nav{display:none;padding-top:8px}.side nav.open{display:block}main{padding:14px 14px 32px}.split,.split.even{grid-template-columns:minmax(0,1fr)}.toolbar{position:static}}
+@media(max-width:1100px){.split{grid-template-columns:minmax(0,1fr)}}
+/* Dar ekran: menü soldan açılan çekmece */
+@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}.side{position:fixed;inset:0 auto 0 0;width:min(280px,84vw);translate:-100% 0;visibility:hidden;transition:translate .2s,visibility .2s}.shell.open .side{translate:0 0;visibility:visible}.shell.open .scrim{display:block;position:fixed;inset:0;z-index:25;border:0;background:rgba(28,33,39,.5)}.tool .name{display:none}main{padding:14px 14px 32px}.split,.split.even{grid-template-columns:minmax(0,1fr)}.toolbar{position:static}}
 /* Telefon: tablolar kart listesine döner, dokunma alanları büyür */
 @media(max-width:700px){table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}table.stack{background:none;border:0}table.stack thead,table.stack tr.th{display:none}table.stack tr{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);margin-bottom:10px;padding:6px 0}table.stack td{border:0;padding:5px 14px;text-align:left}table.stack td[data-label]{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:right}table.stack td[data-label]::before{content:attr(data-label);flex:none;font-size:12px;font-weight:600;color:var(--muted);text-align:left}table.stack td[data-label]:first-child{display:block;text-align:left}table.stack td[data-label]:first-child::before{content:none}table.stack td:empty{display:none}table.stack td.acts{display:block;white-space:normal;padding-top:8px}table.stack td.acts>*{margin:0 6px 0 0}.child{padding-left:14px!important}
  .btn,.btn.sm{min-height:40px}.btn.icon{width:40px}.sortable li{flex-wrap:wrap}.modules .module__bar [data-move]{min-height:36px;width:32px}.checks li{flex-wrap:wrap}.card{padding:14px}input,select,textarea{font-size:16px!important}.search{max-width:none}.bar{flex-wrap:wrap;gap:0}.bar>.tabs{flex-basis:100%}.head>.row{flex-wrap:wrap;width:100%}.head>.btn{width:100%}}
@@ -131,31 +144,74 @@ dialog.picker{width:min(920px,94vw);max-height:86vh;max-height:86dvh;border:0;bo
 </div></div>
 <?php else: ?>
 <div class="shell">
-  <aside class="side">
-    <div class="brand"><span>THE BOLD · PANEL</span><button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç"><?= icon('menu') ?></button></div>
+  <aside class="side" id="side">
+    <a class="brand" href="/admin/" aria-label="Panel ana sayfası"><img src="/media/brand/logo/the-bold-hotel-logo-gold.webp" alt="The Bold Hotel" width="150" height="34"><img class="mini-logo" src="/favicon/icon-192.png" alt="" width="36" height="36"></a>
     <nav id="menu" aria-label="Panel menüsü">
-      <?php $tabs = []; foreach ($menu as $group => $items): $items = array_values(array_filter($items, fn($i) => Auth::can($i[2]))); if (!$items) continue;
+      <?php $tabs = []; $where = ''; foreach ($menu as $group => $items): $items = array_values(array_filter($items, fn($i) => Auth::can($i[2]))); if (!$items) continue;
         $on = false; foreach ($items as [$href]) if ($current === $href || ($href !== '/admin/' && str_starts_with((string)$current, $href . '/'))) { $on = true; $active = $href; }
+        if ($on) $where = $group;
         if ($on && count($items) > 1) $tabs = $items; ?>
-        <a href="<?= e($items[0][0]) ?>" class="<?= $on ? 'on' : '' ?>" title="<?= e($group) ?>" <?= $on ? 'aria-current="page"' : '' ?>><?= icon($icons[$group]) ?><span class="label"><?= e($group) ?></span></a>
+        <a href="<?= e($items[0][0]) ?>" class="<?= $on ? 'on' : '' ?>" title="<?= e($group) ?>" <?= $on ? 'aria-current="page"' : '' ?>><?= icon($icons[$group]) ?><span class="label"><?= e($group) ?></span><?php if (!empty($badges[$group])): ?><span class="count"><?= (int)$badges[$group] ?></span><?php endif ?></a>
       <?php endforeach ?>
-      <div class="me"><p><?= e($u['name'] ?? '') ?></p><?php if (Auth::can('publish')): ?><a href="/admin/yayinla" title="Yayınla"><?= icon('publish') ?><span class="label">Yayınla</span></a><?php endif ?><a href="/admin/hesabim" title="Hesabım"><?= icon('user') ?><span class="label">Hesabım</span></a><a href="/admin/cikis" title="Çıkış"><?= icon('logout') ?><span class="label">Çıkış</span></a></div>
     </nav>
   </aside>
+  <button type="button" class="scrim" aria-label="Menüyü kapat" tabindex="-1"></button>
+  <div class="col">
+  <header class="top">
+    <button type="button" class="tool burger" aria-controls="side" aria-expanded="true" aria-label="Menüyü aç veya kapat"><?= icon('menu') ?></button>
+    <span class="where"><?= e($where ?: ($title ?? 'Panel')) ?></span>
+    <a class="tool" href="/" target="_blank" rel="noopener" aria-label="Siteyi aç" title="Siteyi aç"><?= icon('external') ?></a>
+    <?php if ($inbox): $waiting = $inbox['counts']['talepler']; ?>
+    <details class="drop"><summary class="tool" aria-label="Bildirimler: <?= (int)$waiting ?> yeni rezervasyon talebi"><?= icon('bell') ?><?php if ($waiting): ?><span class="count"><?= (int)$waiting ?></span><?php endif ?></summary>
+      <div><p><b>Rezervasyon talepleri</b><span class="muted"><?= $waiting ? (int)$waiting . ' talep yanıt bekliyor' : 'Yeni talep yok' ?></span></p>
+        <?php foreach ($inbox['latest'] as $n): ?><a href="/admin/talepler?id=<?= (int)$n['id'] ?>"><?= icon('inbox') ?><span><?= e($n['name']) ?><span class="muted"><?= $n['checkin'] ? e(date('d.m', strtotime($n['checkin'])) . ($n['checkout'] ? ' → ' . date('d.m', strtotime($n['checkout'])) : '') . ' · ') : '' ?><?= e(TBH\Labels::when($n['created_at'])) ?></span></span></a><?php endforeach ?>
+        <hr><a href="/admin/talepler">Tüm rezervasyon talepleri</a>
+        <?php if ($inbox['counts']['mesajlar']): ?><a href="/admin/mesajlar?durum=new">Okunmamış site mesajı: <?= (int)$inbox['counts']['mesajlar'] ?></a><?php endif ?></div></details>
+    <?php endif ?>
+    <details class="drop"><summary class="tool" aria-label="Hesap menüsü"><span class="avatar" aria-hidden="true"><?= e(mb_strtoupper(mb_substr((string)($u['name'] ?? '?'), 0, 1))) ?></span><span class="name"><?= e($u['name'] ?? '') ?></span></summary>
+      <div><p><b><?= e($u['name'] ?? '') ?></b><span class="muted"><?= e(Auth::roles()[$u['role'] ?? ''] ?? '') ?> · <?= e($u['email'] ?? '') ?></span></p>
+        <a href="/admin/hesabim"><?= icon('user') ?> Profil ve güvenlik ayarları</a>
+        <?php if (Auth::can('settings')): ?><a href="/admin/ayarlar"><?= icon('gear') ?> Panel ve otel ayarları</a><?php endif ?>
+        <?php if (Auth::can('publish')): ?><a href="/admin/yayinla"><?= icon('publish') ?> Yayın</a><?php endif ?>
+        <hr><a href="/admin/cikis"><?= icon('logout') ?> Çıkış</a></div></details>
+  </header>
   <main>
-    <?php if (!$tabs && isset($active)) foreach ($menu as $items) foreach ($items as $i) if ($i[0] === $active) $tabs = [$i]; // tek ekranlı bölümlerde de aynı çerçeve ?>
+    <?php if ($tabs): ?>
     <div class="bar noprint">
       <nav class="tabs" aria-label="Bölüm"><?php foreach ($tabs as [$href, $label]): ?><a href="<?= e($href) ?>" class="<?= $href === $active ? 'on' : '' ?>" <?= $href === $active ? 'aria-current="page"' : '' ?>><?= e($label) ?></a><?php endforeach ?></nav>
     </div>
+    <?php endif ?>
     <?php if ($f): ?><div class="flash <?= e($f[0]) ?>" role="status"><?= e($f[1]) ?></div><?php endif ?>
     <?= $content ?>
   </main>
+  </div>
 </div>
 <?php endif ?>
 <?php if ($u) require __DIR__ . '/photo_tools.php'; ?>
 <script>
-// Mobil menü ve liste arama
-document.querySelector('.burger')?.addEventListener('click', e => e.currentTarget.setAttribute('aria-expanded', document.getElementById('menu').classList.toggle('open')));
+// Burger menü: geniş ekranda simge şeridine daralır (tercih hatırlanır), dar ekranda çekmece olarak açılır
+(() => {
+  const shell = document.querySelector('.shell'), burger = document.querySelector('.burger');
+  if (!shell) return;
+  const narrow = matchMedia('(max-width: 860px)');
+  const saved = (() => { try { return localStorage.getItem('tbh.menu'); } catch { return null; } })();
+  shell.classList.toggle('mini', saved ? saved === 'mini' : innerWidth <= 1100);
+  const sync = () => burger.setAttribute('aria-expanded', narrow.matches ? shell.classList.contains('open') : !shell.classList.contains('mini'));
+  burger.addEventListener('click', () => {
+    if (narrow.matches) shell.classList.toggle('open');
+    else { const mini = shell.classList.toggle('mini'); try { localStorage.setItem('tbh.menu', mini ? 'mini' : 'full'); } catch {} }
+    sync();
+  });
+  const close = () => { shell.classList.remove('open'); sync(); };
+  document.querySelector('.scrim').addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  narrow.addEventListener('change', close);
+  sync();
+})();
+// Üst şeritteki açılır kutular: dışarı tıklayınca ve Esc ile kapanır, aynı anda biri açık kalır
+const closeDrops = except => document.querySelectorAll('details.drop[open]').forEach(d => { if (d !== except) d.open = false; });
+document.addEventListener('click', e => closeDrops(e.target.closest('details.drop')));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrops(); });
 document.querySelectorAll('[data-filter]').forEach(box => box.addEventListener('input', () => {
   const q = box.value.toLocaleLowerCase('tr');
   document.querySelectorAll(box.dataset.filter).forEach(row => { row.hidden = !(row.textContent + [...row.querySelectorAll('input[type=text]')].map(i => i.value).join(' ')).toLocaleLowerCase('tr').includes(q); });

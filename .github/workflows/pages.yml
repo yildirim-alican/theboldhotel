@@ -1,5 +1,5 @@
 # Herkese açık ön izleme (GitHub Pages): main'e push → derle, kontrol et, alt dizine uyarla, yayınla.
-# Üretim yayını bu iş akışı değildir (bkz. deploy.yml). Önizleme noindex'tir ve panel/API içermez.
+# Canlı yayın bu iş akışı değildir; FTP paketiyle yapılır (bkz. docs/dagitim.md). Önizleme noindex'tir ve panel/API içermez.
 name: Pages
 on:
   push: { branches: [main], paths: ['frontend/**', 'ops/pages/**', '.github/workflows/pages.yml'] }

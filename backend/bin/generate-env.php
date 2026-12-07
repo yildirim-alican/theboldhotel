@@ -3,7 +3,7 @@
 //   php bin/generate-env.php --out=/home/USER/tbh-backend/.env [--db-name=theboldhotel] [--db-user=tbh_app] [--site=https://www.theboldhotel.com] [--db-host=localhost]
 // - Sırlar ekrana YAZILMAZ; dosyaya (0600) yazılır. Var olan dosyanın üzerine yazmaz.
 // - db-setup.sql (0600) çıktısını MySQL'de root ile bir kez çalıştırıp hemen silin.
-// - Dolduracağınız alanlar (SMTP, HMS, GitHub, Google) boş bırakılır; bkz. docs/guvenlik.md.
+// - Dolduracağınız alanlar (SMTP, HMS, Google) boş bırakılır; bkz. docs/guvenlik.md.
 declare(strict_types=1);
 
 $opt = getopt('', ['out:', 'db-name::', 'db-user::', 'site::', 'db-host::']);
@@ -36,7 +36,7 @@ $tpl = (string)file_get_contents(__DIR__ . '/../.env.example');
 $set = [
     'APP_ENV' => 'production', 'APP_SALT' => $hex(32), 'APP_KEY' => base64_encode(random_bytes(32)), 'SITE_URL' => $site,
     'DB_HOST' => $dbHost, 'DB_NAME' => $dbName, 'DB_USER' => $dbUser, 'DB_PASS' => $dbPass,
-    'EXPORT_TOKEN' => $hex(32), 'BUILD_CALLBACK_TOKEN' => $hex(32), 'INDEXNOW_KEY' => $hex(16),
+    'EXPORT_TOKEN' => $hex(32), 'INDEXNOW_KEY' => $hex(16),
 ];
 foreach ($set as $k => $v) {
     $tpl = preg_replace_callback('/^' . preg_quote($k, '/') . '=.*$/m', fn() => $k . '=' . $v, $tpl, 1, $n);
@@ -60,6 +60,6 @@ umask($old);
 echo "Yazıldı: $out (0600)\nYazıldı: $sql (0600) — uygulayıp silin\n\n";
 echo "Sonraki adımlar:\n";
 echo " 1. APP_KEY'i parola yöneticisine ve çevrimdışı bir yedeğe kopyalayın (kaybolursa şifreli token'lar ve 2FA sırları çözülemez).\n";
-echo " 2. EXPORT_TOKEN ve BUILD_CALLBACK_TOKEN değerlerini GitHub → Settings → Environments → production → Secrets içine girin.\n";
-echo " 3. .env içindeki boş alanları (SMTP, HMS, GitHub, Google) doldurun; ADMIN_IP_ALLOWLIST ve SECURITY_ALERT_TO'yu ayarlayın.\n";
+echo " 2. EXPORT_TOKEN değerini bilgisayarınızdaki .env.paket dosyasına yazın.\n";
+echo " 3. .env içindeki boş alanları (SMTP, HMS, Google) doldurun; ADMIN_IP_ALLOWLIST ve SECURITY_ALERT_TO'yu ayarlayın.\n";
 echo " 4. php bin/migrate.php && php bin/create-user.php ... && php bin/security-audit.php --url=$site\n";

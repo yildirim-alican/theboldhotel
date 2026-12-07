@@ -33,7 +33,7 @@ A fast, accessible, bilingual (Turkish + English) website for a 36-room hotel in
 |---|---|
 | Front end | Astro 7, Preact (booking island only), plain CSS (layered, token-based) |
 | Panel and API | PHP 8.2+ (no Composer), MySQL 8 |
-| Tooling | Node 22+, GitHub Actions, rsync, Apache `.htaccess`, Docker (local full stack) |
+| Tooling | Node 22+, GitHub Actions (CI, preview), FTP release package, Apache `.htaccess`, Docker (local full stack) |
 | Design | "Konak": stone surfaces, marble green, a single gold accent; Fraunces + Instrument Sans |
 
 ## Getting started
@@ -61,13 +61,17 @@ docker compose exec php php bin/create-user.php you@example.test "Your Name" adm
 
 The site is at <http://localhost:8080> and the panel at `/admin`.
 
+## Releasing
+
+The panel does not build the site. `npm run paket` (in `frontend/`) produces an FTP-ready folder and zip under `release/`; see [docs/dagitim.md](docs/dagitim.md).
+
 ## Repository layout
 
 ```
 frontend/   Astro site: src/{layouts,templates,components,islands,motion,lib,i18n,data,styles}, scripts/
 backend/    PHP panel and API: src/, templates/, migrations/, bin/, cron/, tests/
-ops/        .htaccess template, deploy (rsync), Pages adapter, Lighthouse budget, Docker
-.github/    CI, Pages preview, production deploy, PR and issue templates
+ops/        .htaccess template, FTP release package, Pages adapter, Lighthouse budget, Docker
+.github/    CI, Pages preview, PR and issue templates
 docs/       Detailed documentation (Turkish)
 ```
 
@@ -81,7 +85,7 @@ php backend/tests/run.php   # backend tests (no database needed)
 
 ## Deployment
 
-`main` is always releasable. Pushes to `main` publish the preview to GitHub Pages. Production and staging deploy from the panel's **Publish** button (`repository_dispatch` → build → gates → rsync → callback) and can be rolled back from the previous build artifact. See [docs/dagitim.md](docs/dagitim.md).
+`main` is always releasable. Pushes to `main` publish the preview to GitHub Pages. Production is released with the FTP package and rolled back by uploading the previous one. See [docs/dagitim.md](docs/dagitim.md).
 
 ## Documentation
 

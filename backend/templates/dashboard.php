@@ -7,8 +7,8 @@ $max = max(1, ...array_values($days));
 <header class="head"><div><h1>Genel bakış</h1><p class="muted">Merhaba <?= e($u['name']) ?>.</p></div>
   <div class="row"><?php if (Auth::can('pages')): ?><?php endif ?><?php if (Auth::can('posts')): ?><a class="btn gold" href="/admin/blog?id=0"><?= icon('plus') ?> Yeni yazı</a><?php endif ?></div></header>
 <div class="grid">
-  <a class="card stat" href="/admin/talepler"><b><?= (int)$stats['leads_new'] ?></b><span>Yeni talep</span></a>
-  <a class="card stat" href="/admin/talepler"><b><?= (int)$stats['leads_30'] ?></b><span>Talep · 30 gün</span></a>
+  <a class="card stat" href="/admin/talepler"><b><?= (int)$stats['leads_new'] ?></b><span>Yeni rezervasyon talebi</span></a>
+  <a class="card stat" href="/admin/mesajlar"><b><?= (int)$stats['msg_new'] ?></b><span>Yeni site mesajı</span></a>
   <div class="card stat"><b><?= number_format((int)$stats['clicks'], 0, ',', '.') ?></b><span>Google tıklaması · 28 gün</span></div>
   <div class="card stat"><b><?= number_format((int)$stats['impr'], 0, ',', '.') ?></b><span>Google gösterimi · 28 gün</span></div>
   <a class="card stat" href="/admin/saglik"><b><?= $score ?>/100</b><span>Site sağlığı</span></a>

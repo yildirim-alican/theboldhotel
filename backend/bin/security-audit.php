@@ -24,18 +24,13 @@ if (is_file($envFile) && $posix) {
     $mode = fileperms($envFile) & 0777;
     ($mode & 077) ? $crit('env', sprintf('.env izinleri %04o: yalnızca sahibi okuyabilmeli (chmod 600)', $mode)) : $ok('env', '.env izinleri 600');
 }
-$pub = realpath((string)env('PUBLIC_DIR', '')) ?: '';
+$pub = realpath(public_dir()) ?: '';
 if ($pub !== '' && is_file($envFile) && str_starts_with((string)realpath($envFile), $pub . DIRECTORY_SEPARATOR)) $crit('env', '.env web kökü içinde!');
 Secrets::available() ? $ok('sır', 'APP_KEY geçerli (32 bayt)') : $crit('sır', 'APP_KEY yok/geçersiz: token ve 2FA sırları şifrelenemez');
 $salt = (string)env('APP_SALT', '');
 (strlen($salt) >= 32 && !in_array($salt, ['dev-salt', 'change-me', 'uzun-rastgele-bir-deger'], true)) ? $ok('sır', 'APP_SALT güçlü') : $crit('sır', 'APP_SALT zayıf/varsayılan');
-$tokens = [];
-foreach (['EXPORT_TOKEN', 'BUILD_CALLBACK_TOKEN'] as $k) {
-    $v = (string)env($k, '');
-    if (strlen($v) < 32 || str_starts_with($v, 'dev-')) $crit('sır', "$k yok, kısa (<32) ya da geliştirme değeri");
-    else { $ok('sır', "$k yeterli uzunlukta"); $tokens[] = $v; }
-}
-if (count($tokens) === 2 && $tokens[0] === $tokens[1]) $crit('sır', 'EXPORT_TOKEN ve BUILD_CALLBACK_TOKEN aynı olmamalı');
+$v = (string)env('EXPORT_TOKEN', '');
+(strlen($v) < 32 || str_starts_with($v, 'dev-')) ? $crit('sır', 'EXPORT_TOKEN yok, kısa (<32) ya da geliştirme değeri') : $ok('sır', 'EXPORT_TOKEN yeterli uzunlukta');
 $dbPass = (string)env('DB_PASS', '');
 (strlen($dbPass) >= 20 && !str_contains($dbPass, 'dev_')) ? $ok('db', 'DB_PASS ≥ 20 karakter') : $crit('db', 'DB_PASS kısa (<20) ya da geliştirme değeri');
 in_array(env('DB_USER'), ['root', 'admin', ''], true) ? $crit('db', 'DB_USER ayrıcalıklı hesap (root/admin): uygulama için en az yetkili kullanıcı kullanın') : $ok('db', 'DB_USER ayrıcalıklı değil');

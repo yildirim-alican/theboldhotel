@@ -1,5 +1,5 @@
 <?php
-$mods = ['*' => 'Her şey', 'dashboard' => 'Genel bakış', 'leads' => 'Talepler', 'partners' => 'İş ortakları', 'pages' => 'Sayfalar', 'faqs' => 'Sık sorulanlar', 'rooms' => 'Odalar', 'places' => 'Yakın noktalar', 'landmarks' => 'İstanbul rehberi', 'posts' => 'Blog', 'media' => 'Görseller', 'redirects' => 'Yönlendirmeler', 'notfound' => 'Bulunamayan sayfalar', 'seo' => 'Arama ayarları', 'ai' => 'Yapay zekâ görünürlüğü', 'publish' => 'Yayınla'];
+$mods = ['*' => 'Her şey', 'dashboard' => 'Genel bakış', 'leads' => 'Talepler', 'partners' => 'İş ortakları', 'pages' => 'Sayfalar', 'faqs' => 'Sık sorulanlar', 'rooms' => 'Odalar', 'places' => 'Yakın noktalar', 'landmarks' => 'İstanbul rehberi', 'posts' => 'Blog', 'media' => 'Görseller', 'redirects' => 'Yönlendirmeler', 'notfound' => 'Bulunamayan sayfalar', 'seo' => 'Arama ayarları', 'ai' => 'Yapay zekâ görünürlüğü', 'publish' => 'Yayın'];
 $can = fn(string $role) => implode(', ', array_map(fn($m) => $mods[$m] ?? $m, array_diff($matrix[$role] ?? [], ['dashboard'])));
 ?>
 <?php if ($edit): $isNew = !$edit['id']; $self = (int)$edit['id'] === (int)$me['id']; $locked = !$isNew && $edit['locked_until'] && strtotime($edit['locked_until']) > time(); ?>

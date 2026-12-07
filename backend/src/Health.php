@@ -46,12 +46,15 @@ final class Health
 
         $c = $n('SELECT COUNT(*) FROM tbh_not_found_log WHERE last_seen > NOW() - INTERVAL 7 DAY');
         $add('Ziyaretçi deneyimi', $c > 20 ? 'bad' : ($c ? 'warn' : 'ok'), 'Bulunamayan sayfalar (7 gün)', $c ? "$c farklı adres açılamadı." : 'Kırık adres kaydı yok.', '/admin/404', 'Listeyi aç');
-        $job = q('SELECT status, target, created_at FROM tbh_build_jobs ORDER BY id DESC LIMIT 1')->fetch();
-        $add('Ziyaretçi deneyimi', !$job ? 'warn' : ($job['status'] === 'failed' ? 'bad' : 'ok'), 'Son yayın',
-            $job ? (Labels::TARGET[$job['target']] ?? '') . ': ' . (Labels::BUILD[$job['status']] ?? '') . ' · ' . Labels::when($job['created_at']) : 'Panelden henüz yayın yapılmadı.', '/admin/yayinla', 'Yayın ekranı');
+        $built = Publish::built();
+        $waiting = Publish::pendingChanges();
+        $add('Ziyaretçi deneyimi', !$built || $waiting ? 'warn' : 'ok', 'Sitedeki yayın',
+            !$built ? 'Sunucuda yayın paketi bulunamadı.' : ($waiting ? "$waiting değişiklik henüz siteye aktarılmadı." : 'Site güncel.'), '/admin/yayinla', 'Yayın ekranı');
 
-        $c = $n("SELECT COUNT(*) FROM tbh_leads WHERE status = 'new' AND created_at < NOW() - INTERVAL 24 HOUR");
-        $add('Misafir talepleri', $c ? 'bad' : 'ok', 'Yanıt bekleyen talepler', $c ? "$c talep 24 saatten uzun süredir yanıt bekliyor." : 'Bekleyen eski talep yok.', '/admin/talepler', 'Talepleri aç');
+        foreach (['talepler' => ["= 'booking_request'", 'Yanıt bekleyen rezervasyon talepleri', 'talep'], 'mesajlar' => ["<> 'booking_request'", 'Yanıt bekleyen site mesajları', 'mesaj']] as $box => [$type, $label, $noun]) {
+            $c = $n("SELECT COUNT(*) FROM tbh_leads WHERE status = 'new' AND type $type AND created_at < NOW() - INTERVAL 24 HOUR");
+            $add('Misafir talepleri', $c ? 'bad' : 'ok', $label, $c ? "$c $noun 24 saatten uzun süredir yanıt bekliyor." : "Bekleyen eski $noun yok.", "/admin/$box", 'Aç');
+        }
 
         $transport = env('MAIL_TRANSPORT', 'mail');
         $mailOk = $transport === 'mail' || ($transport === 'smtp' && env('SMTP_HOST'));

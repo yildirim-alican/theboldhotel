@@ -44,7 +44,7 @@ final class Landmarks
                     mb_substr(trim((string)($_POST['district'][$l['code']] ?? '')), 0, 80) ?: null, mb_substr(trim((string)($_POST['note'][$l['code']] ?? '')), 0, 240) ?: null]);
             }
             audit($old ? 'update' : 'create', 'landmark', $id, $old, ['art' => $art, 'verified' => !empty($_POST['verified'])]);
-            flash('Yer kaydedildi. Sitede görünmesi için Yayınla.');
+            flash('Yer kaydedildi. Sitede bir sonraki yayında görünür.');
             redirect('/admin/mekanlar');
         }
         $edit = null;
@@ -98,7 +98,7 @@ final class Landmarks
             q('UPDATE tbh_landmarks SET collection = ?, sort = ?, active = ? WHERE id = ?', [$group, $n++, (int)in_array($id, $shown, true), (string)$id]);
         }
         audit('update', 'landmark', 'arrange');
-        flash('Sıralama kaydedildi. Sitede görünmesi için Yayınla.');
+        flash('Sıralama kaydedildi. Sitede bir sonraki yayında görünür.');
         redirect('/admin/mekanlar');
     }
 
@@ -141,7 +141,7 @@ final class Landmarks
             }
         }
         self::store($saved);
-        flash($new ? 'Grup eklendi. İçine yer ekleyince sitede görünür.' : 'Grup kaydedildi. Sitede görünmesi için Yayınla.');
+        flash($new ? 'Grup eklendi. İçine yer ekleyince sitede görünür.' : 'Grup kaydedildi. Sitede bir sonraki yayında görünür.');
         redirect('/admin/mekanlar');
     }
 }

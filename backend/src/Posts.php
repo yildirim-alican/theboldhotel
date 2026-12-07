@@ -66,7 +66,7 @@ final class Posts
             if ($old['status'] === 'published') q('INSERT IGNORE INTO tbh_redirects (source, target, code, note) VALUES (?,?,301,?)', [SiteRepository::postUrl($old['lang'], $old['slug']), Labels::path('blog', $old['lang']), 'Silinen yazı']);
             q('DELETE FROM tbh_posts WHERE id = ?', [$id]);
             audit('delete', 'post', (string)$id, ['title' => $old['title']]);
-            flash('Yazı silindi. Siteye yansıması için Yayınla.');
+            flash('Yazı silindi. Siteye bir sonraki yayında yansır.');
         }
         redirect('/admin/blog');
     }
@@ -124,7 +124,7 @@ final class Posts
             $id = (int)db()->lastInsertId();
         }
         audit($id ? 'update' : 'create', 'post', (string)$id, null, ['slug' => $slug, 'status' => $status]);
-        flash('Kaydedildi. Siteye yansıması için Yayınla.' . ($kind === 'campaign' && $data['promo_code'] ? ' Not: kampanya kodunun rezervasyon sisteminde tanımlı olduğundan emin olun.' : ''));
+        flash('Kaydedildi. Siteye bir sonraki yayında yansır.' . ($kind === 'campaign' && $data['promo_code'] ? ' Not: kampanya kodunun rezervasyon sisteminde tanımlı olduğundan emin olun.' : ''));
         redirect('/admin/blog?id=' . $id);
     }
 

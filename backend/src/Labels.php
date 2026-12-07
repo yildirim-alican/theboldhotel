@@ -6,8 +6,6 @@ namespace TBH;
 final class Labels
 {
     private const ROUTES = ['home' => 'Ana sayfa', 'rooms' => 'Odalar', 'location' => 'Konum', 'gallery' => 'Galeri', 'corporate' => 'Kurumsal', 'blog' => 'Blog', 'contact' => 'İletişim'];
-    public const BUILD = ['queued' => 'Sırada', 'running' => 'Hazırlanıyor', 'success' => 'Tamamlandı', 'failed' => 'Başarısız'];
-    public const TARGET = ['staging' => 'Önizleme', 'production' => 'Canlı site'];
     public const PAGE_STATUS = ['draft' => 'Taslak', 'llm' => 'Otomatik çeviri', 'reviewed' => 'Gözden geçirildi', 'approved' => 'Onaylı'];
     private const ACTIONS = ['create' => 'ekledi', 'update' => 'güncelledi', 'delete' => 'sildi', 'upsert' => 'kaydetti', 'deactivate' => 'kapattı', 'toggle' => 'değiştirdi', 'anonymize' => 'anonimleştirdi', 'publish' => 'yayınladı', 'login' => 'giriş yaptı'];
     private const ENTITIES = ['page' => 'Sayfa', 'room' => 'Oda', 'post' => 'Yazı', 'media' => 'Görsel', 'setting' => 'Otel bilgisi', 'redirect' => 'Yönlendirme', 'lead' => 'Talep', 'user' => 'Kullanıcı', 'language' => 'Dil', 'channel' => 'Satış kanalı', 'channel_map' => 'Oda eşlemesi', 'build' => 'Yayın', 'landmark' => 'İstanbul simgesi', 'integration' => 'Bağlantı', 'faq' => 'Soru'];
@@ -39,7 +37,7 @@ final class Labels
     private static function mediaIndex(): array
     {
         static $index = null;
-        return $index ??= json_decode((string)@file_get_contents(rtrim((string)env('PUBLIC_DIR', ''), '/') . '/media-index.json'), true) ?: [];
+        return $index ??= json_decode((string)@file_get_contents(public_dir() . '/media-index.json'), true) ?: [];
     }
 
     /** Sitede dosyası bulunmayan eski görsel kayıtları listelerde gösterilmez. */

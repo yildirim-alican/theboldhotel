@@ -1,5 +1,5 @@
 <h1>Menü</h1>
-<p class="muted">Sürükleyin ya da okları kullanın. Kaydettikten sonra Yayınla.</p>
+<p class="muted">Sürükleyin ya da okları kullanın. Siteye bir sonraki yayında yansır.</p>
 <form method="post">
   <?= csrf_field() ?>
   <div class="split even">

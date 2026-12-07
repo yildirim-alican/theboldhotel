@@ -1,0 +1,113 @@
+// FTP ile yüklemeye hazır yayın paketi. Çalıştırma (frontend/ klasöründe):
+//   npm run paket                    canlı site güncellemesi
+//   npm run paket -- --ilk-kurulum   ilk kurulum: .env, veritabanı dökümü ve yüklenen fotoğraflar da pakete girer
+//   npm run paket -- --onizleme      deneme alan adına yüklenecek, aramaya kapalı statik önizleme
+// İçerik kaynağı: depo kökündeki .env.paket (PANEL_URL, EXPORT_TOKEN) varsa o panel, yoksa yereldeki Docker paneli.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+
+const root = path.resolve(import.meta.dirname, '../..');
+const front = path.join(root, 'frontend');
+const preview = process.argv.includes('--onizleme');
+const setup = process.argv.includes('--ilk-kurulum');
+const fail = (msg) => { console.error(`\nPaket hazırlanamadı: ${msg}`); process.exit(1); };
+if (preview && setup) fail('--onizleme ile --ilk-kurulum birlikte kullanılmaz.');
+
+const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { cwd: root, stdio: 'inherit', ...opts });
+const node = (args, opts) => run(process.execPath, args, opts);
+const copy = (from, to) => fs.cpSync(from, to, { recursive: true });
+
+// 1) İçerik kaynağı
+const conf = path.join(root, '.env.paket');
+const vars = fs.existsSync(conf)
+  ? Object.fromEntries(fs.readFileSync(conf, 'utf8').split(/\r?\n/).filter((l) => /^[A-Z_]+=/.test(l)).map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).trim()]))
+  : {};
+const local = !vars.PANEL_URL || setup; // ilk kurulumda sunucuda henüz panel yoktur
+const panel = local ? `http://localhost:${process.env.WEB_PORT || 8080}` : vars.PANEL_URL;
+const token = local ? 'dev-export-token-0123456789abcdef0123456789' : vars.EXPORT_TOKEN;
+console.log(`İçerik kaynağı: ${panel}`);
+const generated = path.join(front, 'src/data/generated');
+for (const f of ['site.json', 'redirects.json', 'posts.json', 'posts.en.json']) fs.rmSync(path.join(generated, f), { force: true });
+try {
+  node(['scripts/fetch-content.mjs'], { cwd: front, env: { ...process.env, PANEL_URL: panel, EXPORT_TOKEN: token } });
+} catch {
+  fail(local ? `Yerel panele ulaşılamadı. Docker'ı başlatın (docker compose up -d); port farklıysa WEB_PORT değişkenini verin.` : `${panel} panelinden içerik alınamadı; .env.paket değerlerini kontrol edin.`);
+}
+
+// 2) Derle ve denetle (npm run build ile aynı kapılar)
+const build = JSON.parse(fs.readFileSync(path.join(front, 'package.json'), 'utf8')).scripts.build;
+run(build.replace(/^astro /, 'npx astro '), [], { cwd: front, shell: true });
+
+// 3) Paketi diz
+const now = new Date();
+const stamp = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16).replace(/[:T]/g, '-');
+const name = `${stamp}-${preview ? 'onizleme' : setup ? 'ilk-kurulum' : 'canli'}`;
+const out = path.join(root, 'release', name);
+fs.rmSync(out, { recursive: true, force: true });
+const web = path.join(out, 'public_html');
+copy(path.join(front, 'dist'), web);
+fs.rmSync(path.join(web, '.htaccess'), { force: true });
+node(['ops/deploy/render-htaccess.mjs', path.join(generated, 'redirects.json'), path.join(web, '.htaccess'), ...(preview ? ['--dev'] : [])]);
+// Docker aynı dist klasörünü sunar: yerel kurallar geri yazılır
+node(['ops/deploy/render-htaccess.mjs', '-', path.join(front, 'dist/.htaccess'), '--dev']);
+
+if (preview) {
+  fs.writeFileSync(path.join(web, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+  fs.appendFileSync(path.join(web, '.htaccess'), '\nHeader always set X-Robots-Tag "noindex, nofollow"\n');
+} else {
+  fs.writeFileSync(path.join(web, 'paket.json'), JSON.stringify({ built: now.toISOString(), source: panel }));
+  fs.mkdirSync(path.join(web, '_app'), { recursive: true });
+  // Kaynak kod web kökünün DIŞINDA: public_html ile tbh-backend yan yana durur
+  fs.writeFileSync(path.join(web, '_app/index.php'), "<?php require dirname(__DIR__, 2) . '/tbh-backend/public/index.php';\n");
+  const app = path.join(out, 'tbh-backend');
+  for (const d of ['bin', 'cron', 'data', 'migrations', 'public', 'src', 'templates']) copy(path.join(root, 'backend', d), path.join(app, d));
+  fs.copyFileSync(path.join(root, 'backend/.env.example'), path.join(app, '.env.example'));
+  fs.writeFileSync(path.join(app, '.htaccess'), 'Require all denied\n');
+}
+
+if (setup) {
+  const app = path.join(out, 'tbh-backend');
+  const hex = (n) => crypto.randomBytes(n).toString('hex');
+  let env = fs.readFileSync(path.join(app, '.env.example'), 'utf8');
+  for (const [k, v] of Object.entries({ APP_ENV: 'production', APP_SALT: hex(32), APP_KEY: crypto.randomBytes(32).toString('base64'), EXPORT_TOKEN: hex(32), INDEXNOW_KEY: hex(16), SETUP_KEY: hex(16) })) {
+    env = env.replace(new RegExp(`^${k}=.*$`, 'm'), `${k}=${v}`);
+  }
+  fs.writeFileSync(path.join(app, '.env'), env, { mode: 0o600 });
+  if (fs.existsSync(path.join(root, 'backend/storage/uploads'))) copy(path.join(root, 'backend/storage/uploads'), path.join(app, 'storage/uploads'));
+
+  // Yerel veritabanı: tüm tabloların yapısı, kişisel ve günlük kayıtlar hariç veriler
+  const skip = ['users', 'user_sessions', 'login_attempts', 'audit_log', 'leads', 'rate_limits', 'not_found_log', 'build_jobs', 'availability_log', 'route_log', 'sync_jobs', 'webhook_events', 'integrations', 'gsc_metrics'];
+  const dump = (extra) => {
+    try {
+      return execFileSync('docker', ['compose', 'exec', '-T', 'db', 'mysqldump', '-uroot', '-ptbh_dev_root', '--default-character-set=utf8mb4', '--single-transaction', '--set-gtid-purged=OFF', '--no-tablespaces', '--skip-comments', ...extra], { cwd: root, maxBuffer: 256e6, stdio: ['ignore', 'pipe', 'pipe'] });
+    } catch (e) { fail(`veritabanı dökümü alınamadı. ${String(e.stderr || e.message).slice(0, 300)}`); }
+  };
+  fs.writeFileSync(path.join(out, 'veritabani.sql'), Buffer.concat([
+    dump(['--no-data', 'theboldhotel']),
+    dump(['--no-create-info', ...skip.map((t) => `--ignore-table=theboldhotel.tbh_${t}`), 'theboldhotel']),
+  ]));
+}
+
+const steps = preview
+  ? ['public_html klasörünün İÇİNDEKİLERİ deneme alan adının (ör. onizleme.theboldhotel.com) klasörüne yükleyin.', 'Önizleme statiktir: formlar ve panel çalışmaz.']
+  : [
+    ...(setup ? [
+      'cPanel > MySQL: veritabanı ve kullanıcı açın; phpMyAdmin > İçe Aktar ile veritabani.sql dosyasını yükleyin.',
+      'tbh-backend/.env dosyasında DB_NAME, DB_USER, DB_PASS ve SMTP_PASS alanlarını doldurun. APP_KEY değerini güvenli bir yere de kaydedin.',
+    ] : []),
+    'tbh-backend klasörünü public_html ile YAN YANA (web kökünün dışına) yükleyin; sunucudaki .env ve storage silinmez.',
+    'public_html klasörünün içindekileri sunucudaki public_html içine yükleyin (gizli .htaccess dosyası dahil).',
+    ...(setup
+      ? ['https://www.theboldhotel.com/admin/kurulum adresinde .env içindeki SETUP_KEY ile ilk yöneticiyi oluşturun.', 'cPanel > Cron: 15 4 * * * php ~/tbh-backend/cron/daily.php']
+      : ['Panel > Yayın: "Veritabanını güncelle" görünüyorsa basın, ardından "Arama motorlarına bildir".']),
+  ];
+fs.writeFileSync(path.join(out, 'OKU.txt'), `The Bold Hotel — yayın paketi ${name}\nİçerik kaynağı: ${panel}\n\n${steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n`);
+
+// 4) Sıkıştır (cPanel Dosya Yöneticisi'nde tek dosya yükleyip açmak FTP'den hızlıdır)
+const zip = `${out}.zip`;
+fs.rmSync(zip, { force: true });
+if (process.platform === 'win32') run(path.join(process.env.SystemRoot, 'System32/tar.exe'), ['-a', '-cf', zip, '-C', out, '.']);
+else run('zip', ['-qr', zip, '.'], { cwd: out });
+console.log(`\nPaket hazır:\n  klasör: release/${name}\n  zip:    release/${name}.zip\n  adımlar: release/${name}/OKU.txt`);

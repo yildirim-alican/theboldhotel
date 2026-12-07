@@ -160,4 +160,20 @@ check('TOTP sırrı şifreli saklanır', str_starts_with($sealed, 'enc1:') && !s
 check('TOTP: eski düz kayıt okunur', TBH\Auth::totpSecret($sec) === $sec);
 putenv('APP_KEY');
 
+$codes = array_map(fn() => TBH\Captcha::code(), range(1, 200));
+check('captcha: 5 karakter, hem harf hem rakam, karışan karakter yok', !array_filter($codes, fn($c) => !preg_match('/^(?=.*[A-Z])(?=.*\d)[A-FHKMNPRT-VX-Z2-46-9]{5}$/', $c)));
+$put = fn(int $until) => $_SESSION['captcha'] = ['hash' => hash('sha256', 'AB234'), 'until' => $until];
+$put(time() + 60); check('captcha: doğru kod, küçük harf ve boşlukla kabul', TBH\Captcha::verify(' ab 234 '));
+check('captcha: aynı kod ikinci kez geçmez', !TBH\Captcha::verify('AB234'));
+$put(time() + 60); check('captcha: yanlış kod reddedilir ve kod tüketilir', !TBH\Captcha::verify('AB235') && !isset($_SESSION['captcha']));
+$put(time() - 1); check('captcha: süresi dolan kod reddedilir', !TBH\Captcha::verify('AB234'));
+$img = base64_decode(substr(TBH\Captcha::image(), 26));
+check('captcha: resim yalnızca çizgi içerir, metin yok', str_starts_with($img, '<svg') && str_contains($img, '<path') && !str_contains($img, '<text'));
+
+$types = TBH\Leads::BOXES['mesajlar']['types'];
+$f = TBH\Leads::filters(['durum' => 'yok', 'tur' => 'booking_request', 'ara' => '  a%b ', 'bas' => '1 OR 1', 'son' => '2026-12-01'], $types);
+check('talep süzgeci: geçersiz değerler atılır', $f === ['ara' => 'a%b', 'son' => '2026-12-01']);
+[$where, $args] = TBH\Leads::where($f, $types);
+check('talep süzgeci: mesaj kutusu rezervasyon içermez, joker kaçışlanır', !in_array('booking_request', $args, true) && in_array('%a\%b%', $args, true) && substr_count($where, '?') === count($args));
+
 exit($fail ? 1 : 0);

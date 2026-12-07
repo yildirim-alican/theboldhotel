@@ -45,7 +45,7 @@ final class Catalog
             if ($old && !empty($_POST['delete'])) {
                 q('DELETE FROM tbh_places WHERE id = ?', [$id]);
                 audit('delete', 'place', $id, $old);
-                flash('Nokta silindi. Sitede kalkması için Yayınla.');
+                flash('Nokta silindi. Siteden bir sonraki yayında kalkar.');
                 redirect('/admin/noktalar');
             }
             $names = self::names($langs);
@@ -57,7 +57,7 @@ final class Catalog
                 'sort' => $old ? (int)$old['sort'] : (int)q('SELECT COALESCE(MAX(sort),0)+1 FROM tbh_places')->fetchColumn()]);
             foreach ($names as $lang => $name) q('REPLACE INTO tbh_place_translations (place_id, lang, name) VALUES (?,?,?)', [$id, $lang, $name]);
             audit($old ? 'update' : 'create', 'place', $id, $old, ['name' => reset($names), 'walk_min' => $walk]);
-            flash('Nokta kaydedildi. Sitede görünmesi için Yayınla.');
+            flash('Nokta kaydedildi. Sitede bir sonraki yayında görünür.');
             redirect('/admin/noktalar');
         }
         $edit = null;
@@ -83,7 +83,7 @@ final class Catalog
             if ($old && !empty($_POST['delete'])) {
                 q('DELETE FROM tbh_amenities WHERE id = ?', [$id]);
                 audit('delete', 'amenity', $id, $old);
-                flash('Olanak silindi. Sitede kalkması için Yayınla.');
+                flash('Olanak silindi. Siteden bir sonraki yayında kalkar.');
                 redirect('/admin/olanaklar');
             }
             $names = self::names($langs);
@@ -94,7 +94,7 @@ final class Catalog
                 'verified' => !empty($_POST['verified']) ? 1 : 0, 'sort' => $old ? (int)$old['sort'] : (int)q('SELECT COALESCE(MAX(sort),0)+1 FROM tbh_amenities')->fetchColumn()]);
             foreach ($names as $lang => $name) q('REPLACE INTO tbh_amenity_translations (amenity_id, lang, label) VALUES (?,?,?)', [$id, $lang, $name]);
             audit($old ? 'update' : 'create', 'amenity', $id, $old, ['name' => reset($names)]);
-            flash($old || $scope === 'hotel' ? 'Olanak kaydedildi. Sitede görünmesi için Yayınla.' : 'Olanak eklendi. Odalara işaretlemeyi unutmayın.');
+            flash($old || $scope === 'hotel' ? 'Olanak kaydedildi. Sitede bir sonraki yayında görünür.' : 'Olanak eklendi. Odalara işaretlemeyi unutmayın.');
             redirect('/admin/olanaklar');
         }
         $edit = null;

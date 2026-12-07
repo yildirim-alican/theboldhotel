@@ -29,6 +29,7 @@ final class Admin
         $p = trim(substr($path, strlen('/admin')), '/');
         match ($p) {
             'giris' => self::login($post),
+            'kurulum' => self::setup($post),
             '2fa' => self::mfa($post),
             'cikis' => (function () { Auth::logout(); redirect('/admin/giris'); })(),
             '' => self::dashboard(),
@@ -48,7 +49,7 @@ final class Admin
             'medya/dosya' => self::mediaFile(),
             'yonlendirmeler' => self::redirects($post),
             '404' => self::notFound($post),
-            'talepler' => self::leads($post),
+            'talepler', 'mesajlar' => Leads::screen($p, $post),
             'ai-gorunurluk' => self::ai($post),
             'blog', 'kampanyalar' => Posts::screen($post),
             'kullanicilar' => Users::screen($post),
@@ -62,14 +63,56 @@ final class Admin
         };
     }
 
-    private static function login(bool $post): never
+    /** İlk yönetici: yalnızca hiç kullanıcı yokken ve .env içindeki SETUP_KEY bilinerek (SSH'sız kurulum). */
+    private static function setup(bool $post): never
     {
+        $key = (string)env('SETUP_KEY', '');
+        if (strlen($key) < 24 || self::hasUsers()) redirect('/admin/giris');
         $error = null;
         if ($post) {
-            $error = Auth::attemptPassword((string)($_POST['email'] ?? ''), (string)($_POST['password'] ?? ''));
+            $email = mb_strtolower(trim((string)($_POST['email'] ?? '')));
+            $name = trim((string)($_POST['name'] ?? ''));
+            $password = (string)($_POST['password'] ?? '');
+            if (!rate_limit('setup:' . client_ip(), 5, 900)) $error = 'Çok fazla deneme. 15 dakika sonra yeniden deneyin.';
+            elseif (!hash_equals($key, trim((string)($_POST['setup_key'] ?? '')))) $error = 'Kurulum anahtarı hatalı.';
+            elseif (!filter_var($email, FILTER_VALIDATE_EMAIL) || $name === '') $error = 'Ad ve geçerli bir e-posta girin.';
+            else $error = Auth::validatePassword($password, $email);
+            if (!$error) {
+                q("INSERT INTO tbh_users (email, name, password_hash, password_changed_at, role) VALUES (?,?,?,NOW(),'admin')", [$email, mb_substr($name, 0, 120), password_hash($password, PASSWORD_ARGON2ID)]);
+                audit('create', 'user', (string)db()->lastInsertId());
+                flash('Yönetici hesabı oluşturuldu; giriş yapın.');
+                redirect('/admin/giris');
+            }
+        }
+        render('setup', ['title' => 'Kurulum', 'error' => $error, 'bare' => true]);
+    }
+
+    private static function hasUsers(): bool
+    {
+        return (bool)q('SELECT 1 FROM tbh_users LIMIT 1')->fetchColumn();
+    }
+
+    private static function login(bool $post): never
+    {
+        if (strlen((string)env('SETUP_KEY', '')) >= 24 && !self::hasUsers()) redirect('/admin/kurulum');
+        $error = null;
+        if ($post) {
+            // Önce insan doğrulaması: geçmeyen istek parola denemesine hiç ulaşmaz
+            $error = self::humanCheck();
+            $error ??= Auth::attemptPassword((string)($_POST['email'] ?? ''), (string)($_POST['password'] ?? ''));
             if (!$error) redirect('/admin/2fa');
         }
-        render('login', ['title' => 'Giriş', 'error' => $error, 'bare' => true]);
+        render('login', ['title' => 'Giriş', 'error' => $error, 'captcha' => Captcha::image(), 'bare' => true]);
+    }
+
+    /** "Ben robot değilim" kutusu, görünmeyen tuzak alan ve harf-rakam kodu; hata metni döndürür. */
+    private static function humanCheck(): ?string
+    {
+        if (!rate_limit('captcha:' . client_ip(), 30, 900)) return 'Çok fazla deneme. 15 dakika sonra yeniden deneyin.';
+        $code = Captcha::verify((string)($_POST['captcha'] ?? ''));
+        if (($_POST['website'] ?? '') !== '' || empty($_POST['human'])) { security_log('captcha_failed', ['reason' => 'checkbox']); return '“Ben robot değilim” kutusunu işaretleyin.'; }
+        if (!$code) { security_log('captcha_failed', ['reason' => 'code']); return 'Doğrulama kodu hatalı veya süresi doldu; yeni kodu girin.'; }
+        return null;
     }
 
     private static function mfa(bool $post): never
@@ -91,7 +134,8 @@ final class Admin
     {
         $u = Auth::require('dashboard');
         $stats = [
-            'leads_new' => q("SELECT COUNT(*) FROM tbh_leads WHERE status = 'new'")->fetchColumn(),
+            'leads_new' => q("SELECT COUNT(*) FROM tbh_leads WHERE status = 'new' AND type = 'booking_request'")->fetchColumn(),
+            'msg_new' => q("SELECT COUNT(*) FROM tbh_leads WHERE status = 'new' AND type <> 'booking_request'")->fetchColumn(),
             'leads_30' => q('SELECT COUNT(*) FROM tbh_leads WHERE created_at > NOW() - INTERVAL 30 DAY')->fetchColumn(),
             'clicks' => q('SELECT COALESCE(SUM(clicks),0) FROM tbh_gsc_metrics WHERE `date` > CURDATE() - INTERVAL 28 DAY')->fetchColumn(),
             'impr' => q('SELECT COALESCE(SUM(impressions),0) FROM tbh_gsc_metrics WHERE `date` > CURDATE() - INTERVAL 28 DAY')->fetchColumn(),
@@ -201,7 +245,7 @@ final class Admin
                 if ($row['type'] === 'url' && $v !== '' && !filter_var($v, FILTER_VALIDATE_URL)) { flash('Bağlantı adresi geçersiz; kaydedilmedi.', 'err'); continue; }
                 if ($v !== $row['value']) { q('UPDATE tbh_settings SET `value` = ? WHERE `key` = ?', [$v, $k]); audit('update', 'setting', $k, $row['value'], $v); }
             }
-            flash('Ayarlar kaydedildi. Siteye yansıması için Yayınla.');
+            flash('Ayarlar kaydedildi. Siteye bir sonraki yayında yansır.');
             redirect('/admin/ayarlar');
         }
         $rows = q('SELECT * FROM tbh_settings ORDER BY `group`, `key`')->fetchAll();
@@ -225,10 +269,10 @@ final class Admin
             }
             if ($action === 'save') {
                 $errors = Integrations::save($provider, (array)($_POST['f'] ?? []), (int)$u['id']);
-                $errors ? flash(implode(' ', $errors), 'err') : flash($providers[$provider]['label'] . ' kaydedildi. Siteye yansıması için Yayınla.');
+                $errors ? flash(implode(' ', $errors), 'err') : flash($providers[$provider]['label'] . ' kaydedildi. Siteye bir sonraki yayında yansır.');
             } elseif ($action === 'disconnect') {
                 Integrations::disconnect($provider);
-                flash($providers[$provider]['label'] . ' bağlantısı kesildi. Siteden kalkması için Yayınla.', 'warn');
+                flash($providers[$provider]['label'] . ' bağlantısı kesildi. Siteden bir sonraki yayında kalkar.', 'warn');
             } elseif ($action === 'test') {
                 [$ok, $msg] = Integrations::test($provider);
                 flash($providers[$provider]['label'] . ': ' . $msg, $ok ? 'ok' : 'err');
@@ -354,7 +398,7 @@ final class Admin
         if ($u['role'] === 'translator' && $lang !== $u['translator_lang']) { http_response_code(403); exit('Yalnızca atandığınız dili düzenleyebilirsiniz.'); }
         if (!q('SELECT 1 FROM tbh_languages WHERE code = ?', [$lang])->fetchColumn()) redirect('/admin/sayfalar');
         if ($post && $key && ($_POST['action'] ?? '') === 'blocks') {
-            if ($u['role'] !== 'translator') { Structure::saveBlocks((string)q('SELECT template FROM tbh_routes WHERE route_key = ?', [$key])->fetchColumn(), (array)($_POST['show'] ?? [])); flash('Sayfa yapısı kaydedildi. Siteye yansıması için Yayınla.'); }
+            if ($u['role'] !== 'translator') { Structure::saveBlocks((string)q('SELECT template FROM tbh_routes WHERE route_key = ?', [$key])->fetchColumn(), (array)($_POST['show'] ?? [])); flash('Sayfa yapısı kaydedildi. Siteye bir sonraki yayında yansır.'); }
             redirect('/admin/sayfalar?key=' . rawurlencode($key) . '&lang=' . rawurlencode($lang));
         }
         if ($post && $key) {
@@ -449,14 +493,14 @@ final class Admin
             if ($u['role'] === 'translator') { flash('Bu işlem için yetkiniz yok.', 'err'); redirect('/admin/odalar'); }
             if ($action === 'blocks') {
                 Structure::saveBlocks('room', (array)($_POST['show'] ?? []));
-                flash('Oda sayfası yapısı kaydedildi. Siteye yansıması için Yayınla.');
+                flash('Oda sayfası yapısı kaydedildi. Siteye bir sonraki yayında yansır.');
                 redirect('/admin/odalar?id=' . rawurlencode($id) . '&lang=' . rawurlencode($lang));
             }
             if ($action === 'sort') { Structure::reorderRooms(array_values(array_filter((array)($_POST['order'] ?? []), 'is_string'))); flash('Oda sırası kaydedildi.'); }
             if ($action === 'delete' && Structure::deleteRoom($id)) flash('Oda kaldırıldı. Eski adresi Odalar sayfasına yönlendirildi.');
             if ($action === 'add') {
                 [$ok, $result] = Structure::addRoom((string)($_POST['name_tr'] ?? ''), (string)($_POST['name_en'] ?? ''));
-                if ($ok) { flash('Oda eklendi. Fotoğraf ve bilgileri tamamlayıp Yayınla.'); redirect("/admin/odalar?id=$result&lang=tr"); }
+                if ($ok) { flash('Oda eklendi. Fotoğraf ve bilgileri tamamlayın; bir sonraki yayında görünür.'); redirect("/admin/odalar?id=$result&lang=tr"); }
                 flash($result, 'err');
             }
             redirect('/admin/odalar');
@@ -603,38 +647,6 @@ final class Admin
         render('notfound', ['title' => 'Bulunamayan sayfalar', 'list' => q('SELECT * FROM tbh_not_found_log ORDER BY hits DESC, last_seen DESC LIMIT 300')->fetchAll()]);
     }
 
-    private static function leads(bool $post): never
-    {
-        Auth::require('leads');
-        if ($post) {
-            $id = (int)($_POST['id'] ?? 0);
-            if (!empty($_POST['anonymize'])) {
-                q("UPDATE tbh_leads SET name = 'Anonim', contact = '-', email = NULL, company = NULL, payload = NULL, notes = NULL, ip_hash = NULL, anonymized_at = NOW() WHERE id = ?", [$id]);
-                audit('anonymize', 'lead', (string)$id);
-                flash('Talep anonimleştirildi (KVKK).');
-            } else {
-                $status = in_array($_POST['status'] ?? '', ['new', 'contacted', 'quoted', 'won', 'lost'], true) ? $_POST['status'] : 'new';
-                q('UPDATE tbh_leads SET status = ?, notes = ? WHERE id = ?', [$status, mb_substr((string)($_POST['notes'] ?? ''), 0, 5000), $id]);
-                audit('update', 'lead', (string)$id, null, ['status' => $status]);
-                flash('Talep güncellendi.');
-            }
-            redirect('/admin/talepler?id=' . $id);
-        }
-        if (($_GET['export'] ?? '') === 'csv') {
-            header('Content-Type: text/csv; charset=utf-8');
-            header('Content-Disposition: attachment; filename="talepler-' . date('Y-m-d') . '.csv"');
-            $out = fopen('php://output', 'w');
-            fwrite($out, "\xEF\xBB\xBF");
-            fputcsv($out, ['id', 'tarih', 'tür', 'alt tür', 'dil', 'ad', 'iletişim', 'e-posta', 'firma', 'giriş', 'çıkış', 'oda', 'partner', 'durum', 'sayfa']);
-            foreach (q('SELECT id, created_at, type, subtype, lang, name, contact, email, company, checkin, checkout, room, partner_code, status, page FROM tbh_leads ORDER BY id DESC') as $r) fputcsv($out, array_values($r));
-            exit;
-        }
-        $type = in_array($_GET['type'] ?? '', ['booking_request', 'medical', 'agent', 'contact', 'partner'], true) ? $_GET['type'] : null;
-        $list = q('SELECT * FROM tbh_leads' . ($type ? ' WHERE type = ?' : '') . ' ORDER BY id DESC LIMIT 200', $type ? [$type] : [])->fetchAll();
-        $selected = isset($_GET['id']) ? q('SELECT * FROM tbh_leads WHERE id = ?', [(int)$_GET['id']])->fetch() : null;
-        render('leads', ['title' => 'Talepler', 'list' => $list, 'selected' => $selected, 'type' => $type]);
-    }
-
     private static function ai(bool $post): never
     {
         $u = Auth::require('ai');
@@ -665,13 +677,18 @@ final class Admin
 
     private static function publish(bool $post): never
     {
-        Auth::require('publish');
-        if ($post) {
-            $r = Publish::trigger((string)($_POST['target'] ?? 'staging'));
-            flash($r['message'], $r['ok'] ? 'ok' : 'err');
+        $u = Auth::require('publish');
+        if ($post && ($_POST['action'] ?? '') === 'migrate') {
+            if ($u['role'] === 'admin') { $done = Migrator::run(); audit('migrate', 'schema', null, null, $done); flash(count($done) . ' veritabanı güncellemesi uygulandı.'); }
+            else flash('Veritabanını yalnızca yönetici güncelleyebilir.', 'err');
             redirect('/admin/yayinla');
         }
-        render('publish', ['title' => 'Yayınla', 'jobs' => q('SELECT b.*, u.name uname FROM tbh_build_jobs b LEFT JOIN tbh_users u ON u.id = b.triggered_by ORDER BY b.id DESC LIMIT 30')->fetchAll(), 'issues' => self::metaIssues()]);
+        if ($post) {
+            [$ok, $message] = Publish::notifySearchEngines();
+            flash($message, $ok ? 'ok' : 'err');
+            redirect('/admin/yayinla');
+        }
+        render('publish', ['title' => 'Yayın', 'built' => Publish::built(), 'changes' => Publish::pendingChanges(), 'pending' => Migrator::pending(), 'issues' => self::metaIssues()]);
     }
 
     private static function auditLog(): never

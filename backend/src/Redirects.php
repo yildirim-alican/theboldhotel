@@ -33,7 +33,7 @@ final class Redirects
     {
         if (!in_array($code, [301, 302, 410], true)) return 'Kod 301, 302 veya 410 olmalı.';
         if ($code !== 410 && !$target) return 'Hedef gerekli.';
-        $public = rtrim((string)env('PUBLIC_DIR', ''), '/');
+        $public = public_dir();
         if ($public !== '' && $source !== '/' && !str_contains($source, '..') && is_file($public . rtrim($source, '/') . '/index.html')) return 'Bu adreste yayında bir sayfa var; yönlendirilirse ziyaretçi o sayfayı göremez.';
         if ($target && rtrim($source, '/') === rtrim(parse_url($target, PHP_URL_PATH) ?? '', '/')) return 'Kaynak ve hedef aynı (döngü).';
         if ($target && q('SELECT 1 FROM tbh_redirects WHERE active = 1 AND source = ?', [parse_url($target, PHP_URL_PATH)])->fetch()) return 'Hedef başka bir yönlendirmenin kaynağı (zincir). Doğrudan son hedefi girin.';
