@@ -6,7 +6,7 @@ $menu = [
     'Özet' => [['/admin/', 'Özet', 'dashboard']],
     'Talepler' => [['/admin/talepler', 'Talepler', 'leads']],
     'Site içeriği' => [['/admin/sayfalar', 'Sayfalar', 'pages'], ['/admin/yapi', 'Menü ve sıralama', 'pages'], ['/admin/sss', 'Sık sorulanlar', 'pages'], ['/admin/medya', 'Görseller', 'media'], ['/admin/mekanlar', 'İstanbul simgeleri', 'landmarks']],
-    'Blog' => [['/admin/blog', 'Blog ve kampanyalar', 'posts']],
+    'Blog' => [['/admin/blog', 'Blog', 'posts']],
     'Odalar ve rezervasyon' => [['/admin/odalar', 'Odalar', 'rooms'], ['/admin/rezervasyon', 'Rezervasyon sistemi', 'channels'], ['/admin/kanallar', 'Satış kanalları', 'channels']],
     'Site sağlığı' => [['/admin/saglik', 'Rapor', 'dashboard'], ['/admin/404', 'Bulunamayan sayfalar', 'notfound'], ['/admin/yonlendirmeler', 'Yönlendirmeler', 'redirects'], ['/admin/ai-gorunurluk', 'Arama ve yapay zekâ', 'ai']],
     'Ayarlar' => [['/admin/ayarlar', 'Otel bilgileri', 'settings'], ['/admin/diller', 'Diller', 'settings'], ['/admin/entegrasyonlar', 'Bağlantılar', 'integrations'], ['/admin/kullanicilar', 'Kullanıcılar', 'users'], ['/admin/denetim', 'İşlem geçmişi', 'settings']],
@@ -86,6 +86,7 @@ input.switch{appearance:none;width:36px;height:20px;border-radius:999px;backgrou
 .cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));align-items:start}.cols>.card{margin:0}.cols h3,.visitors .card>h3{margin-top:0}
 .rank{list-style:none;margin:0;padding:0}.rank li{display:flex;justify-content:space-between;gap:10px;padding:5px 8px;margin-bottom:3px;border-radius:6px;background:linear-gradient(90deg,#f3ead3 var(--w),transparent var(--w))}.rank b{font-variant-numeric:tabular-nums}
 td form.row select{width:auto;min-width:130px}td form.row label{margin:0}
+.langbar{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);margin-bottom:18px}.langbar .tabs{flex:1;border:0;margin:0}.langadd{position:relative;flex:none;margin-bottom:4px}.langadd form{position:absolute;right:0;top:100%;z-index:10;display:grid;gap:4px;width:max-content;max-height:60vh;overflow:auto;margin-top:4px;padding:8px;background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--r);box-shadow:0 12px 30px -16px rgba(0,0,0,.4)}.langadd form .btn{justify-content:space-between}
 th.num,td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 details.menu{margin:0;display:inline-block;text-align:left}details.menu>summary{list-style:none}details.menu>div{display:grid;gap:6px;margin-top:6px}
 .sortable{list-style:none;margin:10px 0;padding:0}.sortable li{display:flex;gap:10px;align-items:center;padding:9px 12px;margin-bottom:6px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}.sortable li.drag{opacity:.5;border-style:dashed}

@@ -6,14 +6,21 @@ $lang = 'tr';
 foreach ($versions as $code => $v) if ($v['id'] === (int)($row['id'] ?? 0)) $lang = $code;
 $pretty = fn(array $m) => str_replace('-', ' ', $m['id']);
 ?>
-<header class="head"><div><p class="crumb"><a href="/admin/blog">Blog ve kampanyalar</a> /</p><h1><?= e($title) ?></h1></div>
+<header class="head"><div><p class="crumb"><a href="/admin/blog">Blog</a> /</p><h1><?= e($title) ?></h1></div>
   <?php if (!empty($row['slug']) && ($row['status'] ?? '') === 'published'): ?><a class="btn ghost" href="<?= e(TBH\Labels::site(TBH\SiteRepository::postUrl($lang, $row['slug']))) ?>" target="_blank" rel="noopener"><?= icon('eye') ?> Yazıyı görüntüle</a><?php endif ?></header>
 <?php if ($root): ?>
-<div class="row" style="margin-bottom:14px">
-  <?php foreach (['tr' => 'Türkçe', 'en' => 'İngilizce'] as $code => $name): if (!isset($versions[$code])) continue; $v = $versions[$code]; ?>
-    <a class="btn sm <?= $code === $lang ? '' : 'ghost' ?>" href="/admin/blog?id=<?= (int)$v['id'] ?>" <?= $code === $lang ? 'aria-current="page"' : '' ?>><?= icon('globe') ?> <?= $name ?> · <?= e($statuses[$v['status']]) ?></a>
-  <?php endforeach ?>
-  <?php if (!isset($versions['en']) && isset($versions['tr'])): ?><form method="post" style="margin:0"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$versions['tr']['id'] ?>"><button class="btn sm ghost" name="action" value="translate"><?= icon('plus') ?> İngilizce sürüm ekle</button></form><?php endif ?>
+<div class="langbar">
+  <nav class="tabs" aria-label="Yazının dilleri">
+    <?php foreach ($languages as $code => $l): if (!isset($versions[$code])) continue; ?>
+      <a class="<?= $code === $lang ? 'on' : '' ?>" href="/admin/blog?id=<?= (int)$versions[$code]['id'] ?>" <?= $code === $lang ? 'aria-current="page"' : '' ?>><?= e($l['name']) ?></a>
+    <?php endforeach ?>
+  </nav>
+  <?php $missing = array_diff_key($languages, $versions); if ($missing && isset($versions['tr'])): ?>
+  <details class="menu langadd"><summary class="btn sm ghost"><?= icon('plus') ?> Dil ekle</summary>
+    <form method="post"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$versions['tr']['id'] ?>"><input type="hidden" name="action" value="translate">
+      <?php foreach ($missing as $code => $l): ?><button class="btn sm ghost" name="to" value="<?= e($code) ?>"><?= e($l['name']) ?><?php if (!$l['active']): ?> <span class="muted">sitede kapalı</span><?php endif ?></button><?php endforeach ?>
+    </form></details>
+  <?php endif ?>
 </div>
 <?php endif ?>
 <form method="post" class="split" id="postform">
