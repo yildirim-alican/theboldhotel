@@ -2,6 +2,7 @@
 // Blog / kampanya kartı — blog listesi, anasayfa "Günlük" bölümü ve yazı sayfası önerilerinde aynı kalıp.
 // variant="feature": altın oranlı yatay vitrin kartı (görsel 1.618 : metin 1).
 import Picture from './Picture.astro';
+import { shows } from '../lib/data';
 import { kindLabel, campaignState, fmtRange } from '../lib/posts';
 import { readingMinutes } from '../lib/content';
 interface Props { post: any; lang: string; variant?: 'default' | 'feature'; eager?: boolean; level?: 'h2' | 'h3'; }
@@ -15,16 +16,16 @@ const feature = variant === 'feature';
 <article class:list={['card pc', { 'pc--feature': feature, 'pc--ended': st === 'ended' }]} data-kind={p.kind} data-reveal>
   <div class="card__media pc__media">
     <Picture id={p.cover} lang={lang} eager={eager} decorative sizes={feature ? '(min-width: 900px) 62vw, 100vw' : '(min-width: 1024px) 31vw, (min-width: 640px) 50vw, 100vw'} />
-    <span class="pc__kind">{kindLabel(p.kind, lang)}</span>
+    {shows('blog.kind') && <span class="pc__kind">{kindLabel(p.kind, lang)}</span>}
   </div>
   <div class="card__body">
     <p class="card__meta">
       {st === 'ended' && <span class="pc__state">{tr ? 'Sona erdi' : 'Ended'}</span>}
       {st === 'upcoming' && <span class="pc__state">{tr ? 'Yakında' : 'Coming soon'}</span>}
-      <span>{meta}</span>
+      {shows('blog.meta') && <span>{meta}</span>}
     </p>
     <H class="card__title"><a href={p.url}>{p.title}</a></H>
-    <p class="pc__d">{p.description}</p>
+    {shows('blog.summary') && <p class="pc__d">{p.description}</p>}
     <span class="link" aria-hidden="true"><span>{p.kind === 'campaign' ? (tr ? 'Kampanyayı incele' : 'View offer') : (tr ? 'Yazıyı oku' : 'Read article')}</span></span>
   </div>
 </article>

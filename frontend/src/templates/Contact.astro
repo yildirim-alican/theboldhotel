@@ -4,7 +4,7 @@ import MapFacade from '../components/MapFacade.astro';
 import LeadForm from '../components/LeadForm.astro';
 import FAQ from '../components/FAQ.astro';
 import BrandIcon from '../components/BrandIcon.astro';
-import { pageText, pathFor, settings as S } from '../lib/data';
+import { pageText, pathFor, settings as S, faqsFor, shows } from '../lib/data';
 import { t } from '../i18n/ui';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('contact', lang);
@@ -20,6 +20,7 @@ const channels = [
   <button type="button" class="btn btn--filled btn--arrow" data-open-booking data-loc="contact_hero">{t(lang, 'cta.check')}</button>
 </PageHero>
 
+{shows('contact.channels') && (
 <section class="sec sec--tight on-stone">
   <div class="wrap bento">
     {channels.map((c) => (
@@ -31,6 +32,7 @@ const channels = [
     ))}
   </div>
 </section>
+)}
 
 <section class="sec sec--tight on-stone-low">
   <div class="wrap split split--even">
@@ -38,11 +40,13 @@ const channels = [
       <h2 class="title-md">{tr ? 'Size nasıl yardımcı olabiliriz?' : 'How can we help?'}</h2>
       <LeadForm lang={lang} type="contact" />
     </div>
+    {shows('contact.map') && (
     <MapFacade lang={lang} compact />
+    )}
   </div>
 </section>
 
-<section class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>
+{faqsFor(routeKey).length > 0 && <section class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>}
 <style>
   .ch__i { --bi: 1.6rem; color: var(--ink); }
   .ch { text-decoration: none; align-items: center; text-align: center; gap: var(--space-2); }

@@ -3,7 +3,7 @@ import SectionHead from '../components/SectionHead.astro';
 import PageHero from '../components/PageHero.astro';
 import MapFacade from '../components/MapFacade.astro';
 import FAQ from '../components/FAQ.astro';
-import { pageText, places, pathFor, settings as S } from '../lib/data';
+import { pageText, places, pathFor, settings as S, faqsFor, shows } from '../lib/data';
 import { t } from '../i18n/ui';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('location', lang);
@@ -28,12 +28,15 @@ const steps = tr ? [
 <section class="sec sec--tight on-stone">
   <div class="wrap loc">
     <MapFacade lang={lang} />
+    {shows('location.walk') && (
     <ol class="walk walk--row" role="list">
       {walk.map((p) => <li><strong>~{p.walk_min}<small>{tr ? 'dk' : 'min'}</small></strong><span>{p[lang]}</span></li>)}
     </ol>
+    )}
   </div>
 </section>
 
+{shows('location.transport') && (
 <section class="sec on-marble">
   <div class="wrap">
     <SectionHead title={tr ? 'Otele nasıl gelinir?' : 'How do I get to the hotel?'} />
@@ -42,8 +45,9 @@ const steps = tr ? [
     </ol>
   </div>
 </section>
+)}
 
-<section class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>
+{faqsFor(routeKey).length > 0 && <section class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>}
 <style>
   .loc { display: grid; gap: var(--space-7); justify-items: center; }
   .loc :global(.mf) { inline-size: min(100%, 64rem); }

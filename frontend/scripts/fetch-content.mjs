@@ -19,6 +19,7 @@ for (const k of ['settings', 'languages', 'routes', 'pages', 'rooms']) if (!site
 fs.writeFileSync(path.join(out, 'site.json'), JSON.stringify(site, null, 2));
 fs.writeFileSync(path.join(out, 'redirects.json'), JSON.stringify(await get('redirects'), null, 2));
 fs.writeFileSync(path.join(out, 'posts.json'), JSON.stringify(await get('posts'), null, 2));
+fs.writeFileSync(path.join(out, 'posts.en.json'), JSON.stringify(await get('posts-en'), null, 2));
 const uploads = await applyPanelMedia(path.resolve(import.meta.dirname, '..'), await get('media'), async (id) => {
   const r = await fetch(`${base.replace(/\/$/, '')}/api/export?what=upload&id=${encodeURIComponent(id)}`, { headers: { Authorization: `Bearer ${token}` } });
   if (!r.ok) throw new Error(`export upload ${id}: HTTP ${r.status}`);

@@ -18,7 +18,7 @@
   <form method="post"><?= csrf_field() ?><input type="hidden" name="id" value="<?= e($s['id']) ?>">
     <label for="status">Durum</label><select id="status" name="status"><?php foreach ($st as $k => $v): ?><option value="<?= $k ?>" <?= $s['status'] === $k ? 'selected' : '' ?>><?= $v ?></option><?php endforeach ?></select>
     <label for="notes">Notlar</label><textarea id="notes" name="notes"><?= e($s['notes']) ?></textarea>
-    <p class="row"><button class="btn gold" type="submit">Kaydet</button>
+    <p class="row"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button>
       <button class="btn ghost" name="anonymize" value="1" onclick="return confirm('Kişisel veriler kalıcı olarak silinecek. Emin misiniz?')">KVKK: anonimleştir</button></p>
   </form>
 </div>

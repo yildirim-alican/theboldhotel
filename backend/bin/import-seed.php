@@ -11,7 +11,8 @@ $dir = rtrim($argv[1] ?? __DIR__ . '/../../frontend/src/data/seed', '/');
 $site = json_decode(file_get_contents("$dir/site.json"), true, 512, JSON_THROW_ON_ERROR);
 $media = json_decode(file_get_contents("$dir/media.json"), true, 512, JSON_THROW_ON_ERROR);
 SiteRepository::import($site, $media);
-if (is_file("$dir/posts.json")) SiteRepository::importPosts(json_decode(file_get_contents("$dir/posts.json"), true, 512, JSON_THROW_ON_ERROR));
+// Önce Türkçe yazılar: İngilizce sürümler onlara bağlanır.
+foreach (['posts.json', 'posts.en.json'] as $f) if (is_file("$dir/$f")) SiteRepository::importPosts(json_decode(file_get_contents("$dir/$f"), true, 512, JSON_THROW_ON_ERROR));
 
 // Diğer diller: tanımlı ama pasif (panel > Diller'den açılır)
 $more = [

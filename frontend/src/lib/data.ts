@@ -61,7 +61,8 @@ import policiesSeed from '../data/seed/policies.json';
 const genPosts = import.meta.glob('../data/generated/posts.json', { eager: true, import: 'default' });
 export const posts: any[] = ((Object.values(genPosts)[0] as any[]) ?? postsSeed).slice().sort((a, b) => (a.published < b.published ? 1 : -1));
 import postsEnSeed from '../data/seed/posts.en.json';
-export const postsEn: any[] = (postsEnSeed as any[]).slice().sort((a, b) => (a.published < b.published ? 1 : -1));
+const genPostsEn = import.meta.glob('../data/generated/posts.en.json', { eager: true, import: 'default' });
+export const postsEn: any[] = ((Object.values(genPostsEn)[0] as any[]) ?? postsEnSeed).slice().sort((a, b) => (a.published < b.published ? 1 : -1));
 export const postsFor = (lang: string): any[] => (lang === 'en' ? postsEn : posts);
 /** Bir Türkçe yazının İngilizce karşılığı (yoksa undefined) ve tersi. */
 export const enOfTr = (slug: string) => postsEn.find((p) => p.tr_slug === slug);
@@ -90,4 +91,6 @@ export function breadcrumb(key: string, lang: string): Crumb[] {
   }));
 }
 
-export const faqsFor = (key: string) => faqs.filter((f) => f.pages.includes(key));
+/** Panelde (sayfa düzenleme → Sayfa yapısı) kapatılan bölüm ve kart bilgileri: "şablon.bölüm". */
+export const shows = (block: string): boolean => !(settings.page_hidden ?? []).includes(block);
+export const faqsFor = (key: string) => (shows(`${routeByKey(key)?.template}.faq`) ? faqs.filter((f) => f.pages.includes(key)) : []);

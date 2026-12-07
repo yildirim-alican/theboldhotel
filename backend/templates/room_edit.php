@@ -33,13 +33,13 @@
     <input type="hidden" name="images_sent" value="1">
     <ul class="thumbs sortable" data-sortable="grid"><?php foreach ($images as $m): ?>
       <li draggable="true"><img src="<?= e($m['src']) ?>" alt="<?= e($m['id']) ?>" loading="lazy" width="160" height="107">
-        <span class="row"><label class="check"><input type="checkbox" name="images[]" value="<?= e($m['id']) ?>" aria-label="<?= e($m['id']) ?> göster" <?= $m['pos'] ? 'checked' : '' ?>> göster</label><button type="button" class="btn sm ghost" data-move="-1" aria-label="Öne al">←</button><button type="button" class="btn sm ghost" data-move="1" aria-label="Geriye al">→</button></span></li>
+        <span class="row"><label class="check"><input type="checkbox" name="images[]" value="<?= e($m['id']) ?>" aria-label="<?= e($m['id']) ?> göster" <?= $m['pos'] ? 'checked' : '' ?>> göster</label><button type="button" class="btn icon ghost" data-move="-1" aria-label="Öne al"><?= icon('left') ?></button><button type="button" class="btn icon ghost" data-move="1" aria-label="Geriye al"><?= icon('right') ?></button></span></li>
     <?php endforeach ?></ul>
   </div>
   <?php endif ?>
-  <p class="actions"><button class="btn gold" type="submit">Kaydet</button></p>
+  <p class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></p>
 </form>
-<div><?php require __DIR__ . '/connections.php'; ?>
+<div><?php $template = 'room'; $action = '/admin/odalar'; $hiddenFields = ['id' => $id, 'lang' => $lang]; require __DIR__ . '/blocks.php'; require __DIR__ . '/connections.php'; ?>
 <?php if ($full): ?><form method="post" action="/admin/odalar" class="card" onsubmit="return confirm('Oda siteden kaldırılacak ve bilgileri silinecek. Devam edilsin mi?')">
   <?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= e($id) ?>">
   <h2>Odayı kaldır</h2><p class="hint">Sayfa adresi Odalar sayfasına yönlendirilir. Rezervasyon kodu <a href="/admin/rezervasyon">Rezervasyon sistemi</a> ekranından girilir.</p>

@@ -13,6 +13,6 @@
   <tr><th>Eski adres</th><th>Yeni adres</th><th>Tür</th><th>Kullanım</th><th>Son</th><th>Not</th><th></th></tr>
   <?php foreach ($list as $r): ?>
   <tr style="<?= $r['active'] ? '' : 'opacity:.45' ?>"><td><?= e($r['source']) ?><?= $r['is_regex'] ? ' <span class="pill">toplu kural</span>' : '' ?></td><td><?= e($r['target'] ?? '—') ?></td><td><?= [301 => 'Kalıcı', 302 => 'Geçici', 410 => 'Kaldırıldı'][(int)$r['code']] ?? '' ?></td><td><?= e($r['hits']) ?></td><td class="muted"><?= e($r['last_hit_at']) ?></td><td class="muted"><?= e($r['note']) ?></td>
-    <td><?php if ($r['active']): ?><form method="post"><?= csrf_field() ?><button class="btn sm ghost" name="delete" value="<?= e($r['id']) ?>">Kapat</button></form><?php endif ?></td></tr>
+    <td><?php if ($r['active']): ?><form method="post"><?= csrf_field() ?><button class="btn icon danger" name="delete" value="<?= e($r['id']) ?>" title="Yönlendirmeyi kapat" aria-label="Yönlendirmeyi kapat"><?= icon('trash') ?></button></form><?php endif ?></td></tr>
   <?php endforeach ?>
 </table>

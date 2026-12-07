@@ -101,6 +101,7 @@ final class Api
             'media' => SiteRepository::exportMedia(),
             'redirects' => Redirects::all(),
             'posts' => SiteRepository::exportPosts(),
+            'posts-en' => SiteRepository::exportPosts('en'),
             default => SiteRepository::export(),
         });
     }

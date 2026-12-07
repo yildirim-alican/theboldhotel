@@ -309,6 +309,10 @@ final class Admin
         $key = (string)($_GET['key'] ?? $_POST['key'] ?? '');
         $lang = (string)($_GET['lang'] ?? $_POST['lang'] ?? 'tr');
         if ($u['role'] === 'translator' && $lang !== $u['translator_lang']) { http_response_code(403); exit('Yalnızca atandığınız dili düzenleyebilirsiniz.'); }
+        if ($post && $key && ($_POST['action'] ?? '') === 'blocks') {
+            if ($u['role'] !== 'translator') { Structure::saveBlocks((string)q('SELECT template FROM tbh_routes WHERE route_key = ?', [$key])->fetchColumn(), (array)($_POST['show'] ?? [])); flash('Sayfa yapısı kaydedildi. Siteye yansıması için Yayınla.'); }
+            redirect('/admin/sayfalar?key=' . rawurlencode($key) . '&lang=' . rawurlencode($lang));
+        }
         if ($post && $key) {
             $f = fn($k, $max) => mb_substr(trim((string)($_POST[$k] ?? '')), 0, $max);
             $new = ['title' => $f('title', 120), 'description' => $f('description', 320), 'h1' => $f('h1', 200), 'summary' => $f('summary', 2000), 'status' => in_array($_POST['status'] ?? '', ['draft', 'llm', 'reviewed', 'approved'], true) ? $_POST['status'] : 'draft'];
@@ -340,7 +344,7 @@ final class Admin
             $row = q('SELECT * FROM tbh_page_translations WHERE route_key = ? AND lang = ?', [$key, $lang])->fetch() ?: [];
             $src = q('SELECT * FROM tbh_page_translations WHERE route_key = ? AND lang = "tr"', [$key])->fetch() ?: [];
             $slug = q('SELECT slug FROM tbh_route_slugs WHERE route_key = ? AND lang = ?', [$key, $lang])->fetchColumn();
-            render('page_edit', ['conn' => self::connections($key), 'title' => Labels::route($key), 'key' => $key, 'lang' => $lang, 'row' => $row, 'src' => $src, 'langs' => $langs, 'slug' => $slug]);
+            render('page_edit', ['tpl' => (string)q('SELECT template FROM tbh_routes WHERE route_key = ?', [$key])->fetchColumn(), 'conn' => self::connections($key), 'title' => Labels::route($key), 'key' => $key, 'lang' => $lang, 'row' => $row, 'src' => $src, 'langs' => $langs, 'slug' => $slug]);
         }
         render('pages', ['title' => 'Sayfalar', 'rows' => self::pageMap($langs)]);
     }
@@ -396,6 +400,11 @@ final class Admin
         $action = (string)($_POST['action'] ?? '');
         if ($post && $action !== '') {
             if ($u['role'] === 'translator') { flash('Bu işlem için yetkiniz yok.', 'err'); redirect('/admin/odalar'); }
+            if ($action === 'blocks') {
+                Structure::saveBlocks('room', (array)($_POST['show'] ?? []));
+                flash('Oda sayfası yapısı kaydedildi. Siteye yansıması için Yayınla.');
+                redirect('/admin/odalar?id=' . rawurlencode($id) . '&lang=' . rawurlencode($lang));
+            }
             if ($action === 'sort') { Structure::reorderRooms(array_values(array_filter((array)($_POST['order'] ?? []), 'is_string'))); flash('Oda sırası kaydedildi.'); }
             if ($action === 'delete' && Structure::deleteRoom($id)) flash('Oda kaldırıldı. Eski adresi Odalar sayfasına yönlendirildi.');
             if ($action === 'add') {

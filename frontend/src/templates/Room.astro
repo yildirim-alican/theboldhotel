@@ -5,7 +5,7 @@ import RoomCard from '../components/RoomCard.astro';
 import PageHero from '../components/PageHero.astro';
 import FAQ from '../components/FAQ.astro';
 import SectionHead from '../components/SectionHead.astro';
-import { rooms, hotelAmenities, pathFor, settings as S } from '../lib/data';
+import { rooms, hotelAmenities, pathFor, settings as S, faqsFor, shows } from '../lib/data';
 import { roomFacts, roomAmenities, bedLabel, occupancyLabel } from '../lib/rooms';
 import { t } from '../i18n/ui';
 const { lang, room: roomId, routeKey } = Astro.props as { lang: string; room: string; routeKey: string };
@@ -30,7 +30,7 @@ const others = rooms.filter((x) => x.id !== roomId).sort((a, b) => (b.images.len
       <div class="stack" style="--stack: var(--space-8)">
         <div>
           <h2 class="visually-hidden">{t(lang, 'facts')}</h2>
-          <table class="facts">
+          <table class="facts" hidden={!shows('room.facts')}>
             <caption class="visually-hidden">{tx.name} – {t(lang, 'facts')}</caption>
             <tbody>
               {r.size_m2 && <tr><th scope="row">{t(lang, 'size')}</th><td>{r.size_m2} m²</td></tr>}
@@ -42,11 +42,14 @@ const others = rooms.filter((x) => x.id !== roomId).sort((a, b) => (b.images.len
             </tbody>
           </table>
         </div>
+        {shows('room.amenities') && (
         <div>
           <SectionHead align="start" title={tr ? 'Odada ve otelde' : 'In the room and hotel'} />
           <ul class="list-check">{roomAmenities(r, lang).map((a) => <li>{a}</li>)}{hotelAmenities.map((a) => <li>{a[lang]}</li>)}</ul>
         </div>
+        )}
       </div>
+      {shows('room.availability') && (
       <aside class="panel panel--sticky on-marble" aria-label={tr ? 'Müsaitlik' : 'Availability'}>
         <p class="panel__title">{tr ? 'Müsaitlik' : 'Availability'}</p>
         <form class="bc-form" data-room-search data-room={r.id}>
@@ -58,17 +61,20 @@ const others = rooms.filter((x) => x.id !== roomId).sort((a, b) => (b.images.len
         <p class="muted bc-note">{tr ? 'Bu oda doluysa uygun müsait odaları gösteririz.' : 'If this room is sold out, we show available alternatives.'}</p>
         <a href={`tel:${S.phone}`} data-track="click_call" data-loc="room">{S.phone_display}</a>
       </aside>
+      )}
     </div>
   </section>
 
-  <section class="sec on-stone-low"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>
+  {faqsFor(routeKey).length > 0 && <section class="sec on-stone-low"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>}
 
+  {shows('room.others') && (
   <section class="sec on-stone">
     <div class="wrap">
       <SectionHead title={tr ? 'Diğer odalar' : 'Other rooms'} />
       <div class="grid-cards">{others.map((o) => <RoomCard room={o} lang={lang} />)}</div>
     </div>
   </section>
+  )}
 </article>
 <style>
   .gallery { display: grid; gap: var(--space-3); grid-template-columns: 1fr; }

@@ -10,21 +10,61 @@ final class Posts
 
     public static function screen(bool $post): never
     {
-        Auth::require('posts');
+        $u = Auth::require('posts');
         $id = (int)($_GET['id'] ?? $_POST['id'] ?? 0);
+        $action = (string)($_POST['action'] ?? '');
+        if ($post && $action !== '' && $u['role'] === 'translator' && $action === 'delete') { flash('Silme yetkiniz yok.', 'err'); redirect('/admin/blog'); }
+        if ($post && $action === 'delete') self::delete($id);
+        if ($post && $action === 'translate') self::translate($id);
         if ($post) self::save($id);
         if (isset($_GET['id'])) {
             $row = $id ? (q('SELECT * FROM tbh_posts WHERE id = ?', [$id])->fetch() ?: []) : ['kind' => 'guide', 'status' => 'draft', 'lang' => 'tr'];
-            render('post_edit', ['title' => $id ? 'Yazıyı düzenle' : 'Yeni yazı', 'row' => $row, 'kinds' => self::KINDS, 'statuses' => self::STATUS,
+            $root = (int)($row['translation_of'] ?? 0) ?: $id;
+            $byLang = [];
+            if ($root) foreach (q('SELECT id, lang, status FROM tbh_posts WHERE id = ? OR translation_of = ?', [$root, $root]) as $v) $byLang[$v['lang']] = ['id' => (int)$v['id'], 'status' => $v['status']];
+            render('post_edit', ['versions' => $byLang, 'root' => $root, 'title' => $id ? 'Yazıyı düzenle' : 'Yeni yazı', 'row' => $row, 'kinds' => self::KINDS, 'statuses' => self::STATUS,
                 'media' => array_values(array_filter(q('SELECT id, folder FROM tbh_media ORDER BY folder = "uploads" DESC, folder, id')->fetchAll(), fn($m) => Labels::hasMedia($m['id'], $m['folder']))),
                 'rooms' => q('SELECT r.id, t.name FROM tbh_rooms r LEFT JOIN tbh_room_translations t ON t.room_id = r.id AND t.lang = "tr" ORDER BY r.sort')->fetchAll()]);
         }
         render('posts', ['title' => 'Blog', 'kinds' => self::KINDS, 'statuses' => self::STATUS,
-            'list' => q('SELECT id, slug, kind, title, status, valid_from, valid_to, published_at, updated_at FROM tbh_posts ORDER BY FIELD(kind, "campaign", "announcement", "guide"), COALESCE(published_at, updated_at) DESC')->fetchAll()]);
+            'list' => q('SELECT id, slug, kind, lang, translation_of, title, status, valid_from, valid_to, published_at, updated_at FROM tbh_posts ORDER BY FIELD(kind, "campaign", "announcement", "guide"), COALESCE(published_at, updated_at) DESC')->fetchAll()]);
+    }
+
+    /** Türkçe yazının İngilizce taslağını açar: görsel, tür, tarih ve bağlantılar taşınır; metin çevrilmek üzere kopyalanır. */
+    private static function translate(int $id): never
+    {
+        $src = q("SELECT * FROM tbh_posts WHERE id = ? AND lang = 'tr'", [$id])->fetch();
+        if (!$src) redirect('/admin/blog');
+        $existing = (int)q("SELECT id FROM tbh_posts WHERE translation_of = ? AND lang = 'en'", [$id])->fetchColumn();
+        if ($existing) redirect('/admin/blog?id=' . $existing);
+        q("INSERT INTO tbh_posts (slug, kind, lang, translation_of, title, seo_title, description, cluster, body, cover, related_route, related_room, valid_from, valid_to, promo_code, status)
+           VALUES (?,?,'en',?,?,'','',?,?,?,?,?,?,?,?,'draft')",
+            [mb_substr($src['slug'], 0, 170) . '-en-taslak', $src['kind'], $id, $src['title'], $src['cluster'], $src['body'], $src['cover'], $src['related_route'], $src['related_room'], $src['valid_from'], $src['valid_to'], $src['promo_code']]);
+        $new = (int)db()->lastInsertId();
+        audit('create', 'post', (string)$new, null, ['translation_of' => $id]);
+        flash('İngilizce taslak açıldı. Başlığı ve metni İngilizceye çevirip yayınlayın; sayfa adresi İngilizce başlıktan oluşur.');
+        redirect('/admin/blog?id=' . $new);
+    }
+
+    private static function delete(int $id): never
+    {
+        $old = q('SELECT slug, lang, status, title FROM tbh_posts WHERE id = ?', [$id])->fetch();
+        if ($old) {
+            // Yayındaki adres boşa düşmesin: blog sayfasına yönlendirilir.
+            if ($old['status'] === 'published') q('INSERT IGNORE INTO tbh_redirects (source, target, code, note) VALUES (?,?,301,?)', [SiteRepository::postUrl($old['lang'], $old['slug']), Labels::path('blog', $old['lang']), 'Silinen yazı']);
+            q('DELETE FROM tbh_posts WHERE id = ?', [$id]);
+            audit('delete', 'post', (string)$id, ['title' => $old['title']]);
+            flash('Yazı silindi. Siteye yansıması için Yayınla.');
+        }
+        redirect('/admin/blog');
     }
 
     private static function save(int $id): never
     {
+        $current = $id ? q('SELECT p.lang, p.translation_of, p.slug, t.title AS source_title FROM tbh_posts p LEFT JOIN tbh_posts t ON t.id = p.translation_of WHERE p.id = ?', [$id])->fetch() : false;
+        $lang = $current['lang'] ?? 'tr';
+        // Taslak çeviri adresi, İngilizce başlık yazılınca başlıktan yeniden üretilir.
+        if ($current && str_ends_with((string)($_POST['slug'] ?? ''), '-en-taslak') && trim((string)($_POST['title'] ?? '')) !== $current['source_title']) $_POST['slug'] = '';
         $s = fn(string $k, int $max) => mb_substr(trim((string)($_POST[$k] ?? '')), 0, $max);
         $date = fn(string $k) => preg_match('/^\d{4}-\d{2}-\d{2}$/', $s($k, 10)) ? $s($k, 10) : null;
         $slug = trim(preg_replace('/[^a-z0-9-]+/', '-', strtr(mb_strtolower($s('slug', 190) ?: $s('title', 190)), ['ç' => 'c', 'ğ' => 'g', 'ı' => 'i', 'ö' => 'o', 'ş' => 's', 'ü' => 'u', 'â' => 'a', 'î' => 'i'])), '-');
@@ -32,13 +72,13 @@ final class Posts
         $status = array_key_exists($_POST['status'] ?? '', self::STATUS) ? $_POST['status'] : 'draft';
         $data = [
             'slug' => $slug, 'kind' => $kind, 'title' => $s('title', 200), 'seo_title' => $s('seo_title', 120), 'description' => $s('description', 320),
-            'tags' => $s('tags', 300) ?: null,
+            'tags' => $s('tags', 300) ?: null, 'summary' => $s('summary', 600) ?: null,
             'body' => self::sanitize(str_replace("\r\n", "\n", (string)($_POST['body'] ?? ''))), 'cover' => $s('cover', 120) ?: null, 'related_room' => $s('related_room', 30) ?: null,
             'valid_from' => $date('valid_from'), 'valid_to' => $date('valid_to'), 'promo_code' => $s('promo_code', 60) ?: null, 'terms' => $s('terms', 3000) ?: null, 'status' => $status,
         ];
         // Boş bırakılan arama başlığı, açıklaması ve etiketler yazıdan üretilir.
         if ($data['title'] !== '') {
-            $data['seo_title'] = $data['seo_title'] ?: Seo::title($data['title']);
+            $data['seo_title'] = $data['seo_title'] ?: Seo::title($data['title'], $lang);
             $data['description'] = $data['description'] ?: Seo::description($data['body']);
             $data['tags'] = $data['tags'] ?: Seo::tags($data['title'], $data['body']);
         }
@@ -49,6 +89,7 @@ final class Posts
         }
         $errors = [];
         if ($slug === '' || $data['title'] === '') $errors[] = 'Başlık zorunlu.';
+        if ($status === 'published' && $lang !== 'tr' && $current && $data['title'] === $current['source_title']) $errors[] = 'Başlık henüz çevrilmemiş.';
         if ($kind === 'campaign' && !$data['valid_to']) $errors[] = 'Kampanyalar için bitiş tarihi zorunlu (süresi geçen kampanya otomatik "sona erdi" olur).';
         if ($data['valid_from'] && $data['valid_to'] && $data['valid_to'] < $data['valid_from']) $errors[] = 'Bitiş tarihi başlangıçtan önce olamaz.';
         if ($status === 'published' && (!meta_len_ok($data['seo_title'], 'title') || !meta_len_ok($data['description'], 'description'))) $errors[] = 'Yayın için arama başlığı 50–60, açıklama 140–160 karakter olmalı.';
@@ -57,13 +98,13 @@ final class Posts
         if ($errors) { flash(implode(' ', $errors), 'err'); $_SESSION['post_draft'] = $data + ['id' => $id]; redirect('/admin/blog?id=' . $id); }
         if ($id) {
             $old = q('SELECT slug, status, published_at FROM tbh_posts WHERE id = ?', [$id])->fetch();
-            q('UPDATE tbh_posts SET slug=?, kind=?, title=?, seo_title=?, description=?, tags=?, body=?, cover=?, related_room=?, valid_from=?, valid_to=?, promo_code=?, terms=?, status=?, published_at = COALESCE(published_at, IF(? = "published", NOW(), NULL)) WHERE id = ?',
+            q('UPDATE tbh_posts SET slug=?, kind=?, title=?, seo_title=?, description=?, tags=?, summary=?, body=?, cover=?, related_room=?, valid_from=?, valid_to=?, promo_code=?, terms=?, status=?, published_at = COALESCE(published_at, IF(? = "published", NOW(), NULL)) WHERE id = ?',
                 [...array_values($data), $status, $id]);
             if ($old && $old['slug'] !== $slug && $old['status'] === 'published') {
-                q('INSERT IGNORE INTO tbh_redirects (source, target, code, note) VALUES (?,?,301,?)', ["/the-bold-hotel/{$old['slug']}/", "/the-bold-hotel/$slug/", 'Yazı adresi değişikliği (otomatik)']);
+                q('INSERT IGNORE INTO tbh_redirects (source, target, code, note) VALUES (?,?,301,?)', [SiteRepository::postUrl($lang, $old['slug']), SiteRepository::postUrl($lang, $slug), 'Yazı adresi değişikliği (otomatik)']);
             }
         } else {
-            q('INSERT INTO tbh_posts (slug, kind, title, seo_title, description, tags, body, cover, related_room, valid_from, valid_to, promo_code, terms, status, published_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?, IF(? = "published", NOW(), NULL))',
+            q('INSERT INTO tbh_posts (slug, kind, title, seo_title, description, tags, summary, body, cover, related_room, valid_from, valid_to, promo_code, terms, status, published_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?, IF(? = "published", NOW(), NULL))',
                 [...array_values($data), $status]);
             $id = (int)db()->lastInsertId();
         }

@@ -32,6 +32,18 @@ final class Health
         $old = $last === '' || strtotime($last) < strtotime('-45 days');
         $add('İçerik', $old ? 'warn' : 'ok', 'Blog güncelliği', $last !== '' ? 'Son yazı: ' . Labels::when(substr($last, 0, 10)) . ($old ? '. Yeni bir yazı zamanı.' : '.') : 'Henüz yayınlanmış yazı yok.', '/admin/blog?id=0', 'Yazı ekle');
 
+        // Veri bağlantıları: kayıtlar arasındaki kopukluklar siteye boşluk veya yanlış bağlantı olarak yansır.
+        foreach ([
+            ['Yazı kapak görselleri', "SELECT COUNT(*) FROM tbh_posts p LEFT JOIN tbh_media m ON m.id = p.cover WHERE p.status = 'published' AND m.id IS NULL", '%d yayındaki yazının kapak görseli yok.', '/admin/blog'],
+            ['Yazı dil sürümleri', "SELECT COUNT(*) FROM tbh_posts p JOIN tbh_posts t ON t.id = p.translation_of WHERE p.status = 'published' AND t.status <> 'published'", '%d çeviri yayında ama Türkçe aslı yayında değil.', '/admin/blog'],
+            ['Oda fotoğrafları', 'SELECT COUNT(*) FROM tbh_rooms r WHERE NOT EXISTS (SELECT 1 FROM tbh_room_media m WHERE m.room_id = r.id)', '%d odanın fotoğrafı yok.', '/admin/odalar'],
+            ['Sık sorulanların yeri', 'SELECT COUNT(*) FROM tbh_faqs f WHERE NOT EXISTS (SELECT 1 FROM tbh_faq_pages p WHERE p.faq_id = f.id)', '%d soru hiçbir sayfada görünmüyor.', '/admin/sss'],
+            ['Hedef soruların sayfaları', 'SELECT COUNT(*) FROM tbh_keywords k WHERE NOT EXISTS (SELECT 1 FROM tbh_routes r WHERE r.route_key = k.target_route)', '%d hedef soru olmayan bir sayfayı gösteriyor.', '/admin/ai-gorunurluk'],
+        ] as [$title, $sql, $text, $link]) {
+            $c = $n($sql);
+            $add('Veri bağlantıları', $c ? 'warn' : 'ok', $title, $c ? sprintf($text, $c) : 'Bağlantılar tutarlı.', $link, 'Aç');
+        }
+
         $c = $n('SELECT COUNT(*) FROM tbh_not_found_log WHERE last_seen > NOW() - INTERVAL 7 DAY');
         $add('Ziyaretçi deneyimi', $c > 20 ? 'bad' : ($c ? 'warn' : 'ok'), 'Bulunamayan sayfalar (7 gün)', $c ? "$c farklı adres açılamadı." : 'Kırık adres kaydı yok.', '/admin/404', 'Listeyi aç');
         $job = q('SELECT status, target, created_at FROM tbh_build_jobs ORDER BY id DESC LIMIT 1')->fetch();

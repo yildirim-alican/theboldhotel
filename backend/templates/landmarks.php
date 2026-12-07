@@ -8,10 +8,10 @@
     <td><b><?= e($l['name'] ?? $l['id']) ?></b><br><span class="muted"><?= e($l['district'] ?? '') ?></span></td>
     <td><?= e($arts[$l['art']] ?? $l['art']) ?></td>
     <td><?= $l['verified'] ? '<span class="pill good">doğrulandı</span>' : '<span class="pill bad">doğrulanmadı</span>' ?></td>
-    <td><a class="btn sm ghost" href="?id=<?= e(rawurlencode($l['id'])) ?>">Düzenle</a></td></tr>
+    <td class="acts"><a class="btn sm ghost" href="?id=<?= e(rawurlencode($l['id'])) ?>"><?= icon('edit') ?> Düzenle</a><form method="post" onsubmit="return confirm('Bu simge silinsin mi?')"><?= csrf_field() ?><button class="btn icon danger" name="delete" value="<?= e($l['id']) ?>" title="Sil" aria-label="Sil"><?= icon('trash') ?></button></form></td></tr>
   <?php endforeach ?>
 </table>
-<p><a class="btn gold" href="?id=yeni-simge">+ Yeni simge</a></p>
+<p><a class="btn gold" href="?id=yeni-simge"><?= icon('plus') ?> Yeni simge</a></p>
 
 <?php if ($edit): $r = $edit['row']; ?>
 <form method="post" class="card">
@@ -37,7 +37,7 @@
   </div>
   <label for="t-<?= e($l['code']) ?>">Kısa not</label><input id="t-<?= e($l['code']) ?>" type="text" name="note[<?= e($l['code']) ?>]" value="<?= e($t['note'] ?? '') ?>" maxlength="240">
   <?php endforeach ?>
-  <p class="row"><button class="btn gold" type="submit">Kaydet</button>
+  <p class="row"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button>
     <?php if (!$edit['isNew']): ?><button class="btn ghost" name="delete" value="<?= e($edit['id']) ?>" onclick="return confirm('Bu simge silinsin mi?')" formnovalidate>Sil</button><?php endif ?>
     <a href="/admin/mekanlar">İptal</a></p>
 </form>

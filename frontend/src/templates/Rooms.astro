@@ -7,7 +7,7 @@ import AvailabilityBar from '../components/AvailabilityBar.astro';
 import FAQ from '../components/FAQ.astro';
 import RoomsTable from '../components/RoomsTable.astro';
 import { t } from '../i18n/ui';
-import { rooms, pageText, pathFor, hotelAmenities } from '../lib/data';
+import { rooms, pageText, pathFor, hotelAmenities, faqsFor, shows } from '../lib/data';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('rooms', lang);
 const tr = lang === 'tr';
@@ -24,8 +24,8 @@ const ordered = rooms.slice().sort((a, b) => (b.images?.length ? 1 : 0) - (a.ima
           <div class="row__media card__media" style={`view-transition-name: room-${r.id}`}><RoomCover room={r} lang={lang} eager={i < 2} sizes="(min-width: 900px) 58vw, 100vw" /></div>
           <div class="row__text stack" style="--stack: var(--space-4)">
             <h2 class="row__title"><a href={pathFor(r.route, lang)}>{r.i18n[lang].name}</a></h2>
-            <p class="lead">{r.i18n[lang].summary}</p>
-            <a class="btn btn--outline btn--arrow" href={pathFor(r.route, lang)}>{t(lang, 'cta.details')}</a>
+            {shows('rooms.summary') && <p class="lead">{r.i18n[lang].summary}</p>}
+            {shows('rooms.button') && <a class="btn btn--outline btn--arrow" href={pathFor(r.route, lang)}>{t(lang, 'cta.details')}</a>}
           </div>
         </article>
       );
@@ -33,15 +33,17 @@ const ordered = rooms.slice().sort((a, b) => (b.images?.length ? 1 : 0) - (a.ima
   </div>
 </section>
 
+{shows('rooms.compare') && (
 <section class="sec on-stone-low" aria-labelledby="cmp">
   <div class="wrap">
     <SectionHead id="cmp" title={tr ? 'Odaları yan yana görün' : 'See the rooms side by side'}
       lead={tr ? 'Boyut, kapasite, yatak ve donanım; tek tabloda.' : 'Size, capacity, bed and amenities in one table.'} />
     <RoomsTable lang={lang} labelledby="cmp" />
-    <ul class="list-check all-hotel">{hotelAmenities.map((a) => <li>{a[lang]}</li>)}</ul>
+    {shows('rooms.amenities') && <ul class="list-check all-hotel">{hotelAmenities.map((a) => <li>{a[lang]}</li>)}</ul>}
   </div>
 </section>
-<section class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>
+)}
+{faqsFor(routeKey).length > 0 && <section class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>}
 <style>
   .rooms-bar { padding-block-end: var(--space-6); }
   .all-hotel { margin-block-start: var(--space-6); }

@@ -8,6 +8,32 @@ final class Structure
     public const NAV = ['rooms', 'location', 'gallery', 'corporate', 'blog', 'contact'];
     public const HOME = ['about' => 'Otel tanıtımı', 'rooms' => 'Oda şeridi', 'facilities' => 'Otel olanakları', 'location' => 'Konum', 'landmarks' => "İstanbul'da nereye?", 'blog' => 'Blogdan yazılar', 'faq' => 'Sık sorulan sorular'];
 
+    /** Sayfa haritası: şablon => bölümler [anahtar|null (her zaman görünür), ad, içeriğin kaynağı, düzenleme adresi] */
+    public const BLOCKS = [
+        'rooms' => [[null, 'Sayfa başlığı ve tanıtım', 'Bu ekrandaki başlık ve kısa tanıtım', null], [null, 'Oda listesi', 'Odaların sırası ve fotoğrafları', '/admin/odalar'], ['summary', 'Oda kartında tanıtım metni', 'Odanın kısa tanıtımı', '/admin/odalar'], ['button', 'Oda kartında “Detay” düğmesi', 'Oda sayfasına gider', null], ['compare', 'Karşılaştırma tablosu', 'Büyüklük, kapasite, yatak, olanaklar', '/admin/odalar'], ['amenities', 'Otel olanakları listesi', 'Tablonun altında', '/admin/odalar'], ['faq', 'Sık sorulan sorular', 'Bu sayfaya bağlı sorular', '/admin/sss']],
+        'room' => [[null, 'Başlık ve fotoğraflar', 'Oda adı, tanıtım, fotoğraf sırası', null], ['facts', 'Oda bilgileri tablosu', 'm², kişi, yatak, giriş/çıkış, kahvaltı', null], ['amenities', 'Olanaklar listesi', 'İşaretlenen olanaklar', null], ['availability', 'Müsaitlik kutusu', 'Rezervasyon ayarları', '/admin/rezervasyon'], ['faq', 'Sık sorulan sorular', 'Bu sayfaya bağlı sorular', '/admin/sss'], ['others', 'Diğer odalar kartları', 'Oda listesi', '/admin/odalar']],
+        'location' => [[null, 'Başlık ve harita', 'Adres otel bilgilerinden gelir', '/admin/ayarlar'], ['walk', 'Yürüme mesafeleri', 'Yakındaki noktalar', null], ['transport', 'Otele nasıl gelinir?', 'Havalimanı, metro, metrobüs', null], ['faq', 'Sık sorulan sorular', 'Bu sayfaya bağlı sorular', '/admin/sss']],
+        'contact' => [[null, 'Sayfa başlığı ve tanıtım', 'Bu ekrandaki metinler', null], ['channels', 'İletişim kartları', 'Telefon, e-posta, WhatsApp', '/admin/ayarlar'], [null, 'İletişim formu', 'Gelen mesajlar Talepler’e düşer', '/admin/talepler'], ['map', 'Formun yanındaki harita', 'Adres', '/admin/ayarlar'], ['faq', 'Sık sorulan sorular', 'Bu sayfaya bağlı sorular', '/admin/sss']],
+        'gallery' => [[null, 'Sayfa başlığı ve tanıtım', 'Bu ekrandaki metinler', null], [null, 'Fotoğraf grupları', 'Görseller', '/admin/medya'], ['faq', 'Sık sorulan sorular', 'Bu sayfaya bağlı sorular', '/admin/sss']],
+        'blog' => [[null, 'Sayfa başlığı ve tanıtım', 'Bu ekrandaki metinler', null], [null, 'Yazı kartları', 'Yayındaki yazılar', '/admin/blog'], ['kind', 'Kartta tür etiketi', 'Rehber, Kampanya, Duyuru', null], ['meta', 'Kartta okuma süresi / tarih', 'Yazıdan hesaplanır', null], ['summary', 'Kartta açıklama', 'Yazının arama açıklaması', '/admin/blog']],
+        'corporate' => [[null, 'Kurumsal içerik ve teklif formu', 'Talepler’e düşer', '/admin/talepler'], ['faq', 'Sık sorulan sorular', 'Bu sayfaya bağlı sorular', '/admin/sss']],
+    ];
+
+    /** @return list<string> kapalı bölümler ("şablon.bölüm") */
+    public static function hidden(): array
+    {
+        return json_decode((string)q("SELECT `value` FROM tbh_settings WHERE `key` = 'page_hidden'")->fetchColumn(), true) ?: [];
+    }
+
+    /** Yalnızca bu şablonun anahtarları değiştirilir; diğer sayfaların seçimi korunur. */
+    public static function saveBlocks(string $template, array $shown): void
+    {
+        $hidden = array_values(array_filter(self::hidden(), fn($k) => !str_starts_with($k, "$template.")));
+        foreach (self::BLOCKS[$template] ?? [] as [$key]) if ($key !== null && !in_array($key, $shown, true)) $hidden[] = "$template.$key";
+        q('REPLACE INTO tbh_settings (`key`, `value`, `type`, `group`) VALUES ("page_hidden",?,"json","site")', [json_encode($hidden)]);
+        audit('update', 'setting', 'page_hidden', null, $hidden);
+    }
+
     /** Kayıtlı sıralama: [anahtar => görünür mü]. Kayıt yoksa varsayılan sıra, hepsi görünür. */
     public static function order(string $setting, array $all): array
     {

@@ -7,12 +7,12 @@
     <section class="card"><h2><?= e($head) ?></h2><p class="hint"><?= e($help) ?></p>
       <ol class="sortable" data-sortable>
         <?php foreach ($items as $k => [$label, $on]): ?>
-        <li draggable="true"><span class="grip" aria-hidden="true">⠿</span><input type="hidden" name="order[<?= $key ?>][]" value="<?= e($k) ?>">
+        <li draggable="true"><span class="grip" aria-hidden="true"><?= icon('grip') ?></span><input type="hidden" name="order[<?= $key ?>][]" value="<?= e($k) ?>">
           <label class="check"><input type="checkbox" name="show[<?= $key ?>][]" value="<?= e($k) ?>" <?= $on ? 'checked' : '' ?>> <?= e($label) ?></label>
-          <button type="button" class="btn sm ghost" data-move="-1" aria-label="<?= e($label) ?> yukarı">↑</button><button type="button" class="btn sm ghost" data-move="1" aria-label="<?= e($label) ?> aşağı">↓</button></li>
+          <button type="button" class="btn icon ghost" data-move="-1" aria-label="<?= e($label) ?> yukarı"><?= icon('up') ?></button><button type="button" class="btn icon ghost" data-move="1" aria-label="<?= e($label) ?> aşağı"><?= icon('down') ?></button></li>
         <?php endforeach ?>
       </ol></section>
     <?php endforeach ?>
   </div>
-  <p class="actions"><button class="btn gold" type="submit">Kaydet</button></p>
+  <p class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></p>
 </form>

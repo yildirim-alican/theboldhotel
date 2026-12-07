@@ -16,10 +16,12 @@ final class Seo
     }
 
     /** 50–60 karakter hedeflenir: kısa başlığa otel adı ve semt eklenir. */
-    public static function title(string $text): string
+    public static function title(string $text, string $lang = 'tr'): string
     {
         $t = trim((string)preg_replace('/\s+/u', ' ', $text));
-        foreach ([' | The Bold Hotel Şişli', ' | The Bold Hotel', ' – Mecidiyeköy', ' – İstanbul', ' Rehberi'] as $tail) {
+        $tails = $lang === 'tr' ? [' | The Bold Hotel Şişli', ' | The Bold Hotel', ' – Mecidiyeköy', ' – İstanbul', ' Rehberi']
+            : [' | The Bold Hotel Sisli', ' | The Bold Hotel', ' – Mecidiyekoy', ' – Istanbul', ' Guide'];
+        foreach ($tails as $tail) {
             if (mb_strlen($t) >= 50) break;
             if (mb_strlen($t . $tail) <= 60 && !str_contains($t, trim($tail, ' |–'))) $t .= $tail;
         }

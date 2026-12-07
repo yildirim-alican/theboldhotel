@@ -2,14 +2,25 @@
 $row = ($_SESSION['post_draft'] ?? null) ?: $row; unset($_SESSION['post_draft']);
 $images = [];
 foreach ($media as $m) $images[$m['id']] = TBH\Labels::thumb($m['folder'], $m['id']);
+$lang = 'tr';
+foreach ($versions as $code => $v) if ($v['id'] === (int)($row['id'] ?? 0)) $lang = $code;
 $pretty = fn(array $m) => str_replace('-', ' ', $m['id']);
 ?>
 <header class="head"><div><p class="crumb"><a href="/admin/blog">Blog ve kampanyalar</a> /</p><h1><?= e($title) ?></h1></div>
-  <?php if (!empty($row['slug']) && ($row['status'] ?? '') === 'published'): ?><a class="btn ghost" href="<?= e(TBH\Labels::site('/the-bold-hotel/' . $row['slug'] . '/')) ?>" target="_blank" rel="noopener">Yazıyı görüntüle</a><?php endif ?></header>
+  <?php if (!empty($row['slug']) && ($row['status'] ?? '') === 'published'): ?><a class="btn ghost" href="<?= e(TBH\Labels::site(TBH\SiteRepository::postUrl($lang, $row['slug']))) ?>" target="_blank" rel="noopener"><?= icon('eye') ?> Yazıyı görüntüle</a><?php endif ?></header>
+<?php if ($root): ?>
+<div class="row" style="margin-bottom:14px">
+  <?php foreach (['tr' => 'Türkçe', 'en' => 'İngilizce'] as $code => $name): if (!isset($versions[$code])) continue; $v = $versions[$code]; ?>
+    <a class="btn sm <?= $code === $lang ? '' : 'ghost' ?>" href="/admin/blog?id=<?= (int)$v['id'] ?>" <?= $code === $lang ? 'aria-current="page"' : '' ?>><?= icon('globe') ?> <?= $name ?> · <?= e($statuses[$v['status']]) ?></a>
+  <?php endforeach ?>
+  <?php if (!isset($versions['en']) && isset($versions['tr'])): ?><form method="post" style="margin:0"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$versions['tr']['id'] ?>"><button class="btn sm ghost" name="action" value="translate"><?= icon('plus') ?> İngilizce sürüm ekle</button></form><?php endif ?>
+</div>
+<?php endif ?>
 <form method="post" class="split" id="postform">
   <?= csrf_field() ?><input type="hidden" name="id" value="<?= e($row['id'] ?? 0) ?>">
   <div class="card">
     <label for="title">Başlık</label><input id="title" type="text" name="title" value="<?= e($row['title'] ?? '') ?>" required>
+    <label for="summary">Kısa yanıt (yazının başında görünür)</label><textarea id="summary" name="summary" rows="3" maxlength="600"><?= e($row['summary'] ?? '') ?></textarea>
     <label id="body-label">Yazı</label>
     <div class="toolbar" role="toolbar" aria-label="Biçimlendirme">
       <?php foreach (['p' => 'Paragraf', 'h2' => 'Başlık', 'h3' => 'Alt başlık', '|1', 'bold' => 'Kalın', 'italic' => 'Eğik', 'link' => 'Bağlantı', 'unlink' => 'Bağlantıyı kaldır', '|2', 'insertUnorderedList' => 'Liste', 'insertOrderedList' => 'Numaralı liste', 'blockquote' => 'Alıntı', '|3', 'undo' => '↶ Geri al', 'redo' => '↷ Yinele'] as $cmd => $t): ?><?php if (is_int($cmd)): ?><span class="sep"></span><?php else: ?><button type="button" class="btn sm ghost" data-cmd="<?= $cmd ?>"><?= $t ?></button><?php endif ?><?php endforeach ?>
@@ -45,9 +56,10 @@ $pretty = fn(array $m) => str_replace('-', ' ', $m['id']);
       <label for="pc">Kampanya kodu</label><input id="pc" type="text" name="promo_code" value="<?= e($row['promo_code'] ?? '') ?>">
       <label for="terms">Koşullar (sitede görünür)</label><textarea id="terms" name="terms" rows="5"><?= e($row['terms'] ?? '') ?></textarea>
     </div>
-    <p class="actions"><button class="btn gold" type="submit">Kaydet</button></p>
+    <p class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></p>
   </div>
 </form>
+<?php if (!empty($row['id']) && TBH\Auth::user()['role'] !== 'translator'): ?><form method="post" onsubmit="return confirm('Bu yazı kalıcı olarak silinsin mi?')"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$row['id'] ?>"><button class="btn danger" name="action" value="delete"><?= icon('trash') ?> Yazıyı sil</button></form><?php endif ?>
 <script>
 (() => {
   const images = <?= json_encode($images, JSON_HEX_TAG | JSON_HEX_AMP) ?>;

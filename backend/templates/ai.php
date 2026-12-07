@@ -12,7 +12,7 @@
   <label for="cu">Kaynak gösterilen adres</label><input id="cu" type="url" name="cited_url">
   <label><input type="checkbox" name="mentioned" value="1"> The Bold Hotel Şişli yanıtta anıldı</label>
   <label for="nt">Not</label><input id="nt" type="text" name="note">
-  <p><button class="btn gold" type="submit">Kaydet</button></p>
+  <p><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></p>
 </form>
 <?php if ($trend): ?>
 <h2>Aylık anılma oranı</h2>

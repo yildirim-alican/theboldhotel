@@ -8,7 +8,7 @@ import FAQ from '../components/FAQ.astro';
 import LeadForm from '../components/LeadForm.astro';
 import RoomsTable from '../components/RoomsTable.astro';
 import BrandIcon from '../components/BrandIcon.astro';
-import { pageText, rooms, places, policies, settings as S } from '../lib/data';
+import { pageText, rooms, places, policies, settings as S, faqsFor } from '../lib/data';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('corporate', lang);
 const tr = lang === 'tr';
@@ -286,7 +286,7 @@ const guarantee = tr
   </div>
 </section>
 
-<section class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>
+{faqsFor(routeKey).length > 0 && <section class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>}
 
 <style>
   .small { font-size: var(--t-1); }

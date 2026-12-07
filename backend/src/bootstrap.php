@@ -230,3 +230,18 @@ function meta_len_ok(string $text, string $kind): bool
         ? ($cjk ? $len >= 20 && $len <= 32 : $len >= 50 && $len <= 60)
         : ($cjk ? $len >= 60 && $len <= 90 : $len >= 140 && $len <= 160);
 }
+
+/** Panel simgeleri (24x24 çizgi). Dış kaynak yok; yalnızca süsleme olduğu için ekran okuyucudan gizlenir. */
+function icon(string $name): string
+{
+    static $paths = [
+        'home' => 'M3 11l9-8 9 8M5 10v10h14V10', 'inbox' => 'M4 4h16v16H4zM4 13h5l1 3h4l1-3h5', 'page' => 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6',
+        'blog' => 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4', 'bed' => 'M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z', 'pulse' => 'M3 12h4l3-8 4 16 3-8h4',
+        'gear' => 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',
+        'edit' => 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4', 'trash' => 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6', 'eye' => 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+        'plus' => 'M12 5v14M5 12h14', 'check' => 'M5 13l4 4L19 7', 'up' => 'M12 19V5M6 11l6-6 6 6', 'down' => 'M12 5v14M6 13l6 6 6-6', 'left' => 'M19 12H5M11 6l-6 6 6 6', 'right' => 'M5 12h14M13 6l6 6-6 6',
+        'external' => 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6', 'publish' => 'M12 16V4M7 9l5-5 5 5M4 20h16', 'menu' => 'M4 7h16M4 12h16M4 17h16', 'user' => 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+        'logout' => 'M10 4H4v16h6M15 8l4 4-4 4M19 12H9', 'globe' => 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18', 'lock' => 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3', 'grip' => 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01',
+    ];
+    return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' . ($paths[$name] ?? '') . '"/></svg>';
+}

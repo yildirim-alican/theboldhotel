@@ -18,11 +18,13 @@
   <?php endif ?>
   <label for="status">Durum</label>
   <select id="status" name="status"><?php foreach (Labels::PAGE_STATUS as $v => $t): ?><option value="<?= $v ?>" <?= ($row['status'] ?? 'draft') === $v ? 'selected' : '' ?>><?= $t ?></option><?php endforeach ?></select>
-  <p class="actions"><button class="btn gold" type="submit">Kaydet</button></p>
+  <p class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></p>
 </form>
 <div>
   <div class="card"><h2>Google'da görünümü</h2>
     <div class="serp"><div class="u">www.theboldhotel.com<?= e($path) ?></div><div class="t" id="serp-title"></div><div class="d" id="serp-description"></div></div></div>
+  <?php $template = $tpl; if (isset(TBH\Structure::BLOCKS[$template])): $action = '/admin/sayfalar'; $hiddenFields = ['key' => $key, 'lang' => $lang]; require __DIR__ . '/blocks.php';
+  elseif ($template === 'home'): ?><div class="card"><h2>Sayfa yapısı</h2><p class="hint">Ana sayfa bölümleri sürükleyerek sıralanır ve gizlenir.</p><a class="btn ghost" href="/admin/yapi"><?= icon('edit') ?> Bölümleri düzenle</a></div><?php endif ?>
   <?php require __DIR__ . '/connections.php'; ?>
   <?php if ($lang !== 'tr' && $src): ?>
   <div class="card"><h2>Türkçe metin</h2><p><b><?= e($src['title']) ?></b></p><p class="muted"><?= e($src['description']) ?></p><p><?= e($src['summary']) ?></p></div>

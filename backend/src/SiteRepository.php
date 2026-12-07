@@ -236,10 +236,11 @@ final class SiteRepository
     public static function importPosts(array $posts): void
     {
         foreach ($posts as $p) {
-            q('INSERT INTO tbh_posts (slug, kind, lang, title, seo_title, description, body, cover, related_route, related_room, valid_from, valid_to, promo_code, terms, status, published_at, merged_from)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-               ON DUPLICATE KEY UPDATE title = VALUES(title), seo_title = VALUES(seo_title), description = VALUES(description), body = VALUES(body), cover = VALUES(cover), related_route = VALUES(related_route)', [
-                $p['slug'], $p['kind'] ?? 'guide', $p['lang'] ?? 'tr', $p['title'], $p['seo_title'], $p['description'], $p['body'], $p['cover'] ?? null,
+            $parent = !empty($p['tr_slug']) ? (q('SELECT id FROM tbh_posts WHERE slug = ?', [$p['tr_slug']])->fetchColumn() ?: null) : null;
+            q('INSERT INTO tbh_posts (slug, kind, lang, translation_of, title, seo_title, description, summary, cluster, body, cover, related_route, related_room, valid_from, valid_to, promo_code, terms, status, published_at, merged_from)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+               ON DUPLICATE KEY UPDATE title = VALUES(title), seo_title = VALUES(seo_title), description = VALUES(description), summary = VALUES(summary), cluster = VALUES(cluster), body = VALUES(body), cover = VALUES(cover), related_route = VALUES(related_route)', [
+                $p['slug'], $p['kind'] ?? 'guide', $p['lang'] ?? 'tr', $parent, $p['title'], $p['seo_title'], $p['description'], $p['summary'] ?? null, $p['cluster'] ?? null, $p['body'], $p['cover'] ?? null,
                 $p['related_route'] ?? null, $p['related_room'] ?? null, $p['valid_from'] ?? null, $p['valid_to'] ?? null, $p['promo_code'] ?? null, $p['terms'] ?? null,
                 $p['status'] ?? 'published', isset($p['published']) ? date('Y-m-d H:i:s', strtotime($p['published'])) : date('Y-m-d H:i:s'),
                 json_encode($p['merged_from'] ?? []),
@@ -247,19 +248,23 @@ final class SiteRepository
         }
     }
 
-    public static function exportPosts(): array
+    /** Yayındaki yazının sitedeki adresi (dile göre). */
+    public static function postUrl(string $lang, string $slug): string { return ($lang === 'en' ? '/en/blog/' : '/the-bold-hotel/') . $slug . '/'; }
+
+    public static function exportPosts(string $lang = 'tr'): array
     {
         $out = [];
-        foreach (q("SELECT * FROM tbh_posts WHERE status = 'published' ORDER BY published_at DESC") as $p) {
+        foreach (q("SELECT p.*, t.slug AS tr_slug FROM tbh_posts p LEFT JOIN tbh_posts t ON t.id = p.translation_of WHERE p.status = 'published' AND p.lang = ? ORDER BY p.published_at DESC", [$lang]) as $p) {
             $out[] = [
-                'slug' => $p['slug'], 'url' => '/the-bold-hotel/' . $p['slug'] . '/', 'kind' => $p['kind'], 'lang' => $p['lang'],
+                'slug' => $p['slug'], 'url' => self::postUrl($p['lang'], $p['slug']), 'kind' => $p['kind'], 'lang' => $p['lang'],
                 'title' => $p['title'], 'seo_title' => $p['seo_title'], 'description' => $p['description'],
                 'published' => date('c', strtotime($p['published_at'] ?? $p['updated_at'])), 'modified' => date('c', strtotime($p['updated_at'])),
                 'cover' => $p['cover'], 'related_route' => $p['related_route'], 'related_room' => $p['related_room'],
                 'valid_from' => $p['valid_from'], 'valid_to' => $p['valid_to'], 'promo_code' => $p['promo_code'], 'terms' => $p['terms'],
                 'words' => str_word_count(strip_tags($p['body'])) ?: count(preg_split('/\s+/u', trim(strip_tags($p['body'])))),
                 'merged_from' => json_decode($p['merged_from'] ?? '[]', true), 'body' => $p['body'],
-            ] + (!empty($p['tags']) ? ['keywords' => array_values(array_filter(array_map('trim', explode(',', $p['tags']))))] : []);
+            ] + array_filter(['summary' => $p['summary'], 'cluster' => $p['cluster'], 'tr_slug' => $p['tr_slug'],
+                'keywords' => $p['tags'] ? array_values(array_filter(array_map('trim', explode(',', $p['tags'])))) : null]);
         }
         return $out;
     }
