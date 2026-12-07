@@ -2,7 +2,7 @@
 // Canlı müsaitlik alınamazsa "talep modu": misafir seçimini bırakır, otel teyit eder (yanıltıcı "müsait" gösterilmez).
 import { useEffect, useRef, useState } from 'preact/hooks';
 import './booking-flow.css';
-import { today, addDays } from '../lib/local-date';
+import { today, addDays, showDay } from '../lib/local-date';
 
 type Room = { id: string; name: string; capacity: number; facts: string[] };
 type Result = { id: string; name: string; fits: boolean; capacity: number; status: 'available' | 'sold_out' | 'unknown' | 'unmapped'; left: number | null; total: number | null; currency: string | null; booking_url: string | null };
@@ -123,7 +123,7 @@ export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
   const wanted = resp?.rooms.find((r) => r.id === q.room);
   const showAlt = resp?.mode === 'live' && wanted && (wanted.status === 'sold_out' || !wanted.fits) && resp.alternatives.length > 0;
   const ordered = resp ? (showAlt ? [...resp.rooms.filter((r) => resp.alternatives.includes(r.id)), ...resp.rooms.filter((r) => !resp.alternatives.includes(r.id))] : resp.rooms) : [];
-  const waText = encodeURIComponent(`${T.title}: ${q.checkin} → ${q.checkout}, ${q.adults}+${q.children}${picked ? ', ' + (roomInfo(picked)?.name ?? '') : ''}`);
+  const waText = encodeURIComponent(`${T.title}: ${showDay(q.checkin, lang)} → ${showDay(q.checkout, lang)}, ${q.adults}+${q.children}${picked ? ', ' + (roomInfo(picked)?.name ?? '') : ''}`);
 
   return (
     <div class="bf-backdrop" onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
@@ -153,7 +153,7 @@ export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
         {step === 'results' && (
           <div class="bf-results" aria-live="polite">
             <button type="button" class="bf-summary" onClick={() => setStep('search')}>
-              <span>{q.checkin} → {q.checkout} · {resp?.nights ?? ''} {T.nights} · {q.adults + q.children} {T.guests}</span><span class="bf-link">{T.change}</span>
+              <span>{showDay(q.checkin, lang)} → {showDay(q.checkout, lang)} · {resp?.nights ?? ''} {T.nights} · {q.adults + q.children} {T.guests}</span><span class="bf-link">{T.change}</span>
             </button>
             {loading && <p class="bf-loading">{T.loading}</p>}
             {!loading && resp && (
@@ -196,7 +196,7 @@ export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
         {step === 'request' && (
           <form class="bf-form" onSubmit={sendRequest}>
             <button type="button" class="bf-summary" onClick={() => setStep('results')}>
-              <span>{roomInfo(picked)?.name} · {q.checkin} → {q.checkout} · {q.adults + q.children} {T.guests}</span><span class="bf-link">{T.back}</span>
+              <span>{roomInfo(picked)?.name} · {showDay(q.checkin, lang)} → {showDay(q.checkout, lang)} · {q.adults + q.children} {T.guests}</span><span class="bf-link">{T.back}</span>
             </button>
             <label class="field">{T.name}<input type="text" required autocomplete="name" value={f.name} onInput={setFv('name')} /></label>
             <label class="field">{T.phone}<input type="tel" required autocomplete="tel" value={f.contact} onInput={setFv('contact')} /></label>

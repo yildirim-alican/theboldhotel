@@ -16,6 +16,12 @@ const tx = lang === 'tr'
   .consent { position: fixed; z-index: 60; inset-inline: var(--space-4); bottom: 5.5rem; max-inline-size: 32rem; margin-inline: auto; padding: var(--space-5); border-radius: var(--r-card); background: var(--glass-dark); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow-dark); font-size: var(--t-2); display: grid; gap: var(--space-4); }
   .consent[hidden] { display: none; }
   .consent-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  /* Dar ekranda bant kısa kalır: üç seçim tek satırda */
+  @media (max-width: 479px) {
+    .consent { padding: var(--space-4); gap: var(--space-3); line-height: 1.45; }
+    .consent-actions { flex-wrap: nowrap; }
+    .consent-actions .btn { flex: 1 1 auto; padding-inline: var(--space-2); }
+  }
   @media (min-width: 860px) { .consent { bottom: var(--space-5); inset-inline-start: var(--space-5); inset-inline-end: auto; } }
 </style>
 <script>

@@ -21,15 +21,15 @@ const chips = [['all', tr ? 'Tümü' : 'All'], ['campaign', tr ? 'Kampanyalar' :
       {chips.length > 2
         ? <div class="cluster" role="group" aria-label={tr ? 'Filtre' : 'Filter'} data-chips>{chips.map(([k, l], i) => <button type="button" class="chip" data-filter={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}</div>
         : <p class="muted">{list.length} {tr ? 'yazı' : 'articles'}</p>}
-      {!hasCampaign && <p class="muted camp-note">{tr ? 'Yılbaşı, balayı ve özel gün kampanyaları yayınlandığında burada yer alacak.' : 'New Year, honeymoon and special-day offers will appear here when published.'}</p>}
     </div>
     {lead && <PostCard post={lead} lang={lang} variant="feature" eager level="h2" />}
     <div class="grid-cards blog-grid">{rest.map((p) => <PostCard post={p} lang={lang} level="h2" />)}</div>
+    {!hasCampaign && <p class="muted camp-note">{tr ? 'Yılbaşı, balayı ve özel gün kampanyaları yayınlandığında burada yer alacak.' : 'New Year, honeymoon and special-day offers will appear here when published.'}</p>}
   </div>
 </section>
 <style>
   .blog-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3) var(--space-5); margin-block-end: var(--space-6); }
-  .camp-note { font-size: var(--t-2); max-inline-size: 34em; }
+  .camp-note { font-size: var(--t-2); max-inline-size: 34em; margin: var(--space-6) auto 0; text-align: center; }
   .blog-grid { margin-block-start: var(--space-4); }
 </style>
 <script>
