@@ -12,7 +12,7 @@ $list = function (string $title, array $rows, string $unit) use ($nf) {
   <div class="head"><div><h2>Ziyaretçiler</h2><p class="muted"><?= e(Analytics::PERIODS[$period][1]) ?> · Google Analytics<?= $d ? ' · ' . date('d.m H:i', $d['fetched']) . ' itibarıyla' : '' ?></p></div>
     <div class="row">
       <nav class="seg" aria-label="Dönem"><?php foreach (Analytics::PERIODS as $k => [$label]): ?><a href="?donem=<?= $k ?>#ziyaretciler" class="<?= $k === $period ? 'on' : '' ?>" <?= $k === $period ? 'aria-current="true"' : '' ?>><?= $label ?></a><?php endforeach ?></nav>
-      <?php if ($d): ?><a class="btn sm ghost" href="?donem=<?= $period ?>&indir=1">CSV indir</a><a class="btn sm ghost" href="?donem=<?= $period ?>&yenile=1#ziyaretciler">Yenile</a><?php endif ?>
+      <?php if ($d): ?><?= download_menu('/admin/?donem=' . $period, true) ?><a class="btn sm ghost" href="?donem=<?= $period ?>&yenile=1#ziyaretciler">Yenile</a><?php endif ?>
     </div></div>
   <?php if ($visits['error']): ?><div class="flash warn" role="alert"><?= e($visits['error']) ?></div><?php endif ?>
   <?php if (!$d): ?>

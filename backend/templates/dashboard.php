@@ -9,7 +9,7 @@ $max = max(1, ...array_values($days));
 <div class="grid">
   <?php if (Auth::can('leads')): ?>
   <a class="card stat" href="/admin/talepler"><b><?= (int)$stats['leads_new'] ?></b><span>Yeni rezervasyon talebi</span></a>
-  <a class="card stat" href="/admin/mesajlar"><b><?= (int)$stats['msg_new'] ?></b><span>Yeni site mesajı</span></a>
+  <a class="card stat" href="/admin/mesajlar"><b><?= (int)$stats['msg_new'] ?></b><span>Okunmamış mesaj</span></a>
   <?php endif ?>
   <div class="card stat"><b><?= number_format((int)$stats['clicks'], 0, ',', '.') ?></b><span>Google tıklaması · 28 gün</span></div>
   <div class="card stat"><b><?= number_format((int)$stats['impr'], 0, ',', '.') ?></b><span>Google gösterimi · 28 gün</span></div>

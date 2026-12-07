@@ -135,7 +135,7 @@ final class Admin
         $u = Auth::require('dashboard');
         $stats = [
             'leads_new' => q("SELECT COUNT(*) FROM tbh_leads WHERE status = 'new' AND type = 'booking_request'")->fetchColumn(),
-            'msg_new' => q("SELECT COUNT(*) FROM tbh_leads WHERE status = 'new' AND type <> 'booking_request'")->fetchColumn(),
+            'msg_new' => q("SELECT COUNT(*) FROM tbh_leads WHERE read_at IS NULL AND type <> 'booking_request'")->fetchColumn(),
             'leads_30' => q('SELECT COUNT(*) FROM tbh_leads WHERE created_at > NOW() - INTERVAL 30 DAY')->fetchColumn(),
             'clicks' => q('SELECT COALESCE(SUM(clicks),0) FROM tbh_gsc_metrics WHERE `date` > CURDATE() - INTERVAL 28 DAY')->fetchColumn(),
             'impr' => q('SELECT COALESCE(SUM(impressions),0) FROM tbh_gsc_metrics WHERE `date` > CURDATE() - INTERVAL 28 DAY')->fetchColumn(),
@@ -145,7 +145,7 @@ final class Admin
         for ($i = 13; $i >= 0; $i--) { $d = date('Y-m-d', strtotime("-$i days")); $days[$d] = (int)($perDay[$d] ?? 0); }
         $period = array_key_exists($_GET['donem'] ?? '', Analytics::PERIODS) ? $_GET['donem'] : 'gun';
         $visits = Analytics::report($period, isset($_GET['yenile']));
-        if (isset($_GET['indir']) && $visits['data']) self::visitorsCsv($period, $visits['data']);
+        if (isset($_GET['indir']) && $visits['data']) self::visitorsExport((string)$_GET['indir'], $period, $visits['data']);
         $setup = Analytics::setup();
         $ideas = self::ideas();
         $checks = Health::checks();
@@ -155,22 +155,13 @@ final class Admin
         render('dashboard', compact('u', 'stats', 'days', 'checks', 'score', 'activity', 'topQueries', 'period', 'visits', 'setup', 'ideas') + ['title' => 'Genel bakış']);
     }
 
-    private static function visitorsCsv(string $period, array $d): never
+    private static function visitorsExport(string $format, string $period, array $d): never
     {
-        header('Content-Type: text/csv; charset=utf-8');
-        header('Content-Disposition: attachment; filename="ziyaretciler-' . $period . '-' . date('Y-m-d') . '.csv"');
-        $out = fopen('php://output', 'w');
-        fwrite($out, "\xEF\xBB\xBF");
-        // Hücre =, +, -, @ ile başlarsa tablolama programı formül sayar
-        $put = fn(array $row) => fputcsv($out, array_map(fn($v) => is_string($v) && preg_match('/^[=+\-@]/', $v) ? "'$v" : $v, $row));
-        $put(['Dönem', 'Ziyaretçi', 'Görüntüleme']);
-        foreach ($d['series'] as $p) $put([$p['label'], $p['users'], $p['views']]);
+        $sections = [['head' => ['Dönem', 'Ziyaretçi', 'Görüntüleme'], 'rows' => array_map(fn($p) => [$p['label'], $p['users'], $p['views']], $d['series'])]];
         foreach (['pages' => ['Sayfa', 'Görüntüleme', 'Ziyaretçi'], 'countries' => ['Ülke', 'Ziyaretçi'], 'cities' => ['Şehir', 'Ziyaretçi'], 'sources' => ['Kaynak', 'Ziyaret'], 'devices' => ['Cihaz', 'Ziyaretçi']] as $key => $head) {
-            $put([]);
-            $put($head);
-            foreach ($d[$key] as $row) $put($row);
+            $sections[] = ['head' => $head, 'rows' => $d[$key]];
         }
-        exit;
+        Export::send($format, "ziyaretciler-$period", 'Ziyaretçiler · ' . Analytics::PERIODS[$period][1], $sections);
     }
 
     /** İçerikten çıkan somut iyileştirme önerileri. @return list<array{0:string,1:string,2:string,3:string}> */
@@ -195,13 +186,8 @@ final class Admin
         Auth::require('dashboard');
         $checks = Health::checks();
         if (isset($_GET['indir'])) {
-            header('Content-Type: text/csv; charset=utf-8');
-            header('Content-Disposition: attachment; filename="site-sagligi-' . date('Y-m-d') . '.csv"');
-            $out = fopen('php://output', 'w');
-            fwrite($out, "\xEF\xBB\xBF");
-            fputcsv($out, ['Bölüm', 'Durum', 'Kontrol', 'Açıklama']);
-            foreach ($checks as $c) fputcsv($out, [$c['group'], ['ok' => 'İyi', 'warn' => 'Dikkat', 'bad' => 'Sorun', 'later' => 'Sonra'][$c['level']], $c['title'], $c['detail']]);
-            exit;
+            $levels = ['ok' => 'İyi', 'warn' => 'Dikkat', 'bad' => 'Sorun', 'later' => 'Sonra'];
+            Export::send((string)$_GET['indir'], 'site-sagligi', 'Site sağlığı raporu', [['head' => ['Bölüm', 'Durum', 'Kontrol', 'Açıklama'], 'rows' => array_map(fn($c) => [$c['group'], $levels[$c['level']], $c['title'], $c['detail']], $checks)]]);
         }
         render('health', ['title' => 'Site sağlığı', 'checks' => $checks, 'score' => Health::score($checks), 'probe' => isset($_GET['olc']) ? Health::probe() : null]);
     }

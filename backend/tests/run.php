@@ -176,4 +176,14 @@ check('talep süzgeci: geçersiz değerler atılır', $f === ['ara' => 'a%b', 's
 [$where, $args] = TBH\Leads::where($f, $types);
 check('talep süzgeci: mesaj kutusu rezervasyon içermez, joker kaçışlanır', !in_array('booking_request', $args, true) && in_array('%a\%b%', $args, true) && substr_count($where, '?') === count($args));
 
+$m = TBH\Leads::filters(['durum' => 'new', 'sekme' => 'isaretli'], TBH\Leads::BOXES['mesajlar']['types']);
+$r = TBH\Leads::filters(['durum' => 'new', 'sekme' => 'isaretli'], TBH\Leads::BOXES['talepler']['types']);
+check('görünüm süzgeci: mesajda sekme, rezervasyonda durum', $m === ['sekme' => 'isaretli'] && $r === ['durum' => 'new']);
+$sample = [['head' => ['Ad', 'Not'], 'rows' => [['Şükrü İğci', '=1+1'], ['<b>&', '(x)']]]];
+check('dışa aktarım: CSV formülü etkisizleştirir', str_contains(TBH\Export::csv($sample), "'=1+1"));
+$xlsx = TBH\Export::xlsx($sample);
+check('dışa aktarım: Excel paketi ve kaçışlı metin', str_starts_with($xlsx, "PK\x03\x04") && str_contains($xlsx, '&lt;b&gt;&amp;') && !str_contains($xlsx, '<f>'));
+$pdf = TBH\Export::pdf('Deneme', $sample);
+check('dışa aktarım: PDF yapısı', str_starts_with($pdf, '%PDF-1.4') && str_ends_with($pdf, '%%EOF') && str_contains($pdf, '\\(x\\)'));
+
 exit($fail ? 1 : 0);

@@ -51,8 +51,9 @@ final class Health
         $add('Ziyaretçi deneyimi', !$built || $waiting ? 'warn' : 'ok', 'Sitedeki yayın',
             !$built ? 'Sunucuda yayın paketi bulunamadı.' : ($waiting ? "$waiting değişiklik henüz siteye aktarılmadı." : 'Site güncel.'), '/admin/yayinla', 'Yayın ekranı');
 
-        foreach (['talepler' => ["= 'booking_request'", 'Yanıt bekleyen rezervasyon talepleri', 'talep'], 'mesajlar' => ["<> 'booking_request'", 'Yanıt bekleyen site mesajları', 'mesaj']] as $box => [$type, $label, $noun]) {
-            $c = $n("SELECT COUNT(*) FROM tbh_leads WHERE status = 'new' AND type $type AND created_at < NOW() - INTERVAL 24 HOUR");
+        foreach (['talepler' => ["= 'booking_request'", 'Yanıt bekleyen rezervasyon talepleri', 'talep'], 'mesajlar' => ["<> 'booking_request' AND read_at IS NULL", 'Okunmayan mesajlar', 'mesaj']] as $box => [$type, $label, $noun]) {
+            $pending = $box === 'talepler' ? "status = 'new' AND" : '';
+            $c = $n("SELECT COUNT(*) FROM tbh_leads WHERE $pending type $type AND created_at < NOW() - INTERVAL 24 HOUR");
             $add('Misafir talepleri', $c ? 'bad' : 'ok', $label, $c ? "$c $noun 24 saatten uzun süredir yanıt bekliyor." : "Bekleyen eski $noun yok.", "/admin/$box", 'Aç');
         }
 
