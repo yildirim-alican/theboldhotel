@@ -4,10 +4,11 @@ import { media } from '../lib/data';
 interface Props { id: string; lang: string; sizes?: string; eager?: boolean; class?: string; decorative?: boolean; }
 const { id, lang, sizes = '100vw', eager = false, class: cls, decorative = false } = Astro.props;
 const m = media[id];
-if (!m) throw new Error(`Görsel bulunamadı: ${id}`);
-const set = (fmt: string) => m.variants.map((w) => `${m.base}-${w}.${fmt} ${w}w`).join(', ');
-const alt = decorative ? '' : (m.alt[lang] ?? m.alt.en);
+if (!m) console.warn(`Görsel bulunamadı (panelden silinmiş olabilir): ${id}`);
+const set = (fmt: string) => m!.variants.map((w) => `${m.base}-${w}.${fmt} ${w}w`).join(', ');
+const alt = !m || decorative ? '' : (m.alt[lang] ?? m.alt.en);
 ---
+{m && (
 <picture class={cls}>
   <source type="image/avif" srcset={set('avif')} sizes={sizes} />
   <source type="image/webp" srcset={set('webp')} sizes={sizes} />
@@ -17,3 +18,4 @@ const alt = decorative ? '' : (m.alt[lang] ?? m.alt.en);
     fetchpriority={eager ? 'high' : 'auto'} style={`object-position:${m.focus}`}
   />
 </picture>
+)}

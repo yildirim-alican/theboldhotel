@@ -11,6 +11,11 @@ export async function applyPanelMedia(root, items, download) {
   const indexFile = path.join(root, 'src/data/media-index.json');
   const index = JSON.parse(fs.readFileSync(indexFile, 'utf8'));
   let uploads = 0;
+  // Panelden silinen fotoğraf site dizininden de çıkar (boş ya da eksik dışa aktarıma karşı eşik)
+  if (items.length > 10) {
+    const keep = new Set(items.map((m) => m.id));
+    for (const id of Object.keys(index)) if (!keep.has(id)) delete index[id];
+  }
   for (const m of items) {
     const alt = Object.fromEntries(Object.entries(m).filter(([k, v]) => /^[a-z]{2}(-[a-z]+)?$/.test(k) && k !== 'id' && typeof v === 'string' && v));
     if (m.folder !== 'uploads') {
@@ -21,7 +26,7 @@ export async function applyPanelMedia(root, items, download) {
     const input = await download(m.id);
     const { width } = await sharp(input).metadata();
     // "uploads" adı SEO kontrolünde reddedilir; "-01" eki uzun son kelimenin rastgele ad sanılmasını önler
-    const base = `/media/panel/the-bold-hotel-sisli-${m.id}-01`;
+    const base = `/media/panel/the-bold-hotel-sisli-${m.id}${/-\d{2}$/.test(m.id) ? '' : '-01'}`;
     const out = path.join(root, 'public', base);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     const variants = WIDTHS.filter((w) => w <= width);

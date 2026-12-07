@@ -375,6 +375,10 @@ final class Admin
                     flash('Sayfa adresi değişti; eski adres yenisine yönlendirildi.');
                 }
             }
+            if ($key === 'gallery' && isset($_POST['gallery_sent']) && $u['role'] !== 'translator') {
+                $ids = array_values(array_filter((array)($_POST['gallery'] ?? []), fn($x) => is_string($x) && isset(Uploads::library()[$x])));
+                q('REPLACE INTO tbh_settings (`key`, `value`, `type`, `group`) VALUES ("gallery_hotel",?,"json","site")', [json_encode($ids)]);
+            }
             audit('update', 'page', "$key:$lang", $old, $new);
             $warn = [];
             if (!meta_len_ok($new['title'], 'title')) $warn[] = 'arama başlığı önerilen uzunlukta değil';
@@ -489,16 +493,7 @@ final class Admin
             $on = q('SELECT amenity_id FROM tbh_room_amenities WHERE room_id = ?', [$id])->fetchAll(\PDO::FETCH_COLUMN);
             $amenities = array_map(fn($a) => $a + ['on' => in_array($a['id'], $on, true)],
                 q('SELECT a.id, COALESCE(t.label, a.schema_name) name FROM tbh_amenities a LEFT JOIN tbh_amenity_translations t ON t.amenity_id = a.id AND t.lang = "tr" WHERE a.verified = 1 ORDER BY a.sort')->fetchAll());
-            $used = [];
-            foreach (q('SELECT media_id FROM tbh_room_media WHERE room_id = ? ORDER BY sort', [$id])->fetchAll(\PDO::FETCH_COLUMN) as $n => $mid) $used[$mid] = $n + 1;
-            $folders = q('SELECT DISTINCT m.folder FROM tbh_room_media r JOIN tbh_media m ON m.id = r.media_id WHERE r.room_id = ?', [$id])->fetchAll(\PDO::FETCH_COLUMN);
-            $images = [];
-            foreach (q('SELECT id, folder FROM tbh_media ORDER BY folder, id')->fetchAll() as $m) {
-                if (!isset($used[$m['id']]) && !in_array($m['folder'], $folders, true) && $m['folder'] !== Uploads::FOLDER) continue;
-                if (!Labels::hasMedia($m['id'], $m['folder'])) continue;
-                $images[] = ['id' => $m['id'], 'pos' => $used[$m['id']] ?? null, 'src' => Labels::thumb($m['folder'], $m['id'])];
-            }
-            usort($images, fn($a, $b) => ($a['pos'] ?? 999) <=> ($b['pos'] ?? 999));
+            $images = q('SELECT media_id FROM tbh_room_media WHERE room_id = ? ORDER BY sort', [$id])->fetchAll(\PDO::FETCH_COLUMN);
             render('room_edit', ['amenities' => $amenities, 'images' => $images, 'conn' => self::connections('room-' . $id), 'title' => Labels::rooms()[$id] ?? 'Oda', 'id' => $id, 'lang' => $lang, 'langs' => $langs,
                 'have' => q('SELECT lang FROM tbh_room_translations WHERE room_id = ?', [$id])->fetchAll(\PDO::FETCH_COLUMN),
                 'room' => q('SELECT * FROM tbh_rooms WHERE id = ?', [$id])->fetch(),
@@ -518,9 +513,11 @@ final class Admin
         $u = Auth::require('media');
         if ($post && ($_POST['action'] ?? '') === 'upload') {
             if ($u['role'] === 'translator') { flash('Fotoğraf yükleme yetkiniz yok.', 'err'); redirect('/admin/medya'); }
-            [$ok, $result] = Uploads::store($_FILES['photo'] ?? [], trim((string)($_POST['alt_tr'] ?? '')), trim((string)($_POST['alt_en'] ?? '')));
-            $ok ? flash('Fotoğraf yüklendi. Oda veya yazıda seçip Yayınla.') : flash($result, 'err');
-            redirect('/admin/medya' . ($ok ? '#m-' . $result : ''));
+            $altTr = trim((string)($_POST['alt_tr'] ?? ''));
+            [$ok, $result] = Uploads::store($_FILES['photo'] ?? [], $altTr, trim((string)($_POST['alt_en'] ?? '')), (string)($_POST['area'] ?? ''), (string)($_POST['name'] ?? ''));
+            if (!empty($_POST['ajax'])) json_out($ok ? ['ok' => true, 'id' => $result, 'thumb' => Labels::thumb(Uploads::FOLDER, $result), 'alt' => $altTr] : ['ok' => false, 'error' => $result]);
+            $ok ? flash('Fotoğraf yüklendi.') : flash($result, 'err');
+            redirect('/admin/medya');
         }
         if ($post && ($_POST['action'] ?? '') === 'delete') {
             if ($u['role'] === 'translator') redirect('/admin/medya');
@@ -540,14 +537,23 @@ final class Admin
             if (isset($_POST['focus']) && preg_match('/^\d{1,3}% \d{1,3}%$/', (string)$_POST['focus'])) q('UPDATE tbh_media SET focus = ? WHERE id = ?', [$_POST['focus'], $id]);
             audit('update', 'media', $id, null, $_POST['alt'] ?? null);
             flash('Görsel bilgileri kaydedildi.');
-            redirect('/admin/medya#m-' . rawurlencode($id));
+            redirect('/admin/medya');
         }
         $langs = q('SELECT code, name FROM tbh_languages WHERE active = 1 ORDER BY sort')->fetchAll();
         $alts = [];
         foreach (q('SELECT * FROM tbh_media_translations') as $t) $alts[$t['media_id']][$t['lang']] = $t['alt'];
-        $usage = [];
-        foreach (q('SELECT room_id, media_id FROM tbh_room_media') as $r) $usage[$r['media_id']][] = "oda:{$r['room_id']}";
-        render('media', ['title' => 'Görseller', 'items' => array_filter(q('SELECT * FROM tbh_media ORDER BY folder = "uploads" DESC, created_at DESC, folder, id')->fetchAll(), fn($m) => Labels::hasMedia($m['id'], $m['folder'])), 'alts' => $alts, 'langs' => $langs, 'usage' => $usage]);
+        // Her fotoğraf kullanıldığı ilk bölümün altında listelenir
+        $lib = Uploads::library();
+        $groups = $usage = [];
+        $focus = q('SELECT id, focus FROM tbh_media')->fetchAll(\PDO::FETCH_KEY_PAIR);
+        foreach ($lib as $mid => $m) {
+            $usage[$mid] = Uploads::usage($mid);
+            $groups[$usage[$mid][0] ?? (str_starts_with($m['folder'], 'city') ? 'Şehir fotoğrafları' : 'Kullanılmayan')][] = $mid;
+        }
+        $order = array_merge(['Kullanılmayan', 'Galeri'], array_values(Labels::rooms()), ['İstanbul rehberi', 'Blog', 'Şehir fotoğrafları']);
+        uksort($groups, fn($a, $b) => array_search($a, $order, true) <=> array_search($b, $order, true));
+        $edit = isset($_GET['id'], $lib[$_GET['id']]) ? (string)$_GET['id'] : null;
+        render('media', ['title' => 'Görseller', 'lib' => $lib, 'groups' => $groups, 'usage' => $usage, 'focus' => $focus, 'edit' => $edit, 'alts' => $alts, 'langs' => $langs]);
     }
 
     /** Henüz yayınlanmamış yüklemelerin panel önizlemesi (dosya web kökü dışında durur). */

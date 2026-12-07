@@ -5,9 +5,6 @@ $off = $translator ? 'disabled' : '';
 // Seçili klipler kayıtlı sırayla üstte, diğerleri altta
 $on = $opts['hero_clips'] ?? array_column($clips, 'file');
 usort($clips, fn($a, $b) => (($i = array_search($a['file'], $on, true)) === false ? 999 : $i) <=> (($j = array_search($b['file'], $on, true)) === false ? 999 : $j));
-$thumbs = [];
-foreach ($media as $m) if (Labels::hasMedia($m['id'], $m['folder'])) $thumbs[$m['id']] = Labels::thumb($m['folder'], $m['id']);
-$photos = array_values(array_unique(array_merge(array_intersect($opts['hero_photos'], array_keys($thumbs)), array_keys($thumbs))));
 $label = fn(string $file) => ucfirst(str_replace('-', ' ', str_replace('the-bold-hotel-istanbul-', '', $file)));
 ?>
 <div class="module">
@@ -39,9 +36,7 @@ $label = fn(string $file) => ucfirst(str_replace('-', ' ', str_replace('the-bold
     </div><div>
       <h3>Yedek fotoğraflar, gösterim sırasıyla</h3>
       <p class="hint">Video seçili değilse, açılamazsa veya “Yalnızca fotoğraflar” seçiliyse gösterilir. Fotoğraf da yoksa sabit kapak karesi kalır.</p>
-      <ul class="thumbs sortable scrolllist" data-sortable="grid"><?php foreach ($photos as $id): ?>
-        <li draggable="true"><img src="<?= e($thumbs[$id]) ?>" alt="<?= e($id) ?>" loading="lazy" width="160" height="107"><span class="row"><label class="check"><input type="checkbox" name="hero_photos[]" value="<?= e($id) ?>" aria-label="<?= e($id) ?> göster" <?= in_array($id, $opts['hero_photos'], true) ? 'checked' : '' ?> <?= $off ?>> göster</label></span></li>
-      <?php endforeach ?></ul>
+      <?php $pm = ['name' => 'hero_photos', 'ids' => $opts['hero_photos'], 'area' => 'Kapak', 'cover' => false, 'off' => $translator]; require __DIR__ . '/photos.php'; ?>
     </div></div>
   </details>
 </div>

@@ -28,13 +28,9 @@
     <input type="hidden" name="amenities_sent" value="1">
     <div class="checkgrid"><?php foreach ($amenities as $a): ?><label class="check"><input type="checkbox" name="amenities[]" value="<?= e($a['id']) ?>" <?= $a['on'] ? 'checked' : '' ?>> <?= e($a['name']) ?></label><?php endforeach ?></div>
   </div>
-  <div class="card"><h2>Fotoğraflar</h2>
-    <p class="hint">Sitede görünecek fotoğrafları işaretleyin ve sürükleyerek sıralayın; ilk sıradaki kapak olur. <a href="/admin/medya" target="_blank">Yeni fotoğraf yükle ↗</a></p>
+  <div class="card" id="fotograflar"><h2>Fotoğraflar</h2>
     <input type="hidden" name="images_sent" value="1">
-    <ul class="thumbs sortable" data-sortable="grid"><?php foreach ($images as $m): ?>
-      <li draggable="true"><img src="<?= e($m['src']) ?>" alt="<?= e($m['id']) ?>" loading="lazy" width="160" height="107">
-        <span class="row"><label class="check"><input type="checkbox" name="images[]" value="<?= e($m['id']) ?>" aria-label="<?= e($m['id']) ?> göster" <?= $m['pos'] ? 'checked' : '' ?>> göster</label><button type="button" class="btn icon ghost" data-move="-1" aria-label="Öne al"><?= icon('left') ?></button><button type="button" class="btn icon ghost" data-move="1" aria-label="Geriye al"><?= icon('right') ?></button></span></li>
-    <?php endforeach ?></ul>
+    <?php $pm = ['name' => 'images', 'ids' => $images, 'area' => $row['name'] ?? $id, 'cover' => true]; require __DIR__ . '/photos.php'; ?>
   </div>
   <?php endif ?>
   <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></div>

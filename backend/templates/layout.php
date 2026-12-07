@@ -152,6 +152,7 @@ dialog.picker{width:min(920px,94vw);max-height:86vh;max-height:86dvh;border:0;bo
   </main>
 </div>
 <?php endif ?>
+<?php if ($u) require __DIR__ . '/photo_tools.php'; ?>
 <script>
 // Mobil menü ve liste arama
 document.querySelector('.burger')?.addEventListener('click', e => e.currentTarget.setAttribute('aria-expanded', document.getElementById('menu').classList.toggle('open')));
@@ -175,7 +176,7 @@ const photoPicker = sel => {
   const btn = Object.assign(document.createElement('button'), { type: 'button', className: 'picker-btn' });
   const dlg = Object.assign(document.createElement('dialog'), { className: 'picker' });
   dlg.setAttribute('aria-label', 'Fotoğraf seç');
-  dlg.innerHTML = '<div class="head"><input type="search" class="search" placeholder="Fotoğraf ara" aria-label="Fotoğraf ara"><span class="row"><a href="/admin/medya" target="_blank">Yeni fotoğraf yükle ↗</a><button type="button" class="btn sm ghost" data-close>Kapat</button></span></div><div class="picker-grid"></div>';
+  dlg.innerHTML = '<div class="head"><input type="search" class="search" placeholder="Fotoğraf ara" aria-label="Fotoğraf ara"><span class="row"><button type="button" class="btn sm" data-up>Fotoğraf yükle</button><button type="button" class="btn sm ghost" data-close>Kapat</button></span></div><div class="picker-grid"></div>';
   const grid = dlg.querySelector('.picker-grid'), search = dlg.querySelector('input');
   const label = () => { const o = sel.selectedOptions[0]; btn.replaceChildren();
     if (o?.dataset.thumb) btn.append(Object.assign(new Image(), { src: o.dataset.thumb, alt: '' }));
@@ -189,6 +190,9 @@ const photoPicker = sel => {
   btn.addEventListener('click', () => { search.value = ''; fill(); dlg.showModal(); });
   search.addEventListener('input', fill);
   dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+  // Yüklenen fotoğraf listeye eklenir ve hemen seçilir
+  dlg.querySelector('[data-up]').addEventListener('click', () => { dlg.close(); uploadPhotos(sel.closest('[data-photos]')?.dataset.area || document.querySelector('h1')?.textContent || 'Otel', r => {
+    const o = new Option(r.alt, r.id); o.dataset.thumb = r.thumb; sel.add(o); sel.value = r.id; label(); sel.dispatchEvent(new Event('change')); label(); }); });
   sel.hidden = true; sel.after(btn); document.body.append(dlg); label();
 };
 document.querySelectorAll('select[data-photo]').forEach(photoPicker);

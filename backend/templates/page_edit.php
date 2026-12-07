@@ -15,6 +15,12 @@
     <p class="hint">Eski adres otomatik olarak yenisine yönlendirilir. Google sıralamasını korumak için gerekmedikçe değiştirmeyin.</p>
   </details>
   <?php endif ?>
+  <?php if ($key === 'gallery' && TBH\Auth::user()['role'] !== 'translator'): ?>
+  <h2>Galeri fotoğrafları: lobi, resepsiyon ve giriş</h2>
+  <input type="hidden" name="gallery_sent" value="1">
+  <?php $pm = ['name' => 'gallery', 'ids' => TBH\Uploads::galleryHotel(), 'area' => 'Lobi', 'cover' => false]; require __DIR__ . '/photos.php'; ?>
+  <p class="hint">Galerinin oda bölümleri oda fotoğraflarından gelir: <?php foreach (Labels::rooms() as $rid => $rname): ?><a href="/admin/odalar?id=<?= e(rawurlencode($rid)) ?>&lang=tr#fotograflar"><?= e($rname) ?></a> · <?php endforeach ?></p>
+  <?php endif ?>
   <label for="status">Durum</label>
   <select id="status" name="status"><?php foreach (Labels::PAGE_STATUS as $v => $t): ?><option value="<?= $v ?>" <?= ($row['status'] ?? 'draft') === $v ? 'selected' : '' ?>><?= $t ?></option><?php endforeach ?></select>
   <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button></div>

@@ -1,51 +1,29 @@
-<h1>Görseller</h1>
-<p class="muted">Her görsele 8–16 kelimelik bir açıklama yazın; ekran okuyucular ve Google bunu kullanır.</p>
-<?php if (TBH\Auth::user()['role'] !== 'translator'): ?>
-<details class="card"><summary><b>Yeni fotoğraf yükle</b></summary>
-<form method="post" enctype="multipart/form-data" id="upload">
-  <?= csrf_field() ?><input type="hidden" name="action" value="upload">
-  <label for="photo">Fotoğraf (JPG, PNG veya WebP; en az 800 piksel genişlik)</label><input id="photo" type="file" name="photo" accept="image/jpeg,image/png,image/webp" required>
-  <label for="alt_tr">Açıklama (Türkçe)</label><input id="alt_tr" type="text" name="alt_tr" required maxlength="250" placeholder="The Bold Hotel Şişli lobisinde akşam ışığında oturma köşesi">
-  <label for="alt_en">Açıklama (İngilizce, isteğe bağlı)</label><input id="alt_en" type="text" name="alt_en" maxlength="250">
-  <p class="hint">Yalnızca otele ait ya da kullanım hakkı sizde olan fotoğrafları yükleyin. Tanınabilen misafirlerin izni olmalı.</p>
-  <div class="actions"><button class="btn gold" type="submit">Yükle</button> <span id="upload-state" class="muted" role="status"></span></div>
-</form></details>
-<script>
-// Fotoğraf gönderilmeden önce tarayıcıda küçültülür (en fazla 2400 px, JPEG); konum gibi gizli bilgiler de böylece silinir.
-(() => {
-  const form = document.getElementById('upload'), input = document.getElementById('photo'), state = document.getElementById('upload-state');
-  form.addEventListener('submit', async e => {
-    e.preventDefault(); const button = form.querySelector('button'); button.disabled = true; state.textContent = 'Hazırlanıyor…';
-    try {
-      const bmp = await createImageBitmap(input.files[0], { imageOrientation: 'from-image' });
-      const k = Math.min(1, 2400 / Math.max(bmp.width, bmp.height));
-      const c = Object.assign(document.createElement('canvas'), { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
-      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
-      let blob, quality = 0.86;
-      do { blob = await new Promise(r => c.toBlob(r, 'image/jpeg', quality)); quality -= 0.12; } while (blob.size > 1.8e6 && quality > 0.4);
-      const dt = new DataTransfer(); dt.items.add(new File([blob], 'foto.jpg', { type: 'image/jpeg' })); input.files = dt.files;
-      state.textContent = 'Yükleniyor…'; form.submit();
-    } catch (err) { state.textContent = 'Bu dosya açılamadı. JPG veya PNG deneyin.'; button.disabled = false; }
-  });
-})();
-</script>
-<?php endif ?>
-<input type="search" class="search" placeholder="Görsel ara" aria-label="Görsel ara" data-filter="form.media-item">
-<?php foreach ($items as $m): ?>
-<form method="post" class="card media-item" id="m-<?= e($m['id']) ?>">
-  <?= csrf_field() ?><input type="hidden" name="id" value="<?= e($m['id']) ?>">
-  <div class="row media-row" style="align-items:flex-start">
-    <img src="<?= e(TBH\Labels::thumb($m['folder'], $m['id'])) ?>" alt="" width="200" height="133" style="object-fit:cover;object-position:<?= e($m['focus']) ?>;background:#eee;flex:none" loading="lazy">
-    <div style="flex:1;min-width:min(260px,100%)">
-      <p><b><?= e($m['id']) ?></b> 
-        <?= $m['featured'] ? '<span class="pill good">öne çıkan</span>' : '' ?>
-        <?php foreach ($usage[$m['id']] ?? [] as $us): ?><span class="pill"><?= e(TBH\Labels::rooms()[substr($us, 4)] ?? $us) ?></span><?php endforeach ?></p>
-      <?php foreach ($langs as $l): $alt = $alts[$m['id']][$l['code']] ?? ''; $wc = $alt === '' ? 0 : count(preg_split('/\s+/u', trim($alt))); ?>
-        <label>Açıklama (<?= e(strtoupper($l['code'])) ?>) <span class="counter <?= $wc < 8 || $wc > 16 ? 'bad' : '' ?>"><?= $wc ?> kelime</span></label>
-        <input type="text" name="alt[<?= e($l['code']) ?>]" value="<?= e($alt) ?>" lang="<?= e($l['code']) ?>">
-      <?php endforeach ?>
-      <div class="row"><label style="margin:8px 0 0">Kırpma odağı</label><select name="focus" style="width:150px"><?php $opts = ['50% 50%' => 'Orta', '50% 20%' => 'Üst', '50% 80%' => 'Alt', '20% 50%' => 'Sol', '80% 50%' => 'Sağ']; if (!isset($opts[$m['focus']])) $opts = [$m['focus'] => 'Özel'] + $opts; foreach ($opts as $v => $t): ?><option value="<?= e($v) ?>" <?= $v === $m['focus'] ? 'selected' : '' ?>><?= $t ?></option><?php endforeach ?></select><button class="btn sm gold" type="submit">Kaydet</button><?php if ($m['folder'] === 'uploads' && TBH\Auth::user()['role'] !== 'translator'): ?><button class="btn sm ghost" name="action" value="delete" onclick="return confirm('Bu fotoğraf kalıcı olarak silinsin mi?')"><?= icon('trash') ?> Sil</button><?php endif ?></div>
-    </div>
-  </div>
+<?php use TBH\Auth; $staff = Auth::user()['role'] !== 'translator'; ?>
+<?php if ($edit): $m = $lib[$edit]; [$fx, $fy] = sscanf($focus[$edit] ?? '50% 50%', '%d%% %d%%'); ?>
+<p class="crumb"><a href="/admin/medya">Görseller</a> /</p>
+<form method="post" action="/admin/medya" class="card" data-modal-form>
+  <?= csrf_field() ?><input type="hidden" name="id" value="<?= e($edit) ?>"><input type="hidden" name="focus" value="<?= (int)$fx ?>% <?= (int)$fy ?>%">
+  <h2>Fotoğraf</h2>
+  <p class="hint">Odak noktası için fotoğrafta öne çıkan yere tıklayın; dar ekranlarda kırpma bu noktayı korur.</p>
+  <span style="position:relative;display:inline-block;cursor:crosshair" onclick="const r=this.getBoundingClientRect(),x=Math.round((event.clientX-r.left)/r.width*100),y=Math.round((event.clientY-r.top)/r.height*100);this.closest('form').elements.focus.value=x+'% '+y+'%';this.lastElementChild.style.left=x+'%';this.lastElementChild.style.top=y+'%'">
+    <img src="<?= e($m['src']) ?>" alt="" style="display:block;max-width:100%;max-height:340px">
+    <span style="position:absolute;left:<?= (int)$fx ?>%;top:<?= (int)$fy ?>%;width:18px;height:18px;margin:-9px;border-radius:50%;border:3px solid #fff;background:var(--gold);box-shadow:0 0 0 1px #000"></span></span>
+  <p class="muted"><?= ($usage[$edit] ?? []) ? 'Kullanıldığı yer: ' . e(implode(', ', $usage[$edit])) : 'Henüz bir yerde kullanılmıyor.' ?></p>
+  <?php foreach ($langs as $l): ?><label for="a-<?= e($l['code']) ?>">Açıklama (<?= e($l['name']) ?>)</label><input id="a-<?= e($l['code']) ?>" type="text" name="alt[<?= e($l['code']) ?>]" lang="<?= e($l['code']) ?>" maxlength="250" value="<?= e($alts[$edit][$l['code']] ?? '') ?>"><?php endforeach ?>
+  <p class="hint">8–16 kelime idealdir; ekran okuyucular ve Google bunu kullanır.</p>
+  <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button>
+    <?php if ($staff): ?><button class="btn danger" name="action" value="delete" formnovalidate onclick="return confirm(<?= e(json_encode(($usage[$edit] ?? []) ? 'Bu fotoğraf şuralardan kaldırılacak: ' . implode(', ', $usage[$edit]) . '. Kalıcı olarak silinsin mi?' : 'Fotoğraf kalıcı olarak silinsin mi?', JSON_UNESCAPED_UNICODE)) ?>)">Sil</button><?php endif ?>
+    <a class="btn ghost" href="/admin/medya" data-close>Vazgeç</a></div>
 </form>
+<?php else: ?>
+<header class="head"><div><h1>Görseller</h1><p class="muted">Fotoğraflar kullanıldıkları bölüme göre gruplu. Oda, galeri ve kapak fotoğrafları kendi ekranlarından eklenip sıralanır; burada açıklama, odak ve silme yapılır.</p></div>
+  <span class="row"><input type="search" class="search" placeholder="Fotoğraf ara" aria-label="Fotoğraf ara" data-filter=".lib li"><?php if ($staff): ?><button type="button" class="btn gold" onclick="uploadPhotos('Otel', () => location.reload())"><?= icon('plus') ?> Fotoğraf yükle</button><?php endif ?></span></header>
+<?php foreach ($groups as $name => $ids): ?>
+<h2><?= e($name) ?> <span class="pill"><?= count($ids) ?></span></h2>
+<ul class="pm__grid lib">
+  <?php foreach ($ids as $id): ?>
+  <li style="cursor:pointer"><a href="?id=<?= e(rawurlencode($id)) ?>" data-modal><img src="<?= e($lib[$id]['src']) ?>" alt="<?= e($lib[$id]['alt']) ?>" title="<?= e($lib[$id]['alt']) ?>" loading="lazy" width="200" height="133" style="object-position:<?= e($focus[$id] ?? '50% 50%') ?>"><span hidden><?= e($lib[$id]['alt']) ?></span></a></li>
+  <?php endforeach ?>
+</ul>
 <?php endforeach ?>
+<?php endif ?>
