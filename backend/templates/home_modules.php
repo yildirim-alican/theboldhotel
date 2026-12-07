@@ -1,7 +1,6 @@
-<?php use TBH\{HomePage, Labels}; $off = $translator ? 'disabled' : ''; ?>
-<header class="head"><div><p class="crumb"><a href="/admin/sayfalar">Sayfalar</a> /</p><h1>Ana sayfa</h1><p class="muted">Bölümleri sürükleyin, açıp kapatın, “Düzenle” ile içeriğini değiştirin. Sayfa yukarıdan aşağıya üç parçadır: kapak, bölümler, alt bilgi.</p></div>
-  <span class="row"><a class="btn ghost" href="/admin/sayfalar?key=home&lang=<?= e($lang) ?>">Arama sonucu metni</a><a class="btn ghost" href="<?= e(Labels::site(Labels::path('home', $lang))) ?>" target="_blank" rel="noopener"><?= icon('eye') ?> Görüntüle</a></span></header>
-<nav class="tabs" aria-label="Ana sayfanın dilleri"><?php foreach ($names as $code => $name): ?><a class="<?= $code === $lang ? 'on' : '' ?>" href="/admin/anasayfa?lang=<?= $code ?>"><?= e($name) ?></a><?php endforeach ?></nav>
+<?php use TBH\{HomePage, Labels}; $viewUrl = Labels::site(Labels::path('home', $lang)); $off = $translator ? 'disabled' : ''; ?>
+<header class="head"><div><p class="crumb"><a href="/admin/sayfalar">Sayfalar</a> /</p><h1>Ana sayfa</h1><p class="muted">Bölümleri sürükleyin, açıp kapatın, “Düzenle” ile içeriğini değiştirin. Sayfa yukarıdan aşağıya üç parçadır: kapak, bölümler, alt bilgi.</p></div></header>
+<div class="langbar"><nav class="tabs" aria-label="Ana sayfanın dilleri"><?php foreach ($names as $code => $name): ?><a class="<?= $code === $lang ? 'on' : '' ?>" href="/admin/anasayfa?lang=<?= $code ?>"><?= e($name) ?></a><?php endforeach ?></nav><a class="btn sm ghost langadd" href="/admin/sayfalar?key=home&lang=<?= e($lang) ?>">Arama sonucu metni</a></div>
 
 <form method="post" action="/admin/anasayfa">
   <?= csrf_field() ?><input type="hidden" name="lang" value="<?= e($lang) ?>">

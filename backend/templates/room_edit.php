@@ -1,6 +1,5 @@
-<?php use TBH\{Auth, Labels}; $live = (bool)array_filter($langs, fn($l) => $l['code'] === $lang && $l['active']); $path = Labels::path('room-' . $id, $lang); $full = Auth::user()['role'] !== 'translator'; ?>
-<header class="head"><div><p class="crumb"><a href="/admin/odalar">Odalar</a> /</p><h1><?= e($row['name'] ?? $id) ?></h1></div>
-  <?php if ($live): ?><a class="btn ghost" href="<?= e(Labels::site($path)) ?>" target="_blank" rel="noopener">Sayfayı görüntüle</a><?php endif ?></header>
+<?php use TBH\{Auth, Labels}; $live = (bool)array_filter($langs, fn($l) => $l['code'] === $lang && $l['active']); $path = Labels::path('room-' . $id, $lang); if ($live) $viewUrl = Labels::site($path); $full = Auth::user()['role'] !== 'translator'; ?>
+<header class="head"><div><p class="crumb"><a href="/admin/odalar">Odalar</a> /</p><h1><?= e($row['name'] ?? $id) ?></h1></div></header>
 <?php $base = '/admin/odalar?id=' . rawurlencode($id) . '&lang='; require __DIR__ . '/langbar.php'; ?>
 <div class="split">
 <form method="post" action="/admin/odalar">

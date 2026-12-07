@@ -2,7 +2,7 @@
 <details class="card" <?= $prefill !== '' ? 'open' : '' ?>><summary><b>Yeni yönlendirme ekle</b></summary>
 <form method="post">
   <?= csrf_field() ?>
-  <div class="grid" style="grid-template-columns:2fr 2fr 1fr">
+  <div class="fields">
     <div><label for="source">Eski adres</label><input id="source" type="text" name="source" value="<?= e($prefill) ?>" placeholder="/eski-sayfa/" required></div>
     <div><label for="target">Yeni adres</label><input id="target" type="text" name="target" placeholder="/yeni-sayfa/"></div>
     <div><label for="code">Tür</label><select id="code" name="code"><option value="301">Kalıcı</option><option value="302">Geçici</option><option value="410">Sayfa kaldırıldı (yeni adres boş)</option></select></div>

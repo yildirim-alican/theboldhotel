@@ -5,7 +5,7 @@ usort($todo, fn($a, $b) => ($a['level'] === 'bad' ? 0 : 1) <=> ($b['level'] === 
 $max = max(1, ...array_values($days));
 ?>
 <header class="head"><div><h1>Genel bakış</h1><p class="muted">Merhaba <?= e($u['name']) ?>.</p></div>
-  <div class="row"><?php if (Auth::can('pages')): ?><a class="btn ghost" href="/admin/sayfalar"><?= icon('page') ?> Sayfalar</a><?php endif ?><?php if (Auth::can('posts')): ?><a class="btn gold" href="/admin/blog?id=0"><?= icon('plus') ?> Yeni yazı</a><?php endif ?></div></header>
+  <div class="row"><?php if (Auth::can('pages')): ?><?php endif ?><?php if (Auth::can('posts')): ?><a class="btn gold" href="/admin/blog?id=0"><?= icon('plus') ?> Yeni yazı</a><?php endif ?></div></header>
 <div class="grid">
   <a class="card stat" href="/admin/talepler"><b><?= (int)$stats['leads_new'] ?></b><span>Yeni talep</span></a>
   <a class="card stat" href="/admin/talepler"><b><?= (int)$stats['leads_30'] ?></b><span>Talep · 30 gün</span></a>

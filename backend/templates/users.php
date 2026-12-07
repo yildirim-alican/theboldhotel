@@ -10,7 +10,7 @@
 <form method="post" class="card">
   <?= csrf_field() ?><input type="hidden" name="action" value="create">
   <h2 style="margin-top:0">Yeni kullanıcı</h2>
-  <div class="grid" style="grid-template-columns:2fr 2fr 1.2fr 1fr">
+  <div class="fields">
     <div><label for="nu-email">E-posta</label><input id="nu-email" type="email" name="email" required autocomplete="off"></div>
     <div><label for="nu-name">Ad soyad</label><input id="nu-name" type="text" name="name" required maxlength="120"></div>
     <div><label for="nu-role">Rol</label><select id="nu-role" name="role"><?php foreach ($roles as $k => $label): ?><option value="<?= e($k) ?>" <?= $k === 'editor' ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach ?></select></div>
@@ -38,7 +38,7 @@
       <?= $u['totp_secret'] ? '' : '<span class="pill">iki adım kurulmadı</span>' ?>
       <?= $u['must_change_password'] ? '<span class="pill">parola değişecek</span>' : '' ?>
     </td>
-    <td class="muted"><?= $u['last_login_at'] ? e($u['last_login_at']) : '—' ?></td>
+    <td class="muted" style="white-space:nowrap"><?= $u['last_login_at'] ? date('d.m.Y H:i', strtotime($u['last_login_at'])) : '—' ?></td>
     <td><?= (int)$u['live_sessions'] ?></td>
     <td>
       <details class="menu"><summary class="btn sm ghost">İşlemler</summary>

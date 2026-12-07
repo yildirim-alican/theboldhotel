@@ -1,5 +1,5 @@
 <?php use TBH\Labels; $form = $edit !== null; $cur = $form ? ($tx[$edit] ?? []) : []; ?>
-<header class="head"><div><h1>Sık sorulanlar</h1><p class="muted">Sorular sayfalarda görünür; Google ve yapay zekâ aramaları yanıtları buradan alıntılar.</p></div><?php if (!$form): ?><a class="btn gold" href="?id=0" data-modal><?= icon('plus') ?> Yeni soru</a><?php endif ?></header>
+<header class="head"><div><h1>Sık sorulanlar</h1><p class="muted">Sorular sayfalarda görünür; Google ve yapay zekâ aramaları yanıtları buradan alıntılar.</p></div><?php if (!$form): ?><span class="row"><input type="search" class="search" placeholder="Soru ara" aria-label="Soru ara" data-filter="#faqlist li"><a class="btn gold" href="?id=0" data-modal><?= icon('plus') ?> Yeni soru</a></span><?php endif ?></header>
 <?php if ($form): ?>
 <form method="post" action="/admin/sss" class="card" data-modal-form>
   <?= csrf_field() ?><input type="hidden" name="id" value="<?= $edit ?>">
@@ -12,7 +12,6 @@
   <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button><?php if ($edit): ?><button class="btn danger" name="delete" value="1" formnovalidate onclick="return confirm('Bu soru silinsin mi?')">Sil</button><?php endif ?><a class="btn ghost" href="/admin/sss" data-close>Vazgeç</a></div>
 </form>
 <?php else: ?>
-<input type="search" class="search" placeholder="Soru ara" aria-label="Soru ara" data-filter="#faqlist li">
 <form method="post"><?= csrf_field() ?>
   <ol class="sortable" id="faqlist" data-sortable>
     <?php foreach ($ids as $id): ?>

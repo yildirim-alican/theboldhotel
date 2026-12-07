@@ -1,6 +1,5 @@
-<?php use TBH\Labels; $live = (bool)array_filter($langs, fn($l) => $l['code'] === $lang && $l['active']); $path = Labels::path($key, $lang); ?>
-<header class="head"><div><p class="crumb"><a href="/admin/sayfalar">Sayfalar</a> /</p><h1><?= e(Labels::route($key)) ?></h1></div>
-  <?php if ($live): ?><a class="btn ghost" href="<?= e(Labels::site($path)) ?>" target="_blank" rel="noopener">Sayfayı görüntüle</a><?php endif ?></header>
+<?php use TBH\Labels; $live = (bool)array_filter($langs, fn($l) => $l['code'] === $lang && $l['active']); $path = Labels::path($key, $lang); if ($live) $viewUrl = Labels::site($path); ?>
+<header class="head"><div><p class="crumb"><a href="/admin/sayfalar">Sayfalar</a> /</p><h1><?= e(Labels::route($key)) ?></h1></div></header>
 <?php $base = '/admin/sayfalar?key=' . rawurlencode($key) . '&lang='; require __DIR__ . '/langbar.php'; ?>
 <div class="split">
 <form method="post" class="card" action="/admin/sayfalar">

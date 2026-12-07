@@ -6,8 +6,8 @@ $lang = 'tr';
 foreach ($versions as $code => $v) if ($v['id'] === (int)($row['id'] ?? 0)) $lang = $code;
 $pretty = fn(array $m) => str_replace('-', ' ', $m['id']);
 ?>
-<header class="head"><div><p class="crumb"><a href="/admin/blog">Blog</a> /</p><h1><?= e($title) ?></h1></div>
-  <?php if (!empty($row['slug']) && ($row['status'] ?? '') === 'published'): ?><a class="btn ghost" href="<?= e(TBH\Labels::site(TBH\SiteRepository::postUrl($lang, $row['slug']))) ?>" target="_blank" rel="noopener"><?= icon('eye') ?> Yazıyı görüntüle</a><?php endif ?></header>
+<header class="head"><div><p class="crumb"><a href="/admin/blog">Blog</a> /</p><h1><?= e($title) ?></h1></div></header>
+<?php if (!empty($row['slug']) && ($row['status'] ?? '') === 'published') $viewUrl = TBH\Labels::site(TBH\SiteRepository::postUrl($lang, $row['slug'])); ?>
 <?php if ($root): ?>
 <div class="langbar">
   <nav class="tabs" aria-label="Yazının dilleri">
