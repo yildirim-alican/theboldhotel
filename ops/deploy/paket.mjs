@@ -30,7 +30,7 @@ const local = useLocal || setup || !vars.PANEL_URL; // ilk kurulumda sunucuda he
 // Canlı güncellemede kaynağın bilinçli seçilmesi gerekir: yoksa canlı panelde yapılan değişiklikler ezilir
 if (!preview && !setup && !useLocal && !vars.PANEL_URL) fail('.env.paket dosyasında PANEL_URL ve EXPORT_TOKEN yok. Canlı panel henüz yoksa --ilk-kurulum, yerel içerikle paket istiyorsanız --yerel kullanın.');
 if (!local && !vars.EXPORT_TOKEN) fail('.env.paket dosyasında EXPORT_TOKEN boş.');
-const panel = local ? `http://localhost:${process.env.WEB_PORT || 8080}` : vars.PANEL_URL;
+const panel = local ? `http://localhost:${process.env.WEB_PORT || 8790}` : vars.PANEL_URL;
 const token = local ? 'dev-export-token-0123456789abcdef0123456789' : vars.EXPORT_TOKEN;
 console.log(`İçerik kaynağı: ${panel}`);
 const generated = path.join(front, 'src/data/generated');

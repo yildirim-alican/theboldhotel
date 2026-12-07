@@ -28,7 +28,7 @@ npm run build    # derleme + kalite kapıları
 npm run paket    # FTP ile yüklenecek yayın paketi
 ```
 
-Panel ve veritabanıyla birlikte çalıştırma: [docs/gelistirme.md](docs/gelistirme.md).
+Panel ve veritabanıyla birlikte yerelde: `npm run yerel`, sonra <http://localhost:4321/admin>. Ayrıntı: [docs/gelistirme.md](docs/gelistirme.md).
 
 ## Depo düzeni
 

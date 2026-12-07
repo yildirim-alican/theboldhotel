@@ -1,10 +1,12 @@
 # Yerel geliştirme: MySQL 8 + phpMyAdmin + PHP 8.3/Apache (panel ve API) + derlenmiş site.
+#   Kolay yol: cd frontend && npm run yerel
 #   docker compose up -d
 #   docker compose exec php php bin/migrate.php && docker compose exec php php bin/import-seed.php /seed
-#   Site + panel: http://localhost:8080  (panel: /admin)   phpMyAdmin: http://localhost:8081   Gelen e-postalar (mailpit): http://localhost:8025
+#   Site + panel: http://localhost:8790  (panel: /admin)   phpMyAdmin: http://localhost:8081   Gelen e-postalar (mailpit): http://localhost:8025
 services:
   db:
     image: mysql:8.4
+    restart: unless-stopped
     environment:
       MYSQL_DATABASE: theboldhotel
       MYSQL_USER: tbh_app
@@ -20,12 +22,13 @@ services:
 
   php:
     build: ./ops/docker
+    restart: unless-stopped
     depends_on: { db: { condition: service_healthy } }
     environment:
       APP_ENV: development
       APP_SALT: dev-salt
       APP_KEY: ZGV2LWFwcC1rZXktMDEyMzQ1Njc4OWFiY2RlZjAxMjM=   # yalnızca yerel geliştirme
-      SITE_URL: http://localhost:${WEB_PORT:-8080}
+      SITE_URL: http://localhost:${WEB_PORT:-8790}
       DEV_ORIGIN: http://localhost:4321
       DB_HOST: db
       DB_NAME: theboldhotel
@@ -40,7 +43,8 @@ services:
       SMTP_PORT: 1025
       SMTP_SECURE: none
       EXPORT_TOKEN: dev-export-token-0123456789abcdef0123456789
-    ports: ["127.0.0.1:${WEB_PORT:-8080}:80"]
+      SETUP_KEY: yerel-kurulum-anahtari-0000   # yalnızca hiç kullanıcı yokken, yerelde
+    ports: ["127.0.0.1:${WEB_PORT:-8790}:80"]
     working_dir: /app
     volumes:
       - ./backend:/app
@@ -56,6 +60,7 @@ services:
 
   mailpit:
     image: axllent/mailpit:latest
+    restart: unless-stopped
     ports: ["127.0.0.1:8025:8025"]   # web arayüzü; SMTP 1025 yalnızca ağ içinde
 
 volumes:

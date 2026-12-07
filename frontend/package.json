@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "yerel": "node ../ops/dev/yerel.mjs",
     "map:build": "node scripts/build-map.mjs",
     "build": "astro build && node scripts/check-design.mjs && node scripts/check-contrast.mjs && node scripts/check-semantics.mjs && node scripts/check-seo.mjs && node scripts/check-hreflang.mjs && node scripts/check-llms.mjs",
     "paket": "node ../ops/deploy/paket.mjs",
