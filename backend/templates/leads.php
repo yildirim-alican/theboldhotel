@@ -27,19 +27,23 @@ $pill = fn(string $s) => $s === 'new' ? 'bad' : ($s === 'won' ? 'good' : '');
     <a class="btn ghost" href="<?= e($link([])) ?>" data-close>Kapat</a></div>
 </form>
 <?php else: ?>
-<header class="head"><div><h1><?= e($title) ?></h1><p class="muted"><?= e($intro) ?></p></div>
-  <a class="btn ghost" href="<?= e($link(['export' => 'csv'])) ?>"><?= icon('download') ?> Excel için indir (<?= (int)$total ?>)</a></header>
-<nav class="tabs" aria-label="Duruma göre">
+<header class="head compact"><div><h1><?= e($title) ?></h1><p class="muted"><?= e($intro) ?></p></div>
+  <a class="btn ghost" href="<?= e($link(['export' => 'csv'])) ?>" aria-label="Excel için indir, <?= (int)$total ?> kayıt"><?= icon('download') ?> <span>Excel için indir (<?= (int)$total ?>)</span></a></header>
+<nav class="tabs wide" aria-label="Duruma göre">
   <a class="<?= isset($filters['durum']) ? '' : 'on' ?>" href="<?= e($link(['durum' => null])) ?>">Tümü <span class="pill"><?= (int)array_sum($counts) ?></span></a>
   <?php foreach ($statuses as $k => $v): ?><a class="<?= ($filters['durum'] ?? '') === $k ? 'on' : '' ?>" href="<?= e($link(['durum' => $k])) ?>"><?= $v ?> <span class="pill <?= $k === 'new' && !empty($counts[$k]) ? 'bad' : '' ?>"><?= (int)($counts[$k] ?? 0) ?></span></a><?php endforeach ?>
 </nav>
+<?php $active = count(array_diff_key($filters, ['ara' => 1])); // arama dışındaki seçili süzgeç sayısı ?>
 <form class="filters" method="get" action="/admin/<?= e($box) ?>">
-  <?php if (isset($filters['durum'])): ?><input type="hidden" name="durum" value="<?= e($filters['durum']) ?>"><?php endif ?>
-  <label class="grow">Ara<input type="text" name="ara" value="<?= e($filters['ara'] ?? '') ?>" placeholder="Ad, telefon, e-posta veya firma"></label>
-  <?php if ($many): ?><label>Kategori<select name="tur"><option value="">Tümü</option><?php foreach ($types as $k => $v): ?><option value="<?= $k ?>" <?= ($filters['tur'] ?? '') === $k ? 'selected' : '' ?>><?= e($v) ?></option><?php endforeach ?></select></label><?php endif ?>
-  <label>Başlangıç<input type="date" name="bas" value="<?= e($filters['bas'] ?? '') ?>"></label>
-  <label>Bitiş<input type="date" name="son" value="<?= e($filters['son'] ?? '') ?>"></label>
-  <span class="row"><button class="btn" type="submit">Filtrele</button><?php if ($filters): ?><a class="btn ghost" href="/admin/<?= e($box) ?>">Temizle</a><?php endif ?></span>
+  <label class="grow"><span class="sr">Ara</span><input type="text" name="ara" value="<?= e($filters['ara'] ?? '') ?>" placeholder="Ad, telefon, e-posta veya firma" enterkeyhint="search"></label>
+  <button type="button" class="btn ghost filters__toggle" aria-expanded="false" aria-controls="filters-more"><?= icon('filter') ?> Filtreler<?php if ($active): ?> <span class="count"><?= $active ?></span><?php endif ?></button>
+  <div class="filters__more" id="filters-more">
+    <label class="narrow">Durum<select name="durum"><option value="">Tümü</option><?php foreach ($statuses as $k => $v): ?><option value="<?= $k ?>" <?= ($filters['durum'] ?? '') === $k ? 'selected' : '' ?>><?= e($v) ?> (<?= (int)($counts[$k] ?? 0) ?>)</option><?php endforeach ?></select></label>
+    <?php if ($many): ?><label>Kategori<select name="tur"><option value="">Tümü</option><?php foreach ($types as $k => $v): ?><option value="<?= $k ?>" <?= ($filters['tur'] ?? '') === $k ? 'selected' : '' ?>><?= e($v) ?></option><?php endforeach ?></select></label><?php endif ?>
+    <label>Başlangıç<input type="date" name="bas" value="<?= e($filters['bas'] ?? '') ?>"></label>
+    <label>Bitiş<input type="date" name="son" value="<?= e($filters['son'] ?? '') ?>"></label>
+    <span class="row"><button class="btn" type="submit">Uygula</button><?php if ($filters): ?><a class="btn ghost" href="/admin/<?= e($box) ?>">Temizle</a><?php endif ?></span>
+  </div>
 </form>
 <table>
   <tr><th>Gönderen</th><th><?= $many ? 'Kategori' : 'Konaklama' ?></th><th>İletişim</th><th>Geldiği tarih</th><th>Durum</th><th></th></tr>

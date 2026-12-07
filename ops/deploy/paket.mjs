@@ -2,6 +2,7 @@
 //   npm run paket                    canlı site güncellemesi
 //   npm run paket -- --ilk-kurulum   ilk kurulum: .env, veritabanı dökümü ve yüklenen fotoğraflar da pakete girer
 //   npm run paket -- --onizleme      deneme alan adına yüklenecek, aramaya kapalı statik önizleme
+//   npm run paket -- --yerel         canlı güncellemeyi yerel panel içeriğiyle hazırla
 // İçerik kaynağı: depo kökündeki .env.paket (PANEL_URL, EXPORT_TOKEN) varsa o panel, yoksa yereldeki Docker paneli.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,6 +12,7 @@ import { execFileSync } from 'node:child_process';
 const root = path.resolve(import.meta.dirname, '../..');
 const front = path.join(root, 'frontend');
 const preview = process.argv.includes('--onizleme');
+const useLocal = process.argv.includes('--yerel');
 const setup = process.argv.includes('--ilk-kurulum');
 const fail = (msg) => { console.error(`\nPaket hazırlanamadı: ${msg}`); process.exit(1); };
 if (preview && setup) fail('--onizleme ile --ilk-kurulum birlikte kullanılmaz.');
@@ -24,7 +26,10 @@ const conf = path.join(root, '.env.paket');
 const vars = fs.existsSync(conf)
   ? Object.fromEntries(fs.readFileSync(conf, 'utf8').split(/\r?\n/).filter((l) => /^[A-Z_]+=/.test(l)).map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).trim()]))
   : {};
-const local = !vars.PANEL_URL || setup; // ilk kurulumda sunucuda henüz panel yoktur
+const local = useLocal || setup || !vars.PANEL_URL; // ilk kurulumda sunucuda henüz panel yoktur
+// Canlı güncellemede kaynağın bilinçli seçilmesi gerekir: yoksa canlı panelde yapılan değişiklikler ezilir
+if (!preview && !setup && !useLocal && !vars.PANEL_URL) fail('.env.paket dosyasında PANEL_URL ve EXPORT_TOKEN yok. Canlı panel henüz yoksa --ilk-kurulum, yerel içerikle paket istiyorsanız --yerel kullanın.');
+if (!local && !vars.EXPORT_TOKEN) fail('.env.paket dosyasında EXPORT_TOKEN boş.');
 const panel = local ? `http://localhost:${process.env.WEB_PORT || 8080}` : vars.PANEL_URL;
 const token = local ? 'dev-export-token-0123456789abcdef0123456789' : vars.EXPORT_TOKEN;
 console.log(`İçerik kaynağı: ${panel}`);

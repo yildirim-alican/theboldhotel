@@ -39,21 +39,4 @@ final class Redirects
         if ($target && q('SELECT 1 FROM tbh_redirects WHERE active = 1 AND source = ?', [parse_url($target, PHP_URL_PATH)])->fetch()) return 'Hedef başka bir yönlendirmenin kaynağı (zincir). Doğrudan son hedefi girin.';
         return null;
     }
-
-    /** Apache/LiteSpeed kuralları (ops/htaccess/redirects.generated.conf). */
-    public static function htaccess(): string
-    {
-        $out = ["# Otomatik üretildi — panel > Yönlendirmeler. Elle düzenlemeyin.", 'RewriteEngine On'];
-        foreach (self::all() as $r) {
-            $src = $r['is_regex'] ? ltrim($r['source'], '^/') : '^' . preg_quote(ltrim($r['source'], '/'), null) . '$';
-            if (!$r['is_regex'] && str_contains($r['source'], '?')) {
-                [$p, $qs] = explode('?', $r['source'], 2);
-                $out[] = 'RewriteCond %{QUERY_STRING} ^' . preg_quote($qs, null) . '$';
-                $src = '^' . preg_quote(ltrim($p, '/'), null) . '$';
-            }
-            $src = '^' . ltrim($src, '^');
-            $out[] = $r['code'] == 410 ? "RewriteRule $src - [G,L]" : "RewriteRule $src {$r['target']}? [R={$r['code']},L]";
-        }
-        return implode("\n", $out) . "\n";
-    }
 }

@@ -7,8 +7,10 @@ $max = max(1, ...array_values($days));
 <header class="head"><div><h1>Genel bakış</h1><p class="muted">Merhaba <?= e($u['name']) ?>.</p></div>
   <div class="row"><?php if (Auth::can('pages')): ?><?php endif ?><?php if (Auth::can('posts')): ?><a class="btn gold" href="/admin/blog?id=0"><?= icon('plus') ?> Yeni yazı</a><?php endif ?></div></header>
 <div class="grid">
+  <?php if (Auth::can('leads')): ?>
   <a class="card stat" href="/admin/talepler"><b><?= (int)$stats['leads_new'] ?></b><span>Yeni rezervasyon talebi</span></a>
   <a class="card stat" href="/admin/mesajlar"><b><?= (int)$stats['msg_new'] ?></b><span>Yeni site mesajı</span></a>
+  <?php endif ?>
   <div class="card stat"><b><?= number_format((int)$stats['clicks'], 0, ',', '.') ?></b><span>Google tıklaması · 28 gün</span></div>
   <div class="card stat"><b><?= number_format((int)$stats['impr'], 0, ',', '.') ?></b><span>Google gösterimi · 28 gün</span></div>
   <a class="card stat" href="/admin/saglik"><b><?= $score ?>/100</b><span>Site sağlığı</span></a>
@@ -33,6 +35,7 @@ $max = max(1, ...array_values($days));
     <?php endif ?>
   </div>
   <div>
+    <?php if (Auth::can('leads')): ?>
     <section class="card">
       <h2>Talepler · son 14 gün</h2>
       <div class="bars" role="img" aria-label="Son 14 günde <?= array_sum($days) ?> talep">
@@ -40,6 +43,7 @@ $max = max(1, ...array_values($days));
       </div>
       <p class="muted">Toplam <?= array_sum($days) ?> talep</p>
     </section>
+    <?php endif ?>
     <section class="card">
       <h2>Son işlemler</h2>
       <?php if (!$activity): ?><p class="muted">Henüz işlem yok.</p><?php else: ?>
