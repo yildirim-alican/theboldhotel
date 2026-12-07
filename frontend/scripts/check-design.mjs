@@ -38,7 +38,7 @@ for (const { f, css } of sources) {
 
 // Panel şablonları: yazı boyutu yalnızca ölçek değişkenlerinden (--f-*)
 const panel = path.resolve(import.meta.dirname, '../../backend/templates');
-for (const name of fs.readdirSync(panel).filter((n) => n.endsWith('.php'))) {
+for (const name of fs.readdirSync(panel).filter((n) => /\.(php|css)$/.test(n))) {
   fs.readFileSync(path.join(panel, name), 'utf8').split('\n').forEach((line, i) => {
     for (const m of line.matchAll(/font-size:\s*[\d.]+(px|rem)|font:\s*\d{3}\s+[\d.]+px|font:\s*[\d.]+px/g)) errors.push(`backend/templates/${name}:${i + 1} ölçek dışı yazı boyutu: ${m[0]}`);
   });

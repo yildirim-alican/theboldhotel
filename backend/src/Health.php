@@ -18,7 +18,7 @@ final class Health
         };
         $n = fn(string $sql) => (int)q($sql)->fetchColumn();
 
-        $issues = Admin::metaIssues();
+        $issues = AdminContent::metaIssues();
         $count = fn(string $type) => count(array_filter($issues, fn($i) => $i['type'] === $type));
         $c = $count('length');
         $add('İçerik', $c ? 'warn' : 'ok', 'Arama sonucu başlıkları ve açıklamaları', $c ? "$c alan önerilen uzunluğun dışında." : 'Tüm sayfalarda uygun uzunlukta.', '/admin/sayfalar', 'Sayfaları aç');
