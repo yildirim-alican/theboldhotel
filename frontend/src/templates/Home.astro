@@ -14,14 +14,19 @@ import WorldMap from '../components/WorldMap.astro';
 import heroClips from '../data/hero-clips.json';
 import { rooms, places, ordered, pathFor, pathIn, pageText, settings as S } from '../lib/data';
 import { orderedPosts } from '../lib/posts';
+import { homeText, homeOpts, homePicks } from '../lib/home';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('home', lang);
 const tr = lang === 'tr';
-const HOME_HIDE = new Set(['mayadroom']);   // ana sayfada gösterilmeyen noktalar (Konum sayfasında listelenir)
-const walk = places.filter((p) => p.walk_min && p.walk_min < 20 && !HOME_HIDE.has(p.id));   // ana sayfada yalnızca 20 dakikadan yakın noktalar; tamamı konum sayfasında
-const journal = pathIn('blog', lang) ? orderedPosts(lang).slice(0, 3) : [];
+// Ana sayfada yalnızca 20 dakikadan yakın noktalar (tamamı konum sayfasında); panelde kapatılanlar çıkar
+const walk = places.filter((p) => p.walk_min && p.walk_min < 20 && !homeOpts.places_hidden.includes(p.id));
+const h = (section: string) => homeText(section, lang);
+const picks = homePicks(lang);
+const all = pathIn('blog', lang) ? orderedPosts(lang) : [];
+const chosen = all.filter((p: any) => picks.includes(p.slug));
+const journal = (chosen.length ? chosen : all).slice(0, homeOpts.blog_count);
 // Fotoğrafı olan odalar önce (yer tutucular sonda)
-const showcase = rooms.slice().sort((a, b) => (b.images?.length ? 1 : 0) - (a.images?.length ? 1 : 0));
+const showcase = rooms.filter((r) => !homeOpts.rooms_hidden.includes(r.id)).sort((a, b) => (b.images?.length ? 1 : 0) - (a.images?.length ? 1 : 0));
 // ── Marka cümleleri (docs/icerik.md): ana başlık ve alt satırda değişen kelimeler. Gerçek metin (ilk kelime) HTML'de durur, diğerleri yalnızca görsel katmandır.
 const hero = tr
   ? {
@@ -40,20 +45,12 @@ const hero = tr
       ],
       bans: [['return', 'returning to']],
     };
-const about = tr
-  ? {
-      seal: '2019’dan beri',
-      lead: 'Dünyanın neresinden gelirseniz gelin, yolunuz İstanbul’da kesişir.',
-      text: '2019’da otuz altı oda ve yedi oda tipiyle hizmete başladık. O günden beri her konuğumuza, konforlu, güvenli ve huzurlu bir konaklama sunuyoruz. Her gelişinizde başka bir İstanbul; her dönüşünüzde aynı özen. Dönmeye ve anlatmaya değer bir adres olmak için hizmetinizdeyiz.',
-      globe: 'Dünya haritası: kıtaların ve bölgelerin kara parçalarında İstanbul fotoğrafları; İstanbul altın bir noktayla işaretli.',
-    }
-  : {
-      seal: 'Since 2019',
-      lead: 'Wherever in the world you come from, your road crosses in Istanbul.',
-      text: 'We opened in 2019 with thirty-six rooms and seven room types. Ever since, we have offered every guest, whatever the reason, a comfortable, safe and peaceful stay. A different Istanbul every time you come; the same care every time you return. We are at your service to be an address worth returning to and telling about.',
-      globe: 'A world map: photographs of Istanbul fill the land of each continent and region; Istanbul is marked with a gold point.',
-    };
-const sections = ordered('home_sections', ['about', 'rooms', 'facilities', 'location', 'landmarks', 'blog', 'faq']);
+const about = h('about');
+const globe = tr
+  ? 'Dünya haritası: kıtaların ve bölgelerin kara parçalarında İstanbul fotoğrafları; İstanbul altın bir noktayla işaretli.'
+  : 'A world map: photographs of Istanbul fill the land of each continent and region; Istanbul is marked with a gold point.';
+const DEFAULT_SECTIONS = ['about', 'rooms', 'facilities', 'location', 'landmarks', 'blog', 'faq'];
+const sections = ordered('home_sections', [...DEFAULT_SECTIONS, 'contact'], DEFAULT_SECTIONS);
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <!-- 1 · HERO -->
@@ -78,7 +75,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </section>
 
 
-<!-- 2+ · Bölümlerin sırası ve görünürlüğü panelden (Menü ve sıralama) ayarlanır. -->
+<!-- 2+ · Bölümlerin sırası ve görünürlüğü panelden (Ana sayfa) ayarlanır. -->
 {sections.map((key) => ({
   about: (
     <section class="sec on-stone about" aria-labelledby="about-title">
@@ -88,7 +85,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <h2 id="about-title" class="about__lead">{about.lead}</h2>
           <p class="about__text">{about.text}</p>
         </div>
-        <div class="about__map" data-reveal><WorldMap label={about.globe} /></div>
+        <div class="about__map" data-reveal><WorldMap label={globe} /></div>
       </div>
     </section>
   ),
@@ -96,10 +93,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <section class="hs on-stone-low" data-hscroll aria-labelledby="rooms-title">
       <div class="hs__stage">
         <div class="wrap hs__head">
-          <h2 id="rooms-title">{tr ? 'Oda tipleri' : 'Room types'}</h2>
-          <a class="link" href={pathFor('rooms', lang)}><span>{tr ? 'Tümünü karşılaştır' : 'Compare all'}</span></a>
+          <h2 id="rooms-title">{h('rooms').title}</h2>
+          <a class="link" href={pathFor('rooms', lang)}><span>{h('rooms').link}</span></a>
         </div>
-        <div class="hs__view" tabindex="0" role="group" aria-label={tr ? 'Oda tipleri' : 'Room types'} data-hs-view>
+        <div class="hs__view" tabindex="0" role="group" aria-label={h('rooms').title} data-hs-view>
           <div class="hs__track" data-hs-track>{showcase.map((r) => <div class="hs__item"><RoomCard room={r} lang={lang} /></div>)}</div>
         </div>
         <div class="wrap hs__meta" aria-hidden="true">
@@ -115,8 +112,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   location: (
     <section class="sec on-stone" aria-labelledby="loc-title">
       <div class="wrap">
-        <SectionHead id="loc-title" title={tr ? 'Konum' : 'Location'}>
-          <a class="link" href={pathFor('location', lang)}><span>{tr ? 'Konum ve ulaşım' : 'Location & getting here'}</span></a>
+        <SectionHead id="loc-title" title={h('location').title}>
+          <a class="link" href={pathFor('location', lang)}><span>{h('location').link}</span></a>
         </SectionHead>
         <div class="split loc__split">
           <MapFacade lang={lang} compact />
@@ -134,8 +131,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     journal.length > 0 && (
       <section class="sec on-stone" aria-labelledby="jr-title" data-city-seen>
         <div class="wrap">
-          <SectionHead id="jr-title" title="Blog">
-            <a class="link" href={pathFor('blog', lang)}><span>{tr ? 'Tüm yazılar' : 'All articles'}</span></a>
+          <SectionHead id="jr-title" title={h('blog').title}>
+            <a class="link" href={pathFor('blog', lang)}><span>{h('blog').link}</span></a>
           </SectionHead>
           <div class="grid-cards">{journal.map((p) => <PostCard post={p} lang={lang} />)}</div>
         </div>
@@ -143,7 +140,22 @@ const pad = (n: number) => String(n).padStart(2, '0');
     )
   ),
   faq: (
-    <section class="sec on-stone-low"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></section>
+    <section class="sec on-stone-low"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} title={h('faq').title} /></div></section>
+  ),
+  contact: (
+    <section class="sec on-stone" aria-labelledby="ct-title">
+      <div class="wrap">
+        <SectionHead id="ct-title" title={h('contact').title} lead={h('contact').text}>
+          <a class="link" href={pathFor('contact', lang)}><span>{h('contact').link}</span></a>
+        </SectionHead>
+        <ul class="ct" role="list">
+          {S.phone && <li><a href={`tel:${S.phone.replace(/\s/g, '')}`}>{S.phone_display ?? S.phone}</a></li>}
+          {S.email && <li><a href={`mailto:${S.email}`}>{S.email}</a></li>}
+          {S.whatsapp && <li><a href={`https://wa.me/${S.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener">WhatsApp</a></li>}
+        </ul>
+        <p class="ct__addr">{[S.street, S.district, S.city].filter(Boolean).join(', ')}</p>
+      </div>
+    </section>
   ),
 }[key]))}
 
@@ -205,6 +217,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   @media (min-width: 960px) { .loc__split { grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); gap: var(--space-7); } }
   .loc__side { display: grid; gap: var(--space-6); justify-items: end; }
   .loc__side .walk { justify-self: stretch; }
+  .ct { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4) var(--space-8); margin: 0; padding: 0; list-style: none; font-size: var(--t-5); font-family: var(--font-display); }
+  .ct a { display: inline-block; min-block-size: var(--tap); }
+  .ct__addr { text-align: center; color: var(--ink-muted); }
   .about__grid { display: grid; gap: var(--space-8) var(--space-7); grid-template-columns: minmax(0, 1fr); align-items: center; }
   .about__copy { container-type: inline-size; display: grid; gap: var(--space-6); justify-items: center; text-align: center; }
   .about__seal { margin: 0; }

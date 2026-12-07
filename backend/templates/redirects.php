@@ -1,5 +1,6 @@
-<h1>Adres yönlendirmeleri</h1>
-<form method="post" class="card">
+<header class="head"><h1>Adres yönlendirmeleri</h1><input type="search" class="search" placeholder="Adres ara" aria-label="Adres ara" data-filter="#redirects tbody tr"></header>
+<details class="card" <?= $prefill !== '' ? 'open' : '' ?>><summary><b>Yeni yönlendirme ekle</b></summary>
+<form method="post">
   <?= csrf_field() ?>
   <div class="grid" style="grid-template-columns:2fr 2fr 1fr">
     <div><label for="source">Eski adres</label><input id="source" type="text" name="source" value="<?= e($prefill) ?>" placeholder="/eski-sayfa/" required></div>
@@ -8,11 +9,11 @@
   </div>
   <label for="note">Not</label><input id="note" type="text" name="note">
   <div class="actions"><button class="btn gold" type="submit">Ekle / güncelle</button></div>
-</form>
-<table>
-  <tr><th>Eski adres</th><th>Yeni adres</th><th>Tür</th><th>Kullanım</th><th>Son</th><th>Not</th><th></th></tr>
+</form></details>
+<table id="redirects">
+  <thead><tr><th>Eski adres</th><th>Yeni adres</th><th>Tür</th><th>Kullanım</th><th>Son</th><th>Not</th><th></th></tr></thead><tbody>
   <?php foreach ($list as $r): ?>
   <tr style="<?= $r['active'] ? '' : 'opacity:.45' ?>"><td><?= e($r['source']) ?><?= $r['is_regex'] ? ' <span class="pill">toplu kural</span>' : '' ?></td><td><?= e($r['target'] ?? '—') ?></td><td><?= [301 => 'Kalıcı', 302 => 'Geçici', 410 => 'Kaldırıldı'][(int)$r['code']] ?? '' ?></td><td><?= e($r['hits']) ?></td><td class="muted"><?= e($r['last_hit_at']) ?></td><td class="muted"><?= e($r['note']) ?></td>
     <td><?php if ($r['active']): ?><form method="post"><?= csrf_field() ?><button class="btn icon danger" name="delete" value="<?= e($r['id']) ?>" title="Yönlendirmeyi kapat" aria-label="Yönlendirmeyi kapat"><?= icon('trash') ?></button></form><?php endif ?></td></tr>
   <?php endforeach ?>
-</table>
+</tbody></table>

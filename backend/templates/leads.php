@@ -2,7 +2,7 @@
 <h1>Talepler</h1>
 <p class="row"><a class="btn sm <?= $type ? 'ghost' : '' ?>" href="/admin/talepler">Tümü</a>
 <?php foreach ($types as $k => $v): ?><a class="btn sm <?= $type === $k ? '' : 'ghost' ?>" href="?type=<?= $k ?>"><?= $v ?></a><?php endforeach ?>
-<a class="btn sm gold" href="?export=csv">Excel için indir</a></p>
+<a class="btn sm ghost" href="?export=csv">Excel için indir</a></p>
 <?php if ($selected): $s = $selected; ?>
 <div class="card">
   <h2 style="margin-top:0">#<?= e($s['id']) ?> · <?= e($types[$s['type']] ?? $s['type']) ?> <?= e($topics[$s['subtype']] ?? $s['subtype']) ?> · <?= e($s['created_at']) ?></h2>

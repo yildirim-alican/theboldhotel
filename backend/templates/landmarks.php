@@ -1,8 +1,9 @@
-<h1>İstanbul simgeleri</h1>
-<p class="muted">Ana sayfadaki "İstanbul'da nereye?" bölümü. Yalnızca "doğrulandı" işaretli kayıtlar sitede görünür.</p>
+<header class="head"><div><h1>İstanbul simgeleri</h1><p class="muted">Ana sayfadaki "İstanbul'da nereye?" bölümü. Yalnızca "doğrulandı" işaretli kayıtlar sitede görünür.</p></div>
+  <?php if (!$edit): ?><span class="row"><input type="search" class="search" placeholder="Simge ara" aria-label="Simge ara" data-filter="#lmlist tbody tr"><a class="btn gold" href="?id=yeni-simge"><?= icon('plus') ?> Yeni simge</a></span><?php endif ?></header>
+<?php if (!$edit): ?>
 
-<table>
-  <tr><th>#</th><th>Simge</th><th>Çizim</th><th>Durum</th><th></th></tr>
+<table id="lmlist">
+  <thead><tr><th>Sıra</th><th>Simge</th><th>Çizim</th><th>Durum</th><th></th></tr></thead><tbody>
   <?php foreach ($list as $l): ?>
   <tr style="<?= $l['active'] ? '' : 'opacity:.5' ?>"><td><?= (int)$l['sort'] ?></td>
     <td><b><?= e($l['name'] ?? $l['id']) ?></b><br><span class="muted"><?= e($l['district'] ?? '') ?></span></td>
@@ -10,8 +11,8 @@
     <td><?= $l['verified'] ? '<span class="pill good">doğrulandı</span>' : '<span class="pill bad">doğrulanmadı</span>' ?></td>
     <td class="acts"><a class="btn sm ghost" href="?id=<?= e(rawurlencode($l['id'])) ?>"><?= icon('edit') ?> Düzenle</a><form method="post" onsubmit="return confirm('Bu simge silinsin mi?')"><?= csrf_field() ?><button class="btn icon danger" name="delete" value="<?= e($l['id']) ?>" title="Sil" aria-label="Sil"><?= icon('trash') ?></button></form></td></tr>
   <?php endforeach ?>
-</table>
-<p><a class="btn gold" href="?id=yeni-simge"><?= icon('plus') ?> Yeni simge</a></p>
+</tbody></table>
+<?php endif ?>
 
 <?php if ($edit): $r = $edit['row']; ?>
 <form method="post" class="card">

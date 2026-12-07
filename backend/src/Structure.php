@@ -2,11 +2,10 @@
 declare(strict_types=1);
 namespace TBH;
 
-/** Site yapısı: menü ve ana sayfa sıralaması, sık sorulan sorular, oda ekleme/çıkarma, rezervasyon ayarları. */
+/** Site yapısı: menü sıralaması, sık sorulan sorular, oda ekleme/çıkarma, rezervasyon ayarları. */
 final class Structure
 {
     public const NAV = ['rooms', 'location', 'gallery', 'corporate', 'blog', 'contact'];
-    public const HOME = ['about' => 'Otel tanıtımı', 'rooms' => 'Oda şeridi', 'facilities' => 'Otel olanakları', 'location' => 'Konum', 'landmarks' => "İstanbul'da nereye?", 'blog' => 'Blogdan yazılar', 'faq' => 'Sık sorulan sorular'];
 
     /** Sayfa haritası: şablon => bölümler [anahtar|null (her zaman görünür), ad, içeriğin kaynağı, düzenleme adresi] */
     public const BLOCKS = [
@@ -59,17 +58,13 @@ final class Structure
         if ($post && $u['role'] === 'translator') { flash('Sıralama için yetkiniz yok.', 'err'); redirect('/admin/yapi'); }
         if ($post) {
             self::saveOrder('nav_menu', self::NAV);
-            self::saveOrder('home_sections', array_keys(self::HOME));
             flash('Sıralama kaydedildi. Siteye yansıması için Yayınla.');
             redirect('/admin/yapi');
         }
         $nav = [];
         foreach (self::order('nav_menu', self::NAV) as $k => $on) $nav[$k] = [Labels::route($k), $on];
-        $home = [];
-        foreach (self::order('home_sections', array_keys(self::HOME)) as $k => $on) $home[$k] = [self::HOME[$k], $on];
-        render('structure', ['title' => 'Menü ve sıralama', 'lists' => [
+        render('structure', ['title' => 'Menü', 'lists' => [
             'nav_menu' => ['Site menüsü', 'Üst ve mobil menüdeki sayfalar. İşareti kaldırılan sayfa menüde görünmez; adresi çalışmaya devam eder.', $nav],
-            'home_sections' => ['Ana sayfa bölümleri', 'Kapak görseli her zaman en üsttedir. Altındaki bölümleri sıralayın veya gizleyin.', $home],
         ]]);
     }
 

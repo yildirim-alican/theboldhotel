@@ -25,7 +25,7 @@
   <tr style="<?= $u['active'] ? '' : 'opacity:.55' ?>">
     <td><b><?= e($u['name']) ?></b><br><span class="muted"><?= e($u['email']) ?></span></td>
     <td>
-      <form method="post" class="row">
+      <form method="post" class="row userform">
         <?= csrf_field() ?><input type="hidden" name="action" value="update"><input type="hidden" name="id" value="<?= (int)$u['id'] ?>">
         <select name="role" aria-label="Rol"><?php foreach ($roles as $k => $label): ?><option value="<?= e($k) ?>" <?= $k === $u['role'] ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach ?></select>
         <select name="translator_lang" aria-label="Çevirmen dili"><option value="">—</option><?php foreach ($langs as $l): ?><option value="<?= e($l['code']) ?>" <?= $l['code'] === $u['translator_lang'] ? 'selected' : '' ?>><?= e(strtoupper($l['code'])) ?></option><?php endforeach ?></select>
@@ -34,7 +34,7 @@
       </form>
     </td>
     <td>
-      <?php if ($locked): ?><span class="pill bad">kilitli</span><?php elseif (!$u['active']): ?><span class="pill">pasif</span><?php else: ?><span class="pill good">etkin</span><?php endif ?>
+      <?php if ($locked): ?><span class="pill bad">kilitli</span><?php elseif (!$u['active']): ?><span class="pill">pasif</span><?php else: ?><span class="pill good">giriş açık</span><?php endif ?>
       <?= $u['totp_secret'] ? '' : '<span class="pill">iki adım kurulmadı</span>' ?>
       <?= $u['must_change_password'] ? '<span class="pill">parola değişecek</span>' : '' ?>
     </td>

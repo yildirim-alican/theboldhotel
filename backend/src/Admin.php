@@ -41,6 +41,7 @@ final class Admin
             'sayfalar' => self::pages($post),
             'odalar' => self::rooms($post),
             'yapi' => Structure::layoutScreen($post),
+            'anasayfa' => HomePage::screen($post),
             'sss' => Structure::faqScreen($post),
             'rezervasyon' => Structure::reservationScreen($post),
             'medya' => self::media($post),
@@ -410,7 +411,7 @@ final class Admin
             if (!empty($faqs[$key])) $links[] = $faqs[$key] . ' sık sorulan soru';
             if ($room && !empty($photos[$room])) $links[] = $photos[$room] . ' fotoğraf';
             $rows[] = ['key' => $key, 'child' => (bool)$room, 'path' => Labels::path($key), 'links' => $links, 'issues' => $issues[$key] ?? [],
-                'edit' => $room ? '/admin/odalar?id=' . rawurlencode($room) . '&lang=' : '/admin/sayfalar?key=' . rawurlencode($key) . '&lang='];
+                'edit' => $room ? '/admin/odalar?id=' . rawurlencode($room) . '&lang=' : ($key === 'home' ? '/admin/anasayfa?lang=' : '/admin/sayfalar?key=' . rawurlencode($key) . '&lang=')];
         }
         return $rows;
     }

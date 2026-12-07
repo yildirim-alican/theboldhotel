@@ -4,7 +4,7 @@ $names = ['hotel_name' => 'Otel adı', 'hotel_short' => 'Kısa ad', 'alternate_n
     'phone' => 'Telefon (arama için, bitişik)', 'phone_display' => 'Telefon (sitede görünen)', 'whatsapp' => 'WhatsApp numarası', 'email' => 'E-posta', 'instagram' => 'Instagram adresi', 'lat' => 'Enlem', 'lng' => 'Boylam',
     'checkin_time' => 'Giriş saati', 'checkout_time' => 'Çıkış saati', 'number_of_rooms' => 'Oda sayısı', 'price_range' => 'Fiyat aralığı', 'breakfast_included' => 'Kahvaltı fiyata dahil',
     'maps_embed_url' => 'Sitedeki harita adresi', 'maps_link' => '“Yol tarifi” bağlantısı', 'gtm_id' => 'Google Tag Manager kimliği', 'hms_booking_url' => 'Online rezervasyon adresi'];
-$hidden = ['site_url', 'hms_params'];
+$hidden = ['site_url', 'hms_params', 'hms_booking_url']; // rezervasyon adresi kendi ekranında
 ?>
 <h1>Otel bilgileri</h1>
 <p class="muted">Buradaki bilgiler sitenin her yerinde kullanılır. Kaydettikten sonra <a href="/admin/yayinla">Yayınla</a>.</p>
@@ -13,7 +13,7 @@ $hidden = ['site_url', 'hms_params'];
   <?php foreach ($groups as $g => $rows):
     $rows = array_filter($rows, fn($r) => $r['type'] !== 'secret' && !in_array($r['key'], $hidden, true)); if (!$rows) continue; ?>
     <div class="card"><h2><?= e($groupNames[$g] ?? 'Diğer') ?></h2>
-      <?php foreach ($rows as $r): $k = $r['key']; $v = (string)$r['value']; $label = $names[$k] ?? ($r['label'] ?: ucfirst(str_replace('_', ' ', $k))); if ($k === 'hms_booking_url') continue; /* Rezervasyon sistemi ekranında */ ?>
+      <?php foreach ($rows as $r): $k = $r['key']; $v = (string)$r['value']; $label = $names[$k] ?? ($r['label'] ?: ucfirst(str_replace('_', ' ', $k)));  ?>
         <?php if ($k === 'verification'): $codes = json_decode($v, true) ?: []; ?>
           <?php foreach ($codes as $engine => $code): ?><label for="v-<?= e($engine) ?>"><?= e(ucfirst((string)$engine)) ?> doğrulama kodu</label><input id="v-<?= e($engine) ?>" type="text" name="verify[<?= e($engine) ?>]" value="<?= e($code) ?>"><?php endforeach ?>
         <?php elseif ($k === 'alternate_names'): ?>

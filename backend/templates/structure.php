@@ -1,4 +1,4 @@
-<h1>Menü ve sıralama</h1>
+<h1>Menü</h1>
 <p class="muted">Sürükleyin ya da okları kullanın. Kaydettikten sonra Yayınla.</p>
 <form method="post">
   <?= csrf_field() ?>

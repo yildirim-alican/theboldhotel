@@ -3,15 +3,11 @@
 // Yalnızca otelin kendi sitesinde yazan hizmetler ve panelde doğrulanmış saatler.
 import { settings as S, pathFor } from '../lib/data';
 import Picture from './Picture.astro';
+import { homeText, homeOpts } from '../lib/home';
 const { lang } = Astro.props as { lang: string };
 const tr = lang === 'tr';
-const slogan = tr ? 'Şehrin ortasında, sakin bir konaklama.' : 'A calm stay in the middle of the city.';
-const about = tr
-  ? 'Yolculuktan yorgun gelen biri için sade bir akış: resepsiyon her saat açık, giriş 14:00, çıkış 12:00. Kahvaltı ve havalimanı transferi ücretlidir; kapalı otopark ve ütü ücretsizdir.'
-  : 'A simple routine for guests arriving tired from the road: the front desk is open at every hour, check-in is 14:00 and check-out 12:00. Breakfast and the airport transfer are paid; covered parking and ironing are free.';
-const items = tr
-  ? ['Kontinental kahvaltı (ücretli, önceden bildirilir)', 'Sıcak içecek servisi', 'Ücretli havalimanı transferi', 'Ücretsiz kapalı otopark ve ütü', 'Günlük temizlik ve dezenfeksiyon', 'Kablosuz internet']
-  : ['Continental breakfast (paid, tell us in advance)', 'Hot beverage service', 'Paid airport transfer', 'Free covered parking and ironing', 'Daily cleaning and disinfection', 'Wireless internet'];
+const t = homeText('facilities', lang);
+const items = t.items.split('\n').map((x) => x.trim()).filter(Boolean);
 const info = [
   [tr ? 'Giriş' : 'Check-in', S.checkin_time],
   [tr ? 'Çıkış' : 'Check-out', S.checkout_time],
@@ -19,15 +15,15 @@ const info = [
 ].filter(([, v]) => v);
 ---
 <section class="svc on-marble sec" aria-labelledby="svc-title">
-  <div class="svc__photo" aria-hidden="true"><Picture id="dis-cephe-aksam-01" lang={lang} sizes="(min-width: 900px) 50vw, 100vw" decorative /></div>
+  <div class="svc__photo" aria-hidden="true"><Picture id={homeOpts.facilities_photo} lang={lang} sizes="(min-width: 900px) 50vw, 100vw" decorative /></div>
   <div class="wrap svc__inner">
     <header class="svc__head">
-      <h2 id="svc-title">{slogan}</h2>
-      <p class="lead">{about}</p>
+      <h2 id="svc-title">{t.title}</h2>
+      <p class="lead">{t.text}</p>
     </header>
     <dl class="svc__times">{info.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     <ul class="list-check svc__list" role="list">{items.map((it) => <li>{it}</li>)}</ul>
-    <a class="link" href={pathFor('contact', lang)}><span>{tr ? 'Sorunuz mu var?' : 'Any questions?'}</span></a>
+    <a class="link" href={pathFor('contact', lang)}><span>{t.link}</span></a>
   </div>
 </section>
 <style>

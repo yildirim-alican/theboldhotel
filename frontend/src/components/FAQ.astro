@@ -2,14 +2,14 @@
 // SSS: başlık + akordeon. FAQPage schema ile birebir aynı içerik; <details> semantiği korunur. Öğeler çizgisiz, tonal.
 import { faqsFor } from '../lib/data';
 import { t } from '../i18n/ui';
-const { routeKey, lang, stacked = false } = Astro.props as { routeKey: string; lang: string; stacked?: boolean };
+const { routeKey, lang, stacked = false, title } = Astro.props as { routeKey: string; lang: string; stacked?: boolean; title?: string };
 const items = faqsFor(routeKey);
 const tr = lang === 'tr';
 ---
 {items.length > 0 && (
   <section class:list={['faq', { 'faq--stacked': stacked }]} aria-labelledby={`faq-${routeKey}`}>
     <header class="faq__head">
-      <h2 id={`faq-${routeKey}`}>{t(lang, 'faq')}</h2>
+      <h2 id={`faq-${routeKey}`}>{title ?? t(lang, 'faq')}</h2>
     </header>
     <div class="faq__list">
       {items.map((f, i) => (

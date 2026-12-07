@@ -31,9 +31,9 @@ export const faqs: any[] = site.faqs;
 export const media = mediaIndex as Record<string, Media>;
 
 /** Panelde (Menü ve sıralama) belirlenen sıra; kayıt yoksa varsayılan. Listede olmayan öğe gizlidir. */
-export function ordered(setting: 'nav_menu' | 'home_sections', all: string[]): string[] {
+export function ordered(setting: 'nav_menu' | 'home_sections', all: string[], fallback: string[] = all): string[] {
   const saved = settings[setting];
-  return Array.isArray(saved) ? saved.filter((k: string) => all.includes(k)) : all;
+  return Array.isArray(saved) ? saved.filter((k: string) => all.includes(k)) : fallback;
 }
 
 export const langInfo = (code: string) => languages.find((l) => l.code === code)!;

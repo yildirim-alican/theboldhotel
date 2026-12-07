@@ -1,0 +1,41 @@
+{
+  "tr": {
+    "about": {
+      "seal": "2019’dan beri",
+      "lead": "Dünyanın neresinden gelirseniz gelin, yolunuz İstanbul’da kesişir.",
+      "text": "2019’da otuz altı oda ve yedi oda tipiyle hizmete başladık. O günden beri her konuğumuza, konforlu, güvenli ve huzurlu bir konaklama sunuyoruz. Her gelişinizde başka bir İstanbul; her dönüşünüzde aynı özen. Dönmeye ve anlatmaya değer bir adres olmak için hizmetinizdeyiz."
+    },
+    "rooms": { "title": "Oda tipleri", "link": "Tümünü karşılaştır" },
+    "facilities": {
+      "title": "Şehrin ortasında, sakin bir konaklama.",
+      "text": "Yolculuktan yorgun gelen biri için sade bir akış: resepsiyon her saat açık, giriş 14:00, çıkış 12:00. Kahvaltı ve havalimanı transferi ücretlidir; kapalı otopark ve ütü ücretsizdir.",
+      "items": "Kontinental kahvaltı (ücretli, önceden bildirilir)\nSıcak içecek servisi\nÜcretli havalimanı transferi\nÜcretsiz kapalı otopark ve ütü\nGünlük temizlik ve dezenfeksiyon\nKablosuz internet",
+      "link": "Sorunuz mu var?"
+    },
+    "location": { "title": "Konum", "link": "Konum ve ulaşım" },
+    "landmarks": { "title": "İstanbul'da nereye?" },
+    "blog": { "title": "Blog", "link": "Tüm yazılar" },
+    "faq": { "title": "Sık sorulan sorular" },
+    "contact": { "title": "İletişim", "text": "Sorularınız ve rezervasyon için resepsiyonumuz her saat açık.", "link": "İletişim sayfası" }
+  },
+  "en": {
+    "about": {
+      "seal": "Since 2019",
+      "lead": "Wherever in the world you come from, your road crosses in Istanbul.",
+      "text": "We opened in 2019 with thirty-six rooms and seven room types. Ever since, we have offered every guest, whatever the reason, a comfortable, safe and peaceful stay. A different Istanbul every time you come; the same care every time you return. We are at your service to be an address worth returning to and telling about."
+    },
+    "rooms": { "title": "Room types", "link": "Compare all" },
+    "facilities": {
+      "title": "A calm stay in the middle of the city.",
+      "text": "A simple routine for guests arriving tired from the road: the front desk is open at every hour, check-in is 14:00 and check-out 12:00. Breakfast and the airport transfer are paid; covered parking and ironing are free.",
+      "items": "Continental breakfast (paid, tell us in advance)\nHot beverage service\nPaid airport transfer\nFree covered parking and ironing\nDaily cleaning and disinfection\nWireless internet",
+      "link": "Any questions?"
+    },
+    "location": { "title": "Location", "link": "Location & getting here" },
+    "landmarks": { "title": "Where to in Istanbul?" },
+    "blog": { "title": "Blog", "link": "All articles" },
+    "faq": { "title": "Frequently asked questions" },
+    "contact": { "title": "Contact", "text": "Our front desk is open at every hour for questions and bookings.", "link": "Contact page" }
+  },
+  "opts": { "rooms_hidden": [], "places_hidden": ["mayadroom"], "facilities_photo": "dis-cephe-aksam-01", "blog_count": 3 }
+}

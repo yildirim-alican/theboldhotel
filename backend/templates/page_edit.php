@@ -24,7 +24,7 @@
   <div class="card"><h2>Google'da görünümü</h2>
     <div class="serp"><div class="u">www.theboldhotel.com<?= e($path) ?></div><div class="t" id="serp-title"></div><div class="d" id="serp-description"></div></div></div>
   <?php $template = $tpl; if (isset(TBH\Structure::BLOCKS[$template])): $action = '/admin/sayfalar'; $hiddenFields = ['key' => $key, 'lang' => $lang]; require __DIR__ . '/blocks.php';
-  elseif ($template === 'home'): ?><div class="card"><h2>Sayfa yapısı</h2><p class="hint">Ana sayfa bölümleri sürükleyerek sıralanır ve gizlenir.</p><a class="btn ghost" href="/admin/yapi"><?= icon('edit') ?> Bölümleri düzenle</a></div><?php endif ?>
+  elseif ($template === 'home'): ?><div class="card"><h2>Sayfa yapısı</h2><p class="hint">Bölümleri sıralayın, gizleyin ve içeriklerini düzenleyin.</p><a class="btn ghost" href="/admin/anasayfa?lang=<?= e($lang) ?>"><?= icon('edit') ?> Bölümleri düzenle</a></div><?php endif ?>
   <?php require __DIR__ . '/connections.php'; ?>
   <?php if ($lang !== 'tr' && $src): ?>
   <div class="card"><h2>Türkçe metin</h2><p><b><?= e($src['title']) ?></b></p><p class="muted"><?= e($src['description']) ?></p><p><?= e($src['summary']) ?></p></div>

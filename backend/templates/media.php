@@ -1,15 +1,15 @@
 <h1>Görseller</h1>
 <p class="muted">Her görsele 8–16 kelimelik bir açıklama yazın; ekran okuyucular ve Google bunu kullanır.</p>
 <?php if (TBH\Auth::user()['role'] !== 'translator'): ?>
-<form method="post" enctype="multipart/form-data" class="card" id="upload">
+<details class="card"><summary><b>Yeni fotoğraf yükle</b></summary>
+<form method="post" enctype="multipart/form-data" id="upload">
   <?= csrf_field() ?><input type="hidden" name="action" value="upload">
-  <h2>Yeni fotoğraf</h2>
   <label for="photo">Fotoğraf (JPG, PNG veya WebP; en az 800 piksel genişlik)</label><input id="photo" type="file" name="photo" accept="image/jpeg,image/png,image/webp" required>
   <label for="alt_tr">Açıklama (Türkçe)</label><input id="alt_tr" type="text" name="alt_tr" required maxlength="250" placeholder="The Bold Hotel Şişli lobisinde akşam ışığında oturma köşesi">
   <label for="alt_en">Açıklama (İngilizce, isteğe bağlı)</label><input id="alt_en" type="text" name="alt_en" maxlength="250">
   <p class="hint">Yalnızca otele ait ya da kullanım hakkı sizde olan fotoğrafları yükleyin. Tanınabilen misafirlerin izni olmalı.</p>
   <div class="actions"><button class="btn gold" type="submit">Yükle</button> <span id="upload-state" class="muted" role="status"></span></div>
-</form>
+</form></details>
 <script>
 // Fotoğraf gönderilmeden önce tarayıcıda küçültülür (en fazla 2400 px, JPEG); konum gibi gizli bilgiler de böylece silinir.
 (() => {
