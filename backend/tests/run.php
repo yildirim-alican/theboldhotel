@@ -178,15 +178,21 @@ check('talep süzgeci: mesaj kutusu rezervasyon içermez, joker kaçışlanır',
 
 $m = TBH\Leads::filters(['durum' => 'new', 'sekme' => 'isaretli'], TBH\Leads::BOXES['mesajlar']['types']);
 $r = TBH\Leads::filters(['durum' => 'new', 'sekme' => 'isaretli'], TBH\Leads::BOXES['talepler']['types']);
-check('görünüm süzgeci: sekmeler kutuya göre, durum yalnızca rezervasyonda', $m === ['sekme' => 'isaretli'] && $r === ['durum' => 'new', 'sekme' => 'isaretli']
+check('görünüm süzgeci: sekmeler kutuya göre', $m === ['sekme' => 'isaretli'] && $r === ['sekme' => 'isaretli']
     && TBH\Leads::filters(['sekme' => 'kabul'], TBH\Leads::BOXES['mesajlar']['types']) === []);
-$lead = ['type' => 'booking_request', 'status' => 'new', 'contact' => '1', 'created_at' => '2026-12-01 10:00:00', 'checkin' => '2026-12-04', 'checkout' => '2026-12-07'];
-check('takip çipleri: bekleme, giriş yakınlığı, gece, tekrar', array_column(TBH\Leads::tags($lead, ['1' => 2], strtotime('2026-12-03 12:00:00')), 0) === ['Yeni', '2 gündür yanıt bekliyor', 'Yarın giriş', '3 gece', '2. kez yazdı']);
+$lead = ['id' => 7, 'name' => 'A', 'email' => '', 'partner_code' => null, 'lang' => 'tr', 'adults' => 2, 'type' => 'booking_request', 'status' => 'new', 'contact' => '1', 'created_at' => '2026-12-01 10:00:00', 'checkin' => '2026-12-04', 'checkout' => '2026-12-07'];
+check('takip çipleri: bekleme, giriş yakınlığı, gece, tekrar', array_column(TBH\Leads::tags($lead, ['1' => 2], strtotime('2026-12-03 12:00:00')), 0) === ['Bekliyor', '2 gündür yanıt bekliyor', 'Yarın giriş', '3 gece', '2. kez yazdı']);
 $sample = [['head' => ['Ad', 'Not'], 'rows' => [['Şükrü İğci', '=1+1'], ['<b>&', '(x)']]]];
 check('dışa aktarım: CSV formülü etkisizleştirir', str_contains(TBH\Export::csv($sample), "'=1+1"));
 $xlsx = TBH\Export::xlsx($sample);
 check('dışa aktarım: Excel paketi ve kaçışlı metin', str_starts_with($xlsx, "PK\x03\x04") && str_contains($xlsx, '&lt;b&gt;&amp;') && !str_contains($xlsx, '<f>'));
 $pdf = TBH\Export::pdf('Deneme', $sample);
 check('dışa aktarım: PDF yapısı', str_starts_with($pdf, '%PDF-1.4') && str_ends_with($pdf, '%%EOF') && str_contains($pdf, '\\(x\\)'));
+
+$p = TBH\HmsReservations::payload($lead, 'DLX', 'H1');
+check('HMS: talep bekliyor olarak ve oda koduyla gönderilir', $p['external_id'] === 'tbh-7' && $p['status'] === 'pending' && $p['room_code'] === 'DLX' && $p['guest']['email'] === null);
+$event = ['type' => 'reservation.deleted', 'ts' => 1000, 'external_id' => 'tbh-7'];
+check('HMS: silinen kayıt ret sayılır, eski ve bozuk bildirim geçmez', TBH\HmsReservations::parse($event, 1000) === ['id' => 7, 'status' => 'lost']
+    && TBH\HmsReservations::parse($event, 5000) === null && TBH\HmsReservations::parse(['external_id' => '7'] + $event, 1000) === null);
 
 exit($fail ? 1 : 0);

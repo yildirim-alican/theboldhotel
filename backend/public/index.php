@@ -19,6 +19,7 @@ try {
         $path === '/api/export' => Api::export(),
         $path === '/api/go' => Api::go(),
         $path === '/api/channel-webhook' => Api::channelWebhook(),
+        $path === '/api/hms-webhook' => Api::hmsWebhook(),
         $path === '/api/health' => Api::health(),
         str_starts_with($path, '/admin') => Admin::dispatch($path),
         // Eski panel adresi: kalıcı yönlendirme

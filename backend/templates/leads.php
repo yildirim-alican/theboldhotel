@@ -1,7 +1,6 @@
 <?php
 $query = http_build_query($filters);
 $link = fn(array $change) => '/admin/' . $box . (($qs = http_build_query(array_filter(array_merge($filters, $change), fn($v) => $v !== null && $v !== ''))) ? "?$qs" : '');
-$many = count($types) > 1;
 $day = fn(?string $d) => $d ? date('d.m.Y', strtotime($d)) : '';
 ?>
 <?php if ($selected): $s = $selected; ?>
@@ -21,7 +20,13 @@ $day = fn(?string $d) => $d ? date('d.m.Y', strtotime($d)) : '';
   <?php endif ?>
   <p class="row"><button class="btn sm ghost" name="flag" value="1"><?= icon('flag') ?> <?= $s['flagged'] ? 'İşareti kaldır' : 'İşaretle' ?></button><?php if ($messages): ?><button class="btn sm ghost" name="unread" value="1">Okunmadı yap</button><?php endif ?></p>
   <?php if (!$messages): ?>
-    <fieldset class="chips"><legend>Durum</legend><?php foreach ($statuses as $k => $v): ?><label class="chip"><input type="radio" name="status" value="<?= $k ?>" <?= $s['status'] === $k ? 'checked' : '' ?>><?= $v ?></label><?php endforeach ?></fieldset>
+    <p class="row"><?php foreach (TBH\Leads::tags($s, []) as [$tag, $tone]): ?><span class="pill <?= $tone ?>"><?= e($tag) ?></span><?php endforeach ?></p>
+    <?php if ($hms): ?>
+      <p class="hint">Karar HMS’de verilir ve buraya kendiliğinden yansır.<?= $s['hms_ref'] ? ' HMS kaydı: ' . e($s['hms_ref']) : '' ?></p>
+      <?php if ($s['status'] === 'new' && $s['hms_state'] !== 'sent' && !$s['anonymized_at']): ?><p class="row"><button class="btn sm ghost" name="hms_send" value="1">HMS’ye gönder</button><?php if ($s['hms_error']): ?><span class="muted"><?= e($s['hms_error']) ?></span><?php endif ?></p><?php endif ?>
+    <?php else: ?>
+      <fieldset class="chips"><legend>Karar (misafirle görüştükten sonra)</legend><?php foreach ($statuses as $k => $v): ?><label class="chip"><input type="radio" name="status" value="<?= $k ?>" <?= $s['status'] === $k ? 'checked' : '' ?>><?= $v ?></label><?php endforeach ?></fieldset>
+    <?php endif ?>
   <?php endif ?>
   <label for="notes">Notlar (yalnızca ekip görür)</label><textarea id="notes" name="notes"><?= e($s['notes']) ?></textarea>
   <div class="actions"><button class="btn gold" type="submit"><?= icon('check') ?> Kaydet</button>
@@ -37,12 +42,14 @@ $day = fn(?string $d) => $d ? date('d.m.Y', strtotime($d)) : '';
   </nav>
   <?= download_menu($link([])) ?>
 </div>
-<nav class="chips" aria-label="Hızlı süzgeç">
-  <?php foreach ($chips as $k => $v): $on = ($filters[$chipKey] ?? '') === $k; ?><a class="chip <?= $on ? 'on' : '' ?>" <?= $on ? 'aria-current="true"' : '' ?> href="<?= e($link([$chipKey => $on ? null : $k])) ?>"><?= e($v) ?> <b><?= (int)($chipCounts[$k] ?? 0) ?></b></a><?php endforeach ?>
-</nav>
-<?php $active = count(array_diff_key($filters, ['ara' => 1, 'sekme' => 1, $chipKey => 1])); // paneldeki seçili süzgeç sayısı ?>
+<?php if (!$messages): ?><p class="flow muted"><span class="pill wait">Bekliyor</span> <span class="pill good">Kabul edildi</span> <span class="pill bad">Reddedildi</span>
+  <?= $hms ? 'HMS bağlı: talepler HMS’ye düşer, karar orada verilir.' : 'HMS bağlı değil: misafiri arayıp kararı kaydı açarak işleyin.' ?></p><?php endif ?>
+<?php if ($chips): ?><nav class="chips" aria-label="Kategori">
+  <?php foreach ($chips as $k => $v): $on = ($filters['tur'] ?? '') === $k; ?><a class="chip <?= $on ? 'on' : '' ?>" <?= $on ? 'aria-current="true"' : '' ?> href="<?= e($link(['tur' => $on ? null : $k])) ?>"><?= e($v) ?> <b><?= (int)($chipCounts[$k] ?? 0) ?></b></a><?php endforeach ?>
+</nav><?php endif ?>
+<?php $active = count(array_diff_key($filters, ['ara' => 1, 'sekme' => 1, 'tur' => 1])); // paneldeki seçili süzgeç sayısı ?>
 <form class="filters" method="get" action="/admin/<?= e($box) ?>">
-  <?php foreach (['sekme', $chipKey] as $k): if (isset($filters[$k])): ?><input type="hidden" name="<?= $k ?>" value="<?= e($filters[$k]) ?>"><?php endif; endforeach ?>
+  <?php foreach (['sekme', 'tur'] as $k): if (isset($filters[$k])): ?><input type="hidden" name="<?= $k ?>" value="<?= e($filters[$k]) ?>"><?php endif; endforeach ?>
   <label class="grow"><span class="sr">Ara</span><input type="text" name="ara" value="<?= e($filters['ara'] ?? '') ?>" placeholder="Ad, telefon, e-posta veya firma" enterkeyhint="search"></label>
   <button type="button" class="btn ghost filters__toggle" aria-expanded="false" aria-controls="filters-more"><?= icon('filter') ?> Filtreler<?php if ($active): ?> <span class="count"><?= $active ?></span><?php endif ?></button>
   <div class="filters__more" id="filters-more">

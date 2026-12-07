@@ -12,7 +12,7 @@ $tally = array_count_values(array_column($checks, 'level'));
   <div class="row noprint"><?= download_menu('/admin/saglik') ?><button class="btn ghost" type="button" onclick="print()">Yazdır</button></div></header>
 <div class="grid">
   <?php if (Auth::can('leads')): ?>
-  <a class="card stat" href="/admin/talepler?durum=new"><b><?= (int)$stats['leads_new'] ?></b><span>Yeni rezervasyon</span></a>
+  <a class="card stat" href="/admin/talepler"><b><?= (int)$stats['leads_new'] ?></b><span>Bekleyen rezervasyon</span></a>
   <a class="card stat" href="/admin/talepler?sekme=kabul"><b><?= (int)$stats['arrivals'] ?></b><span>Yaklaşan giriş · 7 gün</span></a>
   <a class="card stat" href="/admin/mesajlar?sekme=okunmamis"><b><?= (int)$stats['msg_new'] ?></b><span>Okunmamış mesaj</span></a>
   <?php endif ?>

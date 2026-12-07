@@ -127,7 +127,7 @@ final class Structure
         render('reservation', ['title' => 'Rezervasyon sistemi',
             'url' => (string)q('SELECT `value` FROM tbh_settings WHERE `key` = "hms_booking_url"')->fetchColumn(),
             'rooms' => q('SELECT r.id, r.hms_code, t.name FROM tbh_rooms r LEFT JOIN tbh_room_translations t ON t.room_id = r.id AND t.lang = "tr" ORDER BY r.sort')->fetchAll(),
-            'channels' => Channels\Registry::all()]);
+            'channels' => Channels\Registry::all(), 'ready' => HmsReservations::readiness(), 'hms' => HmsReservations::active()]);
     }
 
     /** @return array{0:bool,1:string} [başarılı mı, oda kimliği veya hata] */

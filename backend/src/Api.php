@@ -53,6 +53,7 @@ final class Api
         ]);
         $id = (int)db()->lastInsertId();
         Mailer::notifyLead($id);
+        if ($type === 'booking_request') HmsReservations::queue($id);
         json_out(['ok' => true, 'id' => $id], 201);
     }
 
@@ -142,6 +143,17 @@ final class Api
         $body = file_get_contents('php://input', false, null, 0, 1048577) ?: '';
         if (strlen($body) > 1048576) json_out(['error' => 'too_large'], 413);
         [$code, $out] = \TBH\Channels\Webhook::handle($channel, $body, (string)($_SERVER['HTTP_X_SIGNATURE'] ?? ''));
+        json_out($out, $code);
+    }
+
+    /** POST /api/hms-webhook — HMS'de verilen kabul/ret kararı (bkz. HmsReservations). */
+    public static function hmsWebhook(): never
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_out(['error' => 'method'], 405);
+        if (!rate_limit('hms:' . client_ip(), 120, 60)) json_out(['error' => 'rate_limited'], 429);
+        $body = file_get_contents('php://input', false, null, 0, 16385) ?: '';
+        if (strlen($body) > 16384) json_out(['error' => 'too_large'], 413);
+        [$code, $out] = HmsReservations::handle($body, (string)($_SERVER['HTTP_X_SIGNATURE'] ?? ''));
         json_out($out, $code);
     }
 

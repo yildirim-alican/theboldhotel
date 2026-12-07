@@ -9,11 +9,11 @@ final class Leads
         'talepler' => ['title' => 'Rezervasyonlar', 'intro' => 'Sitedeki rezervasyon formundan gelen oda ve tarih talepleri.', 'types' => ['booking_request' => 'Rezervasyon']],
         'mesajlar' => ['title' => 'Mesajlar', 'intro' => 'İletişim, kurumsal, sağlık turizmi ve acenta formlarından gelen mesajlar.', 'types' => ['contact' => 'İletişim', 'partner' => 'Kurumsal', 'medical' => 'Sağlık turizmi', 'agent' => 'Acenta']],
     ];
-    public const STATUS = ['new' => 'Yeni', 'contacted' => 'Dönüldü', 'quoted' => 'Teklif verildi', 'won' => 'Kabul edildi', 'lost' => 'Reddedildi'];
+    public const STATUS = ['new' => 'Bekliyor', 'won' => 'Kabul edildi', 'lost' => 'Reddedildi'];
 
     /** Kutu başına sekmeler: anahtar => [etiket, dar ekranda gizlenen ek, koşul] */
     public const VIEWS = [
-        'talepler' => ['kabul' => ['Kabul', ' edilenler', "status = 'won'"], 'red' => ['Red', 'dedilenler', "status = 'lost'"], 'isaretli' => ['İşaretli', 'ler', 'flagged = 1']],
+        'talepler' => ['kabul' => ['Kabul', ' edilen', "status = 'won'"], 'red' => ['Red', 'dedilen', "status = 'lost'"], 'isaretli' => ['İşaretli', '', 'flagged = 1']],
         'mesajlar' => ['okunmamis' => ['Okunmamış', '', 'read_at IS NULL'], 'isaretli' => ['İşaretli', '', 'flagged = 1']],
     ];
 
@@ -28,8 +28,7 @@ final class Leads
         $text = fn(string $k) => is_string($in[$k] ?? null) ? trim($in[$k]) : '';
         $date = fn(string $k) => preg_match('/^\d{4}-\d{2}-\d{2}$/', $text($k)) ? $text($k) : '';
         return array_filter([
-            // Durum adımları yalnızca rezervasyonda; sekmeler kutuya göre değişir
-            'durum' => isset($types['booking_request']) && isset(self::STATUS[$text('durum')]) ? $text('durum') : '',
+            // Sekmeler kutuya göre değişir; kategori yalnızca birden çok türü olan kutuda
             'sekme' => isset(self::VIEWS[self::box($types)][$text('sekme')]) ? $text('sekme') : '',
             'tur' => count($types) > 1 && isset($types[$text('tur')]) ? $text('tur') : '',
             'ara' => mb_substr($text('ara'), 0, 80),
@@ -44,7 +43,6 @@ final class Leads
         $in = isset($filters['tur']) ? [$filters['tur']] : array_keys($types);
         $sql = ['type IN (' . implode(',', array_fill(0, count($in), '?')) . ')'];
         $args = $in;
-        if (isset($filters['durum'])) { $sql[] = 'status = ?'; $args[] = $filters['durum']; }
         if (isset($filters['sekme'])) $sql[] = self::VIEWS[self::box($types)][$filters['sekme']][2];
         if (isset($filters['ara'])) {
             $like = '%' . addcslashes($filters['ara'], '%_\\') . '%';
@@ -80,11 +78,17 @@ final class Leads
             } elseif (isset($_POST['flag'])) {
                 q('UPDATE tbh_leads SET flagged = 1 - flagged WHERE id = ?', [$id]);
                 audit('toggle', 'lead', (string)$id);
+            } elseif (isset($_POST['hms_send'])) {
+                HmsReservations::queue($id);
+                $sent = q('SELECT hms_state FROM tbh_leads WHERE id = ?', [$id])->fetchColumn() === 'sent';
+                flash($sent ? 'Talep HMS’ye iletildi.' : 'HMS’ye iletilemedi; otomatik olarak yeniden denenecek.', $sent ? 'ok' : 'err');
             } elseif (isset($_POST['unread'])) {
                 q('UPDATE tbh_leads SET read_at = NULL WHERE id = ?', [$id]);
             } else {
                 $notes = mb_substr((string)($_POST['notes'] ?? ''), 0, 5000);
-                if (isset(self::STATUS[$_POST['status'] ?? ''])) q('UPDATE tbh_leads SET status = ?, notes = ? WHERE id = ?', [$_POST['status'], $notes, $id]);
+                // Karar düğmeleri yalnızca HMS bağlı değilken geçerlidir; bağlıyken karar HMS'den gelir
+                $decision = (string)($_POST['status'] ?? '');
+                if (isset(self::STATUS[$decision]) && !HmsReservations::active()) q("UPDATE tbh_leads SET status = ?, notes = ? WHERE id = ? AND type = 'booking_request'", [$decision, $notes, $id]);
                 else q('UPDATE tbh_leads SET notes = ? WHERE id = ?', [$notes, $id]);
                 audit('update', 'lead', (string)$id);
                 flash('Kayıt güncellendi.');
@@ -104,20 +108,18 @@ final class Leads
         $messages = $box === 'mesajlar';
         // Açılan mesaj okunmuş sayılır
         if ($messages && $selected && $selected['read_at'] === null) q('UPDATE tbh_leads SET read_at = NOW() WHERE id = ?', [$selected['id']]);
-        [$countWhere, $countArgs] = self::where(array_diff_key($filters, ['durum' => 1, 'sekme' => 1]), $types);
+        [$countWhere, $countArgs] = self::where(array_diff_key($filters, ['sekme' => 1]), $types);
         $sums = implode(', ', array_map(fn($k, $v) => "COALESCE(SUM({$v[2]}), 0) $k", array_keys(self::VIEWS[$box]), self::VIEWS[$box]));
         $counts = q("SELECT COUNT(*) tumu, $sums FROM tbh_leads WHERE $countWhere", $countArgs)->fetch();
-        // Hızlı süzgeç çipleri: mesajda kategori, rezervasyonda açık durum adımları
-        $chipKey = $messages ? 'tur' : 'durum';
-        [$chipWhere, $chipArgs] = self::where(array_diff_key($filters, [$chipKey => 1]), $types);
-        $chipColumn = $messages ? 'type' : 'status';
-        $chipCounts = array_column(q("SELECT $chipColumn k, COUNT(*) c FROM tbh_leads WHERE $chipWhere GROUP BY $chipColumn", $chipArgs)->fetchAll(), 'c', 'k');
-        $chips = $messages ? $types : array_intersect_key(self::STATUS, ['new' => 1, 'contacted' => 1, 'quoted' => 1]);
+        // Kategori çipleri yalnızca birden çok türü olan kutuda
+        $chips = count($types) > 1 ? $types : [];
+        [$chipWhere, $chipArgs] = self::where(array_diff_key($filters, ['tur' => 1]), $types);
+        $chipCounts = array_column(q("SELECT type, COUNT(*) c FROM tbh_leads WHERE $chipWhere GROUP BY type", $chipArgs)->fetchAll(), 'c', 'type');
         $total = (int)q("SELECT COUNT(*) FROM tbh_leads WHERE $where", $args)->fetchColumn();
         $list = q("SELECT * FROM tbh_leads WHERE $where ORDER BY id DESC LIMIT 200", $args)->fetchAll();
         // Aynı telefonla birden çok kaydı olan misafirler
         $repeat = array_column(q("SELECT contact, COUNT(*) c FROM tbh_leads WHERE contact <> '-' GROUP BY contact HAVING c > 1")->fetchAll(), 'c', 'contact');
-        render('leads', compact('box', 'messages', 'title', 'intro', 'types', 'filters', 'counts', 'total', 'list', 'selected', 'chips', 'chipKey', 'chipCounts', 'repeat') + ['statuses' => self::STATUS]);
+        render('leads', compact('box', 'messages', 'title', 'intro', 'types', 'filters', 'counts', 'total', 'list', 'selected', 'chips', 'chipCounts', 'repeat') + ['statuses' => self::STATUS, 'hms' => HmsReservations::active()]);
     }
 
     /** Satırdaki takip çipleri: [metin, renk sınıfı]. */
@@ -126,7 +128,9 @@ final class Leads
         $now ??= time();
         $tags = [];
         if ($l['type'] === 'booking_request') {
-            $tags[] = [self::STATUS[$l['status']] ?? $l['status'], ['new' => 'bad', 'quoted' => 'warn', 'won' => 'good'][$l['status']] ?? ''];
+            // HMS'deki renklerle aynı: bekleyen mor, kabul yeşil
+            $tags[] = [self::STATUS[$l['status']] ?? $l['status'], ['new' => 'wait', 'won' => 'good', 'lost' => 'bad'][$l['status']] ?? ''];
+            if ($l['status'] === 'new' && ($l['hms_state'] ?? null) === 'queued') $tags[] = ['HMS’ye iletilemedi', 'bad'];
             $age = (int)floor(($now - strtotime((string)$l['created_at'])) / 86400);
             if ($l['status'] === 'new' && $age >= 1) $tags[] = ["$age gündür yanıt bekliyor", 'bad'];
             if ($l['checkin'] && $l['status'] !== 'lost') {
