@@ -14,7 +14,7 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
 ---
 <header class:list={['hdr', { 'hdr--overlay': isHome }]} data-header>
   <div class="hdr__bar wrap">
-    <a href={pathFor('home', lang)} class="hdr__brand" aria-label={`${S.hotel_name} – ${lang === 'tr' ? 'Anasayfa' : 'Home'}`}>
+    <a href={pathFor('home', lang)} class="hdr__brand" aria-label={`${S.hotel_name} – ${lang === 'tr' ? 'Ana sayfa' : 'Home'}`}>
       <img class="hdr__logo hdr__logo--light" src="/media/brand/logo/the-bold-hotel-logo-ivory.webp" width="140" height="32" alt="The Bold Hotel" />
       <img class="hdr__logo hdr__logo--dark" src="/media/brand/logo/the-bold-hotel-logo-ink.webp" width="140" height="32" alt="" aria-hidden="true" />
     </a>
@@ -38,7 +38,7 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
   <nav id="mobile-nav" class="mnav on-marble" aria-label={lang === 'tr' ? 'Mobil menü' : 'Mobile menu'} hidden>
     <div class="wrap">
       <ul role="list">
-        <li><a href={pathFor('home', lang)}>{lang === 'tr' ? 'Anasayfa' : 'Home'}</a></li>
+        <li><a href={pathFor('home', lang)}>{lang === 'tr' ? 'Ana sayfa' : 'Home'}</a></li>
         {nav.map(([key, label]) => <li><a href={pathFor(key, lang)}>{t(lang, label)}</a></li>)}
       </ul>
       <ul class="mnav__contact" role="list">

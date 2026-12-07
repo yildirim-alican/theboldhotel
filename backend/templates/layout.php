@@ -3,7 +3,7 @@ use TBH\Auth;
 $u = Auth::user();
 // Menü: başlık => sekmeler [adres, etiket, modül]. Başlık, yetki olan ilk sekmeye gider; diğerleri sayfanın üstünde sekme olur.
 $menu = [
-    'Özet' => [['/admin/', 'Genel bakış', 'dashboard'], ['/admin/404', 'Bulunamayan sayfalar', 'notfound'], ['/admin/yonlendirmeler', 'Yönlendirmeler', 'redirects'], ['/admin/ai-gorunurluk', 'Arama ve yapay zekâ', 'ai']],
+    'Genel' => [['/admin/', 'Genel bakış', 'dashboard'], ['/admin/404', 'Bulunamayan sayfalar', 'notfound'], ['/admin/yonlendirmeler', 'Yönlendirmeler', 'redirects'], ['/admin/ai-gorunurluk', 'Arama ve yapay zekâ', 'ai']],
     'Rezervasyonlar' => [['/admin/talepler', 'Rezervasyonlar', 'leads']],
     'Mesajlar' => [['/admin/mesajlar', 'Mesajlar', 'leads']],
     'Site içeriği' => [['/admin/sayfalar', 'Sayfalar', 'pages'], ['/admin/anasayfa', 'Ana sayfa', 'pages'], ['/admin/yapi', 'Menü', 'pages'], ['/admin/sss', 'Sık sorulanlar', 'pages'], ['/admin/medya', 'Görseller', 'media'], ['/admin/mekanlar', 'İstanbul rehberi', 'landmarks'], ['/admin/noktalar', 'Yakın noktalar', 'places']],
@@ -11,7 +11,7 @@ $menu = [
     'Odalar ve rezervasyon' => [['/admin/odalar', 'Odalar', 'rooms'], ['/admin/olanaklar', 'Olanaklar', 'rooms'], ['/admin/rezervasyon', 'Rezervasyon sistemi', 'channels'], ['/admin/kanallar', 'Satış kanalları', 'channels']],
     'Ayarlar' => [['/admin/ayarlar', 'Otel bilgileri', 'settings'], ['/admin/diller', 'Diller', 'settings'], ['/admin/entegrasyonlar', 'Bağlantılar', 'integrations'], ['/admin/kullanicilar', 'Kullanıcılar', 'users'], ['/admin/denetim', 'İşlem geçmişi', 'settings']],
 ];
-$icons = ['Özet' => 'home', 'Rezervasyonlar' => 'inbox', 'Mesajlar' => 'mail', 'Site içeriği' => 'page', 'Blog' => 'blog', 'Odalar ve rezervasyon' => 'bed', 'Ayarlar' => 'gear'];
+$icons = ['Genel' => 'home', 'Rezervasyonlar' => 'inbox', 'Mesajlar' => 'mail', 'Site içeriği' => 'page', 'Blog' => 'blog', 'Odalar ve rezervasyon' => 'bed', 'Ayarlar' => 'gear'];
 $current = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $f = flash();
 $inbox = $u && Auth::can('leads') ? TBH\Leads::inbox() : null;
@@ -185,8 +185,8 @@ dialog.picker{width:min(920px,94vw);max-height:86vh;max-height:86dvh;border:0;bo
     <?php endif ?>
     <details class="drop"><summary class="tool" aria-label="Hesap menüsü"><span class="avatar" aria-hidden="true"><?= e(mb_strtoupper(mb_substr((string)($u['name'] ?? '?'), 0, 1))) ?></span><span class="name"><?= e($u['name'] ?? '') ?></span></summary>
       <div><p><b><?= e($u['name'] ?? '') ?></b><span class="muted"><?= e(Auth::roles()[$u['role'] ?? ''] ?? '') ?> · <?= e($u['email'] ?? '') ?></span></p>
-        <a href="/admin/hesabim"><?= icon('user') ?> Profil ve güvenlik ayarları</a>
-        <?php if (Auth::can('settings')): ?><a href="/admin/ayarlar"><?= icon('gear') ?> Panel ve otel ayarları</a><?php endif ?>
+        <a href="/admin/hesabim"><?= icon('user') ?> Hesabım</a>
+        <?php if (Auth::can('settings')): ?><a href="/admin/ayarlar"><?= icon('gear') ?> Otel bilgileri</a><?php endif ?>
         <hr><a href="/admin/cikis"><?= icon('logout') ?> Çıkış</a></div></details>
   </header>
   <main>

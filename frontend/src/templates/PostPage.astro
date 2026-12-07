@@ -13,7 +13,7 @@ const { post, alt = {} } = Astro.props;
 const lang = post.lang ?? 'tr';
 const tr = lang === 'tr';
 const st = campaignState(post);
-const crumbs = [{ name: tr ? 'Anasayfa' : 'Home', url: '/' }, { name: pageText('blog', 'tr').h1, url: pathFor('blog', lang) }, { name: post.title, url: post.url }];
+const crumbs = [{ name: tr ? 'Ana sayfa' : 'Home', url: '/' }, { name: pageText('blog', 'tr').h1, url: pathFor('blog', lang) }, { name: post.title, url: post.url }];
 const page: PageMeta = {
   title: post.seo_title, description: post.description, path: post.url, alternates: { [lang]: post.url, ...alt },
   graph: postGraph(post, crumbs, lang), crumbs, ogType: 'article', published: post.published, modified: post.modified, noindex: st === 'ended',

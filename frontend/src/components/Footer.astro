@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
 const tr = lang === 'tr';
 // Kurumsal bağlantılar altbilgide kısa ve kurumsal adlarla gösterilir
 const SHORT: Record<string, [string, string]> = { corporate: ['Kurumsal', 'Corporate'] };
-const linkName = (key: string) => key === 'home' ? (tr ? 'Anasayfa' : 'Home') : SHORT[key] ? SHORT[key][tr ? 0 : 1] : (pageText(key, lang)?.name ?? pageText(key, lang)?.h1);
+const linkName = (key: string) => key === 'home' ? (tr ? 'Ana sayfa' : 'Home') : SHORT[key] ? SHORT[key][tr ? 0 : 1] : (pageText(key, lang)?.name ?? pageText(key, lang)?.h1);
 const groups = [
   [tr ? 'Odalar' : 'Rooms', routes.filter((r) => r.key === 'rooms' || r.key.startsWith('room-'))],
   [tr ? 'Otel' : 'Hotel', routes.filter((r) => ['gallery', 'blog', 'contact'].includes(r.key))],

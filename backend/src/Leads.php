@@ -17,6 +17,12 @@ final class Leads
         'mesajlar' => ['okunmamis' => ['Okunmamış', '', 'read_at IS NULL'], 'isaretli' => ['İşaretli', '', 'flagged = 1']],
     ];
 
+    /** Oda kimliği yerine panelde, indirmede ve e-postada görünen ad. */
+    public static function roomNames(): array
+    {
+        return array_column(q("SELECT room_id, name FROM tbh_room_translations WHERE lang = 'tr'")->fetchAll(), 'name', 'room_id');
+    }
+
     private static function box(array $types): string
     {
         return isset($types['booking_request']) ? 'talepler' : 'mesajlar';
@@ -119,7 +125,7 @@ final class Leads
         $list = q("SELECT * FROM tbh_leads WHERE $where ORDER BY id DESC LIMIT 200", $args)->fetchAll();
         // Aynı telefonla birden çok kaydı olan misafirler
         $repeat = array_column(q("SELECT contact, COUNT(*) c FROM tbh_leads WHERE contact <> '-' GROUP BY contact HAVING c > 1")->fetchAll(), 'c', 'contact');
-        render('leads', compact('box', 'messages', 'title', 'intro', 'types', 'filters', 'counts', 'total', 'list', 'selected', 'chips', 'chipCounts', 'repeat') + ['statuses' => self::STATUS, 'hms' => HmsReservations::active()]);
+        render('leads', compact('box', 'messages', 'title', 'intro', 'types', 'filters', 'counts', 'total', 'list', 'selected', 'chips', 'chipCounts', 'repeat') + ['statuses' => self::STATUS, 'hms' => HmsReservations::active(), 'rooms' => self::roomNames()]);
     }
 
     /** Satırdaki takip çipleri: [metin, renk sınıfı]. */
@@ -132,7 +138,7 @@ final class Leads
             $tags[] = [self::STATUS[$l['status']] ?? $l['status'], ['new' => 'wait', 'won' => 'good', 'lost' => 'bad'][$l['status']] ?? ''];
             if ($l['status'] === 'new' && ($l['hms_state'] ?? null) === 'queued') $tags[] = ['HMS’ye iletilemedi', 'bad'];
             $age = (int)floor(($now - strtotime((string)$l['created_at'])) / 86400);
-            if ($l['status'] === 'new' && $age >= 1) $tags[] = ["$age gündür yanıt bekliyor", 'bad'];
+            if ($l['status'] === 'new' && $age >= 1) $tags[] = ["$age gündür bekliyor", 'bad'];
             if ($l['checkin'] && $l['status'] !== 'lost') {
                 $left = (int)round((strtotime($l['checkin']) - strtotime(date('Y-m-d', $now))) / 86400);
                 if ($left >= 0 && $left <= 7) $tags[] = [[0 => 'Bugün giriş', 1 => 'Yarın giriş'][$left] ?? "$left gün sonra giriş", 'warn'];
@@ -148,11 +154,12 @@ final class Leads
         $messages = $box === 'mesajlar';
         $head = array_merge(['No', 'Tarih', 'Ad', 'Telefon', 'E-posta'], $messages ? ['Kategori', 'Firma', 'Okundu', 'İşaretli'] : ['Durum', 'İşaretli', 'Giriş', 'Çıkış', 'Yetişkin', 'Çocuk', 'Oda'], ['Dil', 'Partner kodu', 'Mesaj', 'Not', 'Sayfa']);
         $rows = [];
+        $rooms = self::roomNames();
         foreach (q("SELECT * FROM tbh_leads WHERE $where ORDER BY id DESC", $args) as $r) {
             $payload = json_decode((string)$r['payload'], true) ?: [];
             $own = $messages
                 ? [$types[$r['type']] ?? $r['type'], $r['company'], $r['read_at'] ? 'Evet' : 'Hayır', $r['flagged'] ? 'Evet' : 'Hayır']
-                : [self::STATUS[$r['status']] ?? $r['status'], $r['flagged'] ? 'Evet' : 'Hayır', $r['checkin'], $r['checkout'], $r['adults'], $r['children'], $r['room']];
+                : [self::STATUS[$r['status']] ?? $r['status'], $r['flagged'] ? 'Evet' : 'Hayır', $r['checkin'], $r['checkout'], $r['adults'], $r['children'], $rooms[$r['room']] ?? $r['room']];
             $rows[] = array_map('strval', array_merge([$r['id'], $r['created_at'], $r['name'], $r['contact'], $r['email']], $own, [$r['lang'], $r['partner_code'], $payload['message'] ?? $payload['note'] ?? '', $r['notes'], $r['page']]));
         }
         Export::send($format, $box, $title, [['head' => $head, 'rows' => $rows]]);

@@ -181,7 +181,7 @@ $r = TBH\Leads::filters(['durum' => 'new', 'sekme' => 'isaretli'], TBH\Leads::BO
 check('görünüm süzgeci: sekmeler kutuya göre', $m === ['sekme' => 'isaretli'] && $r === ['sekme' => 'isaretli']
     && TBH\Leads::filters(['sekme' => 'kabul'], TBH\Leads::BOXES['mesajlar']['types']) === []);
 $lead = ['id' => 7, 'name' => 'A', 'email' => '', 'partner_code' => null, 'lang' => 'tr', 'adults' => 2, 'type' => 'booking_request', 'status' => 'new', 'contact' => '1', 'created_at' => '2026-12-01 10:00:00', 'checkin' => '2026-12-04', 'checkout' => '2026-12-07'];
-check('takip çipleri: bekleme, giriş yakınlığı, gece, tekrar', array_column(TBH\Leads::tags($lead, ['1' => 2], strtotime('2026-12-03 12:00:00')), 0) === ['Bekliyor', '2 gündür yanıt bekliyor', 'Yarın giriş', '3 gece', '2. kez yazdı']);
+check('takip çipleri: bekleme, giriş yakınlığı, gece, tekrar', array_column(TBH\Leads::tags($lead, ['1' => 2], strtotime('2026-12-03 12:00:00')), 0) === ['Bekliyor', '2 gündür bekliyor', 'Yarın giriş', '3 gece', '2. kez yazdı']);
 $sample = [['head' => ['Ad', 'Not'], 'rows' => [['Şükrü İğci', '=1+1'], ['<b>&', '(x)']]]];
 check('dışa aktarım: CSV formülü etkisizleştirir', str_contains(TBH\Export::csv($sample), "'=1+1"));
 $xlsx = TBH\Export::xlsx($sample);

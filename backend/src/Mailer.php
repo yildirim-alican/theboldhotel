@@ -13,7 +13,7 @@ namespace TBH;
  */
 final class Mailer
 {
-    private const LABELS = ['booking_request' => 'Rezervasyon talebi', 'medical' => 'Sağlık turizmi talebi', 'agent' => 'Acenta/B2B talebi', 'contact' => 'İletişim mesajı', 'partner' => 'Kurumsal talep'];
+    private const LABELS = ['booking_request' => 'Rezervasyon talebi', 'medical' => 'Sağlık turizmi mesajı', 'agent' => 'Acenta mesajı', 'contact' => 'İletişim mesajı', 'partner' => 'Kurumsal mesaj'];
     private const TOPICS = ['medical' => 'Sağlık turizmi', 'agency' => 'Acenta ve tur operatörü', 'corporate' => 'Kurumsal anlaşma'];
 
     public static function notifyLead(int $id): void
@@ -27,11 +27,11 @@ final class Mailer
             $subject = '[The Bold] ' . (self::LABELS[$l['type']] ?? $l['type']) . $topic . ' #' . $id . ' – ' . $l['name'];
             $lines = [];
             foreach (['name' => 'Ad', 'contact' => 'Telefon', 'email' => 'E-posta', 'company' => 'Firma', 'checkin' => 'Giriş', 'checkout' => 'Çıkış', 'adults' => 'Yetişkin', 'children' => 'Çocuk', 'room' => 'Oda', 'partner_code' => 'Partner kodu', 'lang' => 'Dil', 'page' => 'Sayfa'] as $k => $label) {
-                if ($l[$k] !== null && $l[$k] !== '') $lines[] = "$label: {$l[$k]}";
+                if ($l[$k] !== null && $l[$k] !== '') $lines[] = "$label: " . ($k === 'room' ? (Leads::roomNames()[$l[$k]] ?? $l[$k]) : $l[$k]);
             }
             foreach (json_decode($l['payload'] ?? '{}', true) ?: [] as $k => $v) $lines[] = ($k === 'message' ? 'Mesaj' : $k) . ': ' . $v;
             $lines[] = '';
-            $lines[] = 'Panel: ' . rtrim(env('SITE_URL', ''), '/') . '/admin/talepler?id=' . $id;
+            $lines[] = 'Panel: ' . rtrim(env('SITE_URL', ''), '/') . '/admin/' . ($l['type'] === 'booking_request' ? 'talepler' : 'mesajlar') . '?id=' . $id;
             self::send($to, $subject, implode("\n", $lines), $l['email'] ?: null);
         } catch (\Throwable $e) {
             error_log('[tbh] e-posta bildirimi gönderilemedi: ' . $e->getMessage());

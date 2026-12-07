@@ -11,7 +11,7 @@ $day = fn(?string $d) => $d ? date('d.m.Y', strtotime($d)) : '';
   <p class="muted"><?= e(TBH\Labels::when($s['created_at'])) ?></p>
   <table class="facts">
     <?php foreach (['contact' => 'Telefon / WhatsApp', 'email' => 'E-posta', 'company' => 'Firma', 'checkin' => 'Giriş', 'checkout' => 'Çıkış', 'adults' => 'Yetişkin', 'children' => 'Çocuk', 'room' => 'Oda', 'partner_code' => 'Partner kodu', 'lang' => 'Dil', 'page' => 'Sayfa', 'utm' => 'Kaynak', 'consent_at' => 'KVKK onayı'] as $k => $label): if ($s[$k] === null || $s[$k] === '') continue; ?>
-      <tr><th style="width:170px"><?= $label ?></th><td><?= e(in_array($k, ['checkin', 'checkout'], true) ? $day($s[$k]) : $s[$k]) ?></td></tr>
+      <tr><th style="width:170px"><?= $label ?></th><td><?= e(in_array($k, ['checkin', 'checkout'], true) ? $day($s[$k]) : ($k === 'room' ? ($rooms[$s[$k]] ?? $s[$k]) : $s[$k])) ?></td></tr>
     <?php endforeach ?>
     <?php foreach (json_decode($s['payload'] ?? '{}', true) ?: [] as $k => $v): ?><tr><th><?= e(['message' => 'Mesaj', 'topic' => 'Konu', 'note' => 'Not'][$k] ?? ucfirst(str_replace('_', ' ', (string)$k))) ?></th><td style="white-space:pre-line"><?= e(is_scalar($v) ? $v : implode(', ', (array)$v)) ?></td></tr><?php endforeach ?>
   </table>
@@ -53,9 +53,9 @@ $day = fn(?string $d) => $d ? date('d.m.Y', strtotime($d)) : '';
   <label class="grow"><span class="sr">Ara</span><input type="text" name="ara" value="<?= e($filters['ara'] ?? '') ?>" placeholder="Ad, telefon, e-posta veya firma" enterkeyhint="search"></label>
   <button type="button" class="btn ghost filters__toggle" aria-expanded="false" aria-controls="filters-more"><?= icon('filter') ?> Filtreler<?php if ($active): ?> <span class="count"><?= $active ?></span><?php endif ?></button>
   <div class="filters__more" id="filters-more">
-    <label>Başlangıç<input type="date" name="bas" value="<?= e($filters['bas'] ?? '') ?>"></label>
-    <label>Bitiş<input type="date" name="son" value="<?= e($filters['son'] ?? '') ?>"></label>
-    <span class="row"><button class="btn" type="submit">Uygula</button><?php if (array_diff_key($filters, ['sekme' => 1])): ?><a class="btn ghost" href="/admin/<?= e($box) ?>">Temizle</a><?php endif ?></span>
+    <label>Alındı: ilk gün<input type="date" name="bas" value="<?= e($filters['bas'] ?? '') ?>"></label>
+    <label>Alındı: son gün<input type="date" name="son" value="<?= e($filters['son'] ?? '') ?>"></label>
+    <span class="row"><button class="btn" type="submit">Uygula</button><?php if (array_diff_key($filters, ['sekme' => 1])): ?><a class="btn ghost" href="<?= e($link(['ara' => null, 'bas' => null, 'son' => null, 'tur' => null])) ?>">Temizle</a><?php endif ?></span>
   </div>
 </form>
 <ul class="inbox<?= $messages ? '' : ' stays' ?>">
@@ -64,7 +64,7 @@ $day = fn(?string $d) => $d ? date('d.m.Y', strtotime($d)) : '';
     $fresh = $messages ? $l['read_at'] === null : $l['status'] === 'new';
     $preview = $messages
         ? (string)($payload['message'] ?? $payload['note'] ?? $l['company'] ?? '')
-        : trim($day($l['checkin']) . ($l['checkout'] ? ' → ' . $day($l['checkout']) : '') . ($l['room'] ? ' · ' . $l['room'] : ''));
+        : trim($day($l['checkin']) . ($l['checkout'] ? ' → ' . $day($l['checkout']) : '') . ($l['room'] ? ' · ' . ($rooms[$l['room']] ?? $l['room']) : ''));
   ?>
   <li data-row class="<?= $fresh ? 'unread' : '' ?>">
     <form method="post" action="/admin/<?= e($box) ?>"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$l['id'] ?>"><input type="hidden" name="back" value="<?= e($query) ?>">

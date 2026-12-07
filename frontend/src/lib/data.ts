@@ -86,7 +86,7 @@ export function breadcrumb(key: string, lang: string): Crumb[] {
   while (r) { chain.unshift(r); r = r.parent ? routeByKey(r.parent) : undefined; }
   return chain.map((x) => ({
     key: x.key,
-    name: x.key === 'home' ? (lang === 'tr' ? 'Anasayfa' : 'Home') : (pageText(x.key, lang)?.name ?? pageText(x.key, lang)?.h1),
+    name: x.key === 'home' ? (lang === 'tr' ? 'Ana sayfa' : 'Home') : (pageText(x.key, lang)?.name ?? pageText(x.key, lang)?.h1),
     url: pathFor(x.key, lang),
   }));
 }

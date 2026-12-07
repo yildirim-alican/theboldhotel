@@ -11,7 +11,7 @@ const lang = 'tr';
 const long = `${policy.title} | The Bold Hotel Şişli`;
 const title = long.length <= 60 ? long : `${policy.title} | The Bold Hotel`;
 const description = `The Bold Hotel Şişli ${policy.title.toLocaleLowerCase('tr')}: tedarik, çevre ve atık yönetiminde uyduğumuz ilkeler. Mecidiyeköy, Şişli, İstanbul.`.slice(0, 160);
-const crumbs = [{ name: 'Anasayfa', url: '/' }, { name: 'Kurumsal', url: pathFor('corporate', lang) }, { name: policy.title, url: policy.url }];
+const crumbs = [{ name: 'Ana sayfa', url: '/' }, { name: 'Kurumsal', url: pathFor('corporate', lang) }, { name: policy.title, url: policy.url }];
 const page: PageMeta = { title, description, path: policy.url, alternates: { tr: policy.url }, crumbs,
   graph: simplePageGraph('WebPage', policy.url, policy.title, description, crumbs, lang) };
 const others = policies.filter((p) => p.slug !== policy.slug);

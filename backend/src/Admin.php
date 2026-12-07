@@ -245,7 +245,7 @@ final class Admin
         $rows = q('SELECT * FROM tbh_settings ORDER BY `group`, `key`')->fetchAll();
         $groups = [];
         foreach ($rows as $r) $groups[$r['group']][] = $r;
-        render('settings', ['title' => 'Ayarlar', 'groups' => $groups]);
+        render('settings', ['title' => 'Otel bilgileri', 'groups' => $groups]);
     }
 
     private static function integrations(bool $post): never
