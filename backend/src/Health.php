@@ -1,0 +1,86 @@
+<?php
+declare(strict_types=1);
+namespace TBH;
+
+/** Site sağlığı: içerik, ziyaretçi, talep ve sistem kontrolleri. Sonuçlar sade dille yazılır. */
+final class Health
+{
+    private const SUPPORT = 'Teknik destek ekibine iletin.';
+
+    /** @return list<array{group:string,level:string,title:string,detail:string,link:?string,action:?string}> */
+    public static function checks(): array
+    {
+        static $out = null;
+        if ($out !== null) return $out;
+        $out = [];
+        $add = function (string $group, string $level, string $title, string $detail, ?string $link = null, ?string $action = null) use (&$out) {
+            $out[] = compact('group', 'level', 'title', 'detail', 'link', 'action');
+        };
+        $n = fn(string $sql) => (int)q($sql)->fetchColumn();
+
+        $issues = Admin::metaIssues();
+        $count = fn(string $type) => count(array_filter($issues, fn($i) => $i['type'] === $type));
+        $c = $count('length');
+        $add('İçerik', $c ? 'warn' : 'ok', 'Arama sonucu başlıkları ve açıklamaları', $c ? "$c alan önerilen uzunluğun dışında." : 'Tüm sayfalarda uygun uzunlukta.', '/admin/sayfalar', 'Sayfaları aç');
+        $c = $count('translation');
+        $add('İçerik', $c ? 'warn' : 'ok', 'Çeviriler', $c ? "$c sayfa çevirisi eksik." : 'Açık dillerin tamamında sayfalar hazır.', '/admin/sayfalar', 'Sayfaları aç');
+        $c = $count('alt');
+        $add('İçerik', $c ? 'warn' : 'ok', 'Görsel açıklamaları', $c ? "$c görselde açıklama eksik." : 'Tüm görsellerin açıklaması var.', '/admin/medya', 'Görselleri aç');
+        $c = $n("SELECT COUNT(*) FROM tbh_posts WHERE kind = 'campaign' AND status = 'published' AND valid_to < CURDATE()");
+        $add('İçerik', $c ? 'warn' : 'ok', 'Süresi dolan kampanyalar', $c ? "$c kampanyanın tarihi geçti ama hâlâ yayında." : 'Yayındaki kampanyaların tarihi güncel.', '/admin/blog', 'Blogu aç');
+        $last = (string)q("SELECT MAX(published_at) FROM tbh_posts WHERE status = 'published'")->fetchColumn();
+        $old = $last === '' || strtotime($last) < strtotime('-45 days');
+        $add('İçerik', $old ? 'warn' : 'ok', 'Blog güncelliği', $last !== '' ? 'Son yazı: ' . Labels::when(substr($last, 0, 10)) . ($old ? '. Yeni bir yazı zamanı.' : '.') : 'Henüz yayınlanmış yazı yok.', '/admin/blog?id=0', 'Yazı ekle');
+
+        $c = $n('SELECT COUNT(*) FROM tbh_not_found_log WHERE last_seen > NOW() - INTERVAL 7 DAY');
+        $add('Ziyaretçi deneyimi', $c > 20 ? 'bad' : ($c ? 'warn' : 'ok'), 'Bulunamayan sayfalar (7 gün)', $c ? "$c farklı adres açılamadı." : 'Kırık adres kaydı yok.', '/admin/404', 'Listeyi aç');
+        $job = q('SELECT status, target, created_at FROM tbh_build_jobs ORDER BY id DESC LIMIT 1')->fetch();
+        $add('Ziyaretçi deneyimi', !$job ? 'warn' : ($job['status'] === 'failed' ? 'bad' : 'ok'), 'Son yayın',
+            $job ? (Labels::TARGET[$job['target']] ?? '') . ': ' . (Labels::BUILD[$job['status']] ?? '') . ' · ' . Labels::when($job['created_at']) : 'Panelden henüz yayın yapılmadı.', '/admin/yayinla', 'Yayın ekranı');
+
+        $c = $n("SELECT COUNT(*) FROM tbh_leads WHERE status = 'new' AND created_at < NOW() - INTERVAL 24 HOUR");
+        $add('Misafir talepleri', $c ? 'bad' : 'ok', 'Yanıt bekleyen talepler', $c ? "$c talep 24 saatten uzun süredir yanıt bekliyor." : 'Bekleyen eski talep yok.', '/admin/talepler', 'Talepleri aç');
+
+        $transport = env('MAIL_TRANSPORT', 'mail');
+        $mailOk = $transport === 'mail' || ($transport === 'smtp' && env('SMTP_HOST'));
+        $add('Sistem', $mailOk ? 'ok' : 'bad', 'Talep bildirim e-postası', $mailOk ? 'Gönderim ayarlı. Alıcı: ' . env('LEAD_NOTIFY_TO', '—') : 'E-posta gönderimi ayarlı değil. ' . self::SUPPORT);
+        $files = glob(rtrim((string)env('BACKUP_DIR', TBH_ROOT . '/../tbh-backups'), '/') . '/db-*.sql.gz') ?: [];
+        $newest = $files ? max(array_map('filemtime', $files)) : 0;
+        $fresh = $newest > time() - 2 * 86400;
+        $add('Sistem', $fresh ? 'ok' : 'bad', 'Veri yedeği', $fresh ? 'Son yedek: ' . date('d.m.Y H:i', $newest) : ($newest ? 'Son yedek ' . date('d.m.Y', $newest) . ' tarihli. ' : 'Yedek bulunamadı. ') . self::SUPPORT);
+        $https = str_starts_with((string)env('SITE_URL', ''), 'https://');
+        $add('Sistem', $https ? 'ok' : 'warn', 'Güvenli bağlantı (HTTPS)', $https ? 'Site güvenli bağlantıyla çalışıyor.' : 'Bu kurulum güvenli bağlantı kullanmıyor.');
+        $c = $n('SELECT COUNT(*) FROM tbh_users WHERE active = 1 AND totp_secret IS NULL');
+        $add('Sistem', $c ? 'warn' : 'ok', 'İki adımlı doğrulama', $c ? "$c kullanıcı henüz iki adımlı doğrulama kurmadı." : 'Tüm kullanıcılarda açık.', '/admin/kullanicilar', 'Kullanıcılar');
+        $gsc = (string)q('SELECT MAX(`date`) FROM tbh_gsc_metrics')->fetchColumn();
+        $add('Sistem', $gsc !== '' && strtotime($gsc) > strtotime('-7 days') ? 'ok' : 'warn', 'Google arama verisi', $gsc !== '' ? 'Son veri: ' . Labels::when($gsc) : 'Henüz veri gelmiyor. ' . self::SUPPORT);
+        $free = @disk_free_space(TBH_ROOT); $total = @disk_total_space(TBH_ROOT);
+        if ($free && $total) {
+            $pct = (int)round($free / $total * 100);
+            $add('Sistem', $pct < 5 ? 'bad' : ($pct < 15 ? 'warn' : 'ok'), 'Sunucu disk alanı', "Boş alan: %$pct");
+        }
+        return $out;
+    }
+
+    /** 0–100: sorunsuz 1, uyarı 0.5, sorun 0 puan. */
+    public static function score(array $checks): int
+    {
+        $pts = array_sum(array_map(fn($c) => ['ok' => 1, 'warn' => 0.5, 'bad' => 0][$c['level']], $checks));
+        return $checks ? (int)round($pts / count($checks) * 100) : 100;
+    }
+
+    /** Yayındaki siteyi anlık ölçer (yalnızca ayarlı site adresi). */
+    public static function probe(): array
+    {
+        $base = rtrim((string)env('SITE_URL', ''), '/');
+        if ($base === '') return [];
+        $out = [];
+        foreach (['Ana sayfa' => '/', 'İngilizce ana sayfa' => '/en/', 'Odalar' => '/odalar/', 'İletişim' => '/iletisim/', 'Site haritası' => '/sitemap-index.xml', 'Arama motoru yönergesi' => '/robots.txt'] as $name => $path) {
+            $ch = curl_init($base . $path);
+            curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 6, CURLOPT_CONNECTTIMEOUT => 4]);
+            curl_exec($ch);
+            $out[] = ['name' => $name, 'ok' => curl_getinfo($ch, CURLINFO_HTTP_CODE) === 200, 'ms' => (int)round(curl_getinfo($ch, CURLINFO_TOTAL_TIME) * 1000)];
+        }
+        return $out;
+    }
+}

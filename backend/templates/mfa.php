@@ -3,7 +3,6 @@
 <?php if ($setup): ?>
   <p>Hesabınız için doğrulayıcı uygulaması (Google Authenticator, 1Password, Authy…) kurulmalı. Uygulamada <b>“Kurulum anahtarı gir”</b> seçeneğiyle aşağıdaki anahtarı ekleyin:</p>
   <p><code style="font-size:16px;letter-spacing:.12em"><?= e(implode(' ', str_split($secret, 4))) ?></code></p>
-  <details><summary class="muted">otpauth URI</summary><p><code style="word-break:break-all"><?= e($uri) ?></code></p></details>
 <?php else: ?>
   <p>Doğrulayıcı uygulamanızdaki 6 haneli kodu girin.</p>
 <?php endif ?>

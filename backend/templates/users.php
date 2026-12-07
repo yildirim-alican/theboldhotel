@@ -14,7 +14,7 @@
     <div><label for="nu-email">E-posta</label><input id="nu-email" type="email" name="email" required autocomplete="off"></div>
     <div><label for="nu-name">Ad soyad</label><input id="nu-name" type="text" name="name" required maxlength="120"></div>
     <div><label for="nu-role">Rol</label><select id="nu-role" name="role"><?php foreach ($roles as $k => $label): ?><option value="<?= e($k) ?>" <?= $k === 'editor' ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach ?></select></div>
-    <div><label for="nu-lang">Çevirmen dili</label><select id="nu-lang" name="translator_lang"><option value="">—</option><?php foreach ($langs as $l): ?><option value="<?= e($l['code']) ?>"><?= e($l['code']) ?></option><?php endforeach ?></select></div>
+    <div><label for="nu-lang">Çevirmen dili</label><select id="nu-lang" name="translator_lang"><option value="">—</option><?php foreach ($langs as $l): ?><option value="<?= e($l['code']) ?>"><?= e(strtoupper($l['code'])) ?></option><?php endforeach ?></select></div>
   </div>
   <p><button class="btn gold" type="submit">Oluştur ve geçici parola üret</button></p>
 </form>
@@ -28,14 +28,14 @@
       <form method="post" class="row">
         <?= csrf_field() ?><input type="hidden" name="action" value="update"><input type="hidden" name="id" value="<?= (int)$u['id'] ?>">
         <select name="role" aria-label="Rol"><?php foreach ($roles as $k => $label): ?><option value="<?= e($k) ?>" <?= $k === $u['role'] ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach ?></select>
-        <select name="translator_lang" aria-label="Çevirmen dili"><option value="">—</option><?php foreach ($langs as $l): ?><option value="<?= e($l['code']) ?>" <?= $l['code'] === $u['translator_lang'] ? 'selected' : '' ?>><?= e($l['code']) ?></option><?php endforeach ?></select>
+        <select name="translator_lang" aria-label="Çevirmen dili"><option value="">—</option><?php foreach ($langs as $l): ?><option value="<?= e($l['code']) ?>" <?= $l['code'] === $u['translator_lang'] ? 'selected' : '' ?>><?= e(strtoupper($l['code'])) ?></option><?php endforeach ?></select>
         <label class="row" style="margin:0;font-weight:400"><input type="checkbox" name="active" value="1" <?= $u['active'] ? 'checked' : '' ?>> etkin</label>
         <button class="btn sm ghost" type="submit">Kaydet</button>
       </form>
     </td>
     <td>
       <?php if ($locked): ?><span class="pill bad">kilitli</span><?php elseif (!$u['active']): ?><span class="pill">pasif</span><?php else: ?><span class="pill good">etkin</span><?php endif ?>
-      <?= $u['totp_secret'] ? '' : '<span class="pill">2FA bekliyor</span>' ?>
+      <?= $u['totp_secret'] ? '' : '<span class="pill">iki adım kurulmadı</span>' ?>
       <?= $u['must_change_password'] ? '<span class="pill">parola değişecek</span>' : '' ?>
     </td>
     <td class="muted"><?= $u['last_login_at'] ? e($u['last_login_at']) : '—' ?></td>
@@ -45,7 +45,7 @@
         <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$u['id'] ?>">
         <?php if ($locked): ?><button class="btn sm ghost" name="action" value="unlock">Kilidi aç</button><?php endif ?>
         <button class="btn sm ghost" name="action" value="reset" onclick="return confirm('Geçici parola üretilsin ve oturumlar sonlandırılsın mı?')">Parolayı sıfırla</button>
-        <button class="btn sm ghost" name="action" value="reset_2fa" onclick="return confirm('İki adımlı doğrulama sıfırlansın mı?')">2FA sıfırla</button>
+        <button class="btn sm ghost" name="action" value="reset_2fa" onclick="return confirm('İki adımlı doğrulama sıfırlansın mı?')">İki adımı sıfırla</button>
         <button class="btn sm ghost" name="action" value="revoke">Oturumları kapat</button>
       </form>
     </td>
@@ -53,20 +53,20 @@
   <?php endforeach ?>
 </table>
 
-<h2>Rol ve izin matrisi</h2>
-<p class="muted">İzinler <code>tbh_role_permissions</code> tablosundan okunur; <b>*</b> tüm modüller demektir.</p>
+<h2>Roller neleri görür?</h2>
+<?php $mods = ['*' => 'Her şey', 'dashboard' => 'Genel bakış', 'leads' => 'Talepler', 'pages' => 'Sayfalar', 'rooms' => 'Odalar', 'landmarks' => 'İstanbul simgeleri', 'posts' => 'Blog', 'media' => 'Görseller', 'redirects' => 'Yönlendirmeler', 'notfound' => 'Bulunamayan sayfalar', 'ai' => 'Yapay zekâ görünürlüğü', 'settings' => 'Ayarlar', 'integrations' => 'Bağlantılar', 'channels' => 'Satış kanalları', 'users' => 'Kullanıcılar', 'publish' => 'Yayınla']; ?>
 <table>
-  <tr><th>Rol</th><th>Modüller</th></tr>
+  <tr><th>Rol</th><th>Erişebildiği bölümler</th></tr>
   <?php foreach ($roles as $k => $label): ?>
-  <tr><td><b><?= e($label) ?></b> <span class="muted"><?= e($k) ?></span></td><td><?php foreach ($matrix[$k] ?? [] as $m): ?><span class="pill"><?= e($m) ?></span> <?php endforeach ?></td></tr>
+  <tr><td><b><?= e($label) ?></b></td><td><?php foreach ($matrix[$k] ?? [] as $m): ?><span class="pill"><?= e($mods[$m] ?? $m) ?></span> <?php endforeach ?></td></tr>
   <?php endforeach ?>
 </table>
 
 <h2>Son giriş denemeleri</h2>
 <table>
-  <tr><th>Zaman</th><th>E-posta</th><th>IP</th><th>Sonuç</th></tr>
+  <tr><th>Zaman</th><th>E-posta</th><th>IP adresi</th><th>Sonuç</th></tr>
   <?php foreach ($attempts as $a): ?>
-  <tr><td class="muted"><?= e($a['created_at']) ?></td><td><?= e($a['email']) ?></td><td class="muted"><?= e($a['ip']) ?></td><td><span class="pill <?= $a['success'] ? 'good' : 'bad' ?>"><?= e($a['reason']) ?></span></td></tr>
+  <tr><td class="muted"><?= e($a['created_at']) ?></td><td><?= e($a['email']) ?></td><td class="muted"><?= e($a['ip']) ?></td><td><span class="pill <?= $a['success'] ? 'good' : 'bad' ?>"><?= e(['ok' => 'Başarılı', 'bad_password' => 'Hatalı parola', 'bad_totp' => 'Hatalı kod', 'locked' => 'Kilitli', 'rate_limited' => 'Çok fazla deneme'][$a['reason']] ?? 'Başarısız') ?></span></td></tr>
   <?php endforeach ?>
   <?php if (!$attempts): ?><tr><td colspan="4" class="muted">Kayıt yok.</td></tr><?php endif ?>
 </table>

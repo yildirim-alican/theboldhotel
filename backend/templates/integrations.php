@@ -1,7 +1,7 @@
-<h1>Entegrasyonlar</h1>
-<p class="muted">Ölçümleme, reklam ve SEO araçlarını buradan bağlayın. Herkese açık kimlikler siteye <a href="/admin/yayinla">Yayınla</a> ile aktarılır; token ve API anahtarları şifreli saklanır, ekrana geri yazılmaz. İzleyiciler ziyaretçi onayı olmadan veri toplamaz.</p>
+<h1>Bağlantılar</h1>
+<p class="muted">Ölçüm ve reklam araçlarınızı buradan bağlayın. Değişiklikler <a href="/admin/yayinla">Yayınla</a> ile siteye aktarılır. Ziyaretçi onay vermeden veri toplanmaz.</p>
 <?php if (!$secretsReady): ?>
-  <div class="flash warn">Sunucuda <code>APP_KEY</code> tanımlı değil: kimlik alanları kaydedilebilir, ancak token / API anahtarı alanları kaydedilemez. <code>php -r "echo base64_encode(random_bytes(32));"</code> çıktısını <code>.env</code> dosyasına <code>APP_KEY=</code> olarak ekleyin.</div>
+  <div class="flash warn">Gizli anahtar alanları şu an kapalı. Teknik destek ekibine iletin.</div>
 <?php endif ?>
 <?php
 $statusLabel = ['connected' => 'Bağlı', 'error' => 'Hata', 'disconnected' => 'Bağlı değil'];
@@ -30,7 +30,7 @@ foreach ($providers as $k => $def) $byGroup[$def['group']][$k] = $def;
             <button class="btn ghost" name="action" value="disconnect" onclick="return confirm('Google bağlantısı kesilsin mi?')">Bağlantıyı kes</button>
           <?php endif ?>
         </form>
-        <?php if (!$googleReady): ?><p class="muted">Bağlanabilmek için <code>.env</code> içinde <code>GOOGLE_OAUTH_CLIENT_ID</code> ve <code>GOOGLE_OAUTH_CLIENT_SECRET</code> tanımlı olmalı. Yönlendirme adresi: <code><?= e(TBH\Integrations::googleRedirectUri()) ?></code></p><?php endif ?>
+        <?php if (!$googleReady): ?><p class="muted">Google bağlantısı henüz hazırlanmadı. Teknik destek ekibine iletin.</p><?php endif ?>
       <?php else: ?>
         <form method="post">
           <?= csrf_field() ?><input type="hidden" name="provider" value="<?= e($k) ?>">

@@ -1,37 +1,44 @@
-<h1>Genel bakış</h1>
+<?php
+use TBH\{Auth, Labels};
+$todo = array_values(array_filter($checks, fn($c) => $c['level'] !== 'ok'));
+usort($todo, fn($a, $b) => ($a['level'] === 'bad' ? 0 : 1) <=> ($b['level'] === 'bad' ? 0 : 1));
+$max = max(1, ...array_values($days));
+?>
+<header class="head"><div><h1>Genel bakış</h1><p class="muted">Merhaba <?= e($u['name']) ?>. Bugün ilgilenmeniz gerekenler aşağıda.</p></div>
+  <div class="row"><?php if (Auth::can('posts')): ?><a class="btn gold" href="/admin/blog?id=0">Yeni yazı</a><?php endif ?><?php if (Auth::can('pages')): ?><a class="btn ghost" href="/admin/sayfalar">Sayfaları düzenle</a><?php endif ?></div></header>
 <div class="grid">
-  <a class="card stat" href="/admin/talepler" style="text-decoration:none;color:inherit"><b><?= e($stats['leads_new']) ?></b><span>Yeni talep</span></a>
-  <div class="card stat"><b><?= e($stats['leads_30']) ?></b><span>Talep (30 gün)</span></div>
-  <div class="card stat"><b><?= e(number_format((int)$stats['clicks'], 0, ',', '.')) ?></b><span>Organik tıklama (28 gün)</span></div>
-  <div class="card stat"><b><?= e(number_format((int)$stats['impr'], 0, ',', '.')) ?></b><span>Gösterim (28 gün)</span></div>
-  <a class="card stat" href="/admin/404" style="text-decoration:none;color:inherit"><b><?= e($stats['nf']) ?></b><span>404 yolu (7 gün)</span></a>
-  <a class="card stat" href="/admin/ai-gorunurluk" style="text-decoration:none;color:inherit"><b><?= $stats['ai_rate'] === null ? '—' : e($stats['ai_rate']) . '%' ?></b><span>AI anılma oranı (45 gün)</span></a>
+  <a class="card stat" href="/admin/talepler"><b><?= (int)$stats['leads_new'] ?></b><span>Yeni talep</span></a>
+  <a class="card stat" href="/admin/talepler"><b><?= (int)$stats['leads_30'] ?></b><span>Talep · 30 gün</span></a>
+  <div class="card stat"><b><?= number_format((int)$stats['clicks'], 0, ',', '.') ?></b><span>Google tıklaması · 28 gün</span></div>
+  <div class="card stat"><b><?= number_format((int)$stats['impr'], 0, ',', '.') ?></b><span>Google gösterimi · 28 gün</span></div>
+  <a class="card stat" href="/admin/saglik"><b><?= $score ?>/100</b><span>Site sağlığı</span></a>
 </div>
-
-<div class="card">
-  <h2 style="margin-top:0">Son yayın</h2>
-  <?php if ($lastBuild): ?>
-    <p><span class="pill <?= $lastBuild['status'] === 'success' ? 'good' : ($lastBuild['status'] === 'failed' ? 'bad' : '') ?>"><?= e($lastBuild['status']) ?></span>
-    #<?= e($lastBuild['id']) ?> · <?= e($lastBuild['target']) ?> · <?= e($lastBuild['created_at']) ?> <?= e($lastBuild['message']) ?></p>
-  <?php else: ?><p class="muted">Henüz yayın yapılmadı.</p><?php endif ?>
-  <a class="btn gold" href="/admin/yayinla">Yayınla</a>
-</div>
-
-<div class="card">
-  <h2 style="margin-top:0">SEO kontrolleri (<?= count($meta) ?>)</h2>
-  <?php if (!$meta): ?><p><span class="pill good">Tüm title/description uzunlukları ve çeviriler tamam</span></p>
-  <?php else: ?><table><tr><th>Öğe</th><th>Dil</th><th>Sorun</th></tr>
-    <?php foreach (array_slice($meta, 0, 15) as $i): ?><tr><td><?= e($i['k']) ?></td><td><?= e($i['lang']) ?></td><td><?= e($i['msg']) ?></td></tr><?php endforeach ?></table>
-  <?php endif ?>
-</div>
-
-<div class="grid" style="grid-template-columns:2fr 1fr">
-  <div class="card"><h2 style="margin-top:0">En çok tıklanan sorgular (28 gün)</h2>
-    <?php if (!$topQueries): ?><p class="muted">Search Console verisi yok. <code>cron/daily.php</code> ve GSC service account kurulumunu tamamlayın (docs/dagitim.md).</p>
-    <?php else: ?><table><tr><th>Sorgu</th><th>Tık</th><th>Gösterim</th><th>Ort. sıra</th></tr>
-      <?php foreach ($topQueries as $q): ?><tr><td><?= e($q['query']) ?></td><td><?= e($q['c']) ?></td><td><?= e($q['i']) ?></td><td><?= e($q['p']) ?></td></tr><?php endforeach ?></table><?php endif ?>
-  </div>
-  <div class="card"><h2 style="margin-top:0">Ülkeler</h2>
-    <?php if (!$byCountry): ?><p class="muted">Veri yok.</p><?php else: ?><table><?php foreach ($byCountry as $c): ?><tr><td><?= e($c['country']) ?></td><td><?= e($c['c']) ?></td></tr><?php endforeach ?></table><?php endif ?>
+<div class="split">
+  <section class="card">
+    <div class="head"><h2>Yapılacaklar</h2><a href="/admin/saglik">Tam rapor</a></div>
+    <?php if (!$todo): ?><p><span class="pill good">Her şey yolunda</span></p><?php else: ?>
+    <ul class="checks flat"><?php foreach (array_slice($todo, 0, 7) as $c): ?>
+      <li><span class="pill <?= $c['level'] === 'bad' ? 'bad' : 'warn' ?>"><?= $c['level'] === 'bad' ? 'Sorun' : 'Dikkat' ?></span><div><b><?= e($c['title']) ?></b><span class="muted"><?= e($c['detail']) ?></span></div>
+        <?php if ($c['link']): ?><a class="btn sm ghost" href="<?= e($c['link']) ?>"><?= e($c['action']) ?></a><?php endif ?></li>
+    <?php endforeach ?></ul><?php endif ?>
+  </section>
+  <div>
+    <section class="card">
+      <h2>Gelen talepler · son 14 gün</h2>
+      <div class="bars" role="img" aria-label="Son 14 günde <?= array_sum($days) ?> talep">
+        <?php foreach ($days as $d => $c): ?><i style="height:<?= max(3, (int)round($c / $max * 100)) ?>%" title="<?= date('d.m', strtotime($d)) ?>: <?= $c ?>"></i><?php endforeach ?>
+      </div>
+      <p class="muted">Toplam <?= array_sum($days) ?> talep</p>
+    </section>
+    <section class="card">
+      <h2>Son işlemler</h2>
+      <?php if (!$activity): ?><p class="muted">Henüz işlem yok.</p><?php else: ?>
+      <ul class="plain"><?php foreach ($activity as $a): ?><li><b><?= e($a['name'] ?? 'Sistem') ?></b> <?= e(Labels::action($a['action'])) ?>: <?= e(Labels::entity($a['entity'])) ?> <span class="muted"><?= e(Labels::when($a['created_at'])) ?></span></li><?php endforeach ?></ul><?php endif ?>
+    </section>
   </div>
 </div>
+<?php if ($topQueries): ?>
+<section class="card"><h2>Google'da en çok tıklanan aramalar · 28 gün</h2>
+  <table><tr><th>Arama</th><th>Tıklama</th><th>Gösterim</th><th>Ortalama sıra</th></tr>
+  <?php foreach ($topQueries as $q): ?><tr><td><?= e($q['query']) ?></td><td><?= e($q['c']) ?></td><td><?= e($q['i']) ?></td><td><?= e($q['p']) ?></td></tr><?php endforeach ?></table></section>
+<?php endif ?>

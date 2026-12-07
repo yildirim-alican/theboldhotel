@@ -1,11 +1,11 @@
 <h1>İstanbul simgeleri</h1>
-<p class="muted">Ana sayfadaki "İstanbul'da nereye?" bölümü (yakın çevre, şehrin ikonları, akıllı tercihler). Çizimler markaya özgüdür; gerçek fotoğraf eklemek için bir <code>medya kimliği</code> girin. Yazılı bilgiler doğrulanmadan "doğrulandı" işaretlenmemelidir; işaretsiz kayıt siteye yansımaz.</p>
+<p class="muted">Ana sayfadaki "İstanbul'da nereye?" bölümü. Yalnızca "doğrulandı" işaretli kayıtlar sitede görünür.</p>
 
 <table>
   <tr><th>#</th><th>Simge</th><th>Çizim</th><th>Durum</th><th></th></tr>
   <?php foreach ($list as $l): ?>
   <tr style="<?= $l['active'] ? '' : 'opacity:.5' ?>"><td><?= (int)$l['sort'] ?></td>
-    <td><b><?= e($l['name'] ?? $l['id']) ?></b><br><span class="muted"><?= e($l['district'] ?? '') ?> · <code><?= e($l['id']) ?></code></span></td>
+    <td><b><?= e($l['name'] ?? $l['id']) ?></b><br><span class="muted"><?= e($l['district'] ?? '') ?></span></td>
     <td><?= e($arts[$l['art']] ?? $l['art']) ?></td>
     <td><?= $l['verified'] ? '<span class="pill good">doğrulandı</span>' : '<span class="pill bad">doğrulanmadı</span>' ?></td>
     <td><a class="btn sm ghost" href="?id=<?= e(rawurlencode($l['id'])) ?>">Düzenle</a></td></tr>
@@ -16,15 +16,15 @@
 <?php if ($edit): $r = $edit['row']; ?>
 <form method="post" class="card">
   <?= csrf_field() ?>
-  <h2 style="margin-top:0"><?= $edit['isNew'] ? 'Yeni simge' : e($edit['id']) ?></h2>
+  <h2 style="margin-top:0"><?= $edit['isNew'] ? 'Yeni simge' : e($edit['tx']['tr']['name'] ?? $edit['id']) ?></h2>
   <div class="grid" style="grid-template-columns:2fr 1.5fr 1.5fr 1.5fr 1fr">
-    <div><label for="lm-id">Kimlik</label><input id="lm-id" type="text" name="id" value="<?= e($edit['id']) ?>" <?= $edit['isNew'] ? '' : 'readonly' ?> required pattern="[a-z0-9]+(-[a-z0-9]+)*"></div>
+    <div><label for="lm-id">Kısa ad (adres için)</label><input id="lm-id" type="text" name="id" value="<?= e($edit['id']) ?>" <?= $edit['isNew'] ? '' : 'readonly' ?> required pattern="[a-z0-9]+(-[a-z0-9]+)*"></div>
     <div><label for="lm-art">Çizim</label><select id="lm-art" name="art"><?php foreach ($arts as $k => $label): ?><option value="<?= e($k) ?>" <?= $k === $r['art'] ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach ?></select></div>
     <div><label for="lm-cat">Kategori</label><select id="lm-cat" name="category"><?php foreach ($categories as $k => $label): ?><option value="<?= e($k) ?>" <?= $k === $r['category'] ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach ?></select></div>
-    <div><label for="lm-col">Koleksiyon</label><select id="lm-col" name="collection"><?php foreach ($collections as $k => $label): ?><option value="<?= e($k) ?>" <?= $k === ($r['collection'] ?? 'icon') ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach ?></select></div>
+    <div><label for="lm-col">Bölüm</label><select id="lm-col" name="collection"><?php foreach ($collections as $k => $label): ?><option value="<?= e($k) ?>" <?= $k === ($r['collection'] ?? 'icon') ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach ?></select></div>
     <div><label for="lm-sort">Sıra</label><input id="lm-sort" type="number" name="sort" value="<?= (int)$r['sort'] ?>" min="0" max="999"></div>
   </div>
-  <label for="lm-media">Fotoğraf (medya kimliği, isteğe bağlı)</label><input id="lm-media" type="text" name="media_id" value="<?= e($r['media_id'] ?? '') ?>">
+  <label for="lm-media">Fotoğraf (isteğe bağlı)</label><select id="lm-media" name="media_id"><option value="">Çizim kullanılsın</option><?php foreach ($media as $m): ?><option value="<?= e($m) ?>" <?= ($r['media_id'] ?? '') === $m ? 'selected' : '' ?>><?= e(str_replace('-', ' ', $m)) ?></option><?php endforeach ?></select>
   <div class="row" style="margin-top:10px">
     <label class="row" style="margin:0;font-weight:400"><input type="checkbox" name="verified" value="1" <?= $r['verified'] ? 'checked' : '' ?>> bilgiler doğrulandı</label>
     <label class="row" style="margin:0;font-weight:400"><input type="checkbox" name="active" value="1" <?= $r['active'] ? 'checked' : '' ?>> etkin</label>

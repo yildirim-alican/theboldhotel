@@ -36,7 +36,7 @@ final class Integrations
             'help' => 'Betik yalnızca reklam çerezleri kabul edildiğinde yüklenir. ads.txt satırı aşağıda üretilir.',
             'fields' => [['key' => 'publisher_id', 'label' => 'Yayıncı kimliği', 'placeholder' => 'ca-pub-0000000000000000', 'pattern' => '/^ca-pub-\d{16}$/', 'required' => true]]],
         'search_console' => ['label' => 'Google Search Console', 'group' => 'SEO', 'live' => null,
-            'help' => 'Tıklama ve gösterim verileri service account ile çekilir (sunucuda GSC_SERVICE_ACCOUNT_FILE). Service account e-postasını mülke ekleyin.',
+            'help' => 'Google tıklama ve gösterim verileri her gün alınır. Kurulumu teknik destek ekibi yapar.',
             'fields' => [['key' => 'property', 'label' => 'Mülk', 'placeholder' => 'sc-domain:theboldhotel.com', 'pattern' => '/^(sc-domain:[a-z0-9.\-]+|https:\/\/[^\s]+)$/i', 'required' => true]]],
         'openseo' => ['label' => 'OpenSEO / harici SEO aracı', 'group' => 'SEO', 'live' => null,
             'help' => 'Anahtar kelime ve sıralama araçları için genel bağlayıcı: API adresi + anahtar. Aracın uç noktaları sonradan eşlenir.',
@@ -45,7 +45,7 @@ final class Integrations
                 ['key' => 'api_key', 'label' => 'API anahtarı', 'secret' => true, 'pattern' => '/^\S{12,}$/', 'required' => true],
             ]],
         'google_oauth' => ['label' => 'Google hesabı (OAuth)', 'group' => 'Hesap', 'live' => null, 'oauth' => true,
-            'help' => 'GA4, Search Console, Tag Manager ve AdSense raporlarını salt okunur izinle okumak için. Gerekli: .env içinde GOOGLE_OAUTH_CLIENT_ID ve GOOGLE_OAUTH_CLIENT_SECRET.',
+            'help' => 'GA4, Search Console, Tag Manager ve AdSense raporlarını salt okunur izinle okumak için.',
             'fields' => []],
     ];
 
@@ -99,7 +99,7 @@ final class Integrations
         try { $existing = self::secrets($provider); } catch (\Throwable) {}
         [$public, $secrets, $errors] = self::validate($provider, $input, $existing);
         if ($errors) return $errors;
-        if ($secrets && !Secrets::available()) return ['APP_KEY tanımlı değil; gizli alanlar şifrelenemez. Sunucudaki .env dosyasına ekleyin.'];
+        if ($secrets && !Secrets::available()) return ['Güvenli saklama henüz hazır değil. Teknik destek ekibine iletin.'];
         $old = self::config($provider);
         q('INSERT INTO tbh_integrations (provider, status, config, secret_enc, connected_at, last_error, updated_by) VALUES (?,?,?,?,NOW(),NULL,?)
            ON DUPLICATE KEY UPDATE status = VALUES(status), config = VALUES(config), secret_enc = VALUES(secret_enc), connected_at = NOW(), last_error = NULL, updated_by = VALUES(updated_by)',
@@ -200,7 +200,7 @@ final class Integrations
             'redirect_uri' => self::googleRedirectUri(), 'grant_type' => 'authorization_code',
         ]);
         if (empty($res['refresh_token'])) return 'Google refresh token vermedi. Hesap erişimini kaldırıp yeniden bağlanın.';
-        if (!Secrets::available()) return 'APP_KEY tanımlı değil.';
+        if (!Secrets::available()) return 'Güvenli saklama henüz hazır değil.';
         q('INSERT INTO tbh_integrations (provider, status, config, secret_enc, connected_at, updated_by) VALUES (?,?,?,?,NOW(),?)
            ON DUPLICATE KEY UPDATE status = VALUES(status), config = VALUES(config), secret_enc = VALUES(secret_enc), connected_at = NOW(), last_error = NULL, updated_by = VALUES(updated_by)',
             ['google_oauth', 'connected', json_encode(['scopes' => self::GOOGLE_SCOPES]), Secrets::encrypt(['refresh_token' => $res['refresh_token']]), $userId]);

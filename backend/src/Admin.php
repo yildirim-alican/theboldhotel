@@ -32,6 +32,7 @@ final class Admin
             '2fa' => self::mfa($post),
             'cikis' => (function () { Auth::logout(); redirect('/admin/giris'); })(),
             '' => self::dashboard(),
+            'saglik' => self::health(),
             'ayarlar' => self::settings($post),
             'entegrasyonlar' => self::integrations($post),
             'kanallar' => self::channels($post),
@@ -85,16 +86,33 @@ final class Admin
         $stats = [
             'leads_new' => q("SELECT COUNT(*) FROM tbh_leads WHERE status = 'new'")->fetchColumn(),
             'leads_30' => q('SELECT COUNT(*) FROM tbh_leads WHERE created_at > NOW() - INTERVAL 30 DAY')->fetchColumn(),
-            'nf' => q('SELECT COUNT(*) FROM tbh_not_found_log WHERE last_seen > NOW() - INTERVAL 7 DAY')->fetchColumn(),
             'clicks' => q('SELECT COALESCE(SUM(clicks),0) FROM tbh_gsc_metrics WHERE `date` > CURDATE() - INTERVAL 28 DAY')->fetchColumn(),
             'impr' => q('SELECT COALESCE(SUM(impressions),0) FROM tbh_gsc_metrics WHERE `date` > CURDATE() - INTERVAL 28 DAY')->fetchColumn(),
-            'ai_rate' => q('SELECT ROUND(AVG(mentioned)*100) FROM tbh_ai_visibility_checks WHERE checked_on > CURDATE() - INTERVAL 45 DAY')->fetchColumn(),
         ];
-        $meta = self::metaIssues();
-        $lastBuild = q('SELECT * FROM tbh_build_jobs ORDER BY id DESC LIMIT 1')->fetch();
+        $perDay = array_column(q('SELECT DATE(created_at) d, COUNT(*) c FROM tbh_leads WHERE created_at > CURDATE() - INTERVAL 14 DAY GROUP BY d')->fetchAll(), 'c', 'd');
+        $days = [];
+        for ($i = 13; $i >= 0; $i--) { $d = date('Y-m-d', strtotime("-$i days")); $days[$d] = (int)($perDay[$d] ?? 0); }
+        $checks = Health::checks();
+        $score = Health::score($checks);
+        $activity = q('SELECT a.action, a.entity, a.created_at, u.name FROM tbh_audit_log a LEFT JOIN tbh_users u ON u.id = a.user_id ORDER BY a.id DESC LIMIT 6')->fetchAll();
         $topQueries = q('SELECT query, SUM(clicks) c, SUM(impressions) i, ROUND(AVG(position),1) p FROM tbh_gsc_metrics WHERE `date` > CURDATE() - INTERVAL 28 DAY AND query <> "" GROUP BY query ORDER BY c DESC, i DESC LIMIT 10')->fetchAll();
-        $byCountry = q('SELECT country, SUM(clicks) c FROM tbh_gsc_metrics WHERE `date` > CURDATE() - INTERVAL 28 DAY GROUP BY country ORDER BY c DESC LIMIT 8')->fetchAll();
-        render('dashboard', compact('u', 'stats', 'meta', 'lastBuild', 'topQueries', 'byCountry') + ['title' => 'Genel bakış']);
+        render('dashboard', compact('u', 'stats', 'days', 'checks', 'score', 'activity', 'topQueries') + ['title' => 'Genel bakış']);
+    }
+
+    private static function health(): never
+    {
+        Auth::require('dashboard');
+        $checks = Health::checks();
+        if (isset($_GET['indir'])) {
+            header('Content-Type: text/csv; charset=utf-8');
+            header('Content-Disposition: attachment; filename="site-sagligi-' . date('Y-m-d') . '.csv"');
+            $out = fopen('php://output', 'w');
+            fwrite($out, "\xEF\xBB\xBF");
+            fputcsv($out, ['Bölüm', 'Durum', 'Kontrol', 'Açıklama']);
+            foreach ($checks as $c) fputcsv($out, [$c['group'], ['ok' => 'İyi', 'warn' => 'Dikkat', 'bad' => 'Sorun'][$c['level']], $c['title'], $c['detail']]);
+            exit;
+        }
+        render('health', ['title' => 'Site sağlığı', 'checks' => $checks, 'score' => Health::score($checks), 'probe' => isset($_GET['olc']) ? Health::probe() : null]);
     }
 
     /** Title/description uzunluk ve eksik çeviri sorunları (SEO stüdyosu özeti). */
@@ -103,18 +121,18 @@ final class Admin
         $issues = [];
         $active = array_column(q('SELECT code FROM tbh_languages WHERE active = 1')->fetchAll(), 'code');
         $rows = array_merge(
-            q('SELECT route_key k, lang, title, description FROM tbh_page_translations')->fetchAll(),
-            q('SELECT CONCAT("room:", room_id) k, lang, title, description FROM tbh_room_translations')->fetchAll(),
+            q('SELECT p.route_key k, p.lang, p.title, p.description FROM tbh_page_translations p JOIN tbh_languages l ON l.code = p.lang AND l.active = 1')->fetchAll(),
+            q('SELECT CONCAT("room-", p.room_id) k, p.lang, p.title, p.description FROM tbh_room_translations p JOIN tbh_languages l ON l.code = p.lang AND l.active = 1')->fetchAll(),
         );
         $seen = [];
         foreach ($rows as $r) {
             $seen[$r['k']][$r['lang']] = true;
-            if (!meta_len_ok($r['title'], 'title')) $issues[] = ['k' => $r['k'], 'lang' => $r['lang'], 'msg' => 'Title ' . mb_strlen($r['title']) . ' karakter'];
-            if (!meta_len_ok($r['description'], 'description')) $issues[] = ['k' => $r['k'], 'lang' => $r['lang'], 'msg' => 'Description ' . mb_strlen($r['description']) . ' karakter'];
+            if (!meta_len_ok($r['title'], 'title')) $issues[] = ['k' => $r['k'], 'lang' => $r['lang'], 'type' => 'length', 'msg' => 'Arama başlığı ' . mb_strlen($r['title']) . ' karakter'];
+            if (!meta_len_ok($r['description'], 'description')) $issues[] = ['k' => $r['k'], 'lang' => $r['lang'], 'type' => 'length', 'msg' => 'Arama açıklaması ' . mb_strlen($r['description']) . ' karakter'];
         }
-        foreach ($seen as $k => $langs) foreach ($active as $l) if (empty($langs[$l])) $issues[] = ['k' => $k, 'lang' => $l, 'msg' => 'Çeviri eksik'];
+        foreach ($seen as $k => $langs) foreach ($active as $l) if (empty($langs[$l])) $issues[] = ['k' => $k, 'lang' => $l, 'type' => 'translation', 'msg' => 'Çeviri eksik'];
         $noAlt = q('SELECT m.id FROM tbh_media m LEFT JOIN tbh_media_translations t ON t.media_id = m.id AND t.lang = "en" WHERE t.alt IS NULL OR t.alt = ""')->fetchAll();
-        foreach ($noAlt as $m) $issues[] = ['k' => 'media:' . $m['id'], 'lang' => 'en', 'msg' => 'Alt metin eksik'];
+        foreach ($noAlt as $m) $issues[] = ['k' => 'media:' . $m['id'], 'lang' => 'en', 'type' => 'alt', 'msg' => 'Görsel açıklaması eksik'];
         return $issues;
     }
 
@@ -122,12 +140,18 @@ final class Admin
     {
         Auth::require('settings');
         if ($post) {
-            foreach ((array)($_POST['s'] ?? []) as $k => $v) {
+            $input = (array)($_POST['s'] ?? []);
+            if (isset($_POST['names'])) $input['alternate_names'] = json_encode(array_values(array_filter(array_map('trim', explode("\n", (string)$_POST['names'])))), JSON_UNESCAPED_UNICODE);
+            if (isset($_POST['verify'])) {
+                $cur = json_decode((string)q("SELECT `value` FROM tbh_settings WHERE `key` = 'verification'")->fetchColumn(), true) ?: [];
+                $input['verification'] = json_encode(array_merge($cur, array_map(fn($x) => trim((string)$x), (array)$_POST['verify'])), JSON_UNESCAPED_UNICODE);
+            }
+            foreach ($input as $k => $v) {
                 $row = q('SELECT `value`, `type` FROM tbh_settings WHERE `key` = ?', [$k])->fetch();
                 if (!$row || $row['type'] === 'secret') continue;
                 $v = trim((string)$v);
-                if ($row['type'] === 'json' && json_decode($v) === null && $v !== 'null') { flash("$k geçerli JSON değil; kaydedilmedi.", 'err'); continue; }
-                if ($row['type'] === 'url' && $v !== '' && !filter_var($v, FILTER_VALIDATE_URL)) { flash("$k geçerli URL değil.", 'err'); continue; }
+                if ($row['type'] === 'json' && json_decode($v) === null && $v !== 'null') { flash('Bir alan okunamadı ve kaydedilmedi.', 'err'); continue; }
+                if ($row['type'] === 'url' && $v !== '' && !filter_var($v, FILTER_VALIDATE_URL)) { flash('Bağlantı adresi geçersiz; kaydedilmedi.', 'err'); continue; }
                 if ($v !== $row['value']) { q('UPDATE tbh_settings SET `value` = ? WHERE `key` = ?', [$v, $k]); audit('update', 'setting', $k, $row['value'], $v); }
             }
             flash('Ayarlar kaydedildi. Siteye yansıması için Yayınla.');
@@ -148,7 +172,7 @@ final class Admin
             $action = (string)($_POST['action'] ?? '');
             if (!isset($providers[$provider])) { flash('Bilinmeyen sağlayıcı.', 'err'); redirect('/admin/entegrasyonlar'); }
             if ($action === 'google_start' && $provider === 'google_oauth') {
-                if (!Integrations::googleConfigured()) { flash('GOOGLE_OAUTH_CLIENT_ID / SECRET .env içinde tanımlı değil.', 'err'); redirect('/admin/entegrasyonlar'); }
+                if (!Integrations::googleConfigured()) { flash('Google bağlantısı henüz hazırlanmadı. Teknik destek ekibine iletin.', 'err'); redirect('/admin/entegrasyonlar'); }
                 $_SESSION['oauth_state'] = bin2hex(random_bytes(24));
                 redirect(Integrations::googleAuthUrl($_SESSION['oauth_state']));
             }
@@ -170,7 +194,7 @@ final class Admin
             $rows[$k] = $r + ['cfg' => Integrations::config($k), 'secret_fields' => []];
             if ($r['secret_enc']) { try { $rows[$k]['secret_fields'] = array_keys(Integrations::secrets($k)); } catch (\Throwable) {} }
         }
-        render('integrations', ['title' => 'Entegrasyonlar', 'providers' => $providers, 'rows' => $rows,
+        render('integrations', ['title' => 'Bağlantılar', 'providers' => $providers, 'rows' => $rows,
             'secretsReady' => Secrets::available(), 'googleReady' => Integrations::googleConfigured(),
             'adsTxt' => Integrations::adsTxtLine(Integrations::config('adsense')['publisher_id'] ?? null)]);
     }
@@ -187,7 +211,7 @@ final class Admin
         $u = Auth::require('integrations');
         $state = (string)($_GET['state'] ?? ''); $expected = (string)($_SESSION['oauth_state'] ?? '');
         unset($_SESSION['oauth_state']);
-        if ($expected === '' || !hash_equals($expected, $state)) { flash('Google dönüşü doğrulanamadı (state). Yeniden deneyin.', 'err'); redirect('/admin/entegrasyonlar'); }
+        if ($expected === '' || !hash_equals($expected, $state)) { flash('Google bağlantısı doğrulanamadı. Yeniden deneyin.', 'err'); redirect('/admin/entegrasyonlar'); }
         if (!empty($_GET['error'])) { flash('Google bağlantısı reddedildi.', 'err'); redirect('/admin/entegrasyonlar'); }
         try { $err = Integrations::googleExchange((string)($_GET['code'] ?? ''), (int)$u['id']); }
         catch (\Throwable $e) { $err = $e->getMessage(); }
@@ -221,9 +245,9 @@ final class Admin
                 $tpl = trim((string)($_POST['deeplink_template'] ?? ''));
                 $errors = $ch['role'] === 'failover' ? Channels\Registry::validateTemplate($tpl) : [];
                 $enabled = !empty($_POST['enabled']) ? 1 : 0;
-                if ($enabled && $ch['role'] === 'failover' && $tpl === '') $errors[] = 'Etkinleştirmek için derin link şablonu gerekli.';
+                if ($enabled && $ch['role'] === 'failover' && $tpl === '') $errors[] = 'Açmak için kanaldaki otel sayfanızın adresi gerekli.';
                 $secret = trim((string)($_POST['webhook_secret'] ?? ''));
-                if ($secret !== '' && (mb_strlen($secret) < 24 || !Secrets::available())) $errors[] = $secret !== '' && !Secrets::available() ? 'APP_KEY tanımlı değil; webhook sırrı saklanamaz.' : 'Webhook sırrı en az 24 karakter olmalı.';
+                if ($secret !== '' && (mb_strlen($secret) < 24 || !Secrets::available())) $errors[] = $secret !== '' && !Secrets::available() ? 'Güvenli saklama hazır değil; anahtar kaydedilemedi.' : 'Güvenlik anahtarı en az 24 karakter olmalı.';
                 if ($errors) { flash(implode(' ', $errors), 'err'); redirect('/admin/kanallar'); }
                 $prio = max(1, min(999, (int)($_POST['priority'] ?? 100)));
                 q('UPDATE tbh_channels SET enabled = ?, priority = ?, deeplink_template = ? WHERE code = ?', [$enabled, $prio, $ch['role'] === 'failover' ? ($tpl ?: null) : null, $code]);
@@ -239,11 +263,11 @@ final class Admin
             } elseif ($action === 'reset_breaker') {
                 Channels\Registry::resetBreaker($code);
                 audit('update', 'channel', $code, ['breaker' => $ch['breaker_state']], ['breaker' => 'closed']);
-                flash('Devre kesici sıfırlandı.');
+                flash('Bağlantı yeniden denenecek.');
             } elseif ($action === 'sync') {
                 if ($ch['role'] !== 'primary') { flash('Yalnızca birincil kanal senkronlanır.', 'err'); redirect('/admin/kanallar'); }
                 for ($off = 0; $off < Channels\Worker::HORIZON_DAYS; $off += Channels\Worker::CHUNK_DAYS) Channels\Worker::enqueue('ari_pull', $code, ['offset' => $off, 'days' => Channels\Worker::CHUNK_DAYS]);
-                flash('Senkron kuyruğa alındı; cron worker bir dakika içinde çalıştırır.');
+                flash('Müsaitlik güncellemesi başlatıldı.');
             }
             redirect('/admin/kanallar');
         }
@@ -252,7 +276,7 @@ final class Admin
         $map = [];
         foreach (q('SELECT * FROM tbh_channel_room_map')->fetchAll() as $m) $map[$m['channel_code']][$m['room_id']] = $m['external_code'];
         render('channels', [
-            'title' => 'Kanallar', 'channels' => $channels, 'rooms' => $rooms, 'map' => $map,
+            'title' => 'Satış kanalları', 'channels' => $channels, 'rooms' => $rooms, 'map' => $map,
             'ari' => Channels\Ari::summary(), 'ariMaxHours' => Channels\Ari::maxAgeSeconds() / 3600,
             'jobs' => q('SELECT * FROM tbh_sync_jobs ORDER BY id DESC LIMIT 12')->fetchAll(),
             'routes' => q('SELECT channel_code, COUNT(*) n FROM tbh_route_log WHERE created_at > NOW() - INTERVAL 7 DAY GROUP BY channel_code')->fetchAll(),
@@ -293,26 +317,69 @@ final class Admin
                     q('REPLACE INTO tbh_route_slugs (route_key, lang, slug) VALUES (?,?,?)', [$key, $lang, $slug]);
                     $prefix = q('SELECT prefix FROM tbh_languages WHERE code = ?', [$lang])->fetchColumn();
                     $mk = fn($s) => '/' . trim(($prefix ? "$prefix/" : '') . $s, '/') . '/';
-                    q('INSERT IGNORE INTO tbh_redirects (source, target, code, note) VALUES (?,?,301,?)', [$mk($oldSlug), $mk($slug), 'Slug değişikliği (otomatik)']);
-                    flash('Slug değişti; eski URL için 301 otomatik eklendi.');
+                    q('INSERT IGNORE INTO tbh_redirects (source, target, code, note) VALUES (?,?,301,?)', [$mk($oldSlug), $mk($slug), 'Sayfa adresi değişikliği (otomatik)']);
+                    flash('Sayfa adresi değişti; eski adres yenisine yönlendirildi.');
                 }
             }
             audit('update', 'page', "$key:$lang", $old, $new);
             $warn = [];
-            if (!meta_len_ok($new['title'], 'title')) $warn[] = 'title uzunluğu aralık dışında';
-            if (!meta_len_ok($new['description'], 'description')) $warn[] = 'description uzunluğu aralık dışında';
-            flash('Kaydedildi.' . ($warn ? ' Uyarı: ' . implode(', ', $warn) . ' — CI derlemesi bu haliyle başarısız olur.' : ''), $warn ? 'warn' : 'ok');
+            if (!meta_len_ok($new['title'], 'title')) $warn[] = 'arama başlığı önerilen uzunlukta değil';
+            if (!meta_len_ok($new['description'], 'description')) $warn[] = 'arama açıklaması önerilen uzunlukta değil';
+            flash('Kaydedildi.' . ($warn ? ' Uyarı: ' . implode(', ', $warn) . ' — düzeltilmeden yayın yapılamayabilir.' : ''), $warn ? 'warn' : 'ok');
             redirect("/admin/sayfalar?key=$key&lang=$lang");
         }
-        $langs = q('SELECT code, name FROM tbh_languages ORDER BY sort')->fetchAll();
+        $langs = q('SELECT code, name, active FROM tbh_languages ORDER BY sort')->fetchAll();
+        if ($key && str_starts_with($key, 'room-')) redirect('/admin/odalar?id=' . rawurlencode(substr($key, 5)) . '&lang=' . rawurlencode($lang));
         if ($key) {
             $row = q('SELECT * FROM tbh_page_translations WHERE route_key = ? AND lang = ?', [$key, $lang])->fetch() ?: [];
             $src = q('SELECT * FROM tbh_page_translations WHERE route_key = ? AND lang = "tr"', [$key])->fetch() ?: [];
             $slug = q('SELECT slug FROM tbh_route_slugs WHERE route_key = ? AND lang = ?', [$key, $lang])->fetchColumn();
-            render('page_edit', ['title' => "Sayfa: $key", 'key' => $key, 'lang' => $lang, 'row' => $row, 'src' => $src, 'langs' => $langs, 'slug' => $slug]);
+            render('page_edit', ['conn' => self::connections($key), 'title' => Labels::route($key), 'key' => $key, 'lang' => $lang, 'row' => $row, 'src' => $src, 'langs' => $langs, 'slug' => $slug]);
         }
-        $list = q('SELECT r.route_key, r.template, GROUP_CONCAT(CONCAT(p.lang, ":", p.status) ORDER BY p.lang) langs FROM tbh_routes r LEFT JOIN tbh_page_translations p ON p.route_key = r.route_key GROUP BY r.route_key, r.template, r.sort ORDER BY r.sort')->fetchAll();
-        render('pages', ['title' => 'Sayfalar ve SEO', 'list' => $list, 'langs' => $langs, 'issues' => self::metaIssues()]);
+        render('pages', ['title' => 'Sayfalar', 'rows' => self::pageMap($langs)]);
+    }
+
+    /** Sayfa listesi: dil durumu, bağlantılı içerik sayıları ve uyarılar. Oda sayfaları oda kaydından düzenlenir. */
+    private static function pageMap(array $langs): array
+    {
+        $status = $roomLang = $issues = [];
+        foreach (q('SELECT route_key, lang, status FROM tbh_page_translations') as $p) $status[$p['route_key']][$p['lang']] = $p['status'];
+        foreach (q('SELECT room_id, lang FROM tbh_room_translations') as $t) $roomLang[$t['room_id']][$t['lang']] = true;
+        foreach (self::metaIssues() as $i) $issues[$i['k']][] = strtoupper($i['lang']) . ': ' . $i['msg'];
+        $posts = array_column(q('SELECT related_route, COUNT(*) n FROM tbh_posts WHERE related_route IS NOT NULL GROUP BY related_route')->fetchAll(), 'n', 'related_route');
+        $faqs = array_column(q('SELECT route_key, COUNT(*) n FROM tbh_faq_pages GROUP BY route_key')->fetchAll(), 'n', 'route_key');
+        $photos = array_column(q('SELECT room_id, COUNT(*) n FROM tbh_room_media GROUP BY room_id')->fetchAll(), 'n', 'room_id');
+        $routes = q('SELECT route_key FROM tbh_routes ORDER BY sort')->fetchAll(\PDO::FETCH_COLUMN);
+        $rows = [];
+        foreach ($routes as $key) {
+            $room = str_starts_with($key, 'room-') ? substr($key, 5) : null;
+            $links = [];
+            if ($key === 'rooms') $links[] = count(Labels::rooms()) . ' oda';
+            if (!empty($posts[$key])) $links[] = $posts[$key] . ' blog yazısı';
+            if (!empty($faqs[$key])) $links[] = $faqs[$key] . ' sık sorulan soru';
+            if ($room && !empty($photos[$room])) $links[] = $photos[$room] . ' fotoğraf';
+            $l = [];
+            foreach ($langs as $lang) if ($lang['active']) $l[$lang['code']] = $room ? (isset($roomLang[$room][$lang['code']]) ? 'ready' : null) : ($status[$key][$lang['code']] ?? null);
+            $rows[] = ['key' => $key, 'child' => (bool)$room, 'path' => Labels::path($key), 'langs' => $l, 'links' => $links, 'issues' => $issues[$key] ?? [],
+                'edit' => $room ? '/admin/odalar?id=' . rawurlencode($room) . '&lang=' : '/admin/sayfalar?key=' . rawurlencode($key) . '&lang='];
+        }
+        return $rows;
+    }
+
+    /** Bir sayfanın bağlantılı olduğu içerikler (düzenleme ekranının yan paneli). */
+    private static function connections(string $key): array
+    {
+        $conn = [];
+        if ($key === 'rooms') foreach (Labels::rooms() as $id => $name) $conn['Listelenen odalar'][] = [$name, '/admin/odalar?id=' . rawurlencode($id) . '&lang=tr'];
+        if (str_starts_with($key, 'room-')) $conn['Üst sayfa'] = [['Odalar', '/admin/sayfalar?key=rooms&lang=tr']];
+        $room = str_starts_with($key, 'room-') ? substr($key, 5) : '';
+        $conn['Bu sayfaya yönlendiren blog yazıları'] = array_map(fn($p) => [$p['title'], '/admin/blog?id=' . $p['id']],
+            q('SELECT id, title FROM tbh_posts WHERE related_route = ? OR (related_room IS NOT NULL AND related_room = ?) ORDER BY updated_at DESC', [$key, $room])->fetchAll());
+        $conn['Sık sorulan sorular'] = array_map(fn($f) => [$f['question'], null],
+            q('SELECT t.question FROM tbh_faq_pages p JOIN tbh_faq_translations t ON t.faq_id = p.faq_id AND t.lang = "tr" WHERE p.route_key = ? ORDER BY p.sort', [$key])->fetchAll());
+        $conn['Bu adrese yönlendirilen eski adresler'] = array_map(fn($r) => [$r['source'], null],
+            q('SELECT source FROM tbh_redirects WHERE active = 1 AND target = ?', [Labels::path($key)])->fetchAll());
+        return $conn;
     }
 
     private static function rooms(bool $post): never
@@ -328,13 +395,40 @@ final class Admin
                 $size = trim((string)($_POST['size_m2'] ?? ''));
                 q('UPDATE tbh_rooms SET size_m2 = ?, occupancy_min = ?, occupancy_max = ?, occupancy_extra = ?, hms_code = ?, bed = ?, verified = ? WHERE id = ?', [$size === '' ? null : (float)$size, (int)$_POST['occupancy_min'], (int)$_POST['occupancy_max'], max(0, min(3, (int)($_POST['occupancy_extra'] ?? 0))), mb_substr(trim((string)($_POST['hms_code'] ?? '')), 0, 40) ?: null, in_array($_POST['bed'] ?? '', ['single', 'twin', 'double', 'king', 'double_or_twin'], true) ? $_POST['bed'] : null, (int)!empty($_POST['verified']), $id]);
             }
+            if ($u['role'] !== 'translator' && q('SELECT 1 FROM tbh_rooms WHERE id = ?', [$id])->fetchColumn()) {
+                if (isset($_POST['amenities_sent'])) {
+                    q('DELETE FROM tbh_room_amenities WHERE room_id = ?', [$id]);
+                    $valid = q('SELECT id FROM tbh_amenities ORDER BY sort')->fetchAll(\PDO::FETCH_COLUMN);
+                    foreach (array_values(array_intersect($valid, (array)($_POST['amenities'] ?? []))) as $n => $aid) q('INSERT INTO tbh_room_amenities (room_id, amenity_id, sort) VALUES (?,?,?)', [$id, $aid, $n]);
+                }
+                if (isset($_POST['images_sent'])) {
+                    $chosen = array_values(array_filter((array)($_POST['images'] ?? []), 'is_string'));
+                    $pos = fn($m) => (int)($_POST['pos'][$m] ?? 0) ?: 999;
+                    usort($chosen, fn($a, $b) => $pos($a) <=> $pos($b));
+                    q('DELETE FROM tbh_room_media WHERE room_id = ?', [$id]);
+                    $n = 0;
+                    foreach ($chosen as $mid) if (q('SELECT 1 FROM tbh_media WHERE id = ?', [$mid])->fetchColumn()) q('INSERT INTO tbh_room_media (room_id, media_id, sort) VALUES (?,?,?)', [$id, $mid, $n++]);
+                }
+            }
             audit('update', 'room', "$id:$lang", null, $new);
             flash('Oda kaydedildi.');
             redirect("/admin/odalar?id=$id&lang=$lang");
         }
-        $langs = q('SELECT code, name FROM tbh_languages ORDER BY sort')->fetchAll();
+        $langs = q('SELECT code, name, active FROM tbh_languages ORDER BY sort')->fetchAll();
         if ($id) {
-            render('room_edit', ['title' => "Oda: $id", 'id' => $id, 'lang' => $lang, 'langs' => $langs,
+            $on = q('SELECT amenity_id FROM tbh_room_amenities WHERE room_id = ?', [$id])->fetchAll(\PDO::FETCH_COLUMN);
+            $amenities = array_map(fn($a) => $a + ['on' => in_array($a['id'], $on, true)],
+                q('SELECT a.id, COALESCE(t.label, a.schema_name) name FROM tbh_amenities a LEFT JOIN tbh_amenity_translations t ON t.amenity_id = a.id AND t.lang = "tr" WHERE a.verified = 1 ORDER BY a.sort')->fetchAll());
+            $used = [];
+            foreach (q('SELECT media_id FROM tbh_room_media WHERE room_id = ? ORDER BY sort', [$id])->fetchAll(\PDO::FETCH_COLUMN) as $n => $mid) $used[$mid] = $n + 1;
+            $folders = q('SELECT DISTINCT m.folder FROM tbh_room_media r JOIN tbh_media m ON m.id = r.media_id WHERE r.room_id = ?', [$id])->fetchAll(\PDO::FETCH_COLUMN);
+            $images = [];
+            foreach (q('SELECT id, folder FROM tbh_media ORDER BY folder, id')->fetchAll() as $m) {
+                if (!isset($used[$m['id']]) && !in_array($m['folder'], $folders, true)) continue;
+                $images[] = ['id' => $m['id'], 'pos' => $used[$m['id']] ?? null, 'src' => Labels::thumb($m['folder'], $m['id'])];
+            }
+            usort($images, fn($a, $b) => ($a['pos'] ?? 999) <=> ($b['pos'] ?? 999));
+            render('room_edit', ['amenities' => $amenities, 'images' => $images, 'conn' => self::connections('room-' . $id), 'title' => Labels::rooms()[$id] ?? 'Oda', 'id' => $id, 'lang' => $lang, 'langs' => $langs,
                 'room' => q('SELECT * FROM tbh_rooms WHERE id = ?', [$id])->fetch(),
                 'row' => q('SELECT * FROM tbh_room_translations WHERE room_id = ? AND lang = ?', [$id, $lang])->fetch() ?: []]);
         }
@@ -350,7 +444,7 @@ final class Admin
                 if ($u['role'] === 'translator' && $lang !== $u['translator_lang']) continue;
                 $alt = mb_substr(trim((string)$alt), 0, 250);
                 if ($alt === '') continue;
-                if (preg_match('/\b(resim|görsel|image|photo of|picture)\b/iu', $alt)) { flash("Alt metinde 'resim/görsel/image' kelimesi kullanmayın ($lang).", 'warn'); }
+                if (preg_match('/\b(resim|görsel|image|photo of|picture)\b/iu', $alt)) { flash('Görsel açıklamasında "resim", "görsel" veya "image" kelimesini kullanmayın.', 'warn'); }
                 q('REPLACE INTO tbh_media_translations (media_id, lang, alt) VALUES (?,?,?)', [$id, $lang, $alt]);
             }
             if (isset($_POST['focus']) && preg_match('/^\d{1,3}% \d{1,3}%$/', (string)$_POST['focus'])) q('UPDATE tbh_media SET focus = ? WHERE id = ?', [$_POST['focus'], $id]);
@@ -363,8 +457,7 @@ final class Admin
         foreach (q('SELECT * FROM tbh_media_translations') as $t) $alts[$t['media_id']][$t['lang']] = $t['alt'];
         $usage = [];
         foreach (q('SELECT room_id, media_id FROM tbh_room_media') as $r) $usage[$r['media_id']][] = "oda:{$r['room_id']}";
-        render('media', ['title' => 'Medya kütüphanesi', 'items' => q('SELECT * FROM tbh_media ORDER BY folder, id')->fetchAll(), 'alts' => $alts, 'langs' => $langs, 'usage' => $usage,
-            'publicBase' => rtrim(env('MEDIA_PREVIEW_BASE', env('SITE_URL', '')), '/')]);
+        render('media', ['title' => 'Görseller', 'items' => array_filter(q('SELECT * FROM tbh_media ORDER BY folder, id')->fetchAll(), fn($m) => Labels::hasMedia($m['id'])), 'alts' => $alts, 'langs' => $langs, 'usage' => $usage]);
     }
 
     private static function redirects(bool $post): never
@@ -374,7 +467,7 @@ final class Admin
             if (!empty($_POST['delete'])) {
                 q('UPDATE tbh_redirects SET active = 0 WHERE id = ?', [(int)$_POST['delete']]);
                 audit('deactivate', 'redirect', (string)$_POST['delete']);
-                flash('Yönlendirme pasifleştirildi.');
+                flash('Yönlendirme kapatıldı.');
             } else {
                 $src = '/' . ltrim(trim((string)$_POST['source']), '/');
                 $target = trim((string)($_POST['target'] ?? '')) ?: null;
@@ -384,7 +477,7 @@ final class Admin
                     q('INSERT INTO tbh_redirects (source, target, code, note) VALUES (?,?,?,?) ON DUPLICATE KEY UPDATE target = VALUES(target), code = VALUES(code), active = 1', [$src, $target, $code, mb_substr((string)($_POST['note'] ?? ''), 0, 255)]);
                     q('DELETE FROM tbh_not_found_log WHERE path = ?', [$src]);
                     audit('upsert', 'redirect', $src, null, compact('target', 'code'));
-                    flash('Yönlendirme kaydedildi (anında aktif; sonraki derlemede .htaccess\'e de yazılır).');
+                    flash('Yönlendirme kaydedildi ve hemen çalışmaya başladı.');
                 }
             }
             redirect('/admin/yonlendirmeler');
@@ -396,7 +489,7 @@ final class Admin
     {
         Auth::require('notfound');
         if ($post && !empty($_POST['ignore'])) { q('DELETE FROM tbh_not_found_log WHERE path = ?', [$_POST['ignore']]); redirect('/admin/404'); }
-        render('notfound', ['title' => '404 kayıtları', 'list' => q('SELECT * FROM tbh_not_found_log ORDER BY hits DESC, last_seen DESC LIMIT 300')->fetchAll()]);
+        render('notfound', ['title' => 'Bulunamayan sayfalar', 'list' => q('SELECT * FROM tbh_not_found_log ORDER BY hits DESC, last_seen DESC LIMIT 300')->fetchAll()]);
     }
 
     private static function leads(bool $post): never
@@ -443,7 +536,7 @@ final class Admin
             redirect('/admin/ai-gorunurluk');
         }
         $trend = q('SELECT DATE_FORMAT(checked_on, "%Y-%m") m, engine, ROUND(AVG(mentioned)*100) rate, COUNT(*) n FROM tbh_ai_visibility_checks GROUP BY m, engine ORDER BY m DESC, engine')->fetchAll();
-        render('ai', ['title' => 'AI görünürlüğü (GEO)', 'list' => q('SELECT * FROM tbh_ai_visibility_checks ORDER BY checked_on DESC, id DESC LIMIT 200')->fetchAll(), 'trend' => $trend,
+        render('ai', ['title' => 'Yapay zekâ görünürlüğü', 'list' => q('SELECT * FROM tbh_ai_visibility_checks ORDER BY checked_on DESC, id DESC LIMIT 200')->fetchAll(), 'trend' => $trend,
             'keywords' => q('SELECT * FROM tbh_keywords ORDER BY cluster, lang')->fetchAll()]);
     }
 
@@ -461,6 +554,6 @@ final class Admin
     private static function auditLog(): never
     {
         Auth::require('settings');
-        render('audit', ['title' => 'Denetim izi', 'list' => q('SELECT a.*, u.email FROM tbh_audit_log a LEFT JOIN tbh_users u ON u.id = a.user_id ORDER BY a.id DESC LIMIT 300')->fetchAll()]);
+        render('audit', ['title' => 'İşlem geçmişi', 'list' => q('SELECT a.*, u.email FROM tbh_audit_log a LEFT JOIN tbh_users u ON u.id = a.user_id ORDER BY a.id DESC LIMIT 300')->fetchAll()]);
     }
 }

@@ -1,11 +1,11 @@
 <h1>Diller</h1>
-<p class="muted">“Aktif” dil sitede yayınlanır. “İndekslenebilir” yalnızca ana dil revizyonu tamamlanınca açılmalı; kapalıyken sayfalar <code>noindex</code> olur ve sitemap'e girmez.</p>
+<p class="muted">“Yayında” olan dil sitede görünür. “Google’da görünür” seçeneğini yalnızca çeviriler gözden geçirildikten sonra açın.</p>
 <table>
-  <tr><th>Kod</th><th>Ad</th><th>Yön</th><th>Önek</th><th>Sayfa çevirisi</th><th>Aktif</th><th>İndekslenebilir</th></tr>
+  <tr><th>Dil</th><th>Hazır sayfa</th><th>Yayında</th><th>Google’da görünür</th></tr>
   <?php foreach ($langs as $l): ?>
   <tr>
-    <td><?= e($l['code']) ?><?= $l['is_default'] ? ' <span class="pill">varsayılan</span>' : '' ?><?= $l['is_x_default'] ? ' <span class="pill">x-default</span>' : '' ?></td>
-    <td><?= e($l['name']) ?></td><td><?= e($l['dir']) ?></td><td>/<?= e($l['prefix']) ?></td><td><?= e($l['pages']) ?></td>
+    <td><b><?= e($l['name']) ?></b><?= $l['is_default'] ? ' <span class="pill">ana dil</span>' : '' ?></td>
+    <td><?= e($l['pages']) ?></td>
     <?php foreach (['active', 'indexable'] as $field): ?>
       <td><form method="post"><?= csrf_field() ?><input type="hidden" name="code" value="<?= e($l['code']) ?>"><input type="hidden" name="field" value="<?= $field ?>">
         <button class="btn sm <?= $l[$field] ? 'gold' : 'ghost' ?>" <?= $l['is_default'] ? 'disabled' : '' ?>><?= $l[$field] ? 'Açık' : 'Kapalı' ?></button></form></td>
@@ -13,4 +13,4 @@
   </tr>
   <?php endforeach ?>
 </table>
-<p class="muted">Yeni dil eklemek için <code>tbh_languages</code> tablosuna satır ekleyin (phpMyAdmin) ve ön yüzde <code>src/i18n/ui.ts</code> arayüz metinlerini doldurun.</p>
+<p class="muted">Listede olmayan bir dil için teknik destek ekibine başvurun.</p>

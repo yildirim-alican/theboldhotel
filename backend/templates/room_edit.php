@@ -1,23 +1,44 @@
-<h1>Oda: <?= e($row['name'] ?? $id) ?> <span class="pill"><?= e($lang) ?></span></h1>
-<p class="row"><?php foreach ($langs as $l): ?><a class="btn sm <?= $l['code'] === $lang ? '' : 'ghost' ?>" href="?id=<?= e($id) ?>&lang=<?= e($l['code']) ?>"><?= e($l['name']) ?></a><?php endforeach ?></p>
-<form method="post" class="card">
+<?php use TBH\{Auth, Labels}; $path = Labels::path('room-' . $id, $lang); $full = Auth::user()['role'] !== 'translator'; ?>
+<header class="head"><div><p class="crumb"><a href="/admin/odalar">Odalar</a> /</p><h1><?= e($row['name'] ?? $id) ?></h1></div>
+  <a class="btn ghost" href="<?= e(Labels::site($path)) ?>" target="_blank" rel="noopener">Sayfayı görüntüle</a></header>
+<nav class="tabs"><?php foreach ($langs as $l): if (!$l['active'] && $l['code'] !== $lang) continue; ?><a class="<?= $l['code'] === $lang ? 'on' : '' ?>" href="?id=<?= e($id) ?>&lang=<?= e($l['code']) ?>"><?= e($l['name']) ?></a><?php endforeach ?></nav>
+<div class="split">
+<form method="post" action="/admin/odalar">
   <?= csrf_field() ?><input type="hidden" name="id" value="<?= e($id) ?>"><input type="hidden" name="lang" value="<?= e($lang) ?>">
-  <div class="grid">
-    <div><label for="hms">HMS oda kodu</label><input id="hms" type="text" name="hms_code" value="<?= e($room['hms_code'] ?? '') ?>" placeholder="HMS'deki oda tipi kodu"></div>
-    <div><label for="size">m² (boş = gösterilmez)</label><input id="size" type="number" step="0.1" name="size_m2" value="<?= e($room['size_m2']) ?>"></div>
-    <div><label for="bed">Yatak</label><select id="bed" name="bed"><option value="">— (doğrulanmadı)</option><?php foreach (['single' => 'Tek kişilik', 'twin' => 'İki ayrı tek', 'double' => 'Çift kişilik', 'king' => 'King size', 'double_or_twin' => 'Çift veya iki ayrı'] as $k => $v): ?><option value="<?= $k ?>" <?= ($room['bed'] ?? '') === $k ? 'selected' : '' ?>><?= $v ?></option><?php endforeach ?></select></div>
-    <div><label for="omin">En az kişi</label><input id="omin" type="number" name="occupancy_min" value="<?= e($room['occupancy_min']) ?>"></div>
-    <div><label for="omax">En çok kişi</label><input id="omax" type="number" name="occupancy_max" value="<?= e($room['occupancy_max']) ?>"></div>
-    <div><label for="oextra">Talep üzerine ek kişi</label><input id="oextra" type="number" min="0" max="3" name="occupancy_extra" value="<?= e($room['occupancy_extra'] ?? 0) ?>"></div>
+  <div class="card"><h2>Metinler</h2>
+    <label for="name">Oda adı</label><input id="name" type="text" name="name" value="<?= e($row['name'] ?? '') ?>" required>
+    <label for="summary">Kısa tanıtım</label><textarea id="summary" name="summary" rows="4"><?= e($row['summary'] ?? '') ?></textarea>
+    <label for="highlight">Öne çıkan cümle</label><input id="highlight" type="text" name="highlight" value="<?= e($row['highlight'] ?? '') ?>">
+    <label for="view">Manzara</label><input id="view" type="text" name="view" value="<?= e($row['view'] ?? '') ?>">
+    <label for="title">Arama sonucu başlığı</label><input id="title" type="text" name="title" data-count="title" value="<?= e($row['title'] ?? '') ?>" required><div id="title-c" class="counter"></div>
+    <label for="description">Arama sonucu açıklaması</label><textarea id="description" name="description" data-count="description" rows="3"><?= e($row['description'] ?? '') ?></textarea><div id="description-c" class="counter"></div>
   </div>
-  <label><input type="checkbox" name="verified" value="1" <?= !empty($room['verified']) ? 'checked' : '' ?>> m², yatak ve fotoğraflar otelce doğrulandı</label>
-  <p class="muted">HMS kodu girilmeyen oda tipi için canlı müsaitlik gösterilemez; misafir talep bırakır.</p>
-  <label for="name">Oda adı</label><input id="name" type="text" name="name" value="<?= e($row['name'] ?? '') ?>" required>
-  <label for="title">Meta title</label><input id="title" type="text" name="title" data-count="title" value="<?= e($row['title'] ?? '') ?>" required><div id="title-c" class="counter"></div>
-  <label for="description">Meta description</label><textarea id="description" name="description" data-count="description" rows="3"><?= e($row['description'] ?? '') ?></textarea><div id="description-c" class="counter"></div>
-  <label for="summary">Özet (GEO)</label><textarea id="summary" name="summary" rows="4"><?= e($row['summary'] ?? '') ?></textarea>
-  <label for="highlight">Öne çıkan cümle</label><input id="highlight" type="text" name="highlight" value="<?= e($row['highlight'] ?? '') ?>">
-  <label for="view">Manzara</label><input id="view" type="text" name="view" value="<?= e($row['view'] ?? '') ?>">
-  <p class="muted">Olanaklar ve görsel sırası: <code>tbh_room_amenities</code> / <code>tbh_room_media</code> (phpMyAdmin). Doğrulanmamış olanaklar (<code>tbh_amenities.verified = 0</code>) siteye yansımaz.</p>
-  <p><button class="btn gold" type="submit">Kaydet</button> <a href="/admin/odalar">Listeye dön</a></p>
+  <?php if ($full): ?>
+  <div class="card"><h2>Oda bilgileri</h2>
+    <div class="grid">
+      <div><label for="size">Büyüklük (m²)</label><input id="size" type="number" step="0.1" name="size_m2" value="<?= e($room['size_m2']) ?>"></div>
+      <div><label for="bed">Yatak</label><select id="bed" name="bed"><option value="">Belirtilmedi</option><?php foreach (['single' => 'Tek kişilik', 'twin' => 'İki ayrı tek', 'double' => 'Çift kişilik', 'king' => 'King size', 'double_or_twin' => 'Çift veya iki ayrı'] as $k => $v): ?><option value="<?= $k ?>" <?= ($room['bed'] ?? '') === $k ? 'selected' : '' ?>><?= $v ?></option><?php endforeach ?></select></div>
+      <div><label for="omin">En az kişi</label><input id="omin" type="number" name="occupancy_min" value="<?= e($room['occupancy_min']) ?>"></div>
+      <div><label for="omax">En çok kişi</label><input id="omax" type="number" name="occupancy_max" value="<?= e($room['occupancy_max']) ?>"></div>
+      <div><label for="oextra">Talep üzerine ek kişi</label><input id="oextra" type="number" min="0" max="3" name="occupancy_extra" value="<?= e($room['occupancy_extra'] ?? 0) ?>"></div>
+      <div><label for="hms">Rezervasyon sistemindeki oda kodu</label><input id="hms" type="text" name="hms_code" value="<?= e($room['hms_code'] ?? '') ?>"></div>
+    </div>
+    <label class="check"><input type="checkbox" name="verified" value="1" <?= !empty($room['verified']) ? 'checked' : '' ?>> Büyüklük, yatak ve fotoğraflar otelce doğrulandı</label>
+  </div>
+  <div class="card"><h2>Olanaklar</h2>
+    <input type="hidden" name="amenities_sent" value="1">
+    <div class="checkgrid"><?php foreach ($amenities as $a): ?><label class="check"><input type="checkbox" name="amenities[]" value="<?= e($a['id']) ?>" <?= $a['on'] ? 'checked' : '' ?>> <?= e($a['name']) ?></label><?php endforeach ?></div>
+  </div>
+  <div class="card"><h2>Fotoğraflar</h2>
+    <p class="hint">Sitede görünecek fotoğrafları işaretleyin. Sıra numarası küçük olan önce gösterilir.</p>
+    <input type="hidden" name="images_sent" value="1">
+    <div class="thumbs"><?php foreach ($images as $m): ?>
+      <div><img src="<?= e($m['src']) ?>" alt="<?= e($m['id']) ?>" loading="lazy" width="160" height="107">
+        <span class="row"><input type="checkbox" name="images[]" value="<?= e($m['id']) ?>" aria-label="<?= e($m['id']) ?> göster" <?= $m['pos'] ? 'checked' : '' ?>><input type="number" min="1" name="pos[<?= e($m['id']) ?>]" value="<?= e($m['pos']) ?>" aria-label="Sıra"></span></div>
+    <?php endforeach ?></div>
+  </div>
+  <?php endif ?>
+  <p class="actions"><button class="btn gold" type="submit">Kaydet</button></p>
 </form>
+<div><?php require __DIR__ . '/connections.php'; ?></div>
+</div>

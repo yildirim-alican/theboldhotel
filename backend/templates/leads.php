@@ -2,7 +2,7 @@
 <h1>Talepler</h1>
 <p class="row"><a class="btn sm <?= $type ? 'ghost' : '' ?>" href="/admin/talepler">Tümü</a>
 <?php foreach ($types as $k => $v): ?><a class="btn sm <?= $type === $k ? '' : 'ghost' ?>" href="?type=<?= $k ?>"><?= $v ?></a><?php endforeach ?>
-<a class="btn sm gold" href="?export=csv">CSV indir</a></p>
+<a class="btn sm gold" href="?export=csv">Excel için indir</a></p>
 <?php if ($selected): $s = $selected; ?>
 <div class="card">
   <h2 style="margin-top:0">#<?= e($s['id']) ?> · <?= e($types[$s['type']] ?? $s['type']) ?> <?= e($topics[$s['subtype']] ?? $s['subtype']) ?> · <?= e($s['created_at']) ?></h2>
@@ -10,7 +10,7 @@
     <?php foreach (['name' => 'Ad', 'contact' => 'Telefon / WhatsApp', 'email' => 'E-posta', 'company' => 'Firma', 'lang' => 'Dil', 'checkin' => 'Giriş', 'checkout' => 'Çıkış', 'adults' => 'Yetişkin', 'children' => 'Çocuk', 'room' => 'Oda', 'partner_code' => 'Partner kodu', 'page' => 'Sayfa', 'utm' => 'Kaynak', 'consent_at' => 'KVKK onayı'] as $k => $label): if ($s[$k] === null || $s[$k] === '') continue; ?>
       <tr><th style="width:200px"><?= $label ?></th><td><?= e($s[$k]) ?></td></tr>
     <?php endforeach ?>
-    <?php foreach (json_decode($s['payload'] ?? '{}', true) ?: [] as $k => $v): ?><tr><th><?= e($k) ?></th><td><?= e($v) ?></td></tr><?php endforeach ?>
+    <?php foreach (json_decode($s['payload'] ?? '{}', true) ?: [] as $k => $v): ?><tr><th><?= e(['message' => 'Mesaj', 'topic' => 'Konu', 'note' => 'Not'][$k] ?? ucfirst(str_replace('_', ' ', (string)$k))) ?></th><td><?= e(is_scalar($v) ? $v : implode(', ', (array)$v)) ?></td></tr><?php endforeach ?>
   </table>
   <?php if (!$s['anonymized_at']): $wa = preg_replace('/\D/', '', $s['contact']); ?>
     <p class="row"><a class="btn sm" href="https://wa.me/<?= e($wa) ?>" target="_blank" rel="noopener">WhatsApp ile yaz</a><?php if ($s['email']): ?><a class="btn sm ghost" href="mailto:<?= e($s['email']) ?>">E-posta</a><?php endif ?></p>

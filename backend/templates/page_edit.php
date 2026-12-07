@@ -1,25 +1,31 @@
-<h1>Sayfa: <?= e($key) ?> <span class="pill"><?= e($lang) ?></span></h1>
-<p class="row"><?php foreach ($langs as $l): ?><a class="btn sm <?= $l['code'] === $lang ? '' : 'ghost' ?>" href="?key=<?= e($key) ?>&lang=<?= e($l['code']) ?>"><?= e($l['name']) ?></a><?php endforeach ?></p>
-<div class="grid" style="grid-template-columns:3fr 2fr">
-<form method="post" class="card">
+<?php use TBH\Labels; $path = Labels::path($key, $lang); ?>
+<header class="head"><div><p class="crumb"><a href="/admin/sayfalar">Sayfalar</a> /</p><h1><?= e(Labels::route($key)) ?></h1></div>
+  <a class="btn ghost" href="<?= e(Labels::site($path)) ?>" target="_blank" rel="noopener">Sayfayı görüntüle</a></header>
+<nav class="tabs"><?php foreach ($langs as $l): if (!$l['active'] && $l['code'] !== $lang) continue; ?><a class="<?= $l['code'] === $lang ? 'on' : '' ?>" href="?key=<?= e($key) ?>&lang=<?= e($l['code']) ?>"><?= e($l['name']) ?></a><?php endforeach ?></nav>
+<div class="split">
+<form method="post" class="card" action="/admin/sayfalar">
   <?= csrf_field() ?><input type="hidden" name="key" value="<?= e($key) ?>"><input type="hidden" name="lang" value="<?= e($lang) ?>">
-  <label for="title">Meta title</label><input id="title" type="text" name="title" data-count="title" value="<?= e($row['title'] ?? '') ?>" required><div id="title-c" class="counter"></div>
-  <label for="description">Meta description</label><textarea id="description" name="description" data-count="description" rows="3" required><?= e($row['description'] ?? '') ?></textarea><div id="description-c" class="counter"></div>
-  <label for="h1">H1</label><input id="h1" type="text" name="h1" value="<?= e($row['h1'] ?? '') ?>" required>
-  <label for="summary">Cevap özeti (GEO) — kim, ne, nerede; 2–3 cümle, sayı ve isimlerle</label><textarea id="summary" name="summary" rows="5"><?= e($row['summary'] ?? '') ?></textarea>
+  <label for="h1">Sayfa başlığı (ziyaretçinin gördüğü)</label><input id="h1" type="text" name="h1" value="<?= e($row['h1'] ?? '') ?>" required>
+  <label for="summary">Kısa tanıtım</label><textarea id="summary" name="summary" rows="5"><?= e($row['summary'] ?? '') ?></textarea>
+  <p class="hint">Kim, ne, nerede sorularını 2–3 cümlede yanıtlayın.</p>
+  <label for="title">Arama sonucu başlığı</label><input id="title" type="text" name="title" data-count="title" value="<?= e($row['title'] ?? '') ?>" required><div id="title-c" class="counter"></div>
+  <label for="description">Arama sonucu açıklaması</label><textarea id="description" name="description" data-count="description" rows="3" required><?= e($row['description'] ?? '') ?></textarea><div id="description-c" class="counter"></div>
   <?php if ($key !== 'home'): ?>
-    <label for="slug">URL slug</label><input id="slug" type="text" name="slug" value="<?= e($slug) ?>"><p class="muted">Değiştirirseniz eski URL için 301 otomatik eklenir. Mevcut sıralamaları korumak için TR sluglarını değiştirmeyin.</p>
+  <details><summary>Sayfa adresini değiştir</summary>
+    <label for="slug">Sayfa adresi</label><input id="slug" type="text" name="slug" value="<?= e($slug) ?>">
+    <p class="hint">Eski adres otomatik olarak yenisine yönlendirilir. Google sıralamasını korumak için gerekmedikçe değiştirmeyin.</p>
+  </details>
   <?php endif ?>
-  <label for="status">Çeviri durumu</label>
-  <select id="status" name="status"><?php foreach (['draft' => 'Taslak', 'llm' => 'LLM önerisi', 'reviewed' => 'Revize edildi', 'approved' => 'Onaylı'] as $v => $t): ?><option value="<?= $v ?>" <?= ($row['status'] ?? 'draft') === $v ? 'selected' : '' ?>><?= $t ?></option><?php endforeach ?></select>
-  <p><button class="btn gold" type="submit">Kaydet</button> <a href="/admin/sayfalar">Listeye dön</a></p>
+  <label for="status">Durum</label>
+  <select id="status" name="status"><?php foreach (Labels::PAGE_STATUS as $v => $t): ?><option value="<?= $v ?>" <?= ($row['status'] ?? 'draft') === $v ? 'selected' : '' ?>><?= $t ?></option><?php endforeach ?></select>
+  <p class="actions"><button class="btn gold" type="submit">Kaydet</button></p>
 </form>
 <div>
-  <div class="card"><h2 style="margin-top:0">Google önizlemesi</h2>
-    <div class="serp"><div class="u">www.theboldhotel.com › …</div><div class="t" id="serp-title"></div><div class="d" id="serp-description"></div></div></div>
+  <div class="card"><h2>Google'da görünümü</h2>
+    <div class="serp"><div class="u">www.theboldhotel.com<?= e($path) ?></div><div class="t" id="serp-title"></div><div class="d" id="serp-description"></div></div></div>
+  <?php require __DIR__ . '/connections.php'; ?>
   <?php if ($lang !== 'tr' && $src): ?>
-  <div class="card"><h2 style="margin-top:0">Kaynak (TR)</h2>
-    <p><b><?= e($src['title']) ?></b></p><p class="muted"><?= e($src['description']) ?></p><p><?= e($src['summary']) ?></p></div>
+  <div class="card"><h2>Türkçe metin</h2><p><b><?= e($src['title']) ?></b></p><p class="muted"><?= e($src['description']) ?></p><p><?= e($src['summary']) ?></p></div>
   <?php endif ?>
 </div>
 </div>

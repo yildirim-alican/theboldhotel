@@ -1,20 +1,20 @@
-<h1>Medya kütüphanesi</h1>
-<p class="muted">Dosya adı formülü: <code>the-bold-hotel-sisli-[alan]-[nesne]-[sıra]</code> · Konum: <code>/media/&lt;klasör&gt;/</code>. Alt metin: 8–16 kelime, “resim/görsel” kelimesi yok, otel adı geçsin. Yeni görsel: <code>frontend/src/data/seed/media.json</code> + <code>npm run images:migrate</code>.</p>
-<?php foreach ($items as $m): $base = "/media/{$m['folder']}/the-bold-hotel-sisli-{$m['id']}"; ?>
-<form method="post" class="card" id="m-<?= e($m['id']) ?>">
+<h1>Görseller</h1>
+<p class="muted">Her görsele 8–16 kelimelik bir açıklama yazın; ekran okuyucular ve Google bunu kullanır. Yeni fotoğraf eklemek için teknik destek ekibine gönderin.</p>
+<input type="search" class="search" placeholder="Görsel ara" aria-label="Görsel ara" data-filter="form.media-item">
+<?php foreach ($items as $m): ?>
+<form method="post" class="card media-item" id="m-<?= e($m['id']) ?>">
   <?= csrf_field() ?><input type="hidden" name="id" value="<?= e($m['id']) ?>">
   <div class="row" style="align-items:flex-start;flex-wrap:nowrap">
-    <img src="<?= e($publicBase . $base . '-480.webp') ?>" alt="" width="200" height="133" style="object-fit:cover;object-position:<?= e($m['focus']) ?>;background:#eee;flex:none" loading="lazy">
+    <img src="<?= e(TBH\Labels::thumb($m['folder'], $m['id'])) ?>" alt="" width="200" height="133" style="object-fit:cover;object-position:<?= e($m['focus']) ?>;background:#eee;flex:none" loading="lazy">
     <div style="flex:1">
-      <p><b><?= e($m['id']) ?></b> <span class="muted"><?= e($base) ?>.jpg</span>
+      <p><b><?= e($m['id']) ?></b> 
         <?= $m['featured'] ? '<span class="pill good">öne çıkan</span>' : '' ?>
-        <?php foreach ($usage[$m['id']] ?? [] as $us): ?><span class="pill"><?= e($us) ?></span><?php endforeach ?>
-        <?php if ($m['legacy_file']): ?><span class="muted">· eski: <?= e($m['legacy_file']) ?> (301)</span><?php endif ?></p>
+        <?php foreach ($usage[$m['id']] ?? [] as $us): ?><span class="pill"><?= e(TBH\Labels::rooms()[substr($us, 4)] ?? $us) ?></span><?php endforeach ?></p>
       <?php foreach ($langs as $l): $alt = $alts[$m['id']][$l['code']] ?? ''; $wc = $alt === '' ? 0 : count(preg_split('/\s+/u', trim($alt))); ?>
-        <label>Alt (<?= e($l['code']) ?>) <span class="counter <?= $wc < 8 || $wc > 16 ? 'bad' : '' ?>"><?= $wc ?> kelime</span></label>
+        <label>Açıklama (<?= e(strtoupper($l['code'])) ?>) <span class="counter <?= $wc < 8 || $wc > 16 ? 'bad' : '' ?>"><?= $wc ?> kelime</span></label>
         <input type="text" name="alt[<?= e($l['code']) ?>]" value="<?= e($alt) ?>" lang="<?= e($l['code']) ?>">
       <?php endforeach ?>
-      <div class="row"><label style="margin:8px 0 0">Odak noktası</label><input type="text" name="focus" value="<?= e($m['focus']) ?>" style="width:120px"><button class="btn sm gold" type="submit">Kaydet</button></div>
+      <div class="row"><label style="margin:8px 0 0">Kırpma odağı</label><select name="focus" style="width:150px"><?php $opts = ['50% 50%' => 'Orta', '50% 20%' => 'Üst', '50% 80%' => 'Alt', '20% 50%' => 'Sol', '80% 50%' => 'Sağ']; if (!isset($opts[$m['focus']])) $opts = [$m['focus'] => 'Özel'] + $opts; foreach ($opts as $v => $t): ?><option value="<?= e($v) ?>" <?= $v === $m['focus'] ? 'selected' : '' ?>><?= $t ?></option><?php endforeach ?></select><button class="btn sm gold" type="submit">Kaydet</button></div>
     </div>
   </div>
 </form>

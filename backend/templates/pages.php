@@ -1,16 +1,14 @@
-<h1>Sayfalar ve SEO</h1>
-<table>
-  <tr><th>Sayfa</th><th>Şablon</th><th>Diller ve durum</th></tr>
-  <?php foreach ($list as $p): ?>
+<?php use TBH\Labels; ?>
+<header class="head"><div><h1>Sayfalar</h1><p class="muted">Sitedeki her sayfa, durumu ve bağlantılı olduğu içerikler.</p></div>
+  <input type="search" class="search" placeholder="Sayfa ara" aria-label="Sayfa ara" data-filter="#pagelist tbody tr"></header>
+<table id="pagelist"><thead><tr><th>Sayfa</th><th>Dil ve durum</th><th>Bağlantılı içerik</th><th>Kontrol</th><th></th></tr></thead><tbody>
+<?php foreach ($rows as $p): ?>
   <tr>
-    <td><b><?= e($p['route_key']) ?></b></td><td><?= e($p['template']) ?></td>
-    <td class="row"><?php foreach ($langs as $l): $st = null; foreach (explode(',', (string)$p['langs']) as $x) { [$lc, $s] = array_pad(explode(':', $x), 2, null); if ($lc === $l['code']) $st = $s; } ?>
-      <a class="pill <?= $st === 'approved' ? 'good' : ($st ? '' : 'bad') ?>" href="/admin/sayfalar?key=<?= e($p['route_key']) ?>&lang=<?= e($l['code']) ?>"><?= e($l['code']) ?> <?= e($st ?? 'eksik') ?></a>
-    <?php endforeach ?></td>
+    <td class="<?= $p['child'] ? 'child' : '' ?>"><b><a href="<?= e($p['edit'] . 'tr') ?>"><?= e(Labels::route($p['key'])) ?></a></b><br><span class="muted"><?= e($p['path']) ?></span></td>
+    <td><div class="row"><?php foreach ($p['langs'] as $code => $st): ?><a class="pill <?= $st === 'approved' || $st === 'ready' ? 'good' : ($st ? 'warn' : 'bad') ?>" href="<?= e($p['edit'] . $code) ?>"><?= e(strtoupper($code)) ?> · <?= e($st === null ? 'Eksik' : (Labels::PAGE_STATUS[$st] ?? 'Hazır')) ?></a><?php endforeach ?></div></td>
+    <td class="muted"><?= e(implode(' · ', $p['links']) ?: '—') ?></td>
+    <td><?php if ($p['issues']): ?><span class="pill warn" title="<?= e(implode(', ', $p['issues'])) ?>"><?= count($p['issues']) ?> uyarı</span><?php else: ?><span class="pill good">Tamam</span><?php endif ?></td>
+    <td><a class="btn sm ghost" href="<?= e(Labels::site($p['path'])) ?>" target="_blank" rel="noopener">Görüntüle</a></td>
   </tr>
-  <?php endforeach ?>
-</table>
-<?php if ($issues): ?>
-<h2>Kontrol edilmesi gerekenler</h2>
-<table><tr><th>Öğe</th><th>Dil</th><th>Sorun</th></tr><?php foreach ($issues as $i): ?><tr><td><?= e($i['k']) ?></td><td><?= e($i['lang']) ?></td><td><?= e($i['msg']) ?></td></tr><?php endforeach ?></table>
-<?php endif ?>
+<?php endforeach ?>
+</tbody></table>

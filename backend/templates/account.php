@@ -14,9 +14,9 @@
 
 <h2>Açık oturumlarım</h2>
 <table>
-  <tr><th>Cihaz</th><th>IP</th><th>Başlangıç</th><th>Son hareket</th><th></th></tr>
+  <tr><th>Cihaz</th><th>IP adresi</th><th>Başlangıç</th><th>Son hareket</th><th></th></tr>
   <?php foreach ($sessions as $s): ?>
-  <tr><td><?= e(mb_substr((string)$s['user_agent'], 0, 80)) ?></td><td class="muted"><?= e($s['ip']) ?></td><td class="muted"><?= e($s['created_at']) ?></td><td class="muted"><?= e($s['last_seen_at']) ?></td>
+  <tr><td><?php $ua = (string)$s['user_agent']; $br = preg_match('/Edg|OPR|Chrome|Firefox|Safari/', $ua, $m) ? ['Edg' => 'Edge', 'OPR' => 'Opera'][$m[0]] ?? $m[0] : 'Tarayıcı'; $os = preg_match('/Windows|Android|iPhone|iPad|Mac|Linux/', $ua, $n) ? $n[0] : ''; echo e(trim("$br · $os", ' ·')); ?></td><td class="muted"><?= e($s['ip']) ?></td><td class="muted"><?= e($s['created_at']) ?></td><td class="muted"><?= e($s['last_seen_at']) ?></td>
     <td><?= $s['token_hash'] === $currentHash ? '<span class="pill good">bu oturum</span>' : '' ?></td></tr>
   <?php endforeach ?>
 </table>

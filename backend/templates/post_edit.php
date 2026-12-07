@@ -1,34 +1,85 @@
-<?php $row = ($_SESSION['post_draft'] ?? null) ?: $row; unset($_SESSION['post_draft']); ?>
-<h1><?= e($title) ?></h1>
-<p><a href="/admin/blog">← Listeye dön</a></p>
-<form method="post" class="grid" style="grid-template-columns:1.618fr 1fr;align-items:start">
+<?php
+$row = ($_SESSION['post_draft'] ?? null) ?: $row; unset($_SESSION['post_draft']);
+$images = [];
+foreach ($media as $m) $images[$m['id']] = TBH\Labels::thumb($m['folder'], $m['id']);
+$pretty = fn(array $m) => str_replace('-', ' ', $m['id']);
+?>
+<header class="head"><div><p class="crumb"><a href="/admin/blog">Blog ve kampanyalar</a> /</p><h1><?= e($title) ?></h1></div>
+  <?php if (!empty($row['slug']) && ($row['status'] ?? '') === 'published'): ?><a class="btn ghost" href="<?= e(TBH\Labels::site('/the-bold-hotel/' . $row['slug'] . '/')) ?>" target="_blank" rel="noopener">Yazıyı görüntüle</a><?php endif ?></header>
+<form method="post" class="split" id="postform">
   <?= csrf_field() ?><input type="hidden" name="id" value="<?= e($row['id'] ?? 0) ?>">
   <div class="card">
-    <label for="title">Başlık (sayfada H1)</label><input id="title" type="text" name="title" value="<?= e($row['title'] ?? '') ?>" required>
-    <label for="slug">URL (slug)</label><input id="slug" type="text" name="slug" value="<?= e($row['slug'] ?? '') ?>" placeholder="yilbasi-2027-jakuzili-suit-paketi" required>
-    <p class="muted">Adres: /the-bold-hotel/<b>slug</b>/ — yayındaki bir yazının slug'ı değişirse eski adres için 301 otomatik eklenir.</p>
-    <label for="seo_title">SEO başlığı</label><input id="seo_title" type="text" name="seo_title" data-count="title" value="<?= e($row['seo_title'] ?? '') ?>"><div id="seo_title-c" class="counter"></div>
-    <label for="description">Açıklama</label><textarea id="description" name="description" data-count="description" rows="3"><?= e($row['description'] ?? '') ?></textarea><div id="description-c" class="counter"></div>
-    <label for="body">İçerik (HTML: p, h2, h3, ul, li, a, strong; görsel için &lt;img data-media="medya-id"&gt;)</label>
-    <textarea id="body" name="body" rows="16" style="font-family:ui-monospace,monospace;font-size:13px"><?= e($row['body'] ?? '') ?></textarea>
-    <div class="card" style="background:#fbf7f0;margin-top:13px"><b>GEO ipucu:</b> İlk paragrafta kampanyanın ne olduğunu, kimin için olduğunu, tarihlerini ve koşullarını 2–3 cümlede net yazın. Yapay zeka aramaları bu özeti alıntılar. Fiyat, dahil olan hizmetler gibi bilgileri yalnızca HMS'de tanımlı haliyle yazın.</div>
+    <label for="title">Başlık</label><input id="title" type="text" name="title" value="<?= e($row['title'] ?? '') ?>" required>
+    <label id="body-label">Yazı</label>
+    <div class="toolbar" role="toolbar" aria-label="Biçimlendirme">
+      <?php foreach (['p' => 'Paragraf', 'h2' => 'Başlık', 'h3' => 'Alt başlık', 'bold' => 'Kalın', 'italic' => 'Eğik', 'insertUnorderedList' => 'Liste', 'link' => 'Bağlantı', 'unlink' => 'Bağlantıyı kaldır'] as $cmd => $t): ?><button type="button" class="btn sm ghost" data-cmd="<?= $cmd ?>"><?= $t ?></button><?php endforeach ?>
+      <select id="insert-image" aria-label="Yazıya görsel ekle" style="width:auto"><option value="">Görsel ekle…</option><?php foreach ($media as $m): ?><option value="<?= e($m['id']) ?>"><?= e($pretty($m)) ?></option><?php endforeach ?></select>
+    </div>
+    <div class="editor" id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="body-label"></div>
+    <textarea id="body" name="body" hidden><?= e($row['body'] ?? '') ?></textarea>
+    <p class="hint">İlk paragrafta konuyu, kimin için olduğunu ve varsa tarihleri 2–3 cümlede net yazın.</p>
+    <label for="seo_title">Arama sonucu başlığı</label><input id="seo_title" type="text" name="seo_title" data-count="title" value="<?= e($row['seo_title'] ?? '') ?>"><div id="seo_title-c" class="counter"></div>
+    <label for="description">Arama sonucu açıklaması</label><textarea id="description" name="description" data-count="description" rows="3"><?= e($row['description'] ?? '') ?></textarea><div id="description-c" class="counter"></div>
+    <details><summary>Sayfa adresi</summary>
+      <label for="slug">Adresin son bölümü</label><input id="slug" type="text" name="slug" value="<?= e($row['slug'] ?? '') ?>" placeholder="Boş bırakırsanız başlıktan üretilir">
+      <p class="hint">Yayındaki bir yazının adresi değişirse eski adres otomatik yönlendirilir.</p>
+    </details>
   </div>
   <div>
     <div class="card">
-      <label for="kind">Tür</label><select id="kind" name="kind"><?php foreach ($kinds as $k => $v): ?><option value="<?= $k ?>" <?= ($row['kind'] ?? '') === $k ? 'selected' : '' ?>><?= $v ?></option><?php endforeach ?></select>
       <label for="status">Durum</label><select id="status" name="status"><?php foreach ($statuses as $k => $v): ?><option value="<?= $k ?>" <?= ($row['status'] ?? '') === $k ? 'selected' : '' ?>><?= $v ?></option><?php endforeach ?></select>
-      <label for="cover">Kapak görseli</label><select id="cover" name="cover"><option value="">—</option><?php foreach ($media as $m): ?><option value="<?= e($m['id']) ?>" <?= ($row['cover'] ?? '') === $m['id'] ? 'selected' : '' ?>><?= e($m['folder'] . ' / ' . $m['id']) ?></option><?php endforeach ?></select>
-      <label for="related_room">İlgili oda (rezervasyon butonu bu odayı seçer)</label><select id="related_room" name="related_room"><option value="">—</option><?php foreach ($rooms as $r): ?><option value="<?= e($r['id']) ?>" <?= ($row['related_room'] ?? '') === $r['id'] ? 'selected' : '' ?>><?= e($r['name']) ?></option><?php endforeach ?></select>
+      <label for="kind">Tür</label><select id="kind" name="kind"><?php foreach ($kinds as $k => $v): ?><option value="<?= $k ?>" <?= ($row['kind'] ?? '') === $k ? 'selected' : '' ?>><?= $v ?></option><?php endforeach ?></select>
+      <label for="cover">Kapak görseli</label><select id="cover" name="cover"><option value="">Seçin</option><?php foreach ($media as $m): ?><option value="<?= e($m['id']) ?>" <?= ($row['cover'] ?? '') === $m['id'] ? 'selected' : '' ?>><?= e($pretty($m)) ?></option><?php endforeach ?></select>
+      <img id="cover-preview" alt="" style="display:none;width:100%;margin-top:8px;border-radius:10px">
+      <label for="related_room">İlgili oda</label><select id="related_room" name="related_room"><option value="">Yok</option><?php foreach ($rooms as $r): ?><option value="<?= e($r['id']) ?>" <?= ($row['related_room'] ?? '') === $r['id'] ? 'selected' : '' ?>><?= e($r['name']) ?></option><?php endforeach ?></select>
     </div>
-    <div class="card">
-      <h2 style="margin-top:0">Kampanya</h2>
-      <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="card" id="campaign">
+      <h2>Kampanya</h2>
+      <div class="grid">
         <div><label for="vf">Başlangıç</label><input id="vf" type="date" name="valid_from" value="<?= e($row['valid_from'] ?? '') ?>"></div>
         <div><label for="vt">Bitiş</label><input id="vt" type="date" name="valid_to" value="<?= e($row['valid_to'] ?? '') ?>"></div>
       </div>
-      <label for="pc">Kampanya kodu (HMS rate code)</label><input id="pc" type="text" name="promo_code" value="<?= e($row['promo_code'] ?? '') ?>">
+      <label for="pc">Kampanya kodu</label><input id="pc" type="text" name="promo_code" value="<?= e($row['promo_code'] ?? '') ?>">
       <label for="terms">Koşullar (sitede görünür)</label><textarea id="terms" name="terms" rows="5"><?= e($row['terms'] ?? '') ?></textarea>
     </div>
-    <p><button class="btn gold" type="submit">Kaydet</button></p>
+    <p class="actions"><button class="btn gold" type="submit">Kaydet</button></p>
   </div>
 </form>
+<script>
+(() => {
+  const images = <?= json_encode($images, JSON_HEX_TAG | JSON_HEX_AMP) ?>;
+  const editor = document.getElementById('editor'), body = document.getElementById('body');
+  // Kayıtlı metin ayrı bir belgede çözülür; böylece içindeki hiçbir betik çalışmaz.
+  const doc = new DOMParser().parseFromString(body.value, 'text/html');
+  doc.querySelectorAll('img[data-media]').forEach(i => i.setAttribute('src', images[i.dataset.media] || ''));
+  editor.append(...doc.body.childNodes);
+  document.execCommand('defaultParagraphSeparator', false, 'p');
+  let touched = false;
+  editor.addEventListener('input', () => touched = true);
+  document.querySelectorAll('[data-cmd]').forEach(b => b.addEventListener('mousedown', e => {
+    e.preventDefault(); editor.focus(); const c = b.dataset.cmd; touched = true;
+    if (['p', 'h2', 'h3'].includes(c)) document.execCommand('formatBlock', false, c);
+    else if (c === 'link') { const url = prompt('Bağlantı adresi (https://… veya /sayfa/)'); if (url && /^(https:\/\/|\/|mailto:|tel:)/.test(url)) document.execCommand('createLink', false, url); }
+    else document.execCommand(c);
+  }));
+  document.getElementById('insert-image').addEventListener('change', e => {
+    const id = e.target.value; if (!id) return; e.target.value = '';
+    const img = Object.assign(document.createElement('img'), { src: images[id], alt: '' }); img.dataset.media = id;
+    const p = document.createElement('p'); p.append(img); editor.append(p); touched = true;
+  });
+  // Düz metin yapıştır: dış kaynaklardan biçim kalıntısı gelmesin
+  editor.addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); });
+  document.getElementById('postform').addEventListener('submit', () => {
+    if (!touched) return;  // dokunulmayan metin olduğu gibi kalır
+    const copy = editor.cloneNode(true);
+    copy.querySelectorAll('img').forEach(i => i.removeAttribute('src'));
+    copy.querySelectorAll('b').forEach(b => { const s = document.createElement('strong'); s.append(...b.childNodes); b.replaceWith(s); });
+    copy.querySelectorAll('i').forEach(b => { const s = document.createElement('em'); s.append(...b.childNodes); b.replaceWith(s); });
+    body.value = copy.innerHTML;
+  });
+  const cover = document.getElementById('cover'), preview = document.getElementById('cover-preview');
+  const kind = document.getElementById('kind'), campaign = document.getElementById('campaign');
+  const sync = () => { preview.src = images[cover.value] || ''; preview.style.display = cover.value ? 'block' : 'none'; campaign.hidden = kind.value !== 'campaign'; };
+  cover.addEventListener('change', sync); kind.addEventListener('change', sync); sync();
+})();
+</script>

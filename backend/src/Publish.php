@@ -12,8 +12,8 @@ final class Publish
         $jobId = (int)db()->lastInsertId();
         $repo = env('GITHUB_REPO'); $token = env('GITHUB_DISPATCH_TOKEN');
         if (!$repo || !$token) {
-            q('UPDATE tbh_build_jobs SET status = "failed", message = ? WHERE id = ?', ['GITHUB_REPO / GITHUB_DISPATCH_TOKEN tanımlı değil (.env).', $jobId]);
-            return ['ok' => false, 'job' => $jobId, 'message' => 'GitHub bağlantısı yapılandırılmamış (.env: GITHUB_REPO, GITHUB_DISPATCH_TOKEN).'];
+            q('UPDATE tbh_build_jobs SET status = "failed", message = ? WHERE id = ?', ['Yayın bağlantısı hazır değil.', $jobId]);
+            return ['ok' => false, 'job' => $jobId, 'message' => 'Yayın bağlantısı henüz hazır değil. Teknik destek ekibine iletin.'];
         }
         $ch = curl_init("https://api.github.com/repos/$repo/dispatches");
         curl_setopt_array($ch, [
@@ -24,8 +24,8 @@ final class Publish
         curl_exec($ch);
         $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $ok = $code === 204;
-        q('UPDATE tbh_build_jobs SET status = ?, message = ? WHERE id = ?', [$ok ? 'running' : 'failed', $ok ? 'CI tetiklendi' : "GitHub HTTP $code", $jobId]);
+        q('UPDATE tbh_build_jobs SET status = ?, message = ? WHERE id = ?', [$ok ? 'running' : 'failed', $ok ? 'Yayın başlatıldı' : 'Yayın başlatılamadı', $jobId]);
         audit('publish', 'build', (string)$jobId, null, ['target' => $target, 'http' => $code]);
-        return ['ok' => $ok, 'job' => $jobId, 'message' => $ok ? 'Derleme başlatıldı.' : "GitHub yanıtı: HTTP $code"];
+        return ['ok' => $ok, 'job' => $jobId, 'message' => $ok ? 'Yayın başlatıldı. Birkaç dakika içinde sitede görünür.' : 'Yayın başlatılamadı. Teknik destek ekibine iletin.'];
     }
 }
