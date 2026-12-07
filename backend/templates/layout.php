@@ -3,20 +3,19 @@ use TBH\Auth;
 $u = Auth::user();
 // Menü: başlık => sekmeler [adres, etiket, modül]. Başlık, yetki olan ilk sekmeye gider; diğerleri sayfanın üstünde sekme olur.
 $menu = [
-    'Özet' => [['/admin/', 'Özet', 'dashboard']],
-    'Rezervasyon talepleri' => [['/admin/talepler', 'Rezervasyon talepleri', 'leads']],
+    'Özet' => [['/admin/', 'Genel bakış', 'dashboard'], ['/admin/404', 'Bulunamayan sayfalar', 'notfound'], ['/admin/yonlendirmeler', 'Yönlendirmeler', 'redirects'], ['/admin/ai-gorunurluk', 'Arama ve yapay zekâ', 'ai']],
+    'Rezervasyonlar' => [['/admin/talepler', 'Rezervasyonlar', 'leads']],
     'Mesajlar' => [['/admin/mesajlar', 'Mesajlar', 'leads']],
     'Site içeriği' => [['/admin/sayfalar', 'Sayfalar', 'pages'], ['/admin/anasayfa', 'Ana sayfa', 'pages'], ['/admin/yapi', 'Menü', 'pages'], ['/admin/sss', 'Sık sorulanlar', 'pages'], ['/admin/medya', 'Görseller', 'media'], ['/admin/mekanlar', 'İstanbul rehberi', 'landmarks'], ['/admin/noktalar', 'Yakın noktalar', 'places']],
     'Blog' => [['/admin/blog', 'Blog', 'posts']],
     'Odalar ve rezervasyon' => [['/admin/odalar', 'Odalar', 'rooms'], ['/admin/olanaklar', 'Olanaklar', 'rooms'], ['/admin/rezervasyon', 'Rezervasyon sistemi', 'channels'], ['/admin/kanallar', 'Satış kanalları', 'channels']],
-    'Site sağlığı' => [['/admin/saglik', 'Rapor', 'dashboard'], ['/admin/404', 'Bulunamayan sayfalar', 'notfound'], ['/admin/yonlendirmeler', 'Yönlendirmeler', 'redirects'], ['/admin/ai-gorunurluk', 'Arama ve yapay zekâ', 'ai']],
     'Ayarlar' => [['/admin/ayarlar', 'Otel bilgileri', 'settings'], ['/admin/diller', 'Diller', 'settings'], ['/admin/entegrasyonlar', 'Bağlantılar', 'integrations'], ['/admin/kullanicilar', 'Kullanıcılar', 'users'], ['/admin/denetim', 'İşlem geçmişi', 'settings']],
 ];
-$icons = ['Özet' => 'home', 'Rezervasyon talepleri' => 'inbox', 'Mesajlar' => 'mail', 'Site içeriği' => 'page', 'Blog' => 'blog', 'Odalar ve rezervasyon' => 'bed', 'Site sağlığı' => 'pulse', 'Ayarlar' => 'gear'];
+$icons = ['Özet' => 'home', 'Rezervasyonlar' => 'inbox', 'Mesajlar' => 'mail', 'Site içeriği' => 'page', 'Blog' => 'blog', 'Odalar ve rezervasyon' => 'bed', 'Ayarlar' => 'gear'];
 $current = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $f = flash();
 $inbox = $u && Auth::can('leads') ? TBH\Leads::inbox() : null;
-$badges = $inbox ? ['Rezervasyon talepleri' => $inbox['counts']['talepler'], 'Mesajlar' => $inbox['counts']['mesajlar']] : [];
+$badges = $inbox ? ['Rezervasyonlar' => $inbox['counts']['talepler'], 'Mesajlar' => $inbox['counts']['mesajlar']] : [];
 ?><!doctype html>
 <html lang="tr">
 <head>
@@ -115,13 +114,19 @@ dialog.sheet{width:min(760px,94vw);max-height:90vh;max-height:90dvh;padding:0;bo
 .picker-btn{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px dashed var(--line-strong);border-radius:var(--r);background:#fff;cursor:pointer;font:inherit;text-align:left;width:100%}.picker-btn img{width:96px;height:64px;object-fit:cover;border-radius:6px}
 .listbar{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);margin-bottom:16px}.listbar .tabs{flex:1;min-width:0;border:0;margin:0 0 -1px;align-self:flex-end}.listbar .tabs a{padding-block:11px}.listbar>.drop{flex:none;margin-bottom:3px}
 summary.btn{list-style:none}summary.btn::-webkit-details-marker{display:none}.drop>div.formats{width:170px;z-index:12}
-@media(max-width:560px){.listbar{gap:6px}.listbar .tabs{gap:0}.listbar .tabs a{padding-inline:6px;font-size:14px}.listbar .tabs .pill{margin-left:2px}.listbar summary.btn{font-size:0;gap:0;width:40px;padding:0;justify-content:center}}
-.inbox{list-style:none;margin:0 0 16px;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}.inbox li{display:flex;align-items:center;gap:4px;padding:0 8px;border-bottom:1px solid var(--line)}.inbox li:last-child{border-bottom:0}.inbox li:hover{background:var(--soft)}.inbox li.empty{padding:18px}.inbox form{margin:0;flex:none}.inbox a{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:13px 8px;text-decoration:none;color:var(--muted)}.inbox .who,.inbox .what{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.inbox .who{color:var(--ink)}.inbox li.unread .who,.inbox li.unread .what{font-weight:700;color:var(--ink)}.inbox li.unread{box-shadow:inset 3px 0 0 var(--gold)}
+@media(max-width:1100px){summary.btn.dl{font-size:0;gap:0;width:40px;min-height:40px;padding:0}}
+@media(max-width:560px){.listbar{gap:6px}.listbar .tabs{gap:0}.listbar .tabs a{padding-inline:6px;font-size:13.5px}.listbar .tabs .pill{margin-left:1px;padding-inline:6px}.listbar .long{display:none}}
+/* Çipler: hızlı süzgeç ve durum seçimi */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;border:0}.chips legend{font-weight:600;font-size:13px;margin-bottom:6px;padding:0}.chip{display:inline-flex;gap:6px;align-items:center;min-height:34px;margin:0;padding:4px 13px;border:1px solid var(--line-strong);border-radius:999px;background:var(--paper);color:var(--ink);font-weight:500;font-size:13px;text-decoration:none;cursor:pointer}.chip b{color:var(--muted);font-size:12px}.chip:hover{border-color:var(--muted)}.chip.on,.chip:has(input:checked){background:var(--marble);border-color:var(--marble);color:var(--on-marble)}.chip.on b{color:var(--gold-bright)}.chip input{position:absolute;opacity:0;width:1px;height:1px}.chip:has(:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+.side nav a.back{margin-top:14px;border-top:1px solid rgba(243,238,226,.16);border-radius:0;padding-top:16px}
+/* Genel bakış: geniş ekranın tamamı */
+main:has(.dash){max-width:1600px}.health{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));align-items:start}.health>section{min-width:0}.health h3{margin-top:0}.health .checks{margin:0}
+.inbox{list-style:none;margin:0 0 16px;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}.inbox li{display:flex;align-items:center;gap:4px;padding:0 8px;border-bottom:1px solid var(--line)}.inbox li:last-child{border-bottom:0}.inbox li:hover{background:var(--soft)}.inbox li.empty{padding:18px}.inbox form{margin:0;flex:none}.inbox a{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:13px 8px;text-decoration:none;color:var(--muted)}.inbox .who,.inbox .what{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.inbox .what .pill{margin-right:2px}.inbox.stays .what{white-space:normal;line-height:2}.inbox .who{color:var(--ink)}.inbox li.unread .who,.inbox li.unread .what{font-weight:700;color:var(--ink)}.inbox li.unread{box-shadow:inset 3px 0 0 var(--gold)}
 .flag{display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:var(--r);background:none;color:var(--muted);cursor:pointer}span.flag{width:auto;height:auto;cursor:default}.flag:hover{color:var(--ink)}.flag.on{color:var(--warn)}.flag.on .i{fill:var(--gold)}
-@media(max-width:700px){.inbox a{grid-template-columns:minmax(0,1fr) auto}.inbox .what{grid-column:1/-1;grid-row:2}}
-.filters{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;margin-bottom:16px}.filters label{margin:0;flex:1 1 140px;max-width:190px;min-width:0}.filters label.grow{flex:3 1 220px;max-width:none}.filters input,.filters select{display:block;margin-top:5px;min-height:40px}.filters label.grow input{margin-top:0}.filters .btn{min-height:40px}.filters__more{display:contents}.filters__toggle,.filters label.narrow{display:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:700px){.inbox a{grid-template-columns:minmax(0,1fr) auto}.inbox .what{grid-column:1/-1;grid-row:2;white-space:normal}}
+.filters{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;margin-bottom:16px}.filters label{margin:0;flex:1 1 140px;max-width:190px;min-width:0}.filters label.grow{flex:3 1 220px;max-width:none}.filters input,.filters select{display:block;margin-top:5px;min-height:40px}.filters label.grow input{margin-top:0}.filters .btn{min-height:40px}.filters__more{display:contents}.filters__toggle{display:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* Telefon: tek satır arama + Filtreler düğmesi; ayrıntılar açılır panelde */
-@media(max-width:700px){.listbar.wide-tabs .tabs{visibility:hidden;height:0}.listbar.wide-tabs{justify-content:flex-end;border:0;margin-bottom:8px}.listbar{gap:6px}.listbar .tabs a{padding-inline:8px}.filters{gap:8px;flex-wrap:wrap}.filters label.grow{flex:1 1 0}.filters__toggle{display:inline-flex}.filters__more{display:none;flex-basis:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end;padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card)}.filters.open .filters__more{display:grid}.filters .filters__more label{display:block;max-width:none}.filters__more>.row{grid-column:1/-1;flex-wrap:nowrap}.filters__more>.row>*{flex:1}}
+@media(max-width:700px){.listbar{gap:6px}.listbar .tabs a{padding-inline:8px}.filters{gap:8px;flex-wrap:wrap}.filters label.grow{flex:1 1 0}.filters__toggle{display:inline-flex}.filters__more{display:none;flex-basis:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end;padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card)}.filters.open .filters__more{display:grid}.filters .filters__more label{display:block;max-width:none}.filters__more>.row{grid-column:1/-1;flex-wrap:nowrap}.filters__more>.row>*{flex:1}}
 .tabs .pill{margin-left:4px}.facts th{background:none}
 .toolbar{display:flex;gap:4px;flex-wrap:wrap;position:sticky;top:0;z-index:2;background:var(--paper);padding:6px 0}.toolbar .sep{width:1px;background:var(--line);margin:0 4px}.toolbar .picker-btn{width:auto;padding:5px 10px;border:1px solid var(--line-strong);font:600 12.5px system-ui}
 .editor{min-height:340px;max-height:65vh;overflow:auto;padding:12px clamp(12px,2vw,20px);border:1px solid var(--line-strong);border-radius:var(--r);background:#fff;font-size:15.5px;line-height:1.7;overflow-wrap:anywhere}.editor img{max-width:min(260px,100%);border-radius:var(--r)}.editor h2{font-size:20px}.editor h3{color:var(--ink);font-size:16px}
@@ -162,6 +167,7 @@ dialog.picker{width:min(920px,94vw);max-height:86vh;max-height:86dvh;border:0;bo
         if ($on && count($items) > 1) $tabs = $items; ?>
         <a href="<?= e($items[0][0]) ?>" class="<?= $on ? 'on' : '' ?>" title="<?= e($group) ?>" <?= $on ? 'aria-current="page"' : '' ?>><?= icon($icons[$group]) ?><span class="label"><?= e($group) ?></span><?php if (!empty($badges[$group])): ?><span class="count"><?= (int)$badges[$group] ?></span><?php endif ?></a>
       <?php endforeach ?>
+      <a class="back" href="/" title="Siteye dön"><?= icon('external') ?><span class="label">Siteye dön</span></a>
     </nav>
   </aside>
   <button type="button" class="scrim" aria-label="Menüyü kapat" tabindex="-1"></button>
@@ -169,19 +175,17 @@ dialog.picker{width:min(920px,94vw);max-height:86vh;max-height:86dvh;border:0;bo
   <header class="top">
     <button type="button" class="tool burger" aria-controls="side" aria-expanded="true" aria-label="Menüyü aç veya kapat"><?= icon('menu') ?></button>
     <span class="where"><?= e($where ?: ($title ?? 'Panel')) ?></span>
-    <a class="tool" href="/" target="_blank" rel="noopener" aria-label="Siteyi aç" title="Siteyi aç"><?= icon('external') ?></a>
-    <?php if ($inbox): $waiting = $inbox['counts']['talepler']; ?>
+    <?php if ($inbox): $waiting = $inbox['counts']['talepler']; $unread = $inbox['counts']['mesajlar']; ?>
+    <a class="tool" href="/admin/mesajlar" aria-label="Mesajlar: <?= (int)$unread ?> okunmamış" title="Mesajlar"><?= icon('mail') ?><?php if ($unread): ?><span class="count"><?= (int)$unread ?></span><?php endif ?></a>
     <details class="drop"><summary class="tool" aria-label="Bildirimler: <?= (int)$waiting ?> yeni rezervasyon talebi"><?= icon('bell') ?><?php if ($waiting): ?><span class="count"><?= (int)$waiting ?></span><?php endif ?></summary>
-      <div><p><b>Rezervasyon talepleri</b><span class="muted"><?= $waiting ? (int)$waiting . ' talep yanıt bekliyor' : 'Yeni talep yok' ?></span></p>
+      <div><p><b>Rezervasyonlar</b><span class="muted"><?= $waiting ? (int)$waiting . ' talep yanıt bekliyor' : 'Yeni talep yok' ?></span></p>
         <?php foreach ($inbox['latest'] as $n): ?><a href="/admin/talepler?id=<?= (int)$n['id'] ?>"><?= icon('inbox') ?><span><?= e($n['name']) ?><span class="muted"><?= $n['checkin'] ? e(date('d.m', strtotime($n['checkin'])) . ($n['checkout'] ? ' → ' . date('d.m', strtotime($n['checkout'])) : '') . ' · ') : '' ?><?= e(TBH\Labels::when($n['created_at'])) ?></span></span></a><?php endforeach ?>
-        <hr><a href="/admin/talepler">Tüm rezervasyon talepleri</a>
-        <?php if ($inbox['counts']['mesajlar']): ?><a href="/admin/mesajlar?sekme=okunmamis">Okunmamış mesaj: <?= (int)$inbox['counts']['mesajlar'] ?></a><?php endif ?></div></details>
+        <hr><a href="/admin/talepler">Tüm rezervasyonlar</a></div></details>
     <?php endif ?>
     <details class="drop"><summary class="tool" aria-label="Hesap menüsü"><span class="avatar" aria-hidden="true"><?= e(mb_strtoupper(mb_substr((string)($u['name'] ?? '?'), 0, 1))) ?></span><span class="name"><?= e($u['name'] ?? '') ?></span></summary>
       <div><p><b><?= e($u['name'] ?? '') ?></b><span class="muted"><?= e(Auth::roles()[$u['role'] ?? ''] ?? '') ?> · <?= e($u['email'] ?? '') ?></span></p>
         <a href="/admin/hesabim"><?= icon('user') ?> Profil ve güvenlik ayarları</a>
         <?php if (Auth::can('settings')): ?><a href="/admin/ayarlar"><?= icon('gear') ?> Panel ve otel ayarları</a><?php endif ?>
-        <?php if (Auth::can('publish')): ?><a href="/admin/yayinla"><?= icon('publish') ?> Yayın</a><?php endif ?>
         <hr><a href="/admin/cikis"><?= icon('logout') ?> Çıkış</a></div></details>
   </header>
   <main>

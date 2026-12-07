@@ -7,7 +7,7 @@ $names = ['hotel_name' => 'Otel adı', 'hotel_short' => 'Kısa ad', 'alternate_n
 $hidden = ['site_url', 'hms_params', 'hms_booking_url']; // rezervasyon adresi kendi ekranında
 ?>
 <h1>Otel bilgileri</h1>
-<p class="muted">Buradaki bilgiler sitenin her yerinde kullanılır. Siteye bir sonraki <a href="/admin/yayinla">yayında</a> yansır.</p>
+<p class="muted">Buradaki bilgiler sitenin her yerinde kullanılır. Siteye bir sonraki yayında yansır.</p>
 <form method="post">
   <?= csrf_field() ?>
   <?php foreach ($groups as $g => $rows):

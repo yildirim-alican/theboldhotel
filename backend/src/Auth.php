@@ -15,8 +15,8 @@ final class Auth
     /** Veritabanı henüz kurulmadıysa (ilk migration öncesi) kullanılan yedek izin matrisi. */
     private const FALLBACK = [
         'admin' => ['*'],
-        'editor' => ['dashboard', 'pages', 'rooms', 'media', 'faqs', 'places', 'landmarks', 'posts', 'publish'],
-        'seo' => ['dashboard', 'pages', 'posts', 'media', 'redirects', 'notfound', 'seo', 'ai', 'publish'],
+        'editor' => ['dashboard', 'pages', 'rooms', 'media', 'faqs', 'places', 'landmarks', 'posts'],
+        'seo' => ['dashboard', 'pages', 'posts', 'media', 'redirects', 'notfound', 'seo', 'ai'],
         'sales' => ['dashboard', 'leads', 'partners'],
         'translator' => ['dashboard', 'pages', 'rooms', 'media'],
     ];

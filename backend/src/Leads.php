@@ -2,16 +2,25 @@
 declare(strict_types=1);
 namespace TBH;
 
-/** Misafirden gelen kayıtlar iki ayrı kutuda: rezervasyon talepleri (durum adımlı) ve mesajlar (okunmamış, işaretli). */
+/** Misafirden gelen kayıtlar iki ayrı kutuda: rezervasyonlar (kabul, ret, işaret) ve mesajlar (okunmamış, işaret). */
 final class Leads
 {
     public const BOXES = [
-        'talepler' => ['title' => 'Rezervasyon talepleri', 'intro' => 'Sitedeki rezervasyon formundan gelen oda ve tarih talepleri.', 'types' => ['booking_request' => 'Rezervasyon']],
+        'talepler' => ['title' => 'Rezervasyonlar', 'intro' => 'Sitedeki rezervasyon formundan gelen oda ve tarih talepleri.', 'types' => ['booking_request' => 'Rezervasyon']],
         'mesajlar' => ['title' => 'Mesajlar', 'intro' => 'İletişim, kurumsal, sağlık turizmi ve acenta formlarından gelen mesajlar.', 'types' => ['contact' => 'İletişim', 'partner' => 'Kurumsal', 'medical' => 'Sağlık turizmi', 'agent' => 'Acenta']],
     ];
-    public const STATUS = ['new' => 'Yeni', 'contacted' => 'Dönüldü', 'quoted' => 'Teklif verildi', 'won' => 'Kazanıldı', 'lost' => 'Kaybedildi'];
+    public const STATUS = ['new' => 'Yeni', 'contacted' => 'Dönüldü', 'quoted' => 'Teklif verildi', 'won' => 'Kabul edildi', 'lost' => 'Reddedildi'];
 
-    public const VIEWS = ['okunmamis' => ['Okunmamış', 'read_at IS NULL'], 'isaretli' => ['İşaretli', 'flagged = 1']];
+    /** Kutu başına sekmeler: anahtar => [etiket, dar ekranda gizlenen ek, koşul] */
+    public const VIEWS = [
+        'talepler' => ['kabul' => ['Kabul', ' edilenler', "status = 'won'"], 'red' => ['Red', 'dedilenler', "status = 'lost'"], 'isaretli' => ['İşaretli', 'ler', 'flagged = 1']],
+        'mesajlar' => ['okunmamis' => ['Okunmamış', '', 'read_at IS NULL'], 'isaretli' => ['İşaretli', '', 'flagged = 1']],
+    ];
+
+    private static function box(array $types): string
+    {
+        return isset($types['booking_request']) ? 'talepler' : 'mesajlar';
+    }
 
     /** Adres çubuğundaki süzgeçlerin doğrulanmış hali; boş olanlar atılır. */
     public static function filters(array $in, array $types): array
@@ -19,9 +28,9 @@ final class Leads
         $text = fn(string $k) => is_string($in[$k] ?? null) ? trim($in[$k]) : '';
         $date = fn(string $k) => preg_match('/^\d{4}-\d{2}-\d{2}$/', $text($k)) ? $text($k) : '';
         return array_filter([
-            // Durum adımları yalnızca rezervasyonda, görünümler yalnızca mesajlarda
+            // Durum adımları yalnızca rezervasyonda; sekmeler kutuya göre değişir
             'durum' => isset($types['booking_request']) && isset(self::STATUS[$text('durum')]) ? $text('durum') : '',
-            'sekme' => !isset($types['booking_request']) && isset(self::VIEWS[$text('sekme')]) ? $text('sekme') : '',
+            'sekme' => isset(self::VIEWS[self::box($types)][$text('sekme')]) ? $text('sekme') : '',
             'tur' => count($types) > 1 && isset($types[$text('tur')]) ? $text('tur') : '',
             'ara' => mb_substr($text('ara'), 0, 80),
             'bas' => $date('bas'),
@@ -36,7 +45,7 @@ final class Leads
         $sql = ['type IN (' . implode(',', array_fill(0, count($in), '?')) . ')'];
         $args = $in;
         if (isset($filters['durum'])) { $sql[] = 'status = ?'; $args[] = $filters['durum']; }
-        if (isset($filters['sekme'])) $sql[] = self::VIEWS[$filters['sekme']][1];
+        if (isset($filters['sekme'])) $sql[] = self::VIEWS[self::box($types)][$filters['sekme']][2];
         if (isset($filters['ara'])) {
             $like = '%' . addcslashes($filters['ara'], '%_\\') . '%';
             $sql[] = '(name LIKE ? OR contact LIKE ? OR email LIKE ? OR company LIKE ?)';
@@ -96,24 +105,50 @@ final class Leads
         // Açılan mesaj okunmuş sayılır
         if ($messages && $selected && $selected['read_at'] === null) q('UPDATE tbh_leads SET read_at = NOW() WHERE id = ?', [$selected['id']]);
         [$countWhere, $countArgs] = self::where(array_diff_key($filters, ['durum' => 1, 'sekme' => 1]), $types);
-        $counts = $messages
-            ? q("SELECT COUNT(*) tumu, COALESCE(SUM(read_at IS NULL), 0) okunmamis, COALESCE(SUM(flagged), 0) isaretli FROM tbh_leads WHERE $countWhere", $countArgs)->fetch()
-            : array_column(q("SELECT status, COUNT(*) c FROM tbh_leads WHERE $countWhere GROUP BY status", $countArgs)->fetchAll(), 'c', 'status');
+        $sums = implode(', ', array_map(fn($k, $v) => "COALESCE(SUM({$v[2]}), 0) $k", array_keys(self::VIEWS[$box]), self::VIEWS[$box]));
+        $counts = q("SELECT COUNT(*) tumu, $sums FROM tbh_leads WHERE $countWhere", $countArgs)->fetch();
+        // Hızlı süzgeç çipleri: mesajda kategori, rezervasyonda açık durum adımları
+        $chipKey = $messages ? 'tur' : 'durum';
+        [$chipWhere, $chipArgs] = self::where(array_diff_key($filters, [$chipKey => 1]), $types);
+        $chipColumn = $messages ? 'type' : 'status';
+        $chipCounts = array_column(q("SELECT $chipColumn k, COUNT(*) c FROM tbh_leads WHERE $chipWhere GROUP BY $chipColumn", $chipArgs)->fetchAll(), 'c', 'k');
+        $chips = $messages ? $types : array_intersect_key(self::STATUS, ['new' => 1, 'contacted' => 1, 'quoted' => 1]);
         $total = (int)q("SELECT COUNT(*) FROM tbh_leads WHERE $where", $args)->fetchColumn();
         $list = q("SELECT * FROM tbh_leads WHERE $where ORDER BY id DESC LIMIT 200", $args)->fetchAll();
-        render('leads', compact('box', 'messages', 'title', 'intro', 'types', 'filters', 'counts', 'total', 'list', 'selected') + ['statuses' => self::STATUS]);
+        // Aynı telefonla birden çok kaydı olan misafirler
+        $repeat = array_column(q("SELECT contact, COUNT(*) c FROM tbh_leads WHERE contact <> '-' GROUP BY contact HAVING c > 1")->fetchAll(), 'c', 'contact');
+        render('leads', compact('box', 'messages', 'title', 'intro', 'types', 'filters', 'counts', 'total', 'list', 'selected', 'chips', 'chipKey', 'chipCounts', 'repeat') + ['statuses' => self::STATUS]);
+    }
+
+    /** Satırdaki takip çipleri: [metin, renk sınıfı]. */
+    public static function tags(array $l, array $repeat, ?int $now = null): array
+    {
+        $now ??= time();
+        $tags = [];
+        if ($l['type'] === 'booking_request') {
+            $tags[] = [self::STATUS[$l['status']] ?? $l['status'], ['new' => 'bad', 'quoted' => 'warn', 'won' => 'good'][$l['status']] ?? ''];
+            $age = (int)floor(($now - strtotime((string)$l['created_at'])) / 86400);
+            if ($l['status'] === 'new' && $age >= 1) $tags[] = ["$age gündür yanıt bekliyor", 'bad'];
+            if ($l['checkin'] && $l['status'] !== 'lost') {
+                $left = (int)round((strtotime($l['checkin']) - strtotime(date('Y-m-d', $now))) / 86400);
+                if ($left >= 0 && $left <= 7) $tags[] = [[0 => 'Bugün giriş', 1 => 'Yarın giriş'][$left] ?? "$left gün sonra giriş", 'warn'];
+            }
+            if ($l['checkin'] && $l['checkout'] && ($nights = (int)round((strtotime($l['checkout']) - strtotime($l['checkin'])) / 86400)) > 0) $tags[] = ["$nights gece", ''];
+        }
+        if (isset($repeat[$l['contact']])) $tags[] = [(int)$repeat[$l['contact']] . '. kez yazdı', 'good'];
+        return $tags;
     }
 
     private static function download(string $format, string $box, string $title, string $where, array $args, array $types): never
     {
         $messages = $box === 'mesajlar';
-        $head = array_merge(['No', 'Tarih', 'Ad', 'Telefon', 'E-posta'], $messages ? ['Kategori', 'Firma', 'Okundu', 'İşaretli'] : ['Durum', 'Giriş', 'Çıkış', 'Yetişkin', 'Çocuk', 'Oda'], ['Dil', 'Partner kodu', 'Mesaj', 'Not', 'Sayfa']);
+        $head = array_merge(['No', 'Tarih', 'Ad', 'Telefon', 'E-posta'], $messages ? ['Kategori', 'Firma', 'Okundu', 'İşaretli'] : ['Durum', 'İşaretli', 'Giriş', 'Çıkış', 'Yetişkin', 'Çocuk', 'Oda'], ['Dil', 'Partner kodu', 'Mesaj', 'Not', 'Sayfa']);
         $rows = [];
         foreach (q("SELECT * FROM tbh_leads WHERE $where ORDER BY id DESC", $args) as $r) {
             $payload = json_decode((string)$r['payload'], true) ?: [];
             $own = $messages
                 ? [$types[$r['type']] ?? $r['type'], $r['company'], $r['read_at'] ? 'Evet' : 'Hayır', $r['flagged'] ? 'Evet' : 'Hayır']
-                : [self::STATUS[$r['status']] ?? $r['status'], $r['checkin'], $r['checkout'], $r['adults'], $r['children'], $r['room']];
+                : [self::STATUS[$r['status']] ?? $r['status'], $r['flagged'] ? 'Evet' : 'Hayır', $r['checkin'], $r['checkout'], $r['adults'], $r['children'], $r['room']];
             $rows[] = array_map('strval', array_merge([$r['id'], $r['created_at'], $r['name'], $r['contact'], $r['email']], $own, [$r['lang'], $r['partner_code'], $payload['message'] ?? $payload['note'] ?? '', $r['notes'], $r['page']]));
         }
         Export::send($format, $box, $title, [['head' => $head, 'rows' => $rows]]);

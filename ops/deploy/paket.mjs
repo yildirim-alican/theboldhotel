@@ -62,7 +62,6 @@ if (preview) {
   fs.writeFileSync(path.join(web, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
   fs.appendFileSync(path.join(web, '.htaccess'), '\nHeader always set X-Robots-Tag "noindex, nofollow"\n');
 } else {
-  fs.writeFileSync(path.join(web, 'paket.json'), JSON.stringify({ built: now.toISOString(), source: panel }));
   fs.mkdirSync(path.join(web, '_app'), { recursive: true });
   // Kaynak kod web kökünün DIŞINDA: public_html ile tbh-backend yan yana durur
   fs.writeFileSync(path.join(web, '_app/index.php'), "<?php require dirname(__DIR__, 2) . '/tbh-backend/public/index.php';\n");
@@ -106,7 +105,7 @@ const steps = preview
     'public_html klasörünün içindekileri sunucudaki public_html içine yükleyin (gizli .htaccess dosyası dahil).',
     ...(setup
       ? ['https://www.theboldhotel.com/admin/kurulum adresinde .env içindeki SETUP_KEY ile ilk yöneticiyi oluşturun.', 'cPanel > Cron: 15 4 * * * php ~/tbh-backend/cron/daily.php']
-      : ['Panel > Yayın: "Veritabanını güncelle" görünüyorsa basın, ardından "Arama motorlarına bildir".']),
+      : ['Panele girin; veritabanı güncellemesi istenirse "Veritabanını güncelle" düğmesine basın.']),
   ];
 fs.writeFileSync(path.join(out, 'OKU.txt'), `The Bold Hotel — yayın paketi ${name}\nİçerik kaynağı: ${panel}\n\n${steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n`);
 

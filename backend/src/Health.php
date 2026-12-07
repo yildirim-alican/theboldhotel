@@ -46,12 +46,8 @@ final class Health
 
         $c = $n('SELECT COUNT(*) FROM tbh_not_found_log WHERE last_seen > NOW() - INTERVAL 7 DAY');
         $add('Ziyaretçi deneyimi', $c > 20 ? 'bad' : ($c ? 'warn' : 'ok'), 'Bulunamayan sayfalar (7 gün)', $c ? "$c farklı adres açılamadı." : 'Kırık adres kaydı yok.', '/admin/404', 'Listeyi aç');
-        $built = Publish::built();
-        $waiting = Publish::pendingChanges();
-        $add('Ziyaretçi deneyimi', !$built || $waiting ? 'warn' : 'ok', 'Sitedeki yayın',
-            !$built ? 'Sunucuda yayın paketi bulunamadı.' : ($waiting ? "$waiting değişiklik henüz siteye aktarılmadı." : 'Site güncel.'), '/admin/yayinla', 'Yayın ekranı');
 
-        foreach (['talepler' => ["= 'booking_request'", 'Yanıt bekleyen rezervasyon talepleri', 'talep'], 'mesajlar' => ["<> 'booking_request' AND read_at IS NULL", 'Okunmayan mesajlar', 'mesaj']] as $box => [$type, $label, $noun]) {
+        foreach (['talepler' => ["= 'booking_request'", 'Yanıt bekleyen rezervasyonlar', 'talep'], 'mesajlar' => ["<> 'booking_request' AND read_at IS NULL", 'Okunmayan mesajlar', 'mesaj']] as $box => [$type, $label, $noun]) {
             $pending = $box === 'talepler' ? "status = 'new' AND" : '';
             $c = $n("SELECT COUNT(*) FROM tbh_leads WHERE $pending type $type AND created_at < NOW() - INTERVAL 24 HOUR");
             $add('Misafir talepleri', $c ? 'bad' : 'ok', $label, $c ? "$c $noun 24 saatten uzun süredir yanıt bekliyor." : "Bekleyen eski $noun yok.", "/admin/$box", 'Aç');

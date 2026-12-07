@@ -32,7 +32,7 @@ final class Admin
             'kurulum' => self::setup($post),
             '2fa' => self::mfa($post),
             'cikis' => (function () { Auth::logout(); redirect('/admin/giris'); })(),
-            '' => self::dashboard(),
+            '' => self::dashboard($post),
             'saglik' => self::health(),
             'ayarlar' => self::settings($post),
             'entegrasyonlar' => self::integrations($post),
@@ -57,7 +57,6 @@ final class Admin
             'mekanlar' => Landmarks::screen($post),
             'noktalar' => Catalog::places($post),
             'olanaklar' => Catalog::amenities($post),
-            'yayinla' => self::publish($post),
             'denetim' => self::auditLog(),
             default => (function () { http_response_code(404); exit('Bulunamadı'); })(),
         };
@@ -130,13 +129,19 @@ final class Admin
             'secret' => $setup ? $_SESSION['totp_setup'] : null, 'uri' => $setup ? Totp::uri($_SESSION['totp_setup'], $u['email']) : null]);
     }
 
-    private static function dashboard(): never
+    private static function dashboard(bool $post): never
     {
         $u = Auth::require('dashboard');
+        // Yeni sürüm yüklendiğinde bekleyen veritabanı adımları; menü sorguları çalışmadan önce sorulur
+        if ($pending = Migrator::pending()) {
+            $admin = $u['role'] === 'admin';
+            if ($post && $admin) { $done = Migrator::run(); audit('migrate', 'schema', null, null, $done); flash(count($done) . ' veritabanı güncellemesi uygulandı.'); redirect('/admin/'); }
+            render('migrate', ['title' => 'Veritabanı güncellemesi', 'bare' => true, 'pending' => $pending, 'admin' => $admin]);
+        }
         $stats = [
             'leads_new' => q("SELECT COUNT(*) FROM tbh_leads WHERE status = 'new' AND type = 'booking_request'")->fetchColumn(),
             'msg_new' => q("SELECT COUNT(*) FROM tbh_leads WHERE read_at IS NULL AND type <> 'booking_request'")->fetchColumn(),
-            'leads_30' => q('SELECT COUNT(*) FROM tbh_leads WHERE created_at > NOW() - INTERVAL 30 DAY')->fetchColumn(),
+            'arrivals' => q("SELECT COUNT(*) FROM tbh_leads WHERE type = 'booking_request' AND status = 'won' AND checkin BETWEEN CURDATE() AND CURDATE() + INTERVAL 7 DAY")->fetchColumn(),
             'clicks' => q('SELECT COALESCE(SUM(clicks),0) FROM tbh_gsc_metrics WHERE `date` > CURDATE() - INTERVAL 28 DAY')->fetchColumn(),
             'impr' => q('SELECT COALESCE(SUM(impressions),0) FROM tbh_gsc_metrics WHERE `date` > CURDATE() - INTERVAL 28 DAY')->fetchColumn(),
         ];
@@ -152,7 +157,9 @@ final class Admin
         $score = Health::score($checks);
         $activity = q('SELECT a.action, a.entity, a.created_at, u.name FROM tbh_audit_log a LEFT JOIN tbh_users u ON u.id = a.user_id ORDER BY a.id DESC LIMIT 6')->fetchAll();
         $topQueries = q('SELECT query, SUM(clicks) c, SUM(impressions) i, ROUND(AVG(position),1) p FROM tbh_gsc_metrics WHERE `date` > CURDATE() - INTERVAL 28 DAY AND query <> "" GROUP BY query ORDER BY c DESC, i DESC LIMIT 10')->fetchAll();
-        render('dashboard', compact('u', 'stats', 'days', 'checks', 'score', 'activity', 'topQueries', 'period', 'visits', 'setup', 'ideas') + ['title' => 'Genel bakış']);
+        $recent = Auth::can('leads') ? q("SELECT * FROM tbh_leads WHERE type = 'booking_request' ORDER BY id DESC LIMIT 5")->fetchAll() : [];
+        $probe = isset($_GET['olc']) ? Health::probe() : null;
+        render('dashboard', compact('u', 'stats', 'days', 'checks', 'score', 'activity', 'topQueries', 'period', 'visits', 'setup', 'ideas', 'recent', 'probe') + ['title' => 'Genel bakış']);
     }
 
     private static function visitorsExport(string $format, string $period, array $d): never
@@ -184,12 +191,13 @@ final class Admin
     private static function health(): never
     {
         Auth::require('dashboard');
-        $checks = Health::checks();
         if (isset($_GET['indir'])) {
+            $checks = Health::checks();
             $levels = ['ok' => 'İyi', 'warn' => 'Dikkat', 'bad' => 'Sorun', 'later' => 'Sonra'];
             Export::send((string)$_GET['indir'], 'site-sagligi', 'Site sağlığı raporu', [['head' => ['Bölüm', 'Durum', 'Kontrol', 'Açıklama'], 'rows' => array_map(fn($c) => [$c['group'], $levels[$c['level']], $c['title'], $c['detail']], $checks)]]);
         }
-        render('health', ['title' => 'Site sağlığı', 'checks' => $checks, 'score' => Health::score($checks), 'probe' => isset($_GET['olc']) ? Health::probe() : null]);
+        // Rapor genel bakışın içindedir; eski adres oraya götürür
+        redirect('/admin/#saglik');
     }
 
     /** Title/description uzunluk ve eksik çeviri sorunları (SEO stüdyosu özeti). */
@@ -659,22 +667,6 @@ final class Admin
         render('ai', ['title' => 'Yapay zekâ görünürlüğü', 'list' => q('SELECT * FROM tbh_ai_visibility_checks ORDER BY checked_on DESC, id DESC LIMIT 200')->fetchAll(), 'trend' => $trend,
             'keywords' => q('SELECT k.*, (SELECT c.mentioned FROM tbh_ai_visibility_checks c WHERE c.query = k.query ORDER BY c.checked_on DESC, c.id DESC LIMIT 1) AS last FROM tbh_keywords k ORDER BY k.cluster, k.lang')->fetchAll(),
             'routes' => q('SELECT route_key FROM tbh_routes ORDER BY sort')->fetchAll(\PDO::FETCH_COLUMN)]);
-    }
-
-    private static function publish(bool $post): never
-    {
-        $u = Auth::require('publish');
-        if ($post && ($_POST['action'] ?? '') === 'migrate') {
-            if ($u['role'] === 'admin') { $done = Migrator::run(); audit('migrate', 'schema', null, null, $done); flash(count($done) . ' veritabanı güncellemesi uygulandı.'); }
-            else flash('Veritabanını yalnızca yönetici güncelleyebilir.', 'err');
-            redirect('/admin/yayinla');
-        }
-        if ($post) {
-            [$ok, $message] = Publish::notifySearchEngines();
-            flash($message, $ok ? 'ok' : 'err');
-            redirect('/admin/yayinla');
-        }
-        render('publish', ['title' => 'Yayın', 'built' => Publish::built(), 'changes' => Publish::pendingChanges(), 'pending' => Migrator::pending(), 'issues' => self::metaIssues()]);
     }
 
     private static function auditLog(): never

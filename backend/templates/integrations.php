@@ -1,5 +1,5 @@
 <h1>Bağlantılar</h1>
-<p class="muted">Ölçüm ve reklam araçlarınızı buradan bağlayın. Değişiklikler siteye bir sonraki <a href="/admin/yayinla">yayında</a> yansır. Ziyaretçi onay vermeden veri toplanmaz.</p>
+<p class="muted">Ölçüm ve reklam araçlarınızı buradan bağlayın. Değişiklikler siteye bir sonraki yayında yansır. Ziyaretçi onay vermeden veri toplanmaz.</p>
 <?php if (!$secretsReady): ?>
   <div class="flash warn">Gizli anahtar alanları şu an kapalı. Teknik destek ekibine iletin.</div>
 <?php endif ?>

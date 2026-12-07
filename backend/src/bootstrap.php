@@ -244,7 +244,7 @@ function download_menu(string $url, bool $small = false): string
     $sep = str_contains($url, '?') ? '&' : '?';
     $items = '';
     foreach (TBH\Export::FORMATS as $format => $label) $items .= '<a href="' . e($url . $sep . 'indir=' . $format) . '">' . e($label) . '</a>';
-    return '<details class="drop noprint"><summary class="btn ghost' . ($small ? ' sm' : '') . '">' . icon('download') . ' İndir</summary><div class="formats">' . $items . '</div></details>';
+    return '<details class="drop noprint"><summary class="btn ghost dl' . ($small ? ' sm' : '') . '" aria-label="İndir" title="İndir">' . icon('download') . ' İndir</summary><div class="formats">' . $items . '</div></details>';
 }
 
 function icon(string $name): string
