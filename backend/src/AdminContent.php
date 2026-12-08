@@ -265,40 +265,6 @@ final class AdminContent
         exit;
     }
 
-    public static function redirects(bool $post): never
-    {
-        Auth::require('redirects');
-        if ($post) {
-            if (!empty($_POST['delete'])) {
-                q('UPDATE tbh_redirects SET active = 0 WHERE id = ?', [(int)$_POST['delete']]);
-                audit('deactivate', 'redirect', (string)$_POST['delete']);
-                flash('Yönlendirme kapatıldı.');
-            } else {
-                $src = '/' . ltrim(trim((string)$_POST['source']), '/');
-                $target = trim((string)($_POST['target'] ?? '')) ?: null;
-                $code = (int)($_POST['code'] ?? 301);
-                if ($err = Redirects::validate($src, $target, $code)) flash($err, 'err');
-                else {
-                    q('INSERT INTO tbh_redirects (source, target, code, note) VALUES (?,?,?,?) ON DUPLICATE KEY UPDATE target = VALUES(target), code = VALUES(code), active = 1', [$src, $target, $code, mb_substr((string)($_POST['note'] ?? ''), 0, 255)]);
-                    q('DELETE FROM tbh_not_found_log WHERE path = ?', [$src]);
-                    audit('upsert', 'redirect', $src, null, compact('target', 'code'));
-                    flash('Yönlendirme kaydedildi ve hemen çalışmaya başladı.');
-                }
-            }
-            redirect('/admin/yonlendirmeler');
-        }
-        render('redirects', ['title' => 'Yönlendirmeler', 'list' => q('SELECT * FROM tbh_redirects ORDER BY active DESC, hits DESC, id DESC')->fetchAll(), 'prefill' => (string)($_GET['source'] ?? ''),
-            'targets' => array_merge(array_map(fn($k) => Labels::path($k), q('SELECT route_key FROM tbh_route_slugs WHERE lang = "tr" ORDER BY route_key')->fetchAll(\PDO::FETCH_COLUMN)),
-                array_map(fn($p) => SiteRepository::postUrl($p['lang'], $p['slug']), q("SELECT lang, slug FROM tbh_posts WHERE status = 'published' ORDER BY lang DESC, published_at DESC")->fetchAll()))]);
-    }
-
-    public static function notFound(bool $post): never
-    {
-        Auth::require('notfound');
-        if ($post && !empty($_POST['ignore'])) { q('DELETE FROM tbh_not_found_log WHERE path = ?', [$_POST['ignore']]); redirect('/admin/404'); }
-        render('notfound', ['title' => 'Bulunamayan sayfalar', 'list' => q('SELECT * FROM tbh_not_found_log ORDER BY hits DESC, last_seen DESC LIMIT 300')->fetchAll()]);
-    }
-
     public static function ai(bool $post): never
     {
         $u = Auth::require('ai');

@@ -1,6 +1,7 @@
 // llms.txt (llmstxt.org) üretici: içerik tek kaynaktan (site verisi) gelir, elle tutulmaz.
 import { settings as S, routes, languages, pathIn, absUrl, pageText, rooms, places, faqs, hotelAmenities, posts, postsEn, policies } from './data';
 import { occupancyLabel } from './rooms';
+import { intentLines } from './intents';
 
 export function llmsTxt(lang: string, full = false): string {
   const tr = lang === 'tr';
@@ -21,6 +22,7 @@ export function llmsTxt(lang: string, full = false): string {
   if (S.hms_booking_url) L.push(`- ${tr ? 'Direkt rezervasyon' : 'Direct booking'}: ${S.hms_booking_url}`);
   L.push('', tr ? '## Konum ve mesafeler' : '## Location and distances');
   for (const p of places.filter((p) => p.walk_min)) L.push(`- ${p[lang]}: ${p.walk_min} ${tr ? 'dk yürüme' : 'min walk'}`);
+  L.push(...intentLines(lang, full, (key) => { const p = pathIn(key, lang); return p ? absUrl(p) : null; }));
   L.push('', tr ? '## Sayfalar' : '## Pages');
   for (const r of routes) {
     const p = pathIn(r.key, lang);

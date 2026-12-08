@@ -44,9 +44,6 @@ final class Health
             $add('Veri bağlantıları', $c ? 'warn' : 'ok', $title, $c ? sprintf($text, $c) : 'Bağlantılar tutarlı.', $link, 'Aç');
         }
 
-        $c = $n('SELECT COUNT(*) FROM tbh_not_found_log WHERE last_seen > NOW() - INTERVAL 7 DAY');
-        $add('Ziyaretçi deneyimi', $c > 20 ? 'bad' : ($c ? 'warn' : 'ok'), 'Bulunamayan sayfalar (7 gün)', $c ? "$c farklı adres açılamadı." : 'Kırık adres kaydı yok.', '/admin/404', 'Listeyi aç');
-
         foreach (['talepler' => ["= 'booking_request'", 'Bekleyen rezervasyonlar', 'talep'], 'mesajlar' => ["<> 'booking_request' AND read_at IS NULL", 'Okunmamış mesajlar', 'mesaj']] as $box => [$type, $label, $noun]) {
             $pending = $box === 'talepler' ? "status = 'new' AND" : '';
             $c = $n("SELECT COUNT(*) FROM tbh_leads WHERE $pending type $type AND created_at < NOW() - INTERVAL 24 HOUR");

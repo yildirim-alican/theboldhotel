@@ -3,7 +3,7 @@ use TBH\Auth;
 $u = Auth::user();
 // Menü: başlık => sekmeler [adres, etiket, modül]. Başlık, yetki olan ilk sekmeye gider; diğerleri sayfanın üstünde sekme olur.
 $menu = [
-    'Genel' => [['/admin/', 'Genel bakış', 'dashboard'], ['/admin/404', 'Bulunamayan sayfalar', 'notfound'], ['/admin/yonlendirmeler', 'Yönlendirmeler', 'redirects'], ['/admin/ai-gorunurluk', 'Arama ve yapay zekâ', 'ai']],
+    'Genel' => [['/admin/', 'Genel bakış', 'dashboard'], ['/admin/ai-gorunurluk', 'Arama ve yapay zekâ', 'ai']],
     'Rezervasyonlar' => [['/admin/talepler', 'Rezervasyonlar', 'leads']],
     'Mesajlar' => [['/admin/mesajlar', 'Mesajlar', 'leads']],
     'Site içeriği' => [['/admin/sayfalar', 'Sayfalar', 'pages'], ['/admin/anasayfa', 'Ana sayfa', 'pages'], ['/admin/yapi', 'Menü', 'pages'], ['/admin/sss', 'Sık sorulanlar', 'pages'], ['/admin/medya', 'Görseller', 'media'], ['/admin/mekanlar', 'İstanbul rehberi', 'landmarks'], ['/admin/noktalar', 'Yakın noktalar', 'places']],

@@ -2,7 +2,7 @@
 // otelin kendi yorumları aggregateRating olarak işaretlenmez (Google "self-serving" kuralı).
 import {
   settings as S, absUrl, pathFor, rooms, amenities, hotelAmenities, media, languages,
-  breadcrumb, faqsFor, routeByKey, pageText,
+  breadcrumb, faqsFor, routeByKey, pageText, places, shows,
 } from './data';
 import { faqOf } from './content';
 
@@ -112,6 +112,12 @@ export function graphFor(key: string, lang: string) {
     { '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: breadcrumb(key, lang).map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: absUrl(b.url) })) },
   ];
   if (r.template === 'room') g.push(roomNode(r.room!, lang));
+  if (r.template === 'location' && shows('location.walk')) {
+    const near = places.filter((p) => p.walk_min).sort((a, b) => a.walk_min - b.walk_min);
+    g.push({ '@type': 'ItemList', '@id': url + '#nearby', name: lang === 'tr' ? 'Otele yürüme mesafesindeki noktalar' : 'Places within walking distance of the hotel',
+      itemListElement: near.map((p, i) => ({ '@type': 'ListItem', position: i + 1,
+        item: { '@type': p.type, name: p[lang], description: lang === 'tr' ? `Otelden yaklaşık ${p.walk_min} dakika yürüme` : `About ${p.walk_min} minutes on foot from the hotel` } })) });
+  }
   const fq = faqsFor(key);
   if (fq.length) g.push({ '@type': 'FAQPage', '@id': url + '#faq', url, inLanguage: lang, isPartOf: { '@id': url + '#webpage' }, mainEntity: fq.map((f) => ({ '@type': 'Question', name: f[lang].q, acceptedAnswer: { '@type': 'Answer', text: f[lang].a } })) });
   return { '@context': 'https://schema.org', '@graph': g };

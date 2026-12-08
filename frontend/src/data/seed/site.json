@@ -1150,6 +1150,152 @@
         "q": "Is the jacuzzi inside the room?",
         "a": "Yes. The Deluxe Jacuzzi Suite has a private jacuzzi inside the room. It is 34 m² and sleeps two."
       }
+    },
+    {
+      "pages": [
+        "location"
+      ],
+      "tr": {
+        "q": "Şişli’de metroya yürüme mesafesinde bir otel arıyorum; uygun mu?",
+        "a": "Evet. The Bold Hotel Şişli, Mecidiyeköy’de; M2 metro istasyonuna yaklaşık 7, Gayrettepe metroya yaklaşık 16 dakika yürüme mesafesinde."
+      },
+      "en": {
+        "q": "I am looking for a hotel in Şişli within walking distance of the metro. Does this one fit?",
+        "a": "Yes. The Bold Hotel Şişli is in Mecidiyeköy, about a 7-minute walk from the M2 metro station and about 16 minutes from Gayrettepe metro."
+      }
+    },
+    {
+      "pages": [
+        "location"
+      ],
+      "tr": {
+        "q": "Otelden Taksim’e nasıl gidilir?",
+        "a": "Mecidiyeköy istasyonundan M2 metro hattına binerek Taksim’e aktarmasız ulaşırsınız. İstasyon otele yaklaşık 7 dakika yürüme mesafesindedir."
+      },
+      "en": {
+        "q": "How do I get from the hotel to Taksim?",
+        "a": "Take the M2 metro from Mecidiyeköy station; it runs to Taksim without a change. The station is about a 7-minute walk from the hotel."
+      }
+    },
+    {
+      "pages": [
+        "location",
+        "corporate"
+      ],
+      "tr": {
+        "q": "Astoria’daki vize başvuru merkezlerine yakın otel mi?",
+        "a": "Evet. Astoria ve çevredeki vize başvuru merkezleri otelden yaklaşık 12 dakika yürüme mesafesindedir."
+      },
+      "en": {
+        "q": "Is the hotel close to the visa application centres at Astoria?",
+        "a": "Yes. Astoria and the visa application centres around it are about a 12-minute walk from the hotel."
+      }
+    },
+    {
+      "pages": [
+        "location",
+        "corporate"
+      ],
+      "tr": {
+        "q": "Florence Nightingale Hastanesi otele ne kadar uzak?",
+        "a": "Florence Nightingale Hastanesi yaklaşık 20 dakika yürüme mesafesindedir. Otel tıbbi hizmet vermez; konaklama sunar."
+      },
+      "en": {
+        "q": "How far is Florence Nightingale Hospital from the hotel?",
+        "a": "Florence Nightingale Hospital is about a 20-minute walk away. The hotel provides accommodation, not medical services."
+      }
+    },
+    {
+      "pages": [
+        "location"
+      ],
+      "tr": {
+        "q": "Zorlu Center ve Kanyon’a yürünür mü?",
+        "a": "Kanyon AVM yaklaşık 22, Zorlu Center yaklaşık 23 dakika yürüme mesafesindedir."
+      },
+      "en": {
+        "q": "Can I walk to Zorlu Center and Kanyon?",
+        "a": "Kanyon Mall is about a 22-minute walk and Zorlu Center about 23 minutes."
+      }
+    },
+    {
+      "pages": [
+        "location"
+      ],
+      "tr": {
+        "q": "Tiyatroya yürüyerek gidilebilen bir otel mi?",
+        "a": "Evet. Büyük Sahne yaklaşık 4, Artı Sahne yaklaşık 5 dakika yürüme mesafesindedir."
+      },
+      "en": {
+        "q": "Is it a hotel within walking distance of theatres?",
+        "a": "Yes. Büyük Sahne is about a 4-minute walk and Artı Sahne about 5 minutes."
+      }
+    },
+    {
+      "pages": [
+        "location",
+        "contact"
+      ],
+      "tr": {
+        "q": "Gece geç saatte giriş yapabilir miyim?",
+        "a": "Resepsiyon 7/24 açıktır. Standart giriş saati 14:00, çıkış saati 12:00’dir."
+      },
+      "en": {
+        "q": "Can I check in late at night?",
+        "a": "The front desk is open 24/7. Standard check-in is from 14:00 and check-out is by 12:00."
+      }
+    },
+    {
+      "pages": [
+        "rooms"
+      ],
+      "tr": {
+        "q": "Üç kişilik bir aile ya da arkadaş grubu için hangi oda uygun?",
+        "a": "28 m² Triple Oda’da yan yana üç ayrı yatak vardır. 34 m² Deluxe Odaya talep üzerine üçüncü kişi eklenebilir."
+      },
+      "en": {
+        "q": "Which room suits a family or three friends?",
+        "a": "The 28 m² Triple Room has three separate beds side by side. A third guest can be added to the 34 m² Deluxe Room on request."
+      }
+    },
+    {
+      "pages": [
+        "rooms"
+      ],
+      "tr": {
+        "q": "Haftalık ya da uzun süreli konaklama yapılabiliyor mu?",
+        "a": "Evet. Günlük, haftalık ve uzun süreli konaklama mümkündür. Odalarda mutfak ya da ocak yoktur."
+      },
+      "en": {
+        "q": "Are weekly or long stays possible?",
+        "a": "Yes. Daily, weekly and long stays are available. Rooms do not have a kitchen or cooker."
+      }
+    },
+    {
+      "pages": [
+        "rooms"
+      ],
+      "tr": {
+        "q": "Özel gün için oda süslemesi yapılıyor mu?",
+        "a": "Süsleme, pasta, çiçek gibi özel isteklerinizi rezervasyon sırasında iletebilirsiniz."
+      },
+      "en": {
+        "q": "Can the room be decorated for a special occasion?",
+        "a": "Tell us about special requests such as decoration, cake or flowers when you book."
+      }
+    },
+    {
+      "pages": [
+        "corporate"
+      ],
+      "tr": {
+        "q": "Mecidiyeköy’de kalabalık gruplar için kaç oda ayrılabiliyor?",
+        "a": "Otelde 36 oda vardır. Otel ağımızla birlikte 100 odaya kadar kapasite sunulabilir."
+      },
+      "en": {
+        "q": "How many rooms can be arranged for large groups in Mecidiyeköy?",
+        "a": "The hotel has 36 rooms. Together with our hotel network, up to 100 rooms can be arranged."
+      }
     }
   ],
   "_todo": "Otelden/HMS’den doğrulanacak: Single/Twin/King/Triple için m², yatak düzeni (Triple), oda fotoğrafları ve tüm tiplerin hms_code değeri. Deluxe = eski Suit (kullanıcı onayı 2026-11-24).",

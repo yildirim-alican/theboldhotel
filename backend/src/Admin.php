@@ -47,8 +47,6 @@ final class Admin
             'rezervasyon' => Structure::reservationScreen($post),
             'medya' => AdminContent::media($post),
             'medya/dosya' => AdminContent::mediaFile(),
-            'yonlendirmeler' => AdminContent::redirects($post),
-            '404' => AdminContent::notFound($post),
             'talepler', 'mesajlar' => Leads::screen($p, $post),
             'ai-gorunurluk' => AdminContent::ai($post),
             'blog', 'kampanyalar' => Posts::screen($post),
