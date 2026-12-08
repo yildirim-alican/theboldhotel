@@ -144,7 +144,7 @@ ${ul('4207 sayılı Kanun’daki tütün kullanımı kısıtlamalarına uyulur.'
 <h3>Bilgilerin niteliği</h3>
 <p>Sitedeki bilgiler genel bilgilendirme amaçlıdır ve güncellenebilir. Yürüme ve ulaşım süreleri tahminidir. Blog yazılarındaki üçüncü taraf mekân, etkinlik ve ulaşım bilgilerini gitmeden önce ilgili kurumdan doğrulayın. Otel tıbbi hizmet, hukuk ya da vize danışmanlığı vermez.</p>
 <h3>Fikri haklar</h3>
-<p>Metin, tasarım, logo ve otele ait görseller izinsiz kopyalanamaz ve ticari amaçla kullanılamaz. Üçüncü kişilere ait görseller kendi lisans koşullarına tabidir.</p>
+<p>Otele ait logo, görsel, metin ve diğer içerikler, kaynak olarak “${S.hotel_name}” gösterilmesi ve mümkünse bu siteye bağlantı verilmesi şartıyla kullanılabilir. Logo ve görseller değiştirilemez; otelle ortaklık, temsilcilik ya da onay izlenimi veren, yanıltıcı veya itibar zedeleyici biçimde kullanılamaz. Üçüncü kişilere ait görseller ve markalar bu iznin dışındadır ve kendi lisans koşullarına tabidir. Otel, koşullara uymayan kullanımın durdurulmasını isteyebilir.</p>
 <h3>Yasak kullanımlar</h3>
 ${ul('Başkasının bilgileriyle ya da gerçek dışı talep göndermek.', 'Siteyi, formları ya da altyapıyı bozacak, yetkisiz erişim sağlayacak girişimlerde bulunmak.', 'Otomatik yollarla toplu talep göndermek.')}
 <h3>Dış bağlantılar ve kesintiler</h3>
@@ -194,7 +194,7 @@ ${ul('Smoking restrictions under Law No. 4207 apply.', 'A stay may be ended, wit
 <h3>Nature of the information</h3>
 <p>Information on this site is general and may be updated. Walking and travel times are estimates. Check third-party venue, event and transport details in blog articles with the provider before you go. The hotel does not provide medical services, legal or visa advice.</p>
 <h3>Intellectual property</h3>
-<p>Text, design, logo and the hotel’s images may not be copied or used commercially without permission. Third-party images remain under their own licences.</p>
+<p>The hotel’s logo, images, text and other content may be used provided that “${S.hotel_name}” is credited as the source, with a link to this site where possible. The logo and images may not be altered, or used in a way that suggests partnership, agency or endorsement, or that is misleading or damaging to the hotel’s reputation. Third-party images and trademarks are not covered and remain under their own licences. The hotel may require any use that breaks these conditions to stop.</p>
 <h3>Prohibited use</h3>
 ${ul('Sending false requests or using another person’s details.', 'Attempting to disrupt or gain unauthorised access to the site, forms or infrastructure.', 'Sending bulk requests by automated means.')}
 <h3>External links and interruptions</h3>
