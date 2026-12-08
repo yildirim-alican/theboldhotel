@@ -1,7 +1,7 @@
 ---
 // Kurumsal politikalar (eski /uncategorized/<slug>/ → 301 → /politikalar/<slug>/). Metin resmi belge olduğu için aynen korunur.
 import Base, { type PageMeta } from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
+import DocPage from '../../components/DocPage.astro';
 import { policies, pathFor } from '../../lib/data';
 import { simplePageGraph } from '../../lib/schema';
 
@@ -14,25 +14,8 @@ const description = `The Bold Hotel Şişli ${policy.title.toLocaleLowerCase('tr
 const crumbs = [{ name: 'Ana sayfa', url: '/' }, { name: 'Kurumsal', url: pathFor('corporate', lang) }, { name: policy.title, url: policy.url }];
 const page: PageMeta = { title, description, path: policy.url, alternates: { tr: policy.url }, crumbs,
   graph: simplePageGraph('WebPage', policy.url, policy.title, description, crumbs, lang) };
-const others = policies.filter((p) => p.slug !== policy.slug);
+const tabs = policies.map((p) => ({ href: p.url, label: p.title, current: p.slug === policy.slug }));
 ---
 <Base routeKey="policy" lang={lang} page={page}>
-  <PageHero title={policy.title} lang={lang} />
-  <section class="sec sec--tight on-stone" aria-label="Politika metni">
-    <div class="wrap pol-grid">
-      <article class="prose" set:html={policy.body} />
-      <aside class="panel on-marble">
-        <span class="eyebrow">Diğer politikalar</span>
-        <ul class="pol-links" role="list">{others.map((o) => <li><a href={o.url}><span>{o.title}</span><span aria-hidden="true">→</span></a></li>)}</ul>
-        <a class="btn btn--outline" href={pathFor('corporate', lang)}>Kurumsal</a>
-      </aside>
-    </div>
-  </section>
+  <DocPage title={policy.title} body={policy.body} lang={lang} updated={policy.modified} tabs={tabs} tabsLabel="Politikalar" />
 </Base>
-<style>
-  .pol-grid { display: grid; gap: var(--space-7); }
-  @media (min-width: 1000px) { .pol-grid { grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr); align-items: start; } }
-  .pol-links { inline-size: 100%; display: grid; gap: var(--space-2); }
-  .pol-links a { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-5); border-radius: var(--r-card); background: var(--marble-high); text-decoration: none; font-family: var(--font-display); font-size: var(--t-4); font-weight: 600; }
-  @media (hover: hover) and (pointer: fine) { .pol-links a:hover { text-decoration: underline; } }
-</style>
