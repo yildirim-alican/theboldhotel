@@ -67,6 +67,8 @@ RewriteRule ^(.*)$ /$1/ [R=301,L]
     Header always set Cache-Control "no-store"
     Header always set X-Robots-Tag "noindex, nofollow"
   </If>
+  # PHP bu başlığı "onsuccess" tablosuna yazar; yalnızca "always" silmek yetmez
+  Header unset X-Powered-By
   Header always unset X-Powered-By
 </IfModule>
 

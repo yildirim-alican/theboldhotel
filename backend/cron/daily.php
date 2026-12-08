@@ -15,12 +15,27 @@ try {
 $dir = env('BACKUP_DIR', TBH_ROOT . '/../tbh-backups');
 if (!is_dir($dir)) @mkdir($dir, 0750, true);
 $file = "$dir/db-" . date('Ymd-His') . '.sql.gz';
-$cmd = sprintf('mysqldump --single-transaction --default-character-set=utf8mb4 -h%s -P%s -u%s %s | gzip > %s',
-    escapeshellarg(env('DB_HOST', '127.0.0.1')), escapeshellarg(env('DB_PORT', '3306')), escapeshellarg(env('DB_USER', 'root')), escapeshellarg(env('DB_NAME', 'theboldhotel')), escapeshellarg($file));
+$sql = "$file.tmp";
+// Döküm önce dosyaya yazılır: boru hattında (| gzip) mysqldump hatası görünmez ve boş yedek "alındı" sayılırdı
+$cmd = sprintf('mysqldump --single-transaction --no-tablespaces --default-character-set=utf8mb4 -h%s -P%s -u%s --result-file=%s %s',
+    escapeshellarg(env('DB_HOST', '127.0.0.1')), escapeshellarg(env('DB_PORT', '3306')), escapeshellarg(env('DB_USER', 'root')), escapeshellarg($sql), escapeshellarg(env('DB_NAME', 'theboldhotel')));
 putenv('MYSQL_PWD=' . env('DB_PASS', ''));
+$old_umask = umask(0077);   // yedek yalnızca sahibi tarafından okunur
 exec($cmd, $o, $code);
-if (is_file($file)) @chmod($file, 0600);   // yedek yalnızca sahibi tarafından okunur
-$log($code === 0 ? "Yedek: $file" : "Yedek alınamadı (kod $code) — hosting panelinin yedek özelliğini kullanın.");
+$done = $code === 0 && is_file($sql) && filesize($sql) > 0 && ($gz = gzopen($file, 'wb9')) !== false;
+if ($done) {
+    $in = fopen($sql, 'rb');
+    while (!feof($in)) gzwrite($gz, (string)fread($in, 1 << 20));
+    fclose($in);
+    gzclose($gz);
+}
+if (is_file($sql)) unlink($sql);
+umask($old_umask);
+if ($done) $log("Yedek: $file");
+else {
+    $log("Yedek alınamadı (kod $code) — hosting panelinin yedek özelliğini kullanın.");
+    if ($to = env('SECURITY_ALERT_TO')) { try { TBH\Mailer::send((string)$to, '[The Bold Hotel] Veritabanı yedeği alınamadı', "Günlük yedek başarısız oldu (kod $code). Sunucudaki cron günlüğüne bakın."); } catch (Throwable $e) { $log('Uyarı e-postası gönderilemedi: ' . $e->getMessage()); } }
+}
 foreach (glob("$dir/db-*.sql.gz") as $old) if (filemtime($old) < strtotime('-30 days')) unlink($old);
 
 // Panelden yüklenen fotoğraflar yedek klasörüne kopyalanır

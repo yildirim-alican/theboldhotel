@@ -89,7 +89,8 @@ if (setup) {
     } catch (e) { fail(`veritabanı dökümü alınamadı. ${String(e.stderr || e.message).slice(0, 300)}`); }
   };
   fs.writeFileSync(path.join(out, 'veritabani.sql'), Buffer.concat([
-    dump(['--no-data', 'theboldhotel']),
+    // Yerel sayaçlar taşınmaz: canlıda ilk talep 1 numaradan başlar (veri aktarımı sayacı kendisi ilerletir)
+    Buffer.from(dump(['--no-data', 'theboldhotel']).toString('utf8').replace(/ AUTO_INCREMENT=\d+/g, '')),
     dump(['--no-create-info', ...skip.map((t) => `--ignore-table=theboldhotel.tbh_${t}`), 'theboldhotel']),
   ]));
 }
@@ -104,7 +105,7 @@ const steps = preview
     'tbh-backend klasörünü public_html ile YAN YANA (web kökünün dışına) yükleyin; sunucudaki .env ve storage silinmez.',
     'public_html klasörünün içindekileri sunucudaki public_html içine yükleyin (gizli .htaccess dosyası dahil).',
     ...(setup
-      ? ['https://www.theboldhotel.com/admin/kurulum adresinde .env içindeki SETUP_KEY ile ilk yöneticiyi oluşturun.', 'cPanel > Cron: 15 4 * * * php ~/tbh-backend/cron/daily.php']
+      ? ['https://www.theboldhotel.com/admin/kurulum adresinde .env içindeki SETUP_KEY ile ilk yöneticiyi oluşturun.', 'cPanel > Cron: 15 4 * * * php ~/tbh-backend/cron/daily.php  (yedek ve temizlik)', 'cPanel > Cron: * * * * * php ~/tbh-backend/cron/channels.php  (HMS bağlanınca: iletilemeyen talepleri yeniden gönderir)']
       : ['Panele girin; veritabanı güncellemesi istenirse "Veritabanını güncelle" düğmesine basın.']),
   ];
 fs.writeFileSync(path.join(out, 'OKU.txt'), `The Bold Hotel — yayın paketi ${name}\nİçerik kaynağı: ${panel}\n\n${steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n`);

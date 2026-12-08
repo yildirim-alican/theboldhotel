@@ -17,8 +17,11 @@ final class Api
         $ip = client_ip();
         if (!rate_limit('lead:' . $ip, 5, 600)) json_out(['error' => 'rate_limited'], 429);
 
-        $in = json_decode(file_get_contents('php://input') ?: '[]', true);
+        $body = file_get_contents('php://input', false, null, 0, 16385) ?: '[]';
+        if (strlen($body) > 16384) json_out(['error' => 'too_large'], 413);
+        $in = json_decode($body, true);
         if (!is_array($in)) json_out(['error' => 'invalid'], 400);
+        $in = array_filter($in, 'is_scalar');   // dizi ya da nesne gelen alan yok sayılır
         if (!empty($in['website'])) json_out(['ok' => true]); // honeypot: botlara başarı gibi görün
         $str = fn(string $k, int $max = 190) => mb_substr(trim((string)($in[$k] ?? '')), 0, $max);
         $type = $str('type', 30);
