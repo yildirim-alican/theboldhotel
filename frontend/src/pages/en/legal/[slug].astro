@@ -1,0 +1,6 @@
+---
+import Legal from '../../../templates/Legal.astro';
+import { legalPages } from '../../../data/legal';
+export const getStaticPaths = () => legalPages.map((page) => ({ params: { slug: page.en.slug }, props: { page } }));
+---
+<Legal page={Astro.props.page} lang="en" />

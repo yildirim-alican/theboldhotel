@@ -8,6 +8,7 @@ import { pageText, pathFor, settings as S, faqsFor, shows } from '../lib/data';
 import { t } from '../i18n/ui';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('contact', lang);
+const tr = lang === 'tr';
 const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t(lang, 'common.helloIWouldLike'))}`;
 const channels = [
   { k: t(lang, 'common.phone'), v: S.phone_display, href: `tel:${S.phone}`, track: 'click_call', icon: 'phone' as const },
@@ -19,37 +20,57 @@ const channels = [
   <button type="button" class="btn btn--filled btn--arrow" data-open-booking data-loc="contact_hero">{t(lang, 'cta.check')}</button>
 </PageHero>
 
-{shows('contact.channels') && (
-<section class="sec sec--tight on-stone" aria-label={t(lang, 'contact.waysToReachUs')}>
-  <div class="wrap bento">
-    {channels.map((c) => (
-      <a class="stat ch" href={c.href} target={c.ext ? '_blank' : undefined} rel={c.ext ? 'noopener' : undefined} data-track={c.track} data-loc="contact">
-        <BrandIcon name={c.icon} class="ch__i" />
-        <span class="eyebrow">{c.k}</span>
-        <span class="ch__v">{c.v}</span>
-      </a>
-    ))}
+<section class="sec sec--tight on-stone-low" aria-label={t(lang, 'common.contactForm')}>
+  <div class:list={['wrap', 'ct', { 'ct--solo': !shows('contact.channels') }]}>
+    {shows('contact.channels') && (
+    <div class="ct__info on-marble" role="group" aria-label={t(lang, 'contact.waysToReachUs')}>
+      <h2 class="title-md">{t(lang, 'contact.waysToReachUs')}</h2>
+      <ul class="ct__list" role="list">
+        {channels.map((c) => (
+          <li><a class="ct__ch" href={c.href} target={c.ext ? '_blank' : undefined} rel={c.ext ? 'noopener' : undefined} data-track={c.track} data-loc="contact">
+            <span class="ct__i"><BrandIcon name={c.icon} /></span>
+            <span class="ct__k">{c.k}</span>
+            <span class="ct__v">{c.v}</span>
+          </a></li>
+        ))}
+      </ul>
+      <dl class="ct__facts">
+        <div><dt>{t(lang, 'footer.address')}</dt><dd>{S.street}, {S.postal_code} {S.district}, {S.city}</dd></div>
+        <div><dt>{tr ? 'Resepsiyon' : 'Reception'}</dt><dd>{tr ? '7/24 açık' : 'Open 24/7'}</dd></div>
+        <div><dt>{t(lang, 'common.checkIn')} / {t(lang, 'common.checkOut')}</dt><dd>14:00 / 12:00</dd></div>
+      </dl>
+    </div>
+    )}
+    <div class="ct__form">
+      <h2 class="title-md">{t(lang, 'contact.howCanWeHelp')}</h2>
+      <p class="ct__note">{tr ? 'Tüm alanlar zorunludur.' : 'All fields are required.'}</p>
+      <LeadForm lang={lang} type="contact" />
+    </div>
   </div>
+</section>
+
+{shows('contact.map') && (
+<section class="sec sec--tight on-stone" aria-label={t(lang, 'map.title')}>
+  <div class="wrap"><MapFacade lang={lang} compact /></div>
 </section>
 )}
 
-<section class="sec sec--tight on-stone-low" aria-label={t(lang, 'common.contactForm')}>
-  <div class="wrap split split--even">
-    <div class="stack" style="--stack: var(--space-5)">
-      <h2 class="title-md">{t(lang, 'contact.howCanWeHelp')}</h2>
-      <LeadForm lang={lang} type="contact" />
-    </div>
-    {shows('contact.map') && (
-    <MapFacade lang={lang} compact />
-    )}
-  </div>
-</section>
-
 {faqsFor(routeKey).length > 0 && <div class="sec on-stone"><div class="wrap"><FAQ routeKey={routeKey} lang={lang} /></div></div>}
 <style>
-  .ch__i { --bi: 1.6rem; color: var(--ink); }
-  .ch { text-decoration: none; align-items: center; text-align: center; gap: var(--space-2); }
-  .ch__v { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; transition: text-decoration-color var(--d-2); }
-  @media (hover: hover) and (pointer: fine) { .ch:hover .ch__v { text-decoration-color: var(--gold); } }
-  .ch__v { font-family: var(--font-display); font-size: var(--t-4); font-weight: 650; overflow-wrap: anywhere; }
+  .ct { display: grid; gap: var(--space-4); align-items: stretch; }
+  .ct > * { min-inline-size: 0; }
+  @media (min-width: 960px) { .ct { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .ct--solo { grid-template-columns: minmax(0, 1fr); } }
+  .ct__info, .ct__form { border-radius: var(--r-panel); padding: clamp(var(--space-5), 4vw, var(--space-7)); display: flex; flex-direction: column; gap: var(--space-5); }
+  .ct__info { background: var(--marble); }
+  .ct__form { background: var(--paper); border: 1px solid var(--line); }
+  .ct__note { margin: calc(var(--space-3) * -1) 0 0; font-size: var(--t-1); color: var(--ink-muted); }
+  .ct__list { display: grid; gap: var(--space-3); }
+  .ct__ch { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-4); align-items: center; padding: var(--space-3) var(--space-4); border-radius: var(--r-card); background: var(--marble-high); text-decoration: none; }
+  .ct__i { grid-row: span 2; display: grid; place-items: center; --bi: 1.4rem; color: var(--gold-bright); }
+  .ct__k { font-size: var(--t-1); color: var(--on-marble-muted); }
+  .ct__v { font-family: var(--font-display); font-size: var(--t-4); font-weight: 650; overflow-wrap: anywhere; }
+  @media (hover: hover) and (pointer: fine) { .ct__ch:hover .ct__v { text-decoration: underline; text-underline-offset: 0.2em; } }
+  .ct__facts { margin: auto 0 0; display: grid; gap: var(--space-3); padding-block-start: var(--space-5); border-block-start: 1px solid color-mix(in srgb, currentColor 18%, transparent); font-size: var(--t-2); }
+  .ct__facts dt { font-size: var(--t-1); color: var(--on-marble-muted); }
+  .ct__facts dd { margin: 0; font-weight: 600; }
 </style>

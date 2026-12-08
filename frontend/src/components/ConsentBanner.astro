@@ -1,21 +1,23 @@
 ---
 import { t } from '../i18n/ui';
+import { legalPath } from '../data/legal';
 const { lang } = Astro.props as { lang: string };
 const tx = lang === 'tr'
   ? { text: 'Sitemizi geliştirmek ve ölçümleme yapmak için çerezleri kullanırız. Analitik ve reklam çerezleri yalnızca onayınızla çalışır.', accept: 'Kabul et', reject: 'Reddet', analytics: 'Sadece analitik' }
   : { text: 'We use cookies to improve our site and measure performance. Analytics and advertising cookies run only with your consent.', accept: 'Accept all', reject: 'Reject', analytics: 'Analytics only' };
 ---
 <div class="consent on-marble" role="dialog" aria-live="polite" aria-label={t(lang, 'consentbanner.cookiePreferences')} data-consent hidden>
-  <p>{tx.text}</p>
+  <p>{tx.text} <a href={legalPath('cookies', lang)}>{lang === 'tr' ? 'Çerez Politikası' : 'Cookie Policy'}</a></p>
   <div class="consent-actions">
     <button class="btn btn--sm btn--outline" type="button" data-consent-choice="reject">{tx.reject}</button>
     <button class="btn btn--sm btn--outline" type="button" data-consent-choice="analytics">{tx.analytics}</button>
-    <button class="btn btn--sm btn--filled" type="button" data-consent-choice="all">{tx.accept}</button>
+    <button class="btn btn--sm btn--outline" type="button" data-consent-choice="all">{tx.accept}</button>
   </div>
 </div>
 <style>
   .consent { position: fixed; z-index: 60; inset-inline: var(--space-4); bottom: 5.5rem; max-inline-size: 32rem; margin-inline: auto; padding: var(--space-5); border-radius: var(--r-card); background: var(--glass-dark); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow-dark); font-size: var(--t-2); display: grid; gap: var(--space-4); }
   .consent[hidden] { display: none; }
+  .consent a { color: inherit; text-decoration: underline; }
   .consent-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   /* Dar ekranda bant kısa kalır: üç seçim tek satırda */
   @media (max-width: 479px) {

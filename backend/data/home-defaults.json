@@ -47,5 +47,5 @@
     "faq": { "title": "Frequently asked questions" },
     "contact": { "title": "Contact", "text": "Our front desk is open at every hour for questions and bookings.", "link": "Contact page" }
   },
-  "opts": { "rooms_hidden": [], "places_hidden": ["mayadroom"], "facilities_photo": "dis-cephe-aksam-01", "blog_count": 3, "hero_mode": "video", "hero_clips": null, "hero_videos": "", "hero_photos": ["dis-cephe-aksam-01"] }
+  "opts": { "rooms_hidden": [], "places_hidden": ["mayadroom"], "facilities_photo": "dis-cephe-aksam-01", "blog_count": 4, "hero_mode": "video", "hero_clips": null, "hero_videos": "", "hero_photos": ["dis-cephe-aksam-01"] }
 }

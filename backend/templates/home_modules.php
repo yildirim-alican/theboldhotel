@@ -46,7 +46,7 @@
             <a class="btn sm ghost" href="/admin/mekanlar"><?= icon('edit') ?> İstanbul rehberi</a>
           <?php elseif ($key === 'blog'): ?>
             <label for="blog_count">Gösterilecek yazı sayısı</label>
-            <select id="blog_count" name="blog_count" <?= $off ?>><?php foreach ([3, 6] as $n): ?><option value="<?= $n ?>" <?= (int)$opts['blog_count'] === $n ? 'selected' : '' ?>><?= $n ?> yazı</option><?php endforeach ?></select>
+            <select id="blog_count" name="blog_count" <?= $off ?>><?php foreach ([4, 8] as $n): ?><option value="<?= $n ?>" <?= (int)$opts['blog_count'] === $n ? 'selected' : '' ?>><?= $n ?> yazı</option><?php endforeach ?></select>
             <h3>Öne çıkan yazılar</h3><p class="hint">En çok 6 yazı. Seçtikleriniz önce gelir, kalan yer en yeni yazılarla dolar.</p>
             <input type="search" class="search" placeholder="Yazı ara" aria-label="Yazı ara" data-filter="#picklist label">
             <div class="scrolllist" id="picklist"><?php $sorted = $posts; usort($sorted, fn($a, $b) => (int)in_array($b['slug'], $picks, true) <=> (int)in_array($a['slug'], $picks, true)); foreach ($sorted as $p): ?><label class="check"><input type="checkbox" name="picks[]" value="<?= e($p['slug']) ?>" <?= in_array($p['slug'], $picks, true) ? 'checked' : '' ?> <?= $off ?>> <?= e($p['title']) ?></label><?php endforeach ?></div>

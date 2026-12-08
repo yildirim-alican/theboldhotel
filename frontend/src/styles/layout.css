@@ -22,7 +22,6 @@
     .split { grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); gap: calc(var(--sec) / 2); }
     .split--rev { grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr); }
     .split--rev > :first-child { order: 2; }
-    .split--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   }
 
   /* Simetrik modül ızgarası: sütun sayısı genişliğe göre kendiliğinden (1 · 2 · 3 · 4) */

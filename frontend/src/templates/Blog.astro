@@ -23,7 +23,7 @@ const chips = [['all', t(lang, 'blog.all')], ['campaign', t(lang, 'blog.offers')
         : <p class="muted">{list.length} {t(lang, 'blog.articles2')}</p>}
     </div>
     {lead && <PostCard post={lead} lang={lang} variant="feature" eager level="h2" />}
-    <div class="grid-cards blog-grid">{rest.map((p) => <PostCard post={p} lang={lang} level="h2" />)}</div>
+    <div class="grid-cards grid-cards--4 blog-grid">{rest.map((p) => <PostCard post={p} lang={lang} level="h2" />)}</div>
     {!hasCampaign && <p class="muted camp-note">{t(lang, 'blog.newYearHoneymoonAnd')}</p>}
   </div>
 </section>

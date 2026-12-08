@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import './booking-flow.css';
 import { today, addDays, showDay } from '../lib/local-date';
+import { LEGAL_UPDATED as NOTICE_VERSION } from '../data/legal-version';
 
 type Room = { id: string; name: string; capacity: number; facts: string[] };
 type Result = { id: string; name: string; fits: boolean; capacity: number; status: 'available' | 'sold_out' | 'unknown' | 'unmapped'; left: number | null; total: number | null; currency: string | null; booking_url: string | null };
@@ -16,7 +17,8 @@ const L: Record<string, Record<string, string>> = {
     altTitle: '{room} seçtiğiniz tarihlerde dolu. Size uygun müsait odalar:', reqTitle: 'Canlı müsaitlik şu an alınamadı. Oda tercihinizi bırakın; ekibimiz müsaitliği teyit edip size dönsün.',
     cachedTitle: 'Otel sistemine şu an ulaşılamıyor. Gösterilen müsaitlik son bilinen duruma göredir ve kesin değildir; rezervasyonu tamamlarken güncel müsaitlik teyit edilir.', viaChannel: 'Rezervasyon {ch} üzerinden tamamlanır',
     test: 'Test verisi — HMS bağlantısı kurulunca gerçek müsaitlik gösterilir', change: 'Tarihleri değiştir', name: 'Ad soyad', phone: 'Telefon / WhatsApp', email: 'E-posta',
-    consent: 'KVKK aydınlatma metnini okudum; talebim için iletişime geçilmesini kabul ediyorum.', sent: 'Talebiniz alındı. Rezervasyonunuz henüz kesinleşmedi; resepsiyonumuz sizinle iletişime geçip doğrulayacak.',
+    consent: 'Gizlilik ve KVKK metnini okudum.', notice: 'Metni aç', terms: 'Rezervasyon koşulları',
+    policy: 'Değişiklik girişten en geç 2 gün önce istenebilir. Kesinleşen rezervasyonda ücret iadesi yoktur. Kişisel eşyalarınızın korunması sizin sorumluluğunuzdadır.', accept: 'Bu koşulları okudum, kabul ediyorum.', sent: 'Talebiniz alındı. Rezervasyonunuz henüz kesinleşmedi; resepsiyonumuz sizinle iletişime geçip doğrulayacak.',
     pendingNote: 'Bu bir rezervasyon talebidir; resepsiyonumuz sizinle iletişime geçip doğruladığında kesinleşir.',
     error: 'Gönderilemedi. Lütfen WhatsApp veya telefonla ulaşın.', close: 'Kapat', whatsapp: 'WhatsApp', call: 'Ara', back: 'Geri', total: 'toplam', breakfast: 'Fiyatlar sadece oda içindir; kontinental kahvaltı ayrıca ücretlendirilir.',
     why: 'Direkt rezervasyonda aracı komisyonu yoktur; özel istekleriniz önceden hazırlanır.', datesErr: 'Lütfen geçerli tarihler seçin.' },
@@ -26,7 +28,8 @@ const L: Record<string, Record<string, string>> = {
     altTitle: '{room} is sold out for your dates. Available rooms that fit your party:', reqTitle: 'Live availability is not reachable right now. Leave your room choice and our team will confirm availability.',
     cachedTitle: 'The hotel system is not reachable right now. Availability shown is the last known state and is not guaranteed; it is confirmed when you complete the booking.', viaChannel: 'Booking is completed on {ch}',
     test: 'Test data — real availability appears once HMS is connected', change: 'Change dates', name: 'Full name', phone: 'Phone / WhatsApp', email: 'Email',
-    consent: 'I have read the privacy notice and agree to be contacted about my request.', sent: 'Request received. Your booking is not confirmed yet; our reception will contact you to confirm it.',
+    consent: 'I have read the Privacy Notice.', notice: 'Open the notice', terms: 'Booking terms',
+    policy: 'Changes can be requested up to 2 days before arrival. Confirmed bookings are non-refundable. You are responsible for looking after your belongings.', accept: 'I have read and accept these terms.', sent: 'Request received. Your booking is not confirmed yet; our reception will contact you to confirm it.',
     pendingNote: 'This is a booking request. It is confirmed once our reception has contacted you.',
     error: 'Could not send. Please reach us by WhatsApp or phone.', close: 'Close', whatsapp: 'WhatsApp', call: 'Call', back: 'Back', total: 'total', breakfast: 'Rates are room only; continental breakfast is charged separately.',
     why: 'Booking direct means no middleman commission, and special requests are prepared in advance.', datesErr: 'Please choose valid dates.' },
@@ -43,7 +46,7 @@ export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState('');
   const [picked, setPicked] = useState<string>('');
-  const [f, setF] = useState({ name: '', contact: '', email: '', consent: false, website: '' });
+  const [f, setF] = useState({ name: '', contact: '', email: '', consent: false, terms: false, website: '' });
   const dlg = useRef<HTMLDivElement>(null);
   const opener = useRef<Element | null>(null);
 
@@ -120,7 +123,7 @@ export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
     if (f.website) return;
     try {
       const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'booking_request', lang, name: f.name, contact: f.contact, email: f.email, consent: f.consent, checkin: q.checkin, checkout: q.checkout, adults: q.adults, children: q.children, room: picked, promo: q.promo, page: location.pathname, utm: location.search, message: resp?.mode === 'live' ? 'availability:live' : 'availability:unconfirmed' }) });
+        body: JSON.stringify({ type: 'booking_request', lang, name: f.name, contact: f.contact, email: f.email, consent: f.consent, terms: f.terms, notice_version: NOTICE_VERSION, checkin: q.checkin, checkout: q.checkout, adults: q.adults, children: q.children, room: picked, promo: q.promo, page: location.pathname, utm: location.search, message: resp?.mode === 'live' ? 'availability:live' : 'availability:unconfirmed' }) });
       if (r.status === 422 && (await r.json().catch(() => null))?.fields?.includes('dates')) { setErr(T.datesErr); setStep('search'); return; }
       if (!r.ok) throw new Error();
       setStep('sent'); push({ event: 'generate_lead', lead_type: 'booking_request', room_type: picked });
@@ -210,7 +213,9 @@ export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
             <label class="field">{T.phone}<input type="tel" required autocomplete="tel" value={f.contact} onInput={setFv('contact')} /></label>
             <label class="field">{T.email}<input type="email" autocomplete="email" value={f.email} onInput={setFv('email')} /></label>
             <label class="bf-hp" aria-hidden="true">Website<input type="text" tabIndex={-1} value={f.website} onInput={setFv('website')} /></label>
-            <label class="bf-check"><input type="checkbox" required checked={f.consent} onChange={setFv('consent')} /> <span>{T.consent}</span></label>
+            <p class="bf-policy">{T.policy} <a href={lang === 'tr' ? '/yasal/rezervasyon-ve-kullanim-kosullari/' : '/en/legal/terms/'} target="_blank" rel="noopener">{T.terms} ↗</a></p>
+            <label class="bf-check"><input type="checkbox" required checked={f.terms} onChange={setFv('terms')} /> <span>{T.accept}</span></label>
+            <label class="bf-check"><input type="checkbox" required checked={f.consent} onChange={setFv('consent')} /> <span>{T.consent} <a href={lang === 'tr' ? '/yasal/gizlilik-ve-kvkk/' : '/en/legal/privacy/'} target="_blank" rel="noopener">{T.notice} ↗</a></span></label>
             {err && <p class="bf-err" role="alert">{err}</p>}
             <button class="btn btn--filled" type="submit">{T.request}</button>
             <p class="bf-note">{T.pendingNote}</p>

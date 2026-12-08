@@ -1,0 +1,89 @@
+---
+import Base, { type PageMeta } from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { pathFor } from '../lib/data';
+import { simplePageGraph } from '../lib/schema';
+import { legalPages, legalPath, legalLang, LEGAL_UPDATED, type LegalPage } from '../data/legal';
+
+const { page: doc, lang } = Astro.props as { page: LegalPage; lang: string };
+const tr = lang === 'tr';
+const tx = doc[legalLang(lang)];
+const path = legalPath(doc.id, lang);
+const crumbs = [{ name: tr ? 'Ana sayfa' : 'Home', url: pathFor('home', lang) }, { name: tx.title, url: path }];
+const meta: PageMeta = { title: tx.seoTitle, description: tx.description, path, alternates: { tr: legalPath(doc.id, 'tr'), en: legalPath(doc.id, 'en') }, crumbs,
+  graph: simplePageGraph('WebPage', path, tx.title, tx.description, crumbs, lang), modified: LEGAL_UPDATED };
+// Bölüm başlıklarına kimlik verilir; içindekiler listesi bunlardan üretilir
+const toc: { id: string; text: string }[] = [];
+const body = tx.body.replace(/<h2>(.*?)<\/h2>/g, (_, text: string) => {
+  const id = `b${toc.length + 1}`; toc.push({ id, text }); return `<h2 id="${id}">${text}</h2>`;
+});
+const updated = new Date(LEGAL_UPDATED).toLocaleDateString(tr ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base routeKey="legal" lang={lang} page={meta}>
+  <PageHero title={tx.title} lang={lang} />
+  <section class="sec sec--tight on-stone" aria-label={tx.title}>
+    <div class="wrap lg">
+      <nav class="lg__nav" aria-label={tr ? 'Yasal metinler' : 'Legal'}>
+        {legalPages.map((p) => <a href={legalPath(p.id, lang)} aria-current={p.id === doc.id ? 'page' : undefined}>{p[legalLang(lang)].title}</a>)}
+      </nav>
+      <div class="lg__cols">
+        <aside class="lg__toc">
+          <details open data-toc>
+            <summary>{tr ? 'Bu sayfada' : 'On this page'}</summary>
+            <ol>{toc.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+          </details>
+        </aside>
+        <article class="lg__body">
+          <Fragment set:html={body} />
+          {doc.id === 'cookies' && <p><button type="button" class="btn btn--outline" data-consent-reset>{tr ? 'Çerez tercihimi değiştir' : 'Change my cookie choice'}</button></p>}
+          <p class="lg__date">{tr ? 'Son güncelleme' : 'Last updated'}: {updated}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .lg { display: grid; gap: var(--space-6); }
+  .lg__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+  .lg__nav a { padding: var(--space-2) var(--space-5); border-radius: var(--r-pill); border: 1px solid var(--control-line); font-size: var(--t-2); font-weight: 600; text-decoration: none; text-align: center; }
+  .lg__nav a[aria-current] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .lg__cols { display: grid; gap: var(--space-5); justify-content: center; grid-template-columns: minmax(0, 44rem); align-items: start; }
+  @media (min-width: 1100px) { .lg__cols { grid-template-columns: 17rem minmax(0, 44rem); gap: var(--space-7); } .lg__toc { position: sticky; inset-block-start: calc(var(--header-h) + var(--space-4)); max-block-size: calc(100vh - var(--header-h) - var(--space-7)); overflow: auto; } }
+  .lg__toc { font-size: var(--t-1); line-height: 1.45; }
+  .lg__toc summary { cursor: pointer; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding-block: var(--space-2); }
+  .lg__toc ol { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-2); }
+  .lg__toc a { color: var(--ink-muted); text-decoration: none; }
+  .lg__toc a:hover { color: var(--ink); text-decoration: underline; }
+
+  .lg__body { min-inline-size: 0; overflow-wrap: break-word; padding: clamp(var(--space-5), 4vw, var(--space-7)); border-radius: var(--r-panel); background: var(--paper); border: 1px solid var(--line); font-size: var(--t-2); line-height: 1.75; color: var(--ink); }
+  .lg__body :global(p), .lg__body :global(ul), .lg__body :global(table) { margin: 0 0 var(--space-4); }
+  .lg__body :global(h2) { font-family: var(--font-display); font-size: var(--t-5); line-height: 1.25; margin: var(--space-7) 0 var(--space-4); padding-block-start: var(--space-5); border-block-start: 1px solid var(--line); scroll-margin-block-start: calc(var(--header-h) + var(--space-4)); text-wrap: balance; }
+  .lg__body :global(> :first-child), .lg__body :global(.lg-sum h2) { margin-block-start: 0; padding-block-start: 0; border: 0; }
+  .lg__body :global(h3) { font-size: var(--t-3); font-weight: 700; line-height: 1.35; margin: var(--space-5) 0 var(--space-2); }
+  .lg__body :global(h4) { font-size: var(--t-2); font-weight: 700; margin: var(--space-4) 0 var(--space-2); }
+  .lg__body :global(ul) { padding-inline-start: 1.2em; list-style: disc; display: grid; gap: var(--space-2); }
+  .lg__body :global(li::marker) { color: var(--gold); }
+  .lg__body :global(a) { text-decoration: underline; text-underline-offset: 0.2em; }
+  .lg__body :global(a.btn) { text-decoration: none; }
+  .lg__body :global(table) { inline-size: 100%; border-collapse: collapse; font-size: var(--t-1); line-height: 1.55; }
+  .lg__body :global(th), .lg__body :global(td) { text-align: start; vertical-align: top; padding: var(--space-3); border-block-end: 1px solid var(--line); }
+  .lg__body :global(th) { font-weight: 700; border-block-end-color: var(--line-strong); }
+  .lg__body :global(.lg-sum) { padding: var(--space-5); margin-block-end: var(--space-5); border-radius: var(--r-card); border: 1px solid var(--gold); }
+  .lg__body :global(.lg-sum h2) { font-size: var(--t-4); margin-block-end: var(--space-3); }
+  .lg__body :global(.lg-sum ul) { margin: 0; }
+  .lg__date { margin: var(--space-6) 0 0; font-size: var(--t-1); color: var(--ink-muted); }
+  @media (max-width: 599px) {
+    .lg__body :global(thead) { display: none; }
+    .lg__body :global(tr) { display: block; padding-block: var(--space-3); border-block-end: 1px solid var(--line); }
+    .lg__body :global(td) { display: block; border: 0; padding: var(--space-1) 0; }
+    .lg__body :global(td:first-child) { font-weight: 700; }
+  }
+</style>
+<script>
+  // Dar ekranda içindekiler kapalı başlar
+  if (!matchMedia('(min-width: 1100px)').matches) document.querySelector('[data-toc]')?.removeAttribute('open');
+  document.querySelector('[data-consent-reset]')?.addEventListener('click', () => {
+    try { localStorage.removeItem('tbh-consent'); } catch {}
+    location.reload();
+  });
+</script>

@@ -27,6 +27,10 @@
   .panel a:not(.btn) { color: var(--gold-bright); text-underline-offset: 0.2em; }
 
   .grid-cards { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+  /* Blog kartları: geniş ekranda 4, tablette 2, telefonda 1 sütun */
+  .grid-cards--4 { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 600px) { .grid-cards--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .grid-cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 
   .steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }

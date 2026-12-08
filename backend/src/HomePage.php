@@ -104,13 +104,13 @@ final class HomePage
             return;
         }
         $strings = fn(string $k) => array_values(array_filter((array)($_POST[$k] ?? []), 'is_string'));
-        $count = (int)($_POST['blog_count'] ?? 3);
+        $count = (int)($_POST['blog_count'] ?? 4);
         $photo = (string)($_POST['facilities_photo'] ?? '');
         $saved['opts'] = [
             'rooms_hidden' => array_values(array_diff(array_keys(Labels::rooms()), $strings('rooms'))),
             'places_hidden' => array_values(array_diff(q('SELECT id FROM tbh_places WHERE verified = 1 AND walk_min > 0 AND walk_min < 20')->fetchAll(\PDO::FETCH_COLUMN), $strings('places'))),
             'facilities_photo' => q('SELECT 1 FROM tbh_media WHERE id = ?', [$photo])->fetchColumn() ? $photo : $def['opts']['facilities_photo'],
-            'blog_count' => in_array($count, [3, 6], true) ? $count : 3,
+            'blog_count' => in_array($count, [4, 8], true) ? $count : 4,
         ];
         if ($picks = array_slice($strings('picks'), 0, 6)) $saved[$lang]['blog']['picks'] = $picks;
         $library = array_column(self::clips(), 'file');

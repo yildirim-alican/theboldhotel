@@ -1,6 +1,7 @@
 ---
 import { settings as S } from '../lib/data';
 import { t } from '../i18n/ui';
+import { legalPages, legalPath, legalLang } from '../data/legal';
 interface Props { lang: string; routeKey: string; alternates: Record<string, string>; }
 const { lang } = Astro.props;
 const year = new Date().getFullYear();
@@ -18,6 +19,9 @@ const year = new Date().getFullYear();
       <a class="btn btn--outline" href={`https://www.google.com/maps/dir/?api=1&destination=${S.lat},${S.lng}`} target="_blank" rel="noopener" data-track="click_directions" data-loc="footer">{t(lang, 'cta.directions')}</a>
     </div>
     <a class="link" href={`mailto:${S.email}`} data-track="click_email" data-loc="footer"><span>{S.email}</span></a>
+    <nav class="ft__docs" aria-label={lang === 'tr' ? 'Yasal metinler' : 'Legal'}>
+      {legalPages.map((p) => <a href={legalPath(p.id, lang)}>{p[legalLang(lang)].title}</a>)}
+    </nav>
     <small class="ft__legal">© {year} {S.hotel_name}. {t(lang, 'footer.rights')}</small>
   </div>
 </footer>
@@ -30,6 +34,9 @@ const year = new Date().getFullYear();
   .ft__phone { font-family: var(--font-display); font-size: var(--t-8); font-weight: 650; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: lining-nums; }
   @media (hover: hover) and (pointer: fine) { .ft__phone:hover { opacity: 0.8; } }
   .ft__addr { font-style: normal; font-size: var(--t-2); line-height: 1.6; color: var(--fg-muted); }
-  .ft__legal { inline-size: 100%; margin-block-start: var(--space-4); padding-block-start: var(--space-5); border-block-start: 1px solid color-mix(in srgb, currentColor 18%, transparent); color: var(--fg-muted); }
+  .ft__docs { inline-size: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-5); margin-block-start: var(--space-4); padding-block-start: var(--space-5); border-block-start: 1px solid color-mix(in srgb, currentColor 18%, transparent); font-size: var(--t-1); }
+  .ft__docs a { color: var(--fg-muted); }
+  @media (hover: hover) and (pointer: fine) { .ft__docs a:hover { text-decoration: underline; } }
+  .ft__legal { color: var(--fg-muted); }
   @media (min-width: 900px) { .ft__in { padding-block-end: var(--space-6); } }
 </style>

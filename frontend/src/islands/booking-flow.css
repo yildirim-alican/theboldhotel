@@ -27,6 +27,7 @@
 .bf-price { font-weight: 600; }
 .bf-price small { font-weight: 400; color: var(--ink-muted); }
 .bf-act .btn:disabled { cursor: not-allowed; }
+.bf-policy { margin: 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--r-card); font-size: var(--t-1); line-height: 1.5; }
 .bf-check { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--t-1); color: var(--ink-muted); }
 .bf-check input { inline-size: 1.25rem; block-size: 1.25rem; margin-block-start: 2px; accent-color: var(--ink); }
 .bf-hp { position: absolute; inset-inline-start: -9999px; }

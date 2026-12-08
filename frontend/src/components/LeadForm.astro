@@ -4,6 +4,7 @@
 import { t } from '../i18n/ui';
 import BrandIcon from './BrandIcon.astro';
 import { settings as S } from '../lib/data';
+import { legalPath, LEGAL_UPDATED } from '../data/legal';
 interface Props { lang: string; type: 'contact' | 'partner'; }
 const { lang, type } = Astro.props;
 const partner = type === 'partner';
@@ -17,6 +18,7 @@ const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t(lang, 'lead.
     data-m-topic={t(lang, 'lead.topicRequired')} data-m-consent={t(lang, 'lead.consentRequired')} data-m-sending={t(lang, 'lead.sending')}>
     <input type="hidden" name="type" value={type} />
     <input type="hidden" name="lang" value={lang} />
+    <input type="hidden" name="notice_version" value={LEGAL_UPDATED} />
 
     {partner && (
       <fieldset class="lf-pills" aria-describedby="lf-topic-err">
@@ -30,7 +32,7 @@ const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t(lang, 'lead.
       </fieldset>
     )}
 
-    <div class="lf-grid">
+    <div class:list={['lf-grid', { 'lf-grid--contact': !partner }]}>
       <label class="field"><span class="lf-k">{!partner && <BrandIcon name="person" />}{t(lang, 'booking.name')}</span>
         <input name="name" required minlength="2" autocomplete="name" aria-describedby="lf-err-name" />
         <span class="lf-err" id="lf-err-name" data-err-for="name" hidden></span>
@@ -39,8 +41,8 @@ const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t(lang, 'lead.
         <input name="contact" type="tel" required inputmode="tel" autocomplete="tel" aria-describedby="lf-err-contact" />
         <span class="lf-err" id="lf-err-contact" data-err-for="contact" hidden></span>
       </label>
-      <label class="field"><span class="lf-k">{!partner && <BrandIcon name="mail" />}{partner ? t(lang, 'booking.email') : `${t(lang, 'booking.email')} ${opt}`}</span>
-        <input name="email" type="email" required={partner} autocomplete="email" aria-describedby="lf-err-email" />
+      <label class="field"><span class="lf-k">{!partner && <BrandIcon name="mail" />}{t(lang, 'booking.email')}</span>
+        <input name="email" type="email" required autocomplete="email" aria-describedby="lf-err-email" />
         <span class="lf-err" id="lf-err-email" data-err-for="email" hidden></span>
       </label>
       {partner && (
@@ -61,7 +63,7 @@ const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t(lang, 'lead.
     <label class="lf-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
 
     <div class="lf-consent">
-      <label class="lf-check"><input type="checkbox" name="consent" value="1" required aria-describedby="lf-err-consent" /> <span>{t(lang, 'booking.consent')}</span></label>
+      <label class="lf-check"><input type="checkbox" name="consent" value="1" required aria-describedby="lf-err-consent" /> <span><a href={legalPath('privacy', lang)} target="_blank">{lang === 'tr' ? 'Gizlilik ve KVKK metni' : 'Privacy Notice'}</a>{lang === 'tr' ? 'ni okudum.' : ' — I have read it.'}</span></label>
       <p class="lf-err" id="lf-err-consent" data-err-for="consent" hidden></p>
     </div>
 
@@ -83,6 +85,12 @@ const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t(lang, 'lead.
   .lf { display: grid; gap: var(--space-5); }
   .lf-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
   .lf-grid > *, .lf { min-inline-size: 0; }
+  @media (min-width: 600px) {
+    .lf-grid--contact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lf-grid--contact > :last-child { grid-column: 1 / -1; }
+  }
+  .lf-check a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+  @media (max-width: 599px) { .lf-foot > .btn { inline-size: 100%; justify-content: center; } .lf-or { inline-size: 100%; text-align: center; } }
   .lf-pills { border: 0; padding: 0; margin: 0; display: grid; gap: var(--space-3); min-inline-size: 0; }
   .lf-pills legend { padding: 0; margin-block-end: var(--space-3); font-size: var(--t-1); font-weight: 600; letter-spacing: 0.04em; color: var(--fg-muted); }
   .lf-pills__row { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }

@@ -106,8 +106,9 @@ const roomsForFlow = allRooms.map((r) => ({ id: r.id, name: r.i18n[lang].name, c
     var loaded = {};
     function add(src){ var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); }
     function granted(k){ return !!(c && c[k] === 'granted'); }
-    // Onaydan bağımsız (Consent Mode "denied" ile yüklenir): GTM veya doğrudan GA4. Çerez/kimlik yalnızca onayla yazılır.
+    // GTM veya doğrudan GA4: yalnızca ziyaretçi onay verdikten sonra yüklenir (onaysız hiçbir veri gönderilmez).
     function loadMeasurement(){
+      if (!granted('analytics_storage')) return;
       if (tr.gtm && !loaded.gtm) { loaded.gtm = 1; dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); add('https://www.googletagmanager.com/gtm.js?id=' + tr.gtm); }
       else if (!tr.gtm && tr.ga4 && !loaded.ga4) { loaded.ga4 = 1; gtag('js', new Date()); gtag('config', tr.ga4); add('https://www.googletagmanager.com/gtag/js?id=' + tr.ga4); }
     }
@@ -119,7 +120,7 @@ const roomsForFlow = allRooms.map((r) => ({ id: r.id, name: r.i18n[lang].name, c
         fbq('init', tr.pixel); fbq('track', 'PageView'); }
       if (tr.adsense && !loaded.adsense) { loaded.adsense = 1; add('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + tr.adsense); }
     }
-    window.tbhConsent = function(state){ c = state; loadAds(); };
+    window.tbhConsent = function(state){ c = state; loadMeasurement(); loadAds(); };
     (window.requestIdleCallback || function(f){ setTimeout(f, 2000); })(function(){ loadMeasurement(); loadAds(); }, { timeout: 4000 });
   </script>
   <!-- Sayfa geçişlerini anında hissettirmek için: aynı kökteki bağlantılar üzerine gelince/dokununca önceden çekilir (yalnızca belge; veri tasarrufunda kapalı) -->

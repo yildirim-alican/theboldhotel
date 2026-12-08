@@ -1,6 +1,7 @@
 // Sayfa sitemap'i: her URL için yalnızca gerçekten var olan dil alternatifleri + x-default (saf XML, XSLT yok).
 import { routes, languages, pathIn, absUrl, xDefaultLang, defaultLang, posts, postsEn, enOfTr, policies } from '../lib/data';
 import { textResponse } from '../lib/llms';
+import { legalPages, legalPath, LEGAL_UPDATED } from '../data/legal';
 
 const entry = (loc: string, lastmod: string, alts: Record<string, string>) => {
   const idx = languages.filter((l) => l.indexable && alts[l.code]);
@@ -23,6 +24,10 @@ export const GET = () => {
   for (const p of posts) { const e = enOfTr(p.slug); out.push(entry(p.url, p.modified, e ? { tr: p.url, en: e.url } : { tr: p.url })); }
   for (const p of postsEn) { const t = posts.find((x) => x.slug === p.tr_slug); out.push(entry(p.url, p.modified, t ? { tr: t.url, en: p.url } : { en: p.url })); }
   for (const p of policies) out.push(entry(p.url, p.modified ?? today, { tr: p.url }));
+  for (const p of legalPages) {
+    const alts = { tr: legalPath(p.id, 'tr'), en: legalPath(p.id, 'en') };
+    out.push(entry(alts.tr, LEGAL_UPDATED, alts), entry(alts.en, LEGAL_UPDATED, alts));
+  }
   return textResponse(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${out.join('\n')}

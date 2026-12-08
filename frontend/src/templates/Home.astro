@@ -25,7 +25,7 @@ const picks = homePicks(lang);
 const all = pathIn('blog', lang) ? orderedPosts(lang) : [];
 const chosen = all.filter((p: any) => picks.includes(p.slug));
 // Panelde seçilenler önce gelir; boş kalan yer en yeni yazılarla dolar
-const journal = [...chosen, ...all.filter((p: any) => !chosen.includes(p))].slice(0, homeOpts.blog_count);
+const journal = [...chosen, ...all.filter((p: any) => !chosen.includes(p))].slice(0, homeOpts.blog_count > 4 ? 8 : 4);   // 4'lü ızgara: satır hep dolu
 // Fotoğrafı olan odalar önce (yer tutucular sonda)
 const showcase = rooms.filter((r) => !homeOpts.rooms_hidden.includes(r.id)).sort((a, b) => (b.images?.length ? 1 : 0) - (a.images?.length ? 1 : 0));
 // ── Marka cümlesi (panel: Ana sayfa → Kapak). {1} ve {2} değişen kelime yuvalarıdır; ilk kelime gerçek metin olarak HTML'de durur.
@@ -79,12 +79,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
   about: (
     <section class="sec on-stone about" aria-labelledby="about-title">
       <div class="about__grid">
+        <div class="about__map" data-reveal><WorldMap label={globe} /></div>
         <div class="wrap about__copy" data-reveal>
           <p class="about__seal"><span>{about.seal}</span></p>
           <h2 id="about-title" class="about__lead">{about.lead}</h2>
           <p class="about__text">{about.text}</p>
         </div>
-        <div class="about__map" data-reveal><WorldMap label={globe} /></div>
       </div>
     </section>
   ),
@@ -133,7 +133,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <SectionHead id="jr-title" title={h('blog').title}>
             <a class="link" href={pathFor('blog', lang)}><span>{h('blog').link}</span></a>
           </SectionHead>
-          <div class="grid-cards">{journal.map((p) => <PostCard post={p} lang={lang} />)}</div>
+          <div class="grid-cards grid-cards--4">{journal.map((p) => <PostCard post={p} lang={lang} />)}</div>
         </div>
       </section>
     )

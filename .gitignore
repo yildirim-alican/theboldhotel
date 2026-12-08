@@ -24,3 +24,6 @@ frontend/media-source/
 
 # Yayın sırasında üretilen panel yüklemeleri
 frontend/public/media/panel/
+
+# İç hukuk notları ve sözleşme taslakları: herkese açık depoya girmez
+docs/ozel/

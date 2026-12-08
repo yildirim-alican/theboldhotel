@@ -32,6 +32,11 @@ final class Api
         if (!preg_match('/^[+\d][\d\s().-]{6,}$/', $contact)) $errors[] = 'contact';
         if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = 'email';
         if (empty($in['consent'])) $errors[] = 'consent';
+        // İletişim formunda tüm alanlar zorunlu
+        if ($type === 'contact') {
+            if ($email === '') $errors[] = 'email';
+            if (mb_strlen($str('message', 1000)) < 10) $errors[] = 'message';
+        }
         if ($type === 'partner') {
             // Kurumsal talep: konu, e-posta ve mesaj zorunlu
             if (!in_array($str('subtype', 30), self::PARTNER_TOPICS, true)) $errors[] = 'subtype';
@@ -42,6 +47,7 @@ final class Api
         $checkin = $date('checkin'); $checkout = $date('checkout');
         if ($checkin && $checkout && $checkout <= $checkin) $errors[] = 'dates';
         if ($type === 'booking_request') {
+            if (empty($in['terms'])) $errors[] = 'terms';
             if (!self::validStay($checkin, $checkout, date('Y-m-d'))) $errors[] = 'dates';
             if (!q('SELECT 1 FROM tbh_rooms WHERE id = ?', [$str('room', 30)])->fetchColumn()) $errors[] = 'room';
         }
@@ -50,6 +56,8 @@ final class Api
         // Bilinen alanlar dışındakiler payload'a (whitelist; sağlık verisi alanı yok)
         $extra = array_intersect_key($in, array_flip(['message']));
         $extra = array_map(fn($v) => mb_substr((string)$v, 0, 1000), $extra);
+        if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $str('notice_version', 10))) $extra['aydınlatma_metni_sürümü'] = $str('notice_version', 10);   // ispat: hangi metin onaylandı
+        if ($type === 'booking_request') $extra['rezervasyon_koşulları'] = 'Kabul edildi';
         q('INSERT INTO tbh_leads (type, subtype, lang, name, contact, email, company, checkin, checkout, adults, children, room, partner_code, payload, page, utm, consent_at, ip_hash)
            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,NOW(),?)', [
             $type, $str('subtype', 30) ?: null, $str('lang', 10) ?: 'tr', $name, $contact, $email ?: null, $str('company') ?: null,

@@ -19,6 +19,33 @@ final class Leads
     /** Sıralama: anahtar => [sütun, ilk yön]. Kullanıcı girdisi SQL'e yalnızca bu listeden geçer. */
     public const SORTS = ['alindi' => ['id', 'desc'], 'ad' => ['name', 'asc'], 'giris' => ['checkin', 'asc']];
     public const PER_PAGE = 50;
+    /** Ödeme almadan önce misafire gönderilecek yazılı onay taslağı. Fiyat ve ödeme satırı gönderen tarafından doldurulur. */
+    public static function confirmation(array $l, string $room): string
+    {
+        $tr = ($l['lang'] ?? 'tr') === 'tr';
+        $day = fn(?string $d) => $d ? date('d.m.Y', strtotime($d)) : '____';
+        $site = rtrim((string)env('SITE_URL', 'https://www.theboldhotel.com'), '/');
+        return implode("\n", $tr ? [
+            "Sayın {$l['name']}, The Bold Hotel Şişli rezervasyon onayı #{$l['id']}",
+            "Giriş: {$day($l['checkin'])} 14:00 · Çıkış: {$day($l['checkout'])} 12:00",
+            "Oda: $room · Yetişkin: " . (int)$l['adults'] . " · Çocuk: " . (int)$l['children'],
+            "Toplam fiyat (vergiler dahil): ________",
+            "Ödeme şekli: ________",
+            "Koşullar: Değişiklik girişten en geç 2 gün önce istenebilir. Kesinleşen rezervasyonda ücret iadesi yoktur (otelin hizmet verememesi ve yasal zorunluluk hâlleri hariç). Kişisel eşyalarınızın korunması sizin sorumluluğunuzdadır; yasal haklarınız saklıdır.",
+            "Tüm koşullar: $site/yasal/rezervasyon-ve-kullanim-kosullari/",
+            "Onaylıyorsanız lütfen \"KABUL EDİYORUM\" yazın.",
+        ] : [
+            "Dear {$l['name']}, The Bold Hotel Şişli booking confirmation #{$l['id']}",
+            "Check-in: {$day($l['checkin'])} 14:00 · Check-out: {$day($l['checkout'])} 12:00",
+            "Room: $room · Adults: " . (int)$l['adults'] . " · Children: " . (int)$l['children'],
+            "Total price (taxes included): ________",
+            "Payment method: ________",
+            "Terms: Changes may be requested up to 2 days before arrival. Confirmed bookings are non-refundable (except where the hotel cannot provide the stay or the law requires). You are responsible for looking after your belongings; your statutory rights are unaffected.",
+            "Full terms: $site/en/legal/terms/",
+            "Please reply \"I ACCEPT\" to confirm.",
+        ]);
+    }
+
     private const HISTORY = ['update' => 'Notu güncelledi', 'reply' => 'Yanıtlandı olarak işaretledi', 'unreply' => 'Yanıt işaretini kaldırdı', 'read' => 'Okundu yaptı', 'flag' => 'İşareti değiştirdi', 'toggle' => 'İşareti değiştirdi', 'anonymize' => 'Kişisel verileri sildi'];
 
     /** Oda kimliği yerine panelde, indirmede ve e-postada görünen ad. */
@@ -208,7 +235,7 @@ final class Leads
     private static function download(string $format, string $box, string $title, string $where, array $args, array $types): never
     {
         $messages = $box === 'mesajlar';
-        $head = array_merge(['No', 'Tarih', 'Ad', 'Telefon', 'E-posta'], $messages ? ['Kategori', 'Firma', 'Okundu', 'Yanıtlandı', 'İşaretli'] : ['Durum', 'İşaretli', 'Giriş', 'Çıkış', 'Yetişkin', 'Çocuk', 'Oda'], ['Dil', 'Partner kodu', 'Mesaj', 'Not', 'Sayfa']);
+        $head = array_merge(['No', 'Tarih', 'Ad', 'Telefon', 'E-posta'], $messages ? ['Kategori', 'Firma', 'Okundu', 'Yanıtlandı', 'İşaretli'] : ['Durum', 'İşaretli', 'Giriş', 'Çıkış', 'Yetişkin', 'Çocuk', 'Oda'], ['Dil', 'Partner kodu', 'Mesaj', 'Not', 'Sayfa', 'Onaylanan metin']);
         $rows = [];
         $rooms = self::roomNames();
         foreach (q("SELECT * FROM tbh_leads WHERE $where ORDER BY id DESC", $args) as $r) {
@@ -216,7 +243,7 @@ final class Leads
             $own = $messages
                 ? [$types[$r['type']] ?? $r['type'], $r['company'], $r['read_at'] ? 'Evet' : 'Hayır', $r['replied_at'] ? 'Evet' : 'Hayır', $r['flagged'] ? 'Evet' : 'Hayır']
                 : [self::STATUS[$r['status']] ?? $r['status'], $r['flagged'] ? 'Evet' : 'Hayır', $r['checkin'], $r['checkout'], $r['adults'], $r['children'], $rooms[$r['room']] ?? $r['room']];
-            $rows[] = array_map('strval', array_merge([$r['id'], $r['created_at'], $r['name'], $r['contact'], $r['email']], $own, [$r['lang'], $r['partner_code'], $payload['message'] ?? $payload['note'] ?? '', $r['notes'], $r['page']]));
+            $rows[] = array_map('strval', array_merge([$r['id'], $r['created_at'], $r['name'], $r['contact'], $r['email']], $own, [$r['lang'], $r['partner_code'], $payload['message'] ?? $payload['note'] ?? '', $r['notes'], $r['page'], $payload['aydınlatma_metni_sürümü'] ?? '']));
         }
         Export::send($format, $box, $title, [['head' => $head, 'rows' => $rows]]);
     }
