@@ -13,9 +13,13 @@ final class Leads
 
     /** Kutu başına sekmeler: anahtar => [etiket, dar ekranda gizlenen ek, koşul] */
     public const VIEWS = [
-        'talepler' => ['kabul' => ['Kabul', ' edilen', "status = 'won'"], 'red' => ['Red', 'dedilen', "status = 'lost'"], 'isaretli' => ['İşaretli', '', 'flagged = 1']],
-        'mesajlar' => ['okunmamis' => ['Okunmamış', '', 'read_at IS NULL'], 'isaretli' => ['İşaretli', '', 'flagged = 1']],
+        'talepler' => ['bekleyen' => ['Bekleyen', '', "status = 'new'"], 'kabul' => ['Kabul', ' edilen', "status = 'won'"], 'red' => ['Red', 'dedilen', "status = 'lost'"], 'isaretli' => ['İşaretli', '', 'flagged = 1']],
+        'mesajlar' => ['okunmamis' => ['Okunmamış', '', 'read_at IS NULL'], 'yanitsiz' => ['Yanıt bekleyen', '', 'replied_at IS NULL'], 'isaretli' => ['İşaretli', '', 'flagged = 1']],
     ];
+    /** Sıralama: anahtar => [sütun, ilk yön]. Kullanıcı girdisi SQL'e yalnızca bu listeden geçer. */
+    public const SORTS = ['alindi' => ['id', 'desc'], 'ad' => ['name', 'asc'], 'giris' => ['checkin', 'asc']];
+    public const PER_PAGE = 50;
+    private const HISTORY = ['update' => 'Notu güncelledi', 'reply' => 'Yanıtlandı olarak işaretledi', 'unreply' => 'Yanıt işaretini kaldırdı', 'read' => 'Okundu yaptı', 'flag' => 'İşareti değiştirdi', 'toggle' => 'İşareti değiştirdi', 'anonymize' => 'Kişisel verileri sildi'];
 
     /** Oda kimliği yerine panelde, indirmede ve e-postada görünen ad. */
     public static function roomNames(): array
@@ -40,6 +44,8 @@ final class Leads
             'ara' => mb_substr($text('ara'), 0, 80),
             'bas' => $date('bas'),
             'son' => $date('son'),
+            'sirala' => isset(self::SORTS[$text('sirala')]) && ($text('sirala') !== 'giris' || self::box($types) === 'talepler') ? $text('sirala') : '',
+            'yon' => in_array($text('yon'), ['asc', 'desc'], true) ? $text('yon') : '',
         ], fn($v) => $v !== '');
     }
 
@@ -76,30 +82,8 @@ final class Leads
         ['title' => $title, 'intro' => $intro, 'types' => $types] = self::BOXES[$box];
         if ($post) {
             parse_str((string)($_POST['back'] ?? ''), $back);
-            $id = (int)($_POST['id'] ?? 0);
-            if (!empty($_POST['anonymize'])) {
-                q("UPDATE tbh_leads SET name = 'Anonim', contact = '-', email = NULL, company = NULL, payload = NULL, notes = NULL, ip_hash = NULL, anonymized_at = NOW() WHERE id = ?", [$id]);
-                audit('anonymize', 'lead', (string)$id);
-                flash('Kayıt anonimleştirildi (KVKK).');
-            } elseif (isset($_POST['flag'])) {
-                q('UPDATE tbh_leads SET flagged = 1 - flagged WHERE id = ?', [$id]);
-                audit('toggle', 'lead', (string)$id);
-            } elseif (isset($_POST['hms_send'])) {
-                HmsReservations::queue($id);
-                $sent = q('SELECT hms_state FROM tbh_leads WHERE id = ?', [$id])->fetchColumn() === 'sent';
-                flash($sent ? 'Talep HMS’ye iletildi.' : 'HMS’ye iletilemedi; otomatik olarak yeniden denenecek.', $sent ? 'ok' : 'err');
-            } elseif (isset($_POST['unread'])) {
-                q('UPDATE tbh_leads SET read_at = NULL WHERE id = ?', [$id]);
-            } else {
-                $notes = mb_substr((string)($_POST['notes'] ?? ''), 0, 5000);
-                // Karar düğmeleri yalnızca HMS bağlı değilken geçerlidir; bağlıyken karar HMS'den gelir
-                $decision = (string)($_POST['status'] ?? '');
-                if (isset(self::STATUS[$decision]) && !HmsReservations::active()) q("UPDATE tbh_leads SET status = ?, notes = ? WHERE id = ? AND type = 'booking_request'", [$decision, $notes, $id]);
-                else q('UPDATE tbh_leads SET notes = ? WHERE id = ?', [$notes, $id]);
-                audit('update', 'lead', (string)$id);
-                flash('Kayıt güncellendi.');
-            }
-            $query = http_build_query(self::filters($back, $types));
+            self::handle($types, $_POST);
+            $query = http_build_query(self::filters($back, $types) + array_filter(['sayfa' => (int)($back['sayfa'] ?? 0)]));
             redirect("/admin/$box" . ($query ? "?$query" : ''));
         }
         $filters = self::filters($_GET, $types);
@@ -122,43 +106,115 @@ final class Leads
         [$chipWhere, $chipArgs] = self::where(array_diff_key($filters, ['tur' => 1]), $types);
         $chipCounts = array_column(q("SELECT type, COUNT(*) c FROM tbh_leads WHERE $chipWhere GROUP BY type", $chipArgs)->fetchAll(), 'c', 'type');
         $total = (int)q("SELECT COUNT(*) FROM tbh_leads WHERE $where", $args)->fetchColumn();
-        $list = q("SELECT * FROM tbh_leads WHERE $where ORDER BY id DESC LIMIT 200", $args)->fetchAll();
+        $pages = max(1, (int)ceil($total / self::PER_PAGE));
+        $page = max(1, min($pages, (int)($_GET['sayfa'] ?? 1)));
+        $sort = $filters['sirala'] ?? 'alindi';
+        $dir = $filters['yon'] ?? self::SORTS[$sort][1];
+        $list = q("SELECT * FROM tbh_leads WHERE $where ORDER BY " . self::SORTS[$sort][0] . " $dir, id DESC LIMIT " . self::PER_PAGE . ' OFFSET ' . ($page - 1) * self::PER_PAGE, $args)->fetchAll();
         // Aynı telefonla birden çok kaydı olan misafirler
         $repeat = array_column(q("SELECT contact, COUNT(*) c FROM tbh_leads WHERE contact <> '-' GROUP BY contact HAVING c > 1")->fetchAll(), 'c', 'contact');
-        render('leads', compact('box', 'messages', 'title', 'intro', 'types', 'filters', 'counts', 'total', 'list', 'selected', 'chips', 'chipCounts', 'repeat') + ['statuses' => self::STATUS, 'hms' => HmsReservations::active(), 'rooms' => self::roomNames()]);
+        $history = $others = [];
+        if ($selected) {
+            $history = q("SELECT a.action, a.new_value, a.created_at, u.name FROM tbh_audit_log a LEFT JOIN tbh_users u ON u.id = a.user_id WHERE a.entity = 'lead' AND a.entity_id = ? ORDER BY a.id DESC LIMIT 10", [(string)$selected['id']])->fetchAll();
+            foreach ($history as &$h) $h['text'] = $h['action'] === 'decide' ? 'Karar: ' . (self::STATUS[json_decode((string)$h['new_value'], true)] ?? '') : (self::HISTORY[$h['action']] ?? $h['action']);
+            unset($h);
+            if ($selected['contact'] !== '-') $others = q('SELECT id, type, status, checkin, created_at, replied_at, read_at FROM tbh_leads WHERE contact = ? AND id <> ? ORDER BY id DESC LIMIT 5', [$selected['contact'], $selected['id']])->fetchAll();
+        }
+        render('leads', compact('box', 'messages', 'title', 'intro', 'types', 'filters', 'counts', 'total', 'page', 'pages', 'sort', 'dir', 'list', 'selected', 'chips', 'chipCounts', 'repeat', 'history', 'others') + ['statuses' => self::STATUS, 'hms' => HmsReservations::active(), 'rooms' => self::roomNames()]);
     }
 
-    /** Satırdaki takip çipleri: [metin, renk sınıfı]. */
-    public static function tags(array $l, array $repeat, ?int $now = null): array
+    /** Listeden ve kayıt penceresinden gelen işlemler. */
+    private static function handle(array $types, array $in): void
+    {
+        $id = (int)($in['id'] ?? 0);
+        $hms = HmsReservations::active();
+        if (isset($in['bulk'])) {
+            $action = (string)$in['bulk'];
+            $set = ['flag' => 'flagged = 1', 'unflag' => 'flagged = 0', 'read' => 'read_at = COALESCE(read_at, NOW())', 'reply' => 'read_at = COALESCE(read_at, NOW()), replied_at = COALESCE(replied_at, NOW())'][$action] ?? null;
+            $ids = array_slice(array_values(array_filter(array_map('intval', (array)($in['ids'] ?? [])))), 0, self::PER_PAGE);
+            if (!$set || !$ids) { flash('Önce listeden kayıt seçin.', 'warn'); return; }
+            $marks = implode(',', array_fill(0, count($ids), '?'));
+            $kinds = implode(',', array_fill(0, count($types), '?'));
+            // Yalnızca bu kutunun kayıtları değişir ve geçmişe yazılır
+            $ids = array_map('intval', q("SELECT id FROM tbh_leads WHERE id IN ($marks) AND type IN ($kinds)", array_merge($ids, array_keys($types)))->fetchAll(\PDO::FETCH_COLUMN));
+            if (!$ids) return;
+            q("UPDATE tbh_leads SET $set WHERE id IN (" . implode(',', array_fill(0, count($ids), '?')) . ')', $ids);
+            foreach ($ids as $one) audit($action === 'unflag' ? 'flag' : $action, 'lead', (string)$one);
+            flash(count($ids) . ' kayıt güncellendi.');
+        } elseif (isset($in['decide'])) {
+            $decision = (string)$in['decide'];
+            if ($hms || !in_array($decision, ['won', 'lost'], true)) return;
+            if (q("UPDATE tbh_leads SET status = ? WHERE id = ? AND type = 'booking_request'", [$decision, $id])->rowCount()) {
+                audit('decide', 'lead', (string)$id, null, $decision);
+                flash('Talep: ' . self::STATUS[$decision] . '.');
+            }
+        } elseif (!empty($in['anonymize'])) {
+            q("UPDATE tbh_leads SET name = 'Anonim', contact = '-', email = NULL, company = NULL, payload = NULL, notes = NULL, ip_hash = NULL, anonymized_at = NOW() WHERE id = ?", [$id]);
+            audit('anonymize', 'lead', (string)$id);
+            flash('Kayıt anonimleştirildi (KVKK).');
+        } elseif (isset($in['flag'])) {
+            q('UPDATE tbh_leads SET flagged = 1 - flagged WHERE id = ?', [$id]);
+            audit('flag', 'lead', (string)$id);
+        } elseif (isset($in['hms_send'])) {
+            HmsReservations::queue($id);
+            $sent = q('SELECT hms_state FROM tbh_leads WHERE id = ?', [$id])->fetchColumn() === 'sent';
+            flash($sent ? 'Talep HMS’ye iletildi.' : 'HMS’ye iletilemedi; otomatik olarak yeniden denenecek.', $sent ? 'ok' : 'err');
+        } elseif (isset($in['replied'])) {
+            $on = $in['replied'] === '1';
+            q('UPDATE tbh_leads SET replied_at = ' . ($on ? 'NOW(), read_at = COALESCE(read_at, NOW())' : 'NULL') . ' WHERE id = ?', [$id]);
+            audit($on ? 'reply' : 'unreply', 'lead', (string)$id);
+            flash($on ? 'Yanıtlandı olarak işaretlendi.' : 'Yanıt işareti kaldırıldı.');
+        } elseif (isset($in['unread'])) {
+            q('UPDATE tbh_leads SET read_at = NULL WHERE id = ?', [$id]);
+        } else {
+            $notes = mb_substr((string)($in['notes'] ?? ''), 0, 5000);
+            $old = q('SELECT status, notes FROM tbh_leads WHERE id = ?', [$id])->fetch();
+            if (!$old) return;
+            // Karar yalnızca HMS bağlı değilken buradan verilir; bağlıyken HMS'den gelir
+            $decision = (string)($in['status'] ?? '');
+            if (!$hms && isset(self::STATUS[$decision]) && $decision !== $old['status']
+                && q("UPDATE tbh_leads SET status = ? WHERE id = ? AND type = 'booking_request'", [$decision, $id])->rowCount()) audit('decide', 'lead', (string)$id, null, $decision);
+            if ($notes !== (string)$old['notes']) { q('UPDATE tbh_leads SET notes = ? WHERE id = ?', [$notes, $id]); audit('update', 'lead', (string)$id); }
+            flash('Kayıt güncellendi.');
+        }
+    }
+
+    /** Satırın tek durum etiketi: [metin, renk sınıfı]. */
+    public static function state(array $l): array
+    {
+        // HMS'deki renklerle aynı: bekleyen mor, kabul yeşil
+        if ($l['type'] === 'booking_request') return [self::STATUS[$l['status']] ?? $l['status'], ['new' => 'wait', 'won' => 'good', 'lost' => 'bad'][$l['status']] ?? ''];
+        if ($l['replied_at'] ?? null) return ['Yanıtlandı', 'good'];
+        return ($l['read_at'] ?? null) ? ['Okundu', ''] : ['Yeni', 'warn'];
+    }
+
+    /** Durumun altındaki tek takip notu; en acil olan yazılır, yoksa boş. */
+    public static function follow(array $l, ?int $now = null): string
     {
         $now ??= time();
-        $tags = [];
         if ($l['type'] === 'booking_request') {
-            // HMS'deki renklerle aynı: bekleyen mor, kabul yeşil
-            $tags[] = [self::STATUS[$l['status']] ?? $l['status'], ['new' => 'wait', 'won' => 'good', 'lost' => 'bad'][$l['status']] ?? ''];
-            if ($l['status'] === 'new' && ($l['hms_state'] ?? null) === 'queued') $tags[] = ['HMS’ye iletilemedi', 'bad'];
-            $age = (int)floor(($now - strtotime((string)$l['created_at'])) / 86400);
-            if ($l['status'] === 'new' && $age >= 1) $tags[] = ["$age gündür bekliyor", 'bad'];
-            if ($l['checkin'] && $l['status'] !== 'lost') {
+            if ($l['status'] === 'lost') return '';
+            if ($l['status'] === 'new' && ($l['hms_state'] ?? null) === 'queued') return 'HMS’ye iletilemedi';
+            if ($l['checkin']) {
                 $left = (int)round((strtotime($l['checkin']) - strtotime(date('Y-m-d', $now))) / 86400);
-                if ($left >= 0 && $left <= 7) $tags[] = [[0 => 'Bugün giriş', 1 => 'Yarın giriş'][$left] ?? "$left gün sonra giriş", 'warn'];
+                if ($left >= 0 && $left <= 7) return [0 => 'Bugün giriş', 1 => 'Yarın giriş'][$left] ?? "$left gün sonra giriş";
             }
-            if ($l['checkin'] && $l['checkout'] && ($nights = (int)round((strtotime($l['checkout']) - strtotime($l['checkin'])) / 86400)) > 0) $tags[] = ["$nights gece", ''];
-        }
-        if (isset($repeat[$l['contact']])) $tags[] = [(int)$repeat[$l['contact']] . '. kez yazdı', 'good'];
-        return $tags;
+            if ($l['status'] !== 'new') return '';
+        } elseif ($l['replied_at'] ?? null) return '';
+        $age = (int)floor(($now - strtotime((string)$l['created_at'])) / 86400);
+        return $age >= 1 ? "$age gündür bekliyor" : '';
     }
 
     private static function download(string $format, string $box, string $title, string $where, array $args, array $types): never
     {
         $messages = $box === 'mesajlar';
-        $head = array_merge(['No', 'Tarih', 'Ad', 'Telefon', 'E-posta'], $messages ? ['Kategori', 'Firma', 'Okundu', 'İşaretli'] : ['Durum', 'İşaretli', 'Giriş', 'Çıkış', 'Yetişkin', 'Çocuk', 'Oda'], ['Dil', 'Partner kodu', 'Mesaj', 'Not', 'Sayfa']);
+        $head = array_merge(['No', 'Tarih', 'Ad', 'Telefon', 'E-posta'], $messages ? ['Kategori', 'Firma', 'Okundu', 'Yanıtlandı', 'İşaretli'] : ['Durum', 'İşaretli', 'Giriş', 'Çıkış', 'Yetişkin', 'Çocuk', 'Oda'], ['Dil', 'Partner kodu', 'Mesaj', 'Not', 'Sayfa']);
         $rows = [];
         $rooms = self::roomNames();
         foreach (q("SELECT * FROM tbh_leads WHERE $where ORDER BY id DESC", $args) as $r) {
             $payload = json_decode((string)$r['payload'], true) ?: [];
             $own = $messages
-                ? [$types[$r['type']] ?? $r['type'], $r['company'], $r['read_at'] ? 'Evet' : 'Hayır', $r['flagged'] ? 'Evet' : 'Hayır']
+                ? [$types[$r['type']] ?? $r['type'], $r['company'], $r['read_at'] ? 'Evet' : 'Hayır', $r['replied_at'] ? 'Evet' : 'Hayır', $r['flagged'] ? 'Evet' : 'Hayır']
                 : [self::STATUS[$r['status']] ?? $r['status'], $r['flagged'] ? 'Evet' : 'Hayır', $r['checkin'], $r['checkout'], $r['adults'], $r['children'], $rooms[$r['room']] ?? $r['room']];
             $rows[] = array_map('strval', array_merge([$r['id'], $r['created_at'], $r['name'], $r['contact'], $r['email']], $own, [$r['lang'], $r['partner_code'], $payload['message'] ?? $payload['note'] ?? '', $r['notes'], $r['page']]));
         }

@@ -28,7 +28,7 @@ $tally = array_count_values(array_column($checks, 'level'));
       <?php if (!$recent): ?><p class="muted">Henüz rezervasyon yok.</p><?php else: ?>
       <ul class="checks flat"><?php foreach ($recent as $r): ?>
         <li><div><b><?= e($r['name']) ?></b><span class="muted"><?= $r['checkin'] ? e(date('d.m.Y', strtotime($r['checkin'])) . ($r['checkout'] ? ' → ' . date('d.m.Y', strtotime($r['checkout'])) : '') . ' · ') : '' ?><?= e(Labels::when($r['created_at'])) ?></span>
-          <?php foreach (Leads::tags($r, []) as [$tag, $tone]): ?><span class="pill <?= $tone ?>"><?= e($tag) ?></span> <?php endforeach ?></div>
+          <?php [$tag, $tone] = Leads::state($r); ?><span class="pill <?= $tone ?>"><?= e($tag) ?></span> <?= e(Leads::follow($r)) ?></div>
           <a class="btn sm ghost" href="/admin/talepler?id=<?= (int)$r['id'] ?>">Aç</a></li>
       <?php endforeach ?></ul><?php endif ?>
     </section>

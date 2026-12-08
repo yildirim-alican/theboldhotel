@@ -137,6 +137,8 @@ document.querySelectorAll('[data-filter]').forEach(box => box.addEventListener('
   const q = box.value.toLocaleLowerCase('tr');
   document.querySelectorAll(box.dataset.filter).forEach(row => { row.hidden = !(row.textContent + [...row.querySelectorAll('input[type=text]')].map(i => i.value).join(' ')).toLocaleLowerCase('tr').includes(q); });
 }));
+// Başlıktaki kutu listedeki tüm satırları seçer
+document.querySelectorAll('[data-check-all]').forEach(all => all.addEventListener('change', () => document.querySelectorAll('input[name="' + all.dataset.checkAll + '"]').forEach(c => { c.checked = all.checked; })));
 // Sıralanabilir listeler: oklar veya sürükle bırak
 document.querySelectorAll('[data-sortable]').forEach(list => {
   let drag = null;
@@ -216,7 +218,7 @@ document.querySelectorAll('[data-edit]').forEach(a => a.closest('tr, li')?.setAt
 // Telefonda tablolar kart görünümüne geçer: her hücre sütun başlığını etiket olarak taşır
 document.querySelectorAll('main table').forEach(t => {
   const head = [...t.querySelectorAll('tr')].find(r => r.querySelector('th'));
-  if (!head || t.classList.contains('facts')) return;
+  if (!head || t.classList.contains('facts') || t.classList.contains('crm')) return;
   const names = [...head.cells].map(c => c.textContent.trim()); head.classList.add('th'); t.classList.add('stack');
   t.querySelectorAll('tr').forEach(r => { if (r !== head) [...r.cells].forEach((c, i) => { if (names[i] && !c.classList.contains('acts')) c.dataset.label = names[i]; }); });
 });
