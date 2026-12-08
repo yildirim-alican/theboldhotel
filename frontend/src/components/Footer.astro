@@ -28,9 +28,8 @@ const year = new Date().getFullYear();
 <style>
   .ft { margin-block-start: var(--space-8); padding-block-start: var(--sec); border-radius: var(--r-panel) var(--r-panel) 0 0; overflow: clip; }
   /* Sayfa SSS ile bitiyorsa arada boşluk kalmaz: SSS zemini altbilginin yuvarlak köşelerinin altına uzanır */
-  :global(main > .sec:last-of-type:has(> .wrap > .faq)), :global(main > article:last-of-type > .sec:last-of-type:has(> .wrap > .faq)) { padding-block-end: calc(var(--sec) + var(--r-panel)); }
-  :global(main:has(> .sec:last-of-type > .wrap > .faq)) ~ .ft,
-  :global(main:has(> article:last-of-type > .sec:last-of-type > .wrap > .faq)) ~ .ft { position: relative; margin-block-start: calc(-1 * var(--r-panel)); }
+  :global(main > .sec:last-of-type:has(> .wrap > .faq)) { padding-block-end: calc(var(--sec) + var(--r-panel)); }
+  :global(main:has(> .sec:last-of-type > .wrap > .faq)) ~ .ft { position: relative; margin-block-start: calc(-1 * var(--r-panel)); }
   .ft a { text-decoration: none; }
   .ft__in { display: grid; gap: var(--space-6); justify-items: center; text-align: center; padding-block-end: calc(var(--space-6) + 4.5rem); }
   .ft__logo { inline-size: min(100%, 20rem); block-size: auto; }
