@@ -1,54 +1,35 @@
 ---
-import { settings as S, pathFor, pathIn, routes, pageText } from '../lib/data';
+import { settings as S } from '../lib/data';
 import { t } from '../i18n/ui';
 interface Props { lang: string; routeKey: string; alternates: Record<string, string>; }
-const { lang, alternates } = Astro.props;
+const { lang } = Astro.props;
 const year = new Date().getFullYear();
-const tr = lang === 'tr';
-// Kurumsal bağlantılar altbilgide kısa ve kurumsal adlarla gösterilir
-const SHORT: Record<string, [string, string]> = { corporate: ['Kurumsal', 'Corporate'] };
-const linkName = (key: string) => key === 'home' ? (t(lang, 'common.home')) : SHORT[key] ? SHORT[key][tr ? 0 : 1] : (pageText(key, lang)?.name ?? pageText(key, lang)?.h1);
-const groups = [
-  [t(lang, 'footer.rooms'), routes.filter((r) => r.key === 'rooms' || r.key.startsWith('room-'))],
-  [t(lang, 'footer.hotel'), routes.filter((r) => ['gallery', 'blog', 'contact'].includes(r.key))],
-  [t(lang, 'footer.corporate'), routes.filter((r) => r.key === 'corporate')],
-] as const;
 ---
 <footer class="ft on-marble">
-  <div class="wrap">
-    <div class="ft__lead">
+  <div class="wrap ft__in">
+    <img class="ft__logo" src="/media/brand/logo/the-bold-hotel-logo-gold.webp" width="810" height="185" alt={S.hotel_name} loading="lazy" decoding="async" />
+    <div class="ft__call">
       <span class="eyebrow">{t(lang, 'footer.bookDirect')}</span>
       <a class="ft__phone" href={`tel:${S.phone}`} data-track="click_call" data-loc="footer">{S.phone_display}</a>
-      <div class="cluster cluster--center">
-        <button type="button" class="btn btn--filled" data-open-booking data-loc="footer">{t(lang, 'cta.check')}</button>
-        <a class="link" href={`mailto:${S.email}`} data-track="click_email" data-loc="footer"><span>{S.email}</span></a>
-      </div>
     </div>
-    <nav class="ft__nav" aria-label={t(lang, 'footer.glance')}>
-      {groups.map(([title, list]) => (
-        <div><span class="eyebrow">{title}</span><ul role="list">{list.filter((r) => pathIn(r.key, lang)).map((r) => <li><a href={pathFor(r.key, lang)}>{linkName(r.key)}</a></li>)}</ul></div>
-      ))}
-      <address><span class="eyebrow">{t(lang, 'footer.address')}</span>
-        <ul role="list"><li>{S.hotel_name}</li><li>{S.street}</li><li>{S.postal_code} {S.district}, {S.city}</li></ul>
-      </address>
-    </nav>
-    <div class="ft__brand">
-      <img class="ft__logo" src="/media/brand/logo/the-bold-hotel-logo-gold.webp" width="810" height="185" alt={S.hotel_name} loading="lazy" decoding="async" />
-      <small>© {year} {S.hotel_name}. {t(lang, 'footer.rights')}</small>
+    <address class="ft__addr">{S.street}<br />{S.postal_code} {S.district}, {S.city}</address>
+    <div class="cluster cluster--center">
+      <button type="button" class="btn btn--filled" data-open-booking data-loc="footer">{t(lang, 'cta.check')}</button>
+      <a class="btn btn--outline" href={`https://www.google.com/maps/dir/?api=1&destination=${S.lat},${S.lng}`} target="_blank" rel="noopener" data-track="click_directions" data-loc="footer">{t(lang, 'cta.directions')}</a>
     </div>
+    <a class="link" href={`mailto:${S.email}`} data-track="click_email" data-loc="footer"><span>{S.email}</span></a>
+    <small class="ft__legal">© {year} {S.hotel_name}. {t(lang, 'footer.rights')}</small>
   </div>
 </footer>
 <style>
   .ft { margin-block-start: var(--space-8); padding-block-start: var(--sec); border-radius: var(--r-panel) var(--r-panel) 0 0; overflow: clip; }
   .ft a { text-decoration: none; }
-  .ft__lead { display: grid; gap: var(--space-5); justify-items: center; text-align: center; }
+  .ft__in { display: grid; gap: var(--space-6); justify-items: center; text-align: center; padding-block-end: calc(var(--space-6) + 4.5rem); }
+  .ft__logo { inline-size: min(100%, 20rem); block-size: auto; }
+  .ft__call { display: grid; gap: var(--space-3); justify-items: center; }
   .ft__phone { font-family: var(--font-display); font-size: var(--t-8); font-weight: 650; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: lining-nums; }
   @media (hover: hover) and (pointer: fine) { .ft__phone:hover { opacity: 0.8; } }
-  .ft__nav { display: grid; gap: var(--space-7) var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); justify-items: center; text-align: center; padding-block: var(--sec); }
-  .ft__nav ul { margin-block-start: var(--space-3); display: grid; gap: var(--space-1); }
-    .ft__nav a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-block-end: 2px; transition: background-size var(--d-2) var(--ease-out); }
-  @media (hover: hover) and (pointer: fine) { .ft__nav a:hover { background-size: 100% 1px; } }
-  .ft__brand { display: grid; gap: var(--space-5); justify-items: center; text-align: center; padding-block-end: calc(var(--space-6) + 4.5rem); color: var(--fg-muted); }
-  .ft__logo { inline-size: min(100%, 22rem); block-size: auto; }
-  @media (min-width: 900px) { .ft__brand { padding-block-end: var(--space-6); } }
+  .ft__addr { font-style: normal; font-size: var(--t-2); line-height: 1.6; color: var(--fg-muted); }
+  .ft__legal { inline-size: 100%; margin-block-start: var(--space-4); padding-block-start: var(--space-5); border-block-start: 1px solid color-mix(in srgb, currentColor 18%, transparent); color: var(--fg-muted); }
+  @media (min-width: 900px) { .ft__in { padding-block-end: var(--space-6); } }
 </style>
