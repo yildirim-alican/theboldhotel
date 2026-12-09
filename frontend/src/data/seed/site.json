@@ -988,28 +988,6 @@
     },
     {
       "pages": [
-        "home",
-        "rooms",
-        "contact",
-        "room-single",
-        "room-standard",
-        "room-twin",
-        "room-triple",
-        "room-deluxe",
-        "room-king",
-        "room-jacuzzi"
-      ],
-      "tr": {
-        "q": "Otelde akşam yemeği var mı, odalarda mutfak var mı?",
-        "a": "Hayır. Otelde akşam yemeği ve ana yemek servisi yoktur, odalarda mutfak ya da ocak bulunmaz. Çevrede restoran ve market vardır; online sipariş kanallarından otele yemek getirtebilirsiniz."
-      },
-      "en": {
-        "q": "Is dinner served, and do rooms have a kitchen?",
-        "a": "No. The hotel does not serve dinner or main meals, and rooms have no kitchen or hob. There are restaurants and shops nearby, and you can order in through online delivery apps."
-      }
-    },
-    {
-      "pages": [
         "gallery"
       ],
       "tr": {
