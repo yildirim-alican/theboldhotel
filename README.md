@@ -472,7 +472,7 @@ CI ayrıca iç bağlantıları ve Lighthouse bütçesini denetliyor: erişilebil
 | Sunucu | Backend web kökü **dışında**, `.env` izni 600, FTPS, HSTS ve güvenlik başlıkları |
 | Denetim | Haftalık `security-audit.php`, işlem geçmişi, günlük yedek (geri yükleme denenir) |
 
-Güvenlik açığı bildirimi: [SECURITY.md](SECURITY.md). Ayrıntı ve olay anı rehberi: [`docs/guvenlik.md`](docs/guvenlik.md). Yasal metinler (KVKK, çerez, koşullar) hukukçu onayı bekleyen taslaklardır: [`docs/ozel/yasal-metinler.md`](docs/ozel/yasal-metinler.md).
+Güvenlik açığı bildirimi: [SECURITY.md](SECURITY.md). Ayrıntı ve olay anı rehberi: [`docs/guvenlik.md`](docs/guvenlik.md). Yasal metinler (KVKK, çerez, koşullar) hukukçu onayı bekleyen taslaklardır ve depoya dahil değildir.
 
 ---
 
@@ -559,7 +559,7 @@ Bu README özet ve marka hikâyesidir; ayrıntılar `docs/` altında. Belgeler y
 | Çalışma | [gelistirme](docs/gelistirme.md) · [dagitim](docs/dagitim.md) · [guvenlik](docs/guvenlik.md) |
 | İçerik | [icerik](docs/icerik.md) · [istanbul-rota-haritasi](docs/istanbul-rota-haritasi.md) · [medya](docs/medya.md) · [yapay-zeka-aramalari](docs/yapay-zeka-aramalari.md) |
 | Otel bilgisi | [otel-bilgileri](docs/otel-bilgileri.md) · [otel-dogrulama-listesi](docs/otel-dogrulama-listesi.md) · [kurumsal-konumlandirma](docs/kurumsal-konumlandirma.md) |
-| Yönetim | [yol-haritasi](docs/yol-haritasi.md) · [denetim-plani](docs/denetim-plani.md) · [terimler](docs/terimler.md) · [yasal metinler](docs/ozel/yasal-metinler.md) |
+| Yönetim | [yol-haritasi](docs/yol-haritasi.md) · [denetim-plani](docs/denetim-plani.md) · [terimler](docs/terimler.md) |
 
 ---
 
