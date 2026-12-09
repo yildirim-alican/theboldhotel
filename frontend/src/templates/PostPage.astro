@@ -7,7 +7,7 @@ import Picture from '../components/Picture.astro';
 import RoomCard from '../components/RoomCard.astro';
 import { rooms, pathFor, pageText, routeByKey, media, settings as S } from '../lib/data';
 import { postGraph } from '../lib/schema';
-import { renderBody, formatDate, readingMinutes, headingsOf } from '../lib/content';
+import { renderBody, formatDate, readingMinutes, headingsOf, creditHtml } from '../lib/content';
 import { kindLabel, campaignState, fmtRange, relatedPosts } from '../lib/posts';
 
 const { post, alt = {} } = Astro.props;
@@ -33,7 +33,7 @@ const others = relatedPosts(post, lang);
         <h1>{post.title}</h1>
       </div>
     </header>
-    <div class="wrap"><div class="post__cover card__media"><Picture id={post.cover} lang={lang} eager sizes="(min-width: 1280px) 1280px, 100vw" /></div>{credit && <p class="post__credit">{t(lang, 'postpage.photo')}: <a href={credit.source} rel="noopener">{credit.author}</a> · {credit.license} · Wikimedia Commons</p>}</div>
+    <div class="wrap"><div class="post__cover card__media"><Picture id={post.cover} lang={lang} eager sizes="(min-width: 1280px) 1280px, 100vw" />{credit && <Fragment set:html={creditHtml({ credit })} />}</div></div>
     {post.summary && <div class="wrap"><p class="post__summary"><strong>{t(lang, 'postpage.inShort')}</strong>{post.summary}</p></div>}
 
     {post.kind === 'campaign' && (
@@ -82,8 +82,7 @@ const others = relatedPosts(post, lang);
   .post__head { padding-block: var(--space-8) var(--space-6); }
   .post__head h1 { font-size: var(--t-7); max-inline-size: 16em; }
   .post__meta { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; font-size: var(--t-2); color: var(--ink-muted); }
-  .post__cover { aspect-ratio: 21 / 9; border-radius: var(--r-panel); }
-  .post__credit { margin: var(--space-2) 0 0; font-size: var(--t-1); color: var(--ink-muted); }
+  .post__cover { aspect-ratio: 21 / 9; border-radius: var(--r-panel); position: relative; overflow: clip; }
   .post__summary { margin: var(--space-4) 0 0; max-inline-size: 46rem; padding: var(--space-4) var(--space-5); border-inline-start: 3px solid var(--gold); background: var(--paper); border-radius: var(--r-card); font-size: var(--t-3); line-height: 1.5; }
   .post__toc { background: var(--paper); border-radius: var(--r-card); padding: var(--space-4) var(--space-5); font-size: var(--t-2); }
   .post__toc-t { font-weight: 650; margin: 0 0 var(--space-2); }

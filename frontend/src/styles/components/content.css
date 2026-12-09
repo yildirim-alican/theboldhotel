@@ -50,7 +50,10 @@
   .prose ul, .prose ol { padding-inline-start: 1.2em; }
   .prose li { margin-block-end: var(--space-2); }
   .prose a { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
-  .prose .post-fig { margin-block: var(--space-6); border-radius: var(--r-card); overflow: clip; }
+  .prose .post-fig { margin-block: var(--space-6); border-radius: var(--r-card); overflow: clip; position: relative; }
+  .photo-by, .prose .photo-by { position: absolute; z-index: 3; inset-block-end: var(--space-3); inset-inline-end: var(--space-3); max-inline-size: 60%; display: flex; padding: 0.2rem 0.6rem; border-radius: var(--r-pill); background: color-mix(in srgb, var(--marble) 55%, transparent); color: var(--on-marble); font-size: 0.6875rem; line-height: 1.3; text-decoration: none; }
+  .photo-by span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @media (hover: hover) and (pointer: fine) { .photo-by:hover { background: color-mix(in srgb, var(--marble) 80%, transparent); } }
 
   /* Paylaşılan yapılar: zigzag satırlar, yürüme süreleri, başlık boyutu */
   .rows { display: grid; gap: var(--sec); }

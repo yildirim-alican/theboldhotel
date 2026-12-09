@@ -4,12 +4,19 @@ import venues from '../data/venues.json';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+/** Fotoğrafçı etiketi: görselin sağ altında küçük rozet; bağlantı kaynağa, lisans başlıkta. */
+export function creditHtml(m: { credit?: { author: string; license: string; source: string } | null }): string {
+  const c = m.credit;
+  if (!c) return '';
+  return `<a class="photo-by" href="${esc(c.source)}" target="_blank" rel="noopener" title="${esc(c.author)} · ${esc(c.license)}"><span>© ${esc(c.author.replace(/ at .*$/, ''))}</span></a>`;
+}
+
 export function pictureHtml(id: string, lang: string, sizes = '(min-width: 860px) 760px, 100vw'): string {
   const m = media[id];
   if (!m) return '';
   const set = (f: string) => m.variants.map((w) => `${m.base}-${w}.${f} ${w}w`).join(', ');
   const alt = esc(m.alt[lang] ?? m.alt.en);
-  return `<figure class="post-fig"><picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img src="${m.src}" width="${m.width}" height="${m.height}" alt="${alt}" loading="lazy" decoding="async"></picture></figure>`;
+  return `<figure class="post-fig"><picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img src="${m.src}" width="${m.width}" height="${m.height}" alt="${alt}" loading="lazy" decoding="async"></picture>${creditHtml(m)}</figure>`;
 }
 
 const slugify = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
