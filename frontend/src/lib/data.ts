@@ -26,6 +26,20 @@ export const rooms: any[] = site.rooms;
 export const amenities: Record<string, any> = site.amenities;
 export const hotelAmenities: any[] = site.hotel_amenities;
 export const places: any[] = [...site.places].sort((a: any, b: any) => (a.walk_min ?? 1e9) - (b.walk_min ?? 1e9));   // yürüme süresine göre; süresi olmayanlar sonda
+
+// Aynı süredeki noktalar tek satırda toplanır; Astoria iki kez yazılmaz.
+export const walkRows = (list: any[], lang: string) => {
+  const has = (id: string) => list.some((p) => p.id === id);
+  const name = (p: any) => (p.id === 'astoria' ? (lang === 'tr' ? 'Astoria İş Merkezi' : 'Astoria Business Centre') : p[lang]);
+  const rows = new Map<string, { min: number; names: string[] }>();
+  for (const p of list.filter((q) => !(q.id === 'astoria-vize' && has('astoria')))) {
+    const key = p.id === 'trump-avm' ? p.id : String(p.walk_min); // Trump ve Astoria ayrı satırlarda
+    const row = rows.get(key) ?? { min: p.walk_min, names: [] };
+    row.names.push(name(p));
+    rows.set(key, row);
+  }
+  return [...rows.values()].map((r) => ({ min: r.min, names: r.names.join(' · ') }));
+};
 export const landmarks: any[] = (site as any).landmarks ?? [];
 export const faqs: any[] = site.faqs;
 export const media = mediaIndex as Record<string, Media>;

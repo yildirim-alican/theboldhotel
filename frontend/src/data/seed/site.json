@@ -757,8 +757,8 @@
       "id": "astoria",
       "type": "ShoppingCenter",
       "walk_min": 12,
-      "tr": "Astoria AVM",
-      "en": "Astoria Mall"
+      "tr": "Astoria İş Merkezi",
+      "en": "Astoria Business Centre"
     },
     {
       "id": "astoria-vize",
@@ -1894,6 +1894,231 @@
         "note": "The bridge over the Golden Horn linking Karaköy and Eminönü."
       },
       "media": "ist-galata-koprusu"
+    },
+    {
+      "id": "karakoy-galataport",
+      "art": "ferry",
+      "collection": "culture",
+      "verified": true,
+      "tr": {
+        "name": "Karaköy ve Galataport",
+        "district": "Beyoğlu",
+        "note": "Kıyı yürüyüşü; Galata’dan inince rotanın deniz ucu."
+      },
+      "en": {
+        "name": "Karaköy and Galataport",
+        "district": "Beyoğlu",
+        "note": "A waterfront walk at the sea end of the route down from Galata."
+      }
+    },
+    {
+      "id": "pera-muzesi",
+      "art": "boulevard",
+      "collection": "culture",
+      "verified": true,
+      "tr": {
+        "name": "Pera Müzesi",
+        "district": "Beyoğlu",
+        "note": "İstiklal’e birkaç adım; resim koleksiyonu ve süreli sergiler."
+      },
+      "en": {
+        "name": "Pera Museum",
+        "district": "Beyoğlu",
+        "note": "Steps from İstiklal, with a painting collection and temporary shows."
+      }
+    },
+    {
+      "id": "istanbul-modern",
+      "art": "zorlu",
+      "collection": "culture",
+      "verified": true,
+      "tr": {
+        "name": "İstanbul Modern",
+        "district": "Beyoğlu",
+        "note": "Karaköy kıyısında modern ve çağdaş sanat."
+      },
+      "en": {
+        "name": "Istanbul Modern",
+        "district": "Beyoğlu",
+        "note": "Modern and contemporary art on the Karaköy waterfront."
+      }
+    },
+    {
+      "id": "arter",
+      "art": "mall",
+      "collection": "culture",
+      "verified": true,
+      "tr": {
+        "name": "Arter",
+        "district": "Dolapdere",
+        "note": "Çağdaş sanat sergileri ve etkinlikler."
+      },
+      "en": {
+        "name": "Arter",
+        "district": "Dolapdere",
+        "note": "Contemporary art exhibitions and events."
+      }
+    },
+    {
+      "id": "arkeoloji-muzeleri",
+      "art": "topkapi",
+      "collection": "culture",
+      "verified": true,
+      "tr": {
+        "name": "Arkeoloji Müzeleri",
+        "district": "Fatih",
+        "note": "Topkapı ile Gülhane arasında, yürüyüş yolunun üstünde."
+      },
+      "en": {
+        "name": "Archaeology Museums",
+        "district": "Fatih",
+        "note": "Between Topkapı and Gülhane, right on the walking route."
+      }
+    },
+    {
+      "id": "kariye",
+      "art": "hagia",
+      "collection": "culture",
+      "verified": true,
+      "tr": {
+        "name": "Kariye Camii",
+        "district": "Fatih",
+        "note": "Bizans mozaikleri ve freskleriyle bilinen yapı."
+      },
+      "en": {
+        "name": "Chora (Kariye Mosque)",
+        "district": "Fatih",
+        "note": "Known for its Byzantine mosaics and frescoes."
+      }
+    },
+    {
+      "id": "fener",
+      "art": "cistern",
+      "collection": "culture",
+      "verified": true,
+      "tr": {
+        "name": "Fener",
+        "district": "Fatih",
+        "note": "Patrikhane ve Haliç’e inen yokuşlu sokaklar."
+      },
+      "en": {
+        "name": "Fener",
+        "district": "Fatih",
+        "note": "The Patriarchate and steep streets down to the Golden Horn."
+      }
+    },
+    {
+      "id": "eyup-sultan",
+      "art": "hagia",
+      "collection": "culture",
+      "verified": true,
+      "tr": {
+        "name": "Eyüp Sultan Camii",
+        "district": "Eyüpsultan",
+        "note": "Pierre Loti’ye çıkmadan önceki durak."
+      },
+      "en": {
+        "name": "Eyüp Sultan Mosque",
+        "district": "Eyüpsultan",
+        "note": "The stop before going up to Pierre Loti."
+      }
+    },
+    {
+      "id": "bebek",
+      "art": "ortakoy",
+      "collection": "culture",
+      "verified": true,
+      "tr": {
+        "name": "Arnavutköy ve Bebek",
+        "district": "Beşiktaş",
+        "note": "Rumeli Hisarı’na uzanan sahil yürüyüşü."
+      },
+      "en": {
+        "name": "Arnavutköy and Bebek",
+        "district": "Beşiktaş",
+        "note": "The shore walk towards Rumeli Fortress."
+      }
+    },
+    {
+      "id": "kuzguncuk",
+      "art": "boulevard",
+      "collection": "culture",
+      "verified": true,
+      "tr": {
+        "name": "Kuzguncuk",
+        "district": "Üsküdar",
+        "note": "Ahşap evler ve sakin sokaklar."
+      },
+      "en": {
+        "name": "Kuzguncuk",
+        "district": "Üsküdar",
+        "note": "Timber houses and quiet streets."
+      }
+    },
+    {
+      "id": "beylerbeyi-sarayi",
+      "art": "dolmabahce",
+      "collection": "culture",
+      "verified": true,
+      "tr": {
+        "name": "Beylerbeyi Sarayı",
+        "district": "Üsküdar",
+        "note": "Köprünün ayağında, Boğaz kıyısında saray."
+      },
+      "en": {
+        "name": "Beylerbeyi Palace",
+        "district": "Üsküdar",
+        "note": "A Bosphorus palace at the foot of the bridge."
+      }
+    },
+    {
+      "id": "anadolu-kavagi",
+      "art": "ferry",
+      "collection": "culture",
+      "verified": true,
+      "tr": {
+        "name": "Anadolu Kavağı",
+        "district": "Beykoz",
+        "note": "Uzun Boğaz vapurunun son iskelesi."
+      },
+      "en": {
+        "name": "Anadolu Kavağı",
+        "district": "Beykoz",
+        "note": "The last pier of the long Bosphorus ferry."
+      }
+    },
+    {
+      "id": "ataturk-arboretumu",
+      "art": "boulevard",
+      "collection": "culture",
+      "verified": true,
+      "tr": {
+        "name": "Atatürk Arboretumu",
+        "district": "Sarıyer",
+        "note": "Bahçeköy’de ağaç koleksiyonu ve sakin patikalar."
+      },
+      "en": {
+        "name": "Atatürk Arboretum",
+        "district": "Sarıyer",
+        "note": "A tree collection and quiet paths at Bahçeköy."
+      }
+    },
+    {
+      "id": "sureyya-operasi",
+      "art": "boulevard",
+      "collection": "culture",
+      "verified": true,
+      "media": "ist-sureyya-operasi",
+      "tr": {
+        "name": "Süreyya Operası",
+        "district": "Kadıköy",
+        "note": "Bahariye’de 1927’den kalan sahne."
+      },
+      "en": {
+        "name": "Süreyya Opera House",
+        "district": "Kadıköy",
+        "note": "A stage on Bahariye dating from 1927."
+      }
     }
   ]
 }

@@ -12,14 +12,14 @@ import SectionHead from '../components/SectionHead.astro';
 import PostCard from '../components/PostCard.astro';
 import Landmarks from '../components/Landmarks.astro';
 import WorldMap from '../components/WorldMap.astro';
-import { rooms, places, ordered, pathFor, pathIn, pageText, settings as S } from '../lib/data';
+import { rooms, places, walkRows, ordered, pathFor, pathIn, pageText, settings as S } from '../lib/data';
 import { orderedPosts } from '../lib/posts';
 import { homeText, homeOpts, homePicks, heroBackground } from '../lib/home';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('home', lang);
 const tr = lang === 'tr';
-// Ana sayfada yalnızca 20 dakikadan yakın noktalar (tamamı konum sayfasında); panelde kapatılanlar çıkar
-const walk = places.filter((p) => p.walk_min && p.walk_min < 20 && !homeOpts.places_hidden.includes(p.id));
+// Ana sayfada 20 dakikadan yakın noktalar ve hastane (tamamı konum sayfasında); panelde kapatılanlar çıkar
+const walk = places.filter((p) => p.walk_min && (p.walk_min < 20 || p.id === 'florence-nightingale') && !homeOpts.places_hidden.includes(p.id));
 const h = (section: string) => homeText(section, lang);
 const picks = homePicks(lang);
 const all = pathIn('blog', lang) ? orderedPosts(lang) : [];
@@ -117,7 +117,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <div class="split loc__split">
           <MapFacade lang={lang} compact />
           <div class="loc__side">
-            <ol class="walk" role="list">{walk.map((p) => <li><strong>~{p.walk_min}<small>{t(lang, 'common.min')}</small></strong><span>{p[lang]}</span></li>)}</ol>
+            <ol class="walk" role="list">{walkRows(walk, lang).map((r) => <li><strong>{r.min}<small>{t(lang, 'common.min')}</small></strong><span>{r.names}</span></li>)}</ol>
           </div>
         </div>
       </div>

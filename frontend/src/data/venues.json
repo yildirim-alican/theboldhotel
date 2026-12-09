@@ -838,5 +838,185 @@
     "n": [
       "Şişli Camii"
     ]
+  },
+  {
+    "q": "Pera Müzesi İstanbul",
+    "n": [
+      "Pera Müzesi",
+      "Pera Museum"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "İstanbul Modern",
+    "n": [
+      "İstanbul Modern",
+      "Istanbul Modern"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "Masumiyet Müzesi İstanbul",
+    "n": [
+      "Masumiyet Müzesi",
+      "Museum of Innocence"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "Galataport İstanbul",
+    "n": [
+      "Galataport"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "Çiçek Pasajı Beyoğlu",
+    "n": [
+      "Çiçek Pasajı",
+      "Flower Passage"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "İstanbul Arkeoloji Müzeleri",
+    "n": [
+      "İstanbul Arkeoloji Müzeleri",
+      "Istanbul Archaeology Museums"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "Türk ve İslam Eserleri Müzesi İstanbul",
+    "n": [
+      "Türk ve İslam Eserleri Müzesi",
+      "Museum of Turkish and Islamic Arts"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "Küçük Ayasofya Camii İstanbul",
+    "n": [
+      "Küçük Ayasofya Camii",
+      "Little Hagia Sophia"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "Rüstem Paşa Camii İstanbul",
+    "n": [
+      "Rüstem Paşa Camii",
+      "Rüstem Pasha Mosque"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "Kariye Camii İstanbul",
+    "n": [
+      "Kariye Camii",
+      "Kariye Mosque"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "Fener Rum Patrikhanesi",
+    "n": [
+      "Fener Rum Patrikhanesi",
+      "Ecumenical Patriarchate"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "Eyüp Sultan Camii İstanbul",
+    "n": [
+      "Eyüp Sultan Camii",
+      "Eyüp Sultan Mosque"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "Kuzguncuk İstanbul",
+    "n": [
+      "Kuzguncuk"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "Beylerbeyi Sarayı İstanbul",
+    "n": [
+      "Beylerbeyi Sarayı",
+      "Beylerbeyi Palace"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "Süreyya Operası Kadıköy",
+    "n": [
+      "Süreyya Opera House"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "Aya İrini İstanbul",
+    "n": [
+      "Aya İrini",
+      "Hagia Irene"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "Tekfur Sarayı Müzesi İstanbul",
+    "n": [
+      "Tekfur Sarayı",
+      "Tekfur Palace"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "Şehzade Camii İstanbul",
+    "n": [
+      "Şehzade Camii",
+      "Şehzade Mosque"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "Anadolu Kavağı İskelesi",
+    "n": [
+      "Anadolu Kavağı"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "Yoros Kalesi",
+    "n": [
+      "Yoros Kalesi",
+      "Yoros Castle"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "Atatürk Arboretumu",
+    "n": [
+      "Atatürk Arboretumu",
+      "Atatürk Arboretum"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "Belgrad Ormanı İstanbul",
+    "n": [
+      "Belgrad Ormanı",
+      "Belgrad Forest"
+    ],
+    "m": "transit"
+  },
+  {
+    "q": "Sokullu Mehmet Paşa Camii Kadırga",
+    "n": [
+      "Sokullu Mehmet Paşa Camii",
+      "Sokullu Mehmed Pasha"
+    ],
+    "m": "transit"
   }
 ]

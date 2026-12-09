@@ -55,7 +55,7 @@ const poiRaw = await overpass(`[out:json][timeout:60];(
   nwr["shop"="mall"]["name"~"Cevahir",i]${A};
   nwr["railway"="station"]["name"~"^Gayrettepe"](around:3500,${LAT},${LNG});
   nwr["railway"="subway_entrance"]["name"~"^Gayrettepe"](around:3500,${LAT},${LNG});
-);out center tags;`, 'yakın noktalar');
+);out center tags;`, 'yakın noktalar').catch(() => ({ elements: [] })); // yanıt yoksa önceki noktalar kullanılır
 const found = {};
 const dist = (e) => { const [a, b] = centerOf(e); const p = proj(a, b); return Math.hypot(p[0], p[1]); };
 const pick = (pred) => poiRaw.elements.filter(pred).sort((x, y) => dist(x) - dist(y))[0];
@@ -63,11 +63,15 @@ const metroE = pick((e) => e.tags?.railway === 'subway_entrance');
 const sel = { metro: metroE, metrobus: pick((e) => /Metrobüs/i.test(e.tags?.name || '') && (e.tags?.public_transport === 'station' || e.tags?.railway === 'station')) || pick((e) => /Metrobüs/i.test(e.tags?.name || '')), 'trump-avm': pick((e) => /Trump/i.test(e.tags?.name || '') && e.tags?.shop === 'mall'), astoria: pick((e) => /^Astoria/i.test(e.tags?.name || '')), cevahir: pick((e) => /Cevahir/i.test(e.tags?.name || '') && e.tags?.shop === 'mall'), 'zorlu-center': pick((e) => /^Zorlu Center/i.test(e.tags?.name || '') && e.tags?.shop === 'mall'), gayrettepe: pick((e) => /Gayrettepe/i.test(e.tags?.name || '') && e.tags?.railway === 'station') || pick((e) => /Gayrettepe/i.test(e.tags?.name || '')) };
 for (const [id, e] of Object.entries(sel)) { if (!e) { console.log(`! ${id}: OSM'de bulunamadı`); continue; } const [a, b] = centerOf(e); const p = proj(a, b); found[id] = { x: Math.round(p[0]), y: Math.round(p[1]), name: e.tags?.name, d: Math.round(Math.hypot(p[0], p[1])) }; }
 
+// Sunucu boş ya da eksik yanıt verirse önceki veride bulunan noktalar korunur
+const prevFile = path.join(root, 'src/data/map-geo.json');
+if (fs.existsSync(prevFile)) for (const [id, p] of Object.entries(JSON.parse(fs.readFileSync(prevFile, 'utf8')).pois)) if (id in sel && !found[id]) found[id] = p;
+
 // ---- 2) pencere: otel + tüm noktalar; 1.6 : 1; altta bilgi paneli için ek pay
 // Ek noktalar (EXTRA) pencerenin ölçeğini değiştirmez: yalnızca mevcut pencere içindeyse çizilir
 // Elle verilen koordinatlar (OSM'de kaydı olmayan yerler; adres kaynağı: Bing Haritalar / Nominatim adres araması)
 // Büyük Sahne (41.066172, 28.998937; ~4 dk) ve Mayadroom (41.0655011, 28.9953165; ~7 dk) Artı Sahne ve metro işaretine çok yakın olduklarından etiketler çakışır; haritaya çizilmez, yalnızca listede yer alır.
-const MANUAL = { 'arti-sahne': [41.065952, 28.997717, 'Artı Sahne'] };
+const MANUAL = { 'arti-sahne': [41.065952, 28.997717, 'Artı Sahne'], 'florence-nightingale': [41.0695681, 28.9841847, 'İstanbul Florence Nightingale Hastanesi'] };
 for (const [id, [la, lo, name]] of Object.entries(MANUAL)) { const p = proj(la, lo); found[id] = { x: Math.round(p[0]), y: Math.round(p[1]), name, d: Math.round(Math.hypot(p[0], p[1])) }; }
 const EXTRA = ['zorlu-center', ...Object.keys(MANUAL)];
 const pts = [[0, 0], ...Object.entries(found).filter(([k]) => !EXTRA.includes(k)).map(([, f]) => [f.x, f.y])];
@@ -76,6 +80,9 @@ let w = (Math.max(...xs) - Math.min(...xs)) * 1.25 + 700, h = (Math.max(...ys) -
 h = w / 2.3;   // geniş ve alçak pencere: noktaların dışında ölü alan bırakılmaz (genişlik noktaların yatay yayılımından gelir)
 const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
 const view = [Math.round(cx - w / 2), Math.round(cy - h / 2), Math.round(w), Math.round(h)];
+// Hastane batı kenarının dışında kalmasın: pencere yalnızca sola genişletilir
+const west = found['florence-nightingale'].x + 36;
+if (west < view[0]) { view[2] += view[0] - west; view[0] = west; }
 const inView = ([x, y], pad = 0) => x >= view[0] - pad && x <= view[0] + view[2] + pad && y >= view[1] - pad && y <= view[1] + view[3] + pad;
 const R = Math.ceil(Math.hypot(Math.max(Math.abs(view[0]), Math.abs(view[0] + view[2])), Math.max(Math.abs(view[1]), Math.abs(view[1] + view[3]))) + 150);
 console.log('pencere:', view.join(' '), ' yarıçap:', R);

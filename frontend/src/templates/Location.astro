@@ -3,22 +3,20 @@ import SectionHead from '../components/SectionHead.astro';
 import PageHero from '../components/PageHero.astro';
 import MapFacade from '../components/MapFacade.astro';
 import FAQ from '../components/FAQ.astro';
-import { pageText, places, pathFor, settings as S, faqsFor, shows } from '../lib/data';
+import { pageText, places, walkRows, pathFor, settings as S, faqsFor, shows } from '../lib/data';
 import { t } from '../i18n/ui';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('location', lang);
 const tr = lang === 'tr';
-const walk = places.filter((p) => p.walk_min);
+const walk = walkRows(places.filter((p) => p.walk_min), lang);
 const steps = tr ? [
-  ['İstanbul Havalimanı', 'IST', 'M11 metro ile Gayrettepe\'ye, oradan M2 ile Şişli-Mecidiyeköy\'e. İstasyondan otele yürüyerek yaklaşık 7 dakika. Otelin ücretli transferini de kullanabilirsiniz.'],
+  ['İstanbul Havalimanı', 'IST', 'M11 metro ile Gayrettepe\'ye, oradan M2 ile Şişli-Mecidiyeköy\'e. Otelin ücretli transferini de kullanabilirsiniz.'],
   ['Sabiha Gökçen Havalimanı', 'SAW', 'Otelin ücretli transferini rezervasyonda belirtebilir ya da taksiyle doğrudan otele gelebilirsiniz.'],
   ['Taksim', 'M2', 'M2 metro hattıyla Taksim\'den Şişli-Mecidiyeköy istasyonuna aktarmasız.'],
-  ['Metrobüs', '34', 'Mecidiyeköy metrobüs durağı otele yürüyerek yaklaşık 11 dakika.'],
 ] : [
-  ['Istanbul Airport', 'IST', 'Take the M11 to Gayrettepe, then the M2 to Şişli-Mecidiyeköy, about a 7-minute walk from the hotel. The hotel’s paid transfer is also available.'],
+  ['Istanbul Airport', 'IST', 'Take the M11 to Gayrettepe, then the M2 to Şişli-Mecidiyeköy. The hotel’s paid transfer is also available.'],
   ['Sabiha Gökçen Airport', 'SAW', 'Mention the hotel’s paid transfer when you book, or come directly by taxi.'],
   ['Taksim', 'M2', 'Ride the M2 metro from Taksim to Şişli-Mecidiyeköy without changing.'],
-  ['Metrobüs', '34', 'The Mecidiyeköy Metrobüs stop is about an 11-minute walk from the hotel.'],
 ];
 ---
 <PageHero title={tx.h1} lead={tx.summary} lang={lang}>
@@ -29,8 +27,11 @@ const steps = tr ? [
   <div class="wrap loc">
     <MapFacade lang={lang} />
     {shows('location.walk') && (
+    <p class="loc__note">{tr ? 'Otelden yürüyerek yaklaşık süreler' : 'Approximate walking times from the hotel'}</p>
+    )}
+    {shows('location.walk') && (
     <ol class="walk walk--row" role="list">
-      {walk.map((p) => <li><strong>~{p.walk_min}<small>{t(lang, 'common.min')}</small></strong><span>{p[lang]}</span></li>)}
+      {walk.map((r) => <li><strong>{r.min}<small>{t(lang, 'common.min')}</small></strong><span>{r.names}</span></li>)}
     </ol>
     )}
   </div>
@@ -40,7 +41,7 @@ const steps = tr ? [
 <section class="sec on-marble" aria-label={t(lang, 'location.howDoIGet')}>
   <div class="wrap">
     <SectionHead title={t(lang, 'location.howDoIGet')} />
-    <ol class="bento bento--quad ways" role="list">
+    <ol class="bento ways" role="list">
       {steps.map(([h, code, p]) => <li class="stat" data-reveal><h3>{h}</h3><p class="stat__l">{p}</p></li>)}
     </ol>
   </div>
@@ -51,6 +52,7 @@ const steps = tr ? [
 <style>
   .loc { display: grid; gap: var(--space-7); justify-items: center; }
   .loc :global(.mf) { inline-size: min(100%, 64rem); }
-  .ways { list-style: none; padding: 0; }
+  .loc__note { margin: 0; color: var(--ink-muted); }
+  .ways { list-style: none; padding: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
   .ways h3 { font-size: var(--t-5); }
 </style>

@@ -3,6 +3,7 @@
     "near",
     "business",
     "icon",
+    "culture",
     "smart"
   ],
   "tr": {
@@ -21,6 +22,10 @@
     "smart": {
       "title": "Akıllı tercihler",
       "lead": "Kısa bir geçişle ulaşılan keyifli duraklar."
+    },
+    "culture": {
+      "title": "Sanat ve semt durakları",
+      "lead": "Yakındaki ikonlarla aynı güne eklenebilen yerler."
     }
   },
   "en": {
@@ -39,6 +44,10 @@
     "smart": {
       "title": "Smart picks",
       "lead": "Easy, rewarding stops a short ride away."
+    },
+    "culture": {
+      "title": "Art and neighbourhoods",
+      "lead": "Places you can add to the same day as the icons."
     }
   }
 }
