@@ -133,7 +133,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <SectionHead id="jr-title" title={h('blog').title}>
             <a class="link" href={pathFor('blog', lang)}><span>{h('blog').link}</span></a>
           </SectionHead>
-          <div class="grid-cards grid-cards--4">{journal.map((p) => <PostCard post={p} lang={lang} />)}</div>
+          <div class="grid-cards grid-cards--4 jr-grid">{journal.map((p) => <PostCard post={p} lang={lang} />)}</div>
         </div>
       </section>
     )
@@ -216,6 +216,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   @media (max-width: 959px) { .loc__split { display: flex; flex-direction: column-reverse; align-items: stretch; } }
   /* Harita sütunu geniş, liste dar: geniş ekranda harita mümkün olduğunca uzanır */
   @media (min-width: 960px) { .loc__split { grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); gap: var(--space-7); } }
+  /* Ana sayfa blog kartları: telefonda tek sütun, dar ekranlarda 2x2, geniş ekranda tek sıra */
+  @media (min-width: 600px) { .jr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1400px) { .jr-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .loc__side { display: grid; gap: var(--space-6); justify-items: end; }
   .loc__side .walk { justify-self: stretch; }
   .ct { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4) var(--space-8); margin: 0; padding: 0; list-style: none; font-size: var(--t-5); font-family: var(--font-display); }
