@@ -10,7 +10,8 @@ const label = t(lang, 'scrolltop.backToTop');
 <style>
   .totop { position: fixed; z-index: 39; inset-inline-end: var(--space-4); bottom: calc(var(--space-5) + env(safe-area-inset-bottom)); inline-size: var(--tap); block-size: var(--tap); display: grid; place-items: center; border: 1px solid var(--line-on-marble); border-radius: 50%; background: var(--glass-dark); color: var(--on-marble); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow-dark); cursor: pointer; opacity: 0; translate: 0 0.75rem; transition: opacity var(--d-2), translate var(--d-2) var(--ease-out), background var(--d-1); }
   .totop.is-on { opacity: 1; translate: 0 0; }
-  @media (hover: hover) and (pointer: fine) { .totop:hover { background: var(--marble-high); } }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .totop:hover { scale: 1.12; } }
+  .totop { transition: opacity var(--d-2), translate var(--d-2) var(--ease-out), scale var(--d-2) var(--spring); }
   .totop svg { inline-size: 1.3rem; block-size: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   /* Mobilde alttaki hızlı eylem çubuğunun üstünde durur */
   @media (max-width: 899px) { .totop { bottom: calc(var(--space-3) + var(--tap) + var(--space-5) + env(safe-area-inset-bottom)); } }

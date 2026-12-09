@@ -8,7 +8,8 @@
   .lb-stage img { max-inline-size: 100%; max-block-size: 100%; object-fit: contain; border-radius: var(--r-field); animation: lb-in var(--d-3) var(--ease-out); }
   .lb-cap { text-align: center; color: var(--on-marble-muted); padding: var(--space-3); font-size: var(--t-2); max-inline-size: 62ch; margin-inline: auto; }
   .lb-btn { inline-size: var(--tap); block-size: var(--tap); border-radius: 50%; border: 1px solid var(--line-on-marble); background: color-mix(in srgb, var(--on-marble) 10%, transparent); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--on-marble); font-size: 1.3rem; }
-  @media (hover: hover) and (pointer: fine) { .lb-btn:hover { background: color-mix(in srgb, currentColor 14%, transparent); } }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .lb-btn:hover { scale: 1.1; } }
+  .lb-btn { transition: scale var(--d-2) var(--spring); }
   .lb-prev, .lb-next { position: absolute; top: 50%; translate: 0 -50%; }
   .lb-prev { inset-inline-start: var(--space-2); }
   .lb-next { inset-inline-end: var(--space-2); }

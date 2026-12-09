@@ -183,7 +183,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .hero__cue { position: absolute; z-index: 2; inset-inline: 0; inset-block-end: var(--space-4); margin-inline: auto; inline-size: fit-content; display: grid; justify-items: center; gap: var(--space-1); padding: var(--space-2) var(--space-4); border: 0; border-radius: var(--r-pill); background: transparent; color: var(--on-marble); cursor: pointer; }
   .hero__cue-text { font-size: var(--t-1); letter-spacing: 0.16em; text-transform: uppercase; text-shadow: 0 1px 12px color-mix(in srgb, var(--marble) 70%, transparent); }
   .hero__cue-ico { inline-size: var(--tap); block-size: var(--tap); display: grid; place-items: center; border: 1px solid var(--line-on-marble); border-radius: 50%; background: var(--glass-dark); box-shadow: var(--glass-shadow-dark); transition: background var(--d-1); }
-  @media (hover: hover) and (pointer: fine) { .hero__cue:hover .hero__cue-ico { background: var(--marble-high); } }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .hero__cue:hover .hero__cue-ico { scale: 1.12; } }
+  .hero__cue-ico { transition: scale var(--d-2) var(--spring); }
   .hero__cue:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
   /* Hero girişi ve kaydırmayla birlikte hareket (yalnızca opacity/translate; hareket azaltmada yok) */
   @media (prefers-reduced-motion: no-preference) {

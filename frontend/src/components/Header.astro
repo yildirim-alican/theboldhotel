@@ -65,7 +65,8 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
   .hdr--overlay:not(.is-scrolled) .hdr__logo--dark { display: none; }
   .hdr__nav ul { display: flex; justify-content: center; gap: var(--space-2); }
   .hdr__nav a { display: block; padding: var(--space-2) var(--space-4); border-radius: var(--r-pill); text-decoration: none; font-size: var(--t-2); font-weight: 500; }
-  @media (hover: hover) and (pointer: fine) { .hdr__nav a:hover { background: color-mix(in srgb, currentColor 6%, transparent); } }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .hdr__nav a:hover { scale: 1.06; } }
+  .hdr__nav a { transition: scale var(--d-2) var(--spring); }
   .hdr__nav a span { background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 2px no-repeat; padding-block-end: var(--space-1); transition: background-size var(--d-2) var(--ease-out); }
   .hdr__nav a[aria-current='page'] span { background-size: 100% 2px; }
   @media (hover: hover) and (pointer: fine) { .hdr__nav a:hover span { background-size: 100% 2px; } }
@@ -74,14 +75,17 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
   .lang summary { list-style: none; cursor: pointer; display: grid; place-items: center; inline-size: var(--tap); block-size: var(--tap); border-radius: var(--r-pill); font-size: var(--t-1); font-weight: 600; letter-spacing: 0.08em; }
     .lang summary { inline-size: auto; block-size: auto; padding: var(--space-2) var(--space-4); border-radius: var(--r-pill); font-size: var(--t-2); font-weight: 500; letter-spacing: 0; opacity: 1; transition: background var(--d-1); }
   .lang[open] summary { background: color-mix(in srgb, currentColor 8%, transparent); opacity: 1; }
-  @media (hover: hover) and (pointer: fine) { .lang summary:hover { background: color-mix(in srgb, currentColor 8%, transparent); opacity: 1; } }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .lang summary:hover { scale: 1.06; } }
+  .lang summary { transition: background var(--d-1), scale var(--d-2) var(--spring); }
   .lang summary::-webkit-details-marker { display: none; }
   .lang ul { position: absolute; inset-inline-end: 0; top: calc(100% + var(--space-2)); min-inline-size: 11rem; padding: var(--space-2); background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--ink); border-radius: var(--r-card); box-shadow: var(--glass-shadow); }
   .lang a { display: block; padding: var(--space-2) var(--space-3); border-radius: var(--r-field); text-decoration: none; }
   .lang a[aria-current] { background: var(--surface-low); }
-  @media (hover: hover) and (pointer: fine) { .lang a:hover { background: var(--surface-low); } }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .lang a:hover { scale: 1.04; } }
+  .lang a { transition: scale var(--d-2) var(--spring); }
   .hdr__menu { display: none; position: relative; inline-size: var(--tap); block-size: var(--tap); border: 0; border-radius: var(--r-field); background: none; color: inherit; }
-  @media (hover: hover) and (pointer: fine) { .hdr__menu:hover { background: color-mix(in srgb, currentColor 8%, transparent); } }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .hdr__menu:hover { scale: 1.1; } }
+  .hdr__menu { transition: scale var(--d-2) var(--spring); }
   .bars, .bars::before, .bars::after { position: absolute; inset-inline-start: 0.9rem; inline-size: 1.15rem; block-size: 1.5px; background: currentColor; content: ''; transition: transform var(--d-2) var(--ease-out); }
   .bars { top: 1.4rem; } .bars::before { top: -0.4rem; inset-inline-start: 0; } .bars::after { top: 0.4rem; inset-inline-start: 0; }
   [aria-expanded='true'] .bars { background: transparent; }
@@ -97,7 +101,8 @@ const active = (key: string) => routeKey === key || (key === 'rooms' && routeKey
   /* Başlıkta telefon ve e-posta: ikonlu, sosyal ikonların solunda */
   .hdr__contact { display: flex; align-items: center; gap: var(--space-1); margin-inline-end: var(--space-2); }
   .hdr__contact a { display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 2.75rem; padding-inline: var(--space-3); border-radius: var(--r-pill); text-decoration: none; font-size: var(--t-2); font-weight: 500; white-space: nowrap; }
-  @media (hover: hover) and (pointer: fine) { .hdr__contact a:hover { background: color-mix(in srgb, currentColor 8%, transparent); } }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .hdr__contact a:hover { scale: 1.06; } }
+  .hdr__contact a { transition: scale var(--d-2) var(--spring); }
   .hdr__contact span { display: none; }
   .hdr__contact a:first-child span { display: inline; font-variant-numeric: lining-nums; }
   @media (min-width: 1560px) { .hdr__contact span { display: inline; } }
