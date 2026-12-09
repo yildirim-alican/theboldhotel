@@ -1,8 +1,8 @@
-# Herkese açık ön izleme (GitHub Pages): main'e push → derle, kontrol et, alt dizine uyarla, yayınla.
+# Herkese açık ön izleme (GitHub Pages): v* sürüm etiketi (ya da elle) → derle, kontrol et, alt dizine uyarla, yayınla.
 # Canlı yayın bu iş akışı değildir; FTP paketiyle yapılır (bkz. docs/dagitim.md). Önizleme noindex'tir ve panel/API içermez.
 name: Pages
 on:
-  push: { branches: [main], paths: ['frontend/**', 'ops/pages/**', '.github/workflows/pages.yml'] }
+  push: { tags: ['v*'] }      # her sürüm etiketi tek bir yayın; main'e her push yayın açmaz
   workflow_dispatch:
 
 permissions: { contents: read, pages: write, id-token: write }
