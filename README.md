@@ -551,7 +551,7 @@ Commit'ler [Conventional Commits 1.0](https://www.conventionalcommits.org/tr/v1.
 
 ## 17. Belgeler dizini
 
-Bu README özet ve marka hikâyesidir; ayrıntılar `docs/` altında.
+Bu README özet ve marka hikâyesidir; ayrıntılar `docs/` altında. Belgeler yaşam döngüsü aşamasına göre gruplanmıştır; yazım standardı [docs/README.md](docs/README.md) içindedir.
 
 | Konu | Belge |
 |---|---|
