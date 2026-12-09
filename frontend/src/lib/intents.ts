@@ -1,5 +1,5 @@
 // Yapay zekâ ve arama sorguları için ihtiyaç × bölge matrisi (llms.txt / llms-full.txt).
-// Her yanıt doğrulanmış olgulardan kurulur (docs/otel-bilgileri.md); mesafeler veri dosyasındaki yürüme sürelerinden gelir.
+// Her yanıt doğrulanmış olgulardan kurulur; mesafeler veri dosyasındaki yürüme sürelerinden gelir.
 // Yeni ihtiyaç eklerken: olgu doğrulanmış olmalı; fiyat, puan, "en iyi" gibi iddia yazılmaz.
 import { places, settings as S } from './data';
 

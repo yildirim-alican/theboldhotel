@@ -7,13 +7,13 @@
 **Mecidiyeköy'deki 36 odalı The Bold Hotel Şişli'nin dijital kimliği: iki dilli web sitesi ve yönetim paneli.**
 Sakin, malzemeli, güvenilir.
 
-[Canlı önizleme](https://yildirim-alican.github.io/theboldhotel/) · [Tasarım sistemi](#4-tasarım-sistemi) · [Mimari](#7-mimari) · [Belgeler](#17-belgeler-dizini)
+[Canlı önizleme](https://yildirim-alican.github.io/theboldhotel/) · [Tasarım sistemi](#4-tasarım-sistemi) · [Mimari](#7-mimari)
 
 <sub>Önizleme `noindex`; panel ve `/api` olmadığı için formlar orada gönderilmez.</sub>
 
 <p>
-  <img src="docs/img/home-desktop.webp" alt="Ana sayfa, masaüstü" width="64%">
-  <img src="docs/img/home-mobile.webp" alt="Ana sayfa, mobil" width="22%">
+  <img src=".github/readme/home-desktop.webp" alt="Ana sayfa, masaüstü" width="64%">
+  <img src=".github/readme/home-mobile.webp" alt="Ana sayfa, mobil" width="22%">
 </p>
 
 </div>
@@ -38,9 +38,8 @@ Sakin, malzemeli, güvenilir.
 14. [Güvenlik](#14-güvenlik)
 15. [Yayın ve işletim](#15-yayın-ve-işletim)
 16. [Geliştirme ortamı](#16-geliştirme-ortamı)
-17. [Belgeler dizini](#17-belgeler-dizini)
-18. [Durum ve yol haritası](#18-durum-ve-yol-haritası)
-19. [Lisans](#19-lisans)
+17. [Durum ve yol haritası](#17-durum-ve-yol-haritası)
+18. [Lisans](#18-lisans)
 
 ---
 
@@ -270,7 +269,7 @@ Tek birincil eylem her yerde aynı: **Rezervasyon / Book now.** Bölüm anahtarl
 | Deluxe | 34 | 2 | King yatak, oturma grubu, şehir manzarası |
 | Deluxe Jacuzzi Suit | 34 | 2 | King yatak, oturma grubu, oda içi jakuzi, şehir manzarası |
 
-Oda ve otel bilgilerinin tek kaynağı [`docs/otel-bilgileri.md`](docs/otel-bilgileri.md).
+Oda ve otel bilgilerinin tek kaynağı otelin doğruladığı olgu listesidir.
 
 ### HTML iskeleti ve erişilebilirlik
 
@@ -293,7 +292,6 @@ Geliştirici ─► npm run paket: içeriği çek ► derle ► kapılar ► FTP
 frontend/   Astro sitesi (pages, templates, components, islands, styles, motion, i18n, data, lib)
 backend/    Panel ve API: src/, templates/, migrations/ (21), bin/, cron/, tests/
 ops/        .htaccess şablonu, yayın paketi, önizleme uyarlayıcı, Docker, Lighthouse
-docs/       Ayrıntılı belgeler (bu README'nin kaynakları)
 legacy/     Eski WordPress sitesinin arşivi (301 haritası için)
 ```
 
@@ -373,7 +371,7 @@ erDiagram
 - **Yedek kanallar:** Booking.com ve Expedia yalnızca okuma ve yönlendirme.
 - **Ölçüm:** GTM + Consent Mode (reddedilirse analitik ve reklam etiketleri tetiklenmez); GA4 olayları `click_call`, `click_whatsapp`, `booking_search`, `begin_booking`, `generate_lead`… Search Console günlük senkron, IndexNow sınıfı hazır.
 
-Durum: **HMS API belgesi bekleniyor**; o zamana kadar talep modu çalışıyor (panelde kayıt oluşur, e-posta gider). Ayrıntı: [`docs/entegrasyonlar.md`](docs/entegrasyonlar.md).
+Durum: **HMS API belgesi bekleniyor**; o zamana kadar talep modu çalışıyor (panelde kayıt oluşur, e-posta gider).
 
 ---
 
@@ -390,7 +388,7 @@ Durum: **HMS API belgesi bekleniyor**; o zamana kadar talep modu çalışıyor (
 | Sistem | Yönlendirmeler, bulunamayan sayfalar, işlem geçmişi, bağlantılar |
 | Dışa aktarım | Listeler Excel, PDF, CSV olarak iniyor (ekrandaki süzgeçle aynı kayıtlar) |
 
-Roller: `admin`, `editor`, `seo`, `sales`, `translator`. Panelde de aynı dil: rezervasyon/mesaj, **Bekliyor / Kabul edildi / Reddedildi** rozetleri, tek kural "aynı kavrama aynı ad" ([`docs/terimler.md`](docs/terimler.md)).
+Roller: `admin`, `editor`, `seo`, `sales`, `translator`. Panelde de aynı dil: rezervasyon/mesaj, **Bekliyor / Kabul edildi / Reddedildi** rozetleri, tek kural "aynı kavrama aynı ad".
 
 ---
 
@@ -405,15 +403,15 @@ Roller: `admin`, `editor`, `seo`, `sales`, `translator`. Panelde de aynı dil: r
 
 ### Olgu kuralı
 
-Sitede, blogda, şemada ve `llms.txt`'te yazılan her otel bilgisi [`docs/otel-bilgileri.md`](docs/otel-bilgileri.md) ile birebir uyumlu. Orada olmayan olgu yazılmaz; emin olunmayan bilgi [`docs/otel-dogrulama-listesi.md`](docs/otel-dogrulama-listesi.md) dosyasına **soru** olarak girer; yeni olgu yalnızca otel onayıyla eklenir.
+Sitede, blogda, şemada ve `llms.txt`'te yazılan her otel bilgisi otelin doğruladığı olgu listesiyle birebir uyumlu. Orada olmayan olgu yazılmaz; emin olunmayan bilgi otele **soru** olarak iletilir; yeni olgu yalnızca otel onayıyla eklenir.
 
 ### Blog mimarisi
 
-68 TR + 68 EN yazı; her kümede bir köşe taşı ve ona bağlanan destek yazıları. Kümeler: jakuzili/suit, günlük konaklama, "Şişli otel", rezervasyon, iş seyahati, uzun kalış ve yerel rehberler (vize, hastane, akşam planı, müzeler, çocuklar, Boğaz, Sultanahmet, Anadolu Yakası, tema rotaları). Gezi rehberleri [`docs/istanbul-rota-haritasi.md`](docs/istanbul-rota-haritasi.md) haritasına göre bölge bölge kuruluyor. Her yazıda başta "Kısaca" kutusu, görünür SSS ve benzersiz kapak.
+68 TR + 68 EN yazı; her kümede bir köşe taşı ve ona bağlanan destek yazıları. Kümeler: jakuzili/suit, günlük konaklama, "Şişli otel", rezervasyon, iş seyahati, uzun kalış ve yerel rehberler (vize, hastane, akşam planı, müzeler, çocuklar, Boğaz, Sultanahmet, Anadolu Yakası, tema rotaları). Gezi rehberleri bölge bölge kuruluyor. Her yazıda başta "Kısaca" kutusu, görünür SSS ve benzersiz kapak.
 
 ### Kurumsal konumlandırma
 
-Kurumsal sayfa "kapasite ve konaklama güvencesi" üzerine kurulu: 36 oda + otel ağı ile **100 odaya kadar**, aynı koşul ve kalite, **tek plan, tek muhatap**. Dil sakin ve somut; otel adı, sayısı ve mesafe verilmiyor. Gerekçe ve kaynaklar: [`docs/kurumsal-konumlandirma.md`](docs/kurumsal-konumlandirma.md).
+Kurumsal sayfa "kapasite ve konaklama güvencesi" üzerine kurulu: 36 oda + otel ağı ile **100 odaya kadar**, aynı koşul ve kalite, **tek plan, tek muhatap**. Dil sakin ve somut; otel adı, sayısı ve mesafe verilmiyor.
 
 ---
 
@@ -426,7 +424,6 @@ Kurumsal sayfa "kapasite ve konaklama güvencesi" üzerine kurulu: 36 oda + otel
 - Şehir görselleri yalnızca Wikimedia Commons'tan (CC0, kamu malı, CC BY, CC BY-SA); kredi zorunlu ve sitede otomatik listelenir.
 - Çekim brifi: sıcak ışık (3200–4000 K), yeşil mermer, meşe, kadife; ağır filtre ve HDR yok.
 
-Ayrıntı: [`docs/medya.md`](docs/medya.md).
 
 ---
 
@@ -439,7 +436,6 @@ Ayrıntı: [`docs/medya.md`](docs/medya.md).
 - **"Kapı sayfası" açılmaz:** her bölge × ihtiyaç için ayrı sayfa yok; birleşimler `llms-full.txt` ve hedef soru listesinde.
 - **Dürüstlük:** yapay zekâ yanıtlarında sıralama garantisi verilemez; asıl etki Google İşletme Profili, Bing Places ve kanal tutarlılığı gibi site dışı işlerde.
 
-Ayrıntı: [`docs/yapay-zeka-aramalari.md`](docs/yapay-zeka-aramalari.md), [`docs/icerik.md`](docs/icerik.md).
 
 ---
 
@@ -472,7 +468,7 @@ CI ayrıca iç bağlantıları ve Lighthouse bütçesini denetliyor: erişilebil
 | Sunucu | Backend web kökü **dışında**, `.env` izni 600, FTPS, HSTS ve güvenlik başlıkları |
 | Denetim | Haftalık `security-audit.php`, işlem geçmişi, günlük yedek (geri yükleme denenir) |
 
-Güvenlik açığı bildirimi: [SECURITY.md](SECURITY.md). Ayrıntı ve olay anı rehberi: [`docs/guvenlik.md`](docs/guvenlik.md). Yasal metinler (KVKK, çerez, koşullar) hukukçu onayı bekleyen taslaklardır ve depoya dahil değildir.
+Güvenlik açığı bildirimi: [SECURITY.md](SECURITY.md). Yasal metinler (KVKK, çerez, koşullar) hukukçu onayı bekleyen taslaklardır ve depoya dahil değildir.
 
 ---
 
@@ -487,7 +483,7 @@ Canlıya **FTP paketiyle** çıkıyorum; panel siteyi derlemiyor. GitHub yalnız
 | `npm run paket -- --yerel` | Yerel panel içeriğiyle paket |
 | `npm run paket -- --onizleme` | Deneme alan adı için `noindex` statik site |
 
-Paket derleme ve kalite kapılarından geçmezse oluşmaz. Geri alma: bir önceki `release/*.zip` paketini yeniden yüklemek. Gereksinim: PHP 8.2+, MySQL 8 / MariaDB 10.6+, `mod_rewrite`, cron; **SSH gerekmez.** Lansman listesi, bakım takvimi ve e-posta kurulumu: [`docs/dagitim.md`](docs/dagitim.md).
+Paket derleme ve kalite kapılarından geçmezse oluşmaz. Geri alma: bir önceki `release/*.zip` paketini yeniden yüklemek. Gereksinim: PHP 8.2+, MySQL 8 / MariaDB 10.6+, `mod_rewrite`, cron; **SSH gerekmez.**
 
 ---
 
@@ -523,7 +519,7 @@ php backend/tests/schema.php    # veritabanı gerektirir
 php backend/tests/db.php        # veritabanı gerektirir
 ```
 
-**Çalışma düzeni:** `main` her zaman derlenebilir kalıyor; küçük değişiklikler doğrudan, riskliler kısa ömürlü dalda (`feature/…`, `fix/…`, `docs/…`). `dist/`, `release/`, `src/data/generated/` ve sırlar commit edilmez. Commit ve sürüm kuralları bir sonraki bölümde, katkı kuralları [CONTRIBUTING.md](CONTRIBUTING.md) içinde.
+**Çalışma düzeni:** `main` her zaman derlenebilir kalıyor; küçük değişiklikler doğrudan, riskliler kısa ömürlü dalda (`feature/…`, `fix/…`, `docs/…` dal adları). `dist/`, `release/`, `src/data/generated/` ve sırlar commit edilmez. Commit ve sürüm kuralları bir sonraki bölümde, katkı kuralları [CONTRIBUTING.md](CONTRIBUTING.md) içinde.
 
 **Gönderim öncesi:** build geçiyor · yeni renk/boşluk/yarıçap/gölge yalnızca `tokens.css`'te · yeni metin TR ve EN birlikte · 375 / 768 / 1280 px'te iki dilde bakıldı, JavaScript kapalıyken içerik görünüyor · metin olgu kaynağıyla uyumlu · yeni görselin `credit` alanı dolu.
 
@@ -549,21 +545,7 @@ Commit'ler [Conventional Commits 1.0](https://www.conventionalcommits.org/tr/v1.
 
 **Sürümler** [Semantic Versioning](https://semver.org/lang/tr/) ile etiketlenir (`vMAJOR.MINOR.PATCH`): `fix` → PATCH, `feat` → MINOR, uyumsuz değişiklik → MAJOR. Herkese açık önizleme (GitHub Pages) her push'ta değil, yalnızca `v*` etiketi atıldığında ya da elle başlatıldığında yayınlanır; böylece Deployments listesinde her sürüm tek satırdır. Canlı yayın bundan bağımsız, FTP paketiyle yapılır.
 
-## 17. Belgeler dizini
-
-Bu README özet ve marka hikâyesidir; ayrıntılar `docs/` altında. Belgeler yaşam döngüsü aşamasına göre gruplanmıştır; yazım standardı [docs/README.md](docs/README.md) içindedir.
-
-| Konu | Belge |
-|---|---|
-| Mimari, veri, sayfa | [mimari](docs/mimari.md) · [veri-yapisi](docs/veri-yapisi.md) · [sayfa-yapisi](docs/sayfa-yapisi.md) · [entegrasyonlar](docs/entegrasyonlar.md) |
-| Çalışma | [gelistirme](docs/gelistirme.md) · [dagitim](docs/dagitim.md) · [guvenlik](docs/guvenlik.md) |
-| İçerik | [icerik](docs/icerik.md) · [istanbul-rota-haritasi](docs/istanbul-rota-haritasi.md) · [medya](docs/medya.md) · [yapay-zeka-aramalari](docs/yapay-zeka-aramalari.md) |
-| Otel bilgisi | [otel-bilgileri](docs/otel-bilgileri.md) · [otel-dogrulama-listesi](docs/otel-dogrulama-listesi.md) · [kurumsal-konumlandirma](docs/kurumsal-konumlandirma.md) |
-| Yönetim | [yol-haritasi](docs/yol-haritasi.md) · [denetim-plani](docs/denetim-plani.md) · [terimler](docs/terimler.md) |
-
----
-
-## 18. Durum ve yol haritası
+## 17. Durum ve yol haritası
 
 **12 aylık hedefler:** göçten 30 gün sonra organik tıklama önceki 28 günün ≥ %95'i · "Şişli otel", "Mecidiyeköy otel" sorgularında ilk 3 · yapay zekâ aramalarında anılma oranı ≥ %40 · yabancı dil sayfalarından organik oturum ≥ %35 · doğrudan rezervasyon ve talep payında +%30 · tüm şablonlarda Core Web Vitals "İyi", Lighthouse ≥ 95, WCAG 2.2 AA.
 
@@ -579,7 +561,7 @@ Bu README özet ve marka hikâyesidir; ayrıntılar `docs/` altında. Belgeler y
 
 ---
 
-## 19. Lisans
+## 18. Lisans
 
 Kaynak kodu ve marka varlıkları (logo, fotoğraf, metin) The Bold Hotel Şişli'ye aittir; depo yalnızca inceleme ve önizleme amacıyla görünür. Ayrıntı: [LICENSE](LICENSE). Harita verisi © OpenStreetMap katkıda bulunanlar (ODbL); şehir fotoğraflarının kendi açık lisansları sitede gösterilir.
 

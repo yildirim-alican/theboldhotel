@@ -1,6 +1,6 @@
 // Yasal metinler (TR + EN). İçerik sitenin gerçek veri akışını anlatır: iletişim/kurumsal/rezervasyon formları (/api/lead),
 // panel kaydı ve e-posta bildirimi, HMS aktarımı, onaya bağlı ölçüm/reklam etiketleri, tıklamayla yüklenen harita.
-// Altyapıda bu akışlardan biri değişirse metin de güncellenir (iç notlar: docs/ozel/).
+// Altyapıda bu akışlardan biri değişirse metin de güncellenir.
 import { settings as S } from '../lib/data';
 
 import { LEGAL_UPDATED } from './legal-version';

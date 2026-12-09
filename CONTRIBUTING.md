@@ -1,8 +1,8 @@
 # Katkı
 
-`main` her zaman derlenebilir kalmalı. Çalışma düzeni, commit biçimi ve gönderim öncesi kontrol listesi tek yerde duruyor: [docs/gelistirme.md](docs/gelistirme.md).
+`main` her zaman derlenebilir kalmalı. Çalışma düzeni ve commit biçimi [README](README.md#16-geliştirme-ortamı) içinde anlatılıyor.
 
 İki kural pazarlığa kapalı:
 
-- Otelle ilgili bir bilgiyi otel doğrulamadan yazmıyorum. Kaynak [docs/otel-bilgileri.md](docs/otel-bilgileri.md), açık sorular [docs/otel-dogrulama-listesi.md](docs/otel-dogrulama-listesi.md).
+- Otelle ilgili bir bilgiyi otel doğrulamadan yazmıyorum. Kaynak otelin doğruladığı olgu listesidir; emin olunmayanlar otele soru olarak iletilir.
 - Sır, parola ve kişisel veri depoya girmez.

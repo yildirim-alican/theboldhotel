@@ -1,7 +1,7 @@
 <?php
 // Güvenlik denetimi: yapılandırma + veritabanı + (isteğe bağlı) canlı site.
 //   php bin/security-audit.php [--url=https://www.theboldhotel.com] [--json] [--mail]
-// Çıkış kodu: 0 = kritik bulgu yok, 1 = kritik bulgu var. Haftalık cron önerilir (docs/guvenlik.md).
+// Çıkış kodu: 0 = kritik bulgu yok, 1 = kritik bulgu var. Haftalık cron önerilir.
 // --mail: bulgu varsa SECURITY_ALERT_TO adresine özet gönderir. Sır değerleri çıktıya asla yazılmaz.
 declare(strict_types=1);
 require __DIR__ . '/../src/bootstrap.php';

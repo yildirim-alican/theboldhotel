@@ -1,5 +1,5 @@
 # Herkese açık ön izleme (GitHub Pages): v* sürüm etiketi (ya da elle) → derle, kontrol et, alt dizine uyarla, yayınla.
-# Canlı yayın bu iş akışı değildir; FTP paketiyle yapılır (bkz. docs/dagitim.md). Önizleme noindex'tir ve panel/API içermez.
+# Canlı yayın bu iş akışı değildir; FTP paketiyle yapılır. Önizleme noindex'tir ve panel/API içermez.
 name: Pages
 on:
   push: { tags: ['v*'] }      # her sürüm etiketi tek bir yayın; main'e her push yayın açmaz

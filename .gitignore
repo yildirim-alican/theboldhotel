@@ -19,11 +19,11 @@ legacy/
 
 frontend/lh*.json
 
-# Ham fotoğraf kaynakları (8K, ~600 MB): depoya girmez; optimize çıktılar public/media altındadır (bkz. docs/medya.md)
+# Ham fotoğraf kaynakları (8K, ~600 MB): depoya girmez; optimize çıktılar public/media altındadır
 frontend/media-source/
 
 # Yayın sırasında üretilen panel yüklemeleri
 frontend/public/media/panel/
 
-# İç hukuk notları ve sözleşme taslakları: herkese açık depoya girmez
-docs/ozel/
+# İç belgeler ve hukuk taslakları: herkese açık depoya girmez
+docs/

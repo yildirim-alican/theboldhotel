@@ -1,7 +1,7 @@
 // "İstanbul'da nereye?" 3B akışı (Three.js): mozaik karoları WebGL düzlemleri olarak çizilir; kaydırdıkça kameraya yaklaşıp yerine oturur,
 // çıkarken derinliğe çekilip solar. İçerik (metin, bağlantı, düzen) DOM'da kalır: düzlemler karoların DOM konumunu her karede izler.
 // Doku kaynağı: karoda fotoğraf (`.lm__media`) varsa fotoğraf, video varsa video karesi, yoksa illüstrasyonun (SVG) rasterlenmiş hâli.
-// Yalnızca dinamik import ile yüklenir; kurallar: docs/mimari.md, Tasarım sistemi
+// Yalnızca dinamik import ile yüklenir; kurallar: README, Tasarım sistemi
 import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, PlaneGeometry, ShaderMaterial, CanvasTexture, LinearFilter, Vector3, Color } from 'three';
 
 const VERT = /* glsl */ `

@@ -1,4 +1,4 @@
-// Sayfa iskeleti denetimi (docs/sayfa-yapisi.md): tek <main> ve <h1>, atlamasız başlık sırası, benzersiz id, adlandırılmış <section>/<nav>.
+// Sayfa iskeleti denetimi: tek <main> ve <h1>, atlamasız başlık sırası, benzersiz id, adlandırılmış <section>/<nav>.
 import fs from 'node:fs';
 import path from 'node:path';
 

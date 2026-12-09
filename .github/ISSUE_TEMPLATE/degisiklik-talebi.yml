@@ -1,5 +1,5 @@
 name: Değişiklik talebi
-description: Kapsam, mimari, marka veya olgu değişikliği (docs/yol-haritasi.md)
+description: Kapsam, mimari, marka veya olgu değişikliği
 title: "[Talep] "
 labels: ["değişiklik-talebi"]
 body:
@@ -21,4 +21,4 @@ body:
     id: olgu
     attributes:
       label: Etkilenen olgular ve onay
-      description: Otele ait bilgi varsa kaynağı ve otel onayı (docs/otel-dogrulama-listesi.md).
+      description: Otele ait bilgi varsa kaynağı ve otel onayı.
