@@ -2,8 +2,8 @@
   "tr": {
     "hero": {
       "slogan": "Her {1} {2} değer bir İstanbul.",
-      "words1": "konaklamanızda\nyolculuğunuzda\nziyaretinizde\ndönüşünüzde\ngelişinizde\nseyahatinizde\ntatilinizde\nkaçamağınızda\nmisafirliğinizde",
-      "words2": "anlatmaya\npaylaşmaya\nhatırlamaya\ndönmeye\nönermeye\nyaşamaya\nözlemeye\ntanımaya\nsevmeye\nbiriktirmeye"
+      "words1": "konaklamanızda\nyolculuğunuzda\nziyaretinizde\ndönüşünüzde\ngelişinizde\nseyahatinizde\ntatilinizde\nkaçamağınızda\nmisafirliğinizde\nmolanızda\nbuluşmanızda\ngezinizde\nkeşfinizde\nsabahınızda\nakşamınızda\nadımınızda\nhafta sonunuzda",
+      "words2": "anlatmaya\npaylaşmaya\nhatırlamaya\ndönmeye\nönermeye\nyaşamaya\nözlemeye\ntanımaya\nsevmeye\nbiriktirmeye\nkeşfetmeye\ngörmeye\ngezmeye\nkalmaya\nsaklamaya\ntekrarlamaya\nfotoğraflamaya"
     },
     "about": {
       "seal": "2019’dan beri",
@@ -26,8 +26,8 @@
   "en": {
     "hero": {
       "slogan": "Every {1}, an Istanbul worth {2}.",
-      "words1": "stay\njourney\nvisit\nreturn\narrival\nholiday\nweekend\ntrip\ngetaway",
-      "words2": "telling\nsharing\nremembering\nreliving\nrecommending\nreturning to\nmissing\nloving\ntreasuring"
+      "words1": "stay\njourney\nvisit\nreturn\narrival\nholiday\nweekend\ntrip\ngetaway\nmorning\nevening\nstopover\nmeeting\nwalk\ndiscovery",
+      "words2": "telling\nsharing\nremembering\nreliving\nrecommending\nreturning to\nmissing\nloving\ntreasuring\ndiscovering\nexploring\nseeing again\nphotographing\nkeeping\nsavouring"
     },
     "about": {
       "seal": "Since 2019",

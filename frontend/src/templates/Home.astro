@@ -34,7 +34,7 @@ const slots = [slogan.words1, slogan.words2].map((w) => w.split('\n').map((x) =>
 const hero = {
   parts: slogan.slogan.split(/(\{[12]\})/).map((x) => (/^\{[12]\}$/.test(x) ? Number(x[1]) - 1 : x)) as (string | number)[],
   slots,
-  bans: tr ? [['dönüşünüzde', 'dönmeye']] : [['return', 'returning to']],
+  bans: tr ? [['dönüşünüzde', 'dönmeye'], ['gezinizde', 'gezmeye'], ['keşfinizde', 'keşfetmeye'], ['konaklamanızda', 'kalmaya']] : [['return', 'returning to'], ['discovery', 'discovering']],
 };
 const bg = heroBackground();
 const about = h('about');

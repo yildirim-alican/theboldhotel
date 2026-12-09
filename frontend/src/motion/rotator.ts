@@ -39,22 +39,26 @@ export function initRotator(root: HTMLElement | null) {
   const ready = (document as any).fonts?.ready ?? Promise.resolve();
   ready.then(() => {
     measure();
-    // Tüm varyantlar: iki yuvanın kelime çarpımından yasaklı çiftler çıkarılır (N = |A|·|B| − yasaklar).
-    // Seçim "karıştırılmış torba": her tur her geçerli çift tam bir kez, rastgele sırayla gösterilir (her varyantın olasılığı eşit, 1/N);
-    // torba bitince yeniden karıştırılır, döngü sonsuz sürer. Ardışık iki çiftte iki kelime de değişir.
+    // Her yuvanın kendi karıştırılmış destesi vardır: bir kelime, o yuvadaki diğer kelimelerin hepsi gösterilmeden yeniden gelmez.
+    // Deste bitince yeniden karıştırılır; son gösterilen yarı yeni destenin sonuna alınır. Yasaklı çiftler atlanır.
     const banned = (x: string, y: string) => bans.some(([p, q]) => (x === p && y === q) || (x === q && y === p));
-    const all: [number, number][] = [];
-    words[0].forEach((_, a) => words[1].forEach((_, b) => { if (!banned(words[0][a], words[1][b])) all.push([a, b]); }));
     const shuffle = <T,>(arr: T[]) => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
-    let bag: [number, number][] = shuffle(all.slice());
-    let at: [number, number] = [0, 0];
-    const nextPair = () => {
-      let k = bag.findIndex(([a, b]) => a !== at[0] && b !== at[1]);
-      if (k < 0) { bag = bag.concat(shuffle(all.slice())); k = bag.findIndex(([a, b]) => a !== at[0] && b !== at[1]); }
-      if (k < 0) return null;
-      return bag.splice(k, 1)[0];
+    const decks = words.map((w) => shuffle(w.slice(1)));
+    const seen = words.map((w) => [w[0]]);
+    const draw = (i: number, ok: (w: string) => boolean) => {
+      let k = decks[i].findIndex(ok);
+      if (k < 0) {
+        const recent = new Set(seen[i].slice(-Math.ceil(words[i].length / 2)));
+        const fresh = shuffle(words[i].filter((w) => !decks[i].includes(w)));
+        decks[i].push(...fresh.filter((w) => !recent.has(w)), ...fresh.filter((w) => recent.has(w)));
+        k = decks[i].findIndex(ok);
+      }
+      if (k < 0) return cur[i];
+      const [w] = decks[i].splice(k, 1);
+      seen[i].push(w);
+      if (seen[i].length > words[i].length) seen[i].shift();
+      return w;
     };
-    (window as any).__rotVariants = { total: all.length, probability: 1 / all.length };
 
     // Bir kelime yukarı çıkarken öteki aşağı iner; yön her turda rastgele belirlenir
     const swapWord = (i: number, next: string, dir: 1 | -1) => {
@@ -71,12 +75,11 @@ export function initRotator(root: HTMLElement | null) {
       cur[i] = next;
     };
     const change = () => {
-      const p = nextPair();
-      if (!p) return;
+      const first = draw(0, (w) => w !== cur[0]);
+      const second = draw(1, (w) => w !== cur[1] && !banned(first, w));
       const dir = Math.random() < 0.5 ? 1 : -1;
-      swapWord(0, words[0][p[0]], dir);
-      swapWord(1, words[1][p[1]], (dir * -1) as 1 | -1);
-      at = p;
+      swapWord(0, first, dir);
+      swapWord(1, second, (dir * -1) as 1 | -1);
     };
 
     let timer = 0, visible = true;
