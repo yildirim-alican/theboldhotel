@@ -4,7 +4,7 @@
 
 # The Bold Hotel Şişli
 
-**Mecidiyeköy'deki 36 odalı bir otel için baştan kurduğum iki dilli web sitesi ve yönetim paneli.**
+**Mecidiyeköy'deki 36 odalı The Bold Hotel Şişli'nin dijital kimliği: iki dilli web sitesi ve yönetim paneli.**
 Sakin, malzemeli, güvenilir.
 
 [Canlı önizleme](https://yildirim-alican.github.io/theboldhotel/) · [Tasarım sistemi](#4-tasarım-sistemi) · [Mimari](#7-mimari) · [Belgeler](#17-belgeler-dizini)
@@ -46,7 +46,7 @@ Sakin, malzemeli, güvenilir.
 
 ## 1. Proje özeti
 
-Eski WordPress sitesini; sıralama kaybı olmadan, hızlı, erişilebilir, çok dilli ve doğrudan rezervasyona yönelik bir yapıya taşımak için işe başladım. Sonuç iki parça:
+The Bold Hotel Şişli 2019'dan beri Mecidiyeköy'de konuk ağırlıyor. Bu depo, otelin kimliğini web'e taşıyan sistemin tamamı: eski WordPress sitesinin yerini alan, sıralama kaybı olmadan taşınan, hızlı, erişilebilir, çok dilli ve doğrudan rezervasyona yönelik bir site ve onu yöneten panel. İki parçadan oluşuyor:
 
 | Parça | Ne yapıyor |
 |---|---|
@@ -65,21 +65,27 @@ Bir bakışta:
 | Arka yüz | PHP 8.2+ (Composer yok), MySQL 8, AES-256-GCM, argon2id, TOTP |
 | Yayın | FTP paketi, Apache `.htaccess`, Node ve SSH gerektirmeyen hosting |
 
-**Tasarım hedefi:** otelin kendini nasıl anlattığı ile sitenin nasıl davrandığı aynı şeyi söylemeli. Otel abartmıyor; site de abartmıyor.
+**Kimlik ölçüttür:** bu projede marka bir süs değil, her kararın sınandığı ölçüt. Renk, yazı tipi, hareket, metin ve kod kararlarından biri otelin marka ifadesini ("sakin, malzemeli, güvenilir") taşımıyorsa siteye girmez.
 
 ---
 
 ## 2. Marka kimliği
 
-### Marka fikri
+### Marka fikri (otelin)
 
 > Her konuk, nedenini bilmesek de, konforlu, güvenli ve huzurlu bir konaklama yaşar; dönmek ve bir yakınına anlatmak ister.
 
-Dört söz: **konfor · güven · huzur · özen.** Beşincisi: her gelişte yeni bir rota.
+Otelin dört sözü: **konfor · güven · huzur · özen.** Beşincisi: her gelişte yeni bir rota. Bu fikir hedeflenen bir sonuçtur, bir iddia değildir; metinlerde "dönmeye ve anlatmaya değer olmayı hedefliyoruz" diye yazılır.
 
 ### Marka ifadesi
 
-**Sakin, malzemeli, güvenilir.** Bu üç sıfat hem görsel kararları hem metin kararlarını sınırlıyor: parlak efekt yok, üstünlük iddiası yok, bağırmayan bir altın var.
+**Sakin, malzemeli, güvenilir.** Otelin kendini anlatış biçimi bu üç sıfatta toplanıyor. Her biri hem otelin dilinde hem sitenin davranışında somut bir kurala dönüşüyor:
+
+| Sıfat | Otelin dilinde | Sitenin davranışında |
+|---|---|---|
+| **Sakin** | Kısa, olgusal cümle; ünlem ve "en iyi" yok | Hareket yönlendirir, dikkat çekmeye çalışmaz; tek hover dili; altın yalnızca rezervasyon eyleminde |
+| **Malzemeli** | Odayı eşyayla değil okurun durumuyla anlatır | Taş, mermer yeşili, film tanesi, sıcak ışık; kartlar düz görsel ve alt yazı |
+| **Güvenilir** | Otelin yapmadığını açıkça söyler (akşam yemeği yok, tıbbi hizmet yok) | Doğrulanmamış olgu yazılmaz; müsaitlik tahmin edilmez; WCAG AA; JavaScript yokken de tam içerik |
 
 ### Logo
 
@@ -88,7 +94,7 @@ Dört söz: **konfor · güven · huzur · özen.** Beşincisi: her gelişte yen
   <img src="frontend/public/media/brand/logo/the-bold-hotel-logo-ink.webp" alt="Mürekkep logo" height="70">
 </p>
 
-"THE BOLD" slab serif ile yazılıyor, **O** harfinin yerinde bir küre duruyor; altında ince bir "HOTEL" var. Küre logonun imzası; "dünyanın neresinden gelirseniz gelin" cümlesiyle kurduğum ana sayfa dünya haritasıyla aynı fikri paylaşıyor.
+"THE BOLD" slab serif ile yazılıyor, **O** harfinin yerinde bir küre duruyor; altında ince bir "HOTEL" var. Küre logonun imzası; ana sayfadaki "dünyanın neresinden gelirseniz gelin" cümlesi ve dünya haritasıyla aynı fikri paylaşıyor.
 
 | Sürüm | Kullanım |
 |---|---|
@@ -112,7 +118,7 @@ Ana sayfa H1'i tek satır, alt başlıksız:
 
 ## 3. Konsept ve tema
 
-Tema adım **"Konak"**: kireç taşı, kâğıt, mermer yeşili ve mürekkep. Bir İstanbul konağının iç mekânından ödünç aldığım malzeme dili, bir yüzeyden ötekine geçerken ışığın nasıl düştüğü.
+Tema adı **"Konak"**: kireç taşı, kâğıt, mermer yeşili ve mürekkep. Otelin sakin ve malzemeli ifadesini görsel dile çeviren bu palet; bir yüzeyden ötekine geçerken ışığın nasıl düştüğüyle de tamamlanıyor.
 
 | Fikir | Karşılığı |
 |---|---|
@@ -517,11 +523,31 @@ php backend/tests/schema.php    # veritabanı gerektirir
 php backend/tests/db.php        # veritabanı gerektirir
 ```
 
-**Çalışma düzeni:** `main` her zaman derlenebilir kalıyor; küçük değişiklikler doğrudan, riskliler kısa ömürlü dalda. Commit biçimi [Conventional Commits](https://www.conventionalcommits.org) (`feat(frontend): …`), başlık ≤ 72 karakter. `dist/`, `release/`, `src/data/generated/` ve sırlar commit edilmez. Katkı kuralları: [CONTRIBUTING.md](CONTRIBUTING.md).
+**Çalışma düzeni:** `main` her zaman derlenebilir kalıyor; küçük değişiklikler doğrudan, riskliler kısa ömürlü dalda (`feature/…`, `fix/…`, `docs/…`). `dist/`, `release/`, `src/data/generated/` ve sırlar commit edilmez. Commit ve sürüm kuralları bir sonraki bölümde, katkı kuralları [CONTRIBUTING.md](CONTRIBUTING.md) içinde.
 
 **Gönderim öncesi:** build geçiyor · yeni renk/boşluk/yarıçap/gölge yalnızca `tokens.css`'te · yeni metin TR ve EN birlikte · 375 / 768 / 1280 px'te iki dilde bakıldı, JavaScript kapalıyken içerik görünüyor · metin olgu kaynağıyla uyumlu · yeni görselin `credit` alanı dolu.
 
 ---
+
+### Commit ve sürüm standardı
+
+Commit'ler [Conventional Commits 1.0](https://www.conventionalcommits.org/tr/v1.0.0/) biçimindedir:
+
+```
+<tür>(<kapsam>): <ne değişti>      başlık en çok 72 karakter, cümle sonunda nokta yok
+
+<neden ve ayrıntı>                  gövde: bir satır boş bırakılır, satırlar ~72 karakter
+```
+
+| | |
+|---|---|
+| Türler | `feat` · `fix` · `docs` · `style` · `refactor` · `perf` · `test` · `build` · `ci` · `chore` · `revert` |
+| Kapsamlar | `frontend` · `backend` · `content` · `media` · `ci` (gerekmiyorsa yazılmaz) |
+| Başlık | Tek mantıksal değişikliği anlatır; çok parçalı açıklama gövdeye madde madde yazılır |
+| Geri alma | `Revert "<özgün başlık>"` ve gövdede `This reverts commit <hash>.` |
+| Yazar | GitHub noreply adresi |
+
+**Sürümler** [Semantic Versioning](https://semver.org/lang/tr/) ile etiketlenir (`vMAJOR.MINOR.PATCH`): `fix` → PATCH, `feat` → MINOR, uyumsuz değişiklik → MAJOR. Herkese açık önizleme (GitHub Pages) her push'ta değil, yalnızca `v*` etiketi atıldığında ya da elle başlatıldığında yayınlanır; böylece Deployments listesinde her sürüm tek satırdır. Canlı yayın bundan bağımsız, FTP paketiyle yapılır.
 
 ## 17. Belgeler dizini
 
