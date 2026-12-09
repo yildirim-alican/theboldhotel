@@ -109,21 +109,12 @@ export async function mountCityFlight(canvas: HTMLCanvasElement, tiles: HTMLElem
     items.push({ el, mesh, mat, tex: null, cv, video: null, w, h });
   }
 
-  // Dokular: önce illüstrasyon (hızlı; düzlemler hemen hazır), fotoğraflar ardından arka planda gelir ve geldikçe dokuya işlenir.
-  // Eskiden 6 sn'de gelmeyen fotoğraf kalıcı olarak illüstrasyonda kalıyordu (yavaş ağda ve 27 görselin aynı anda indirilmesinde); artık beklemeden geç gelen de çizilir.
+  // Dokular yalnızca ekrana yaklaşan karolar için hazırlanır: onlarca karoyu aynı anda çizmek ve fotoğraflarını indirmek sayfayı donduruyordu.
+  // Önce illüstrasyon (hızlı), ardından fotoğraf; aynı anda en çok 3 karo işlenir.
   let dirty = true;
-  await Promise.all(items.map(async (it) => {
-    const ctx = it.cv.getContext('2d')!;
-    try { await drawArt(it.el, ctx, it.w, it.h); } catch { ctx.fillStyle = '#1e3530'; ctx.fillRect(0, 0, it.w, it.h); }
-    it.video = it.el.querySelector<HTMLVideoElement>('video.lm__video');
-    const tex = new CanvasTexture(it.cv); tex.minFilter = LinearFilter; tex.generateMipmaps = false;
-    it.tex = tex; it.mat.uniforms.u_map.value = tex;
-  }));
-  // Görünüme yakın karolar önce; aynı anda en çok 4 indirme (bant genişliği ilk görünenlere ayrılır); hata olursa bir kez yeniden dener
-  const queue = items.filter((it) => it.el.querySelector('.lm__media img, img.lm__media'))
-    .sort((x, y) => Math.abs(x.el.getBoundingClientRect().top - innerHeight / 2) - Math.abs(y.el.getBoundingClientRect().top - innerHeight / 2));
   const loadPhoto = async (it: Item) => {
-    const ph = it.el.querySelector<HTMLImageElement>('.lm__media img, img.lm__media')!;
+    const ph = it.el.querySelector<HTMLImageElement>('.lm__media img, img.lm__media');
+    if (!ph) return;
     ph.loading = 'eager';
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
@@ -135,8 +126,34 @@ export async function mountCityFlight(canvas: HTMLCanvasElement, tiles: HTMLElem
       } catch { await new Promise((r) => setTimeout(r, 1500)); }
     }
   };
-  const worker = async () => { for (let it = queue.shift(); it; it = queue.shift()) await loadPhoto(it); };
-  void Promise.all([worker(), worker(), worker(), worker()]);
+  const prepare = async (it: Item) => {
+    const ctx = it.cv.getContext('2d')!;
+    try { await drawArt(it.el, ctx, it.w, it.h); } catch { ctx.fillStyle = '#1e3530'; ctx.fillRect(0, 0, it.w, it.h); }
+    it.video = it.el.querySelector<HTMLVideoElement>('video.lm__video');
+    const tex = new CanvasTexture(it.cv); tex.minFilter = LinearFilter; tex.generateMipmaps = false;
+    it.tex = tex; it.mat.uniforms.u_map.value = tex;
+    it.el.classList.add('is-gl-ready');
+    dirty = true;
+    await loadPhoto(it);
+  };
+  const queue: Item[] = [];
+  let busy = 0;
+  const pump = () => {
+    while (busy < 3 && queue.length) {
+      busy++;
+      void prepare(queue.shift()!).finally(() => { busy--; pump(); });
+    }
+  };
+  const near = new IntersectionObserver((entries) => {
+    for (const en of entries) {
+      if (!en.isIntersecting) continue;
+      near.unobserve(en.target);
+      const it = items.find((x) => x.el === en.target);
+      if (it) queue.push(it);
+    }
+    pump();
+  }, { rootMargin: '700px 0px' });
+  items.forEach((it) => near.observe(it.el));
 
   // DOM çizimleri gizlenir (düzlemler yerini alır); CSS yedek animasyonu kapanır
   document.documentElement.classList.add('is-city-gl');
@@ -170,7 +187,7 @@ export async function mountCityFlight(canvas: HTMLCanvasElement, tiles: HTMLElem
       const r = rects[i];
       const on = r.bottom > -120 && r.top < vh + 120;
       it.mesh.visible = on && !!it.tex;
-      if (!on) { it.el.style.transform = ''; it.el.style.opacity = ''; return; }
+      if (!on || !it.tex) { it.el.style.transform = ''; it.el.style.opacity = ''; return; }
       const v = (vh - r.top) / (vh + r.height);              // 0: alttan girer · 1: üstten çıkar
       const k = smooth(0, 0.3, v), e = smooth(0.72, 1, v);
       const cx = r.left + r.width / 2 - vw / 2, cy = vh / 2 - (r.top + r.height / 2);

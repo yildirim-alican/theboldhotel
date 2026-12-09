@@ -128,8 +128,8 @@ const imgOf = (l: any) => { const m = l.media && media[l.media]; return m ? { sr
   /* 3B akış tuvali: görünüm alanını kaplar, yalnızca bölüm görünürken çizer; karolar (DOM) üstte kalır, düzlemler altlarında çizilir */
   .city-gl { position: fixed; inset: 0; inline-size: 100%; block-size: 100%; pointer-events: none; z-index: 0; visibility: hidden; }
   :global(html.is-city-gl) .lm__tile { animation: none; }
-  :global(html.is-city-gl) .lm__tile::after { display: none; }   /* örtü 3B düzlemin içinde çizilir */
-  :global(html.is-city-gl) .lm__tile :global(.lm-art), :global(html.is-city-gl) .lm__tile :global(.lm__media), :global(html.is-city-gl) .lm__video { visibility: hidden; }
+  :global(html.is-city-gl) .lm__tile:global(.is-gl-ready)::after { display: none; }   /* örtü 3B düzlemin içinde çizilir */
+  :global(html.is-city-gl) .lm__tile:global(.is-gl-ready) :global(.lm-art), :global(html.is-city-gl) .lm__tile:global(.is-gl-ready) :global(.lm__media), :global(html.is-city-gl) .lm__tile:global(.is-gl-ready) .lm__video { visibility: hidden; }
   @media (max-width: 899px) {
     .lm__tile { grid-column: span 6; min-block-size: 14rem; }
     .lm__grid > .lm__tile:first-child:nth-last-child(odd) { grid-column: span 12; }

@@ -14,7 +14,7 @@ const alt = !m || decorative ? '' : (m.alt[lang] ?? m.alt.en);
   <source type="image/webp" srcset={set('webp')} sizes={sizes} />
   <img
     src={m.src} width={m.width} height={m.height} alt={alt}
-    loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'}
+    loading={eager ? 'eager' : 'lazy'} decoding="async"
     fetchpriority={eager ? 'high' : 'auto'} style={`object-position:${m.focus}`}
   />
 </picture>
