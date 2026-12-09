@@ -13,7 +13,7 @@ const tr = lang === 'tr';
 const all = landmarks.filter((l) => l.verified !== false && l[lang]);
 const saved: any = S.landmark_groups ?? {};
 const text: any = (groupDefaults as any)[lang] ?? groupDefaults.en;
-const SPANS: Record<string, number[]> = { near: [7, 5, 5, 7, 6, 6, 12], business: [7, 5, 6, 6, 12], icon: [4, 4, 4, 3, 5, 4, 6, 6, 6, 6, 6, 6], smart: [7, 5, 6, 6] };
+const SPANS: Record<string, number[]> = { near: [7, 5, 5, 7, 6, 6, 12], business: [7, 5, 6, 6, 12], icon: [4, 4, 4, 3, 5, 4, 6, 6, 6, 6, 6, 6] };
 const groups = ((saved.order ?? groupDefaults.order) as string[])
   .map((key) => ({ key, ...text[key], ...(saved[lang]?.[key] ?? {}), items: all.filter((l) => (l.collection ?? 'icon') === key) }))
   .filter((g) => g.items.length && g.title)
