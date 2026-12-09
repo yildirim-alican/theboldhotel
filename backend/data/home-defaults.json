@@ -13,8 +13,8 @@
     "rooms": { "title": "Oda tipleri", "link": "Tümünü karşılaştır" },
     "facilities": {
       "title": "Şehrin ortasında, sakin bir konaklama.",
-      "text": "Yolculuktan yorgun gelen biri için sade bir akış: resepsiyon her saat açık, giriş 14:00, çıkış 12:00. Kahvaltı ve havalimanı transferi ücretlidir; kapalı otopark ve ütü ücretsizdir.",
-      "items": "Kontinental kahvaltı (ücretli, önceden bildirilir)\nSıcak içecek servisi\nÜcretli havalimanı transferi\nÜcretsiz kapalı otopark ve ütü\nGünlük temizlik ve dezenfeksiyon\nKablosuz internet",
+      "text": "Her konuğun yolculuğu farklı, beklentisi ortak: güven, rahatlık ve özen. Biz ayrıntıları üstleniyoruz; siz yalnızca dinlenmeye ve sizi buraya getiren şeye odaklanın.",
+      "items": "Merkezi ve güvenilir konum\nUlaşım ağlarının kalbinde\nKontinental kahvaltı seçeneği\nSıcak içecek servisi\nHavalimanı karşılama ve transfer\nÜcretsiz kapalı otopark\nHer gün özenli oda temizliği\nKablosuz internet",
       "link": "Sorunuz mu var?"
     },
     "location": { "title": "Konum", "link": "Konum ve ulaşım" },
@@ -37,8 +37,8 @@
     "rooms": { "title": "Room types", "link": "Compare all" },
     "facilities": {
       "title": "A calm stay in the middle of the city.",
-      "text": "A simple routine for guests arriving tired from the road: the front desk is open at every hour, check-in is 14:00 and check-out 12:00. Breakfast and the airport transfer are paid; covered parking and ironing are free.",
-      "items": "Continental breakfast (paid, tell us in advance)\nHot beverage service\nPaid airport transfer\nFree covered parking and ironing\nDaily cleaning and disinfection\nWireless internet",
+      "text": "Every guest travels for a different reason and expects the same things: trust, comfort and care. We look after the details, so you can focus on rest and on what brought you here.",
+      "items": "Central, dependable location\nAt the heart of transport links\nContinental breakfast option\nHot beverage service\nAirport welcome and transfer\nFree covered parking\nThorough room cleaning every day\nWireless internet",
       "link": "Any questions?"
     },
     "location": { "title": "Location", "link": "Location & getting here" },

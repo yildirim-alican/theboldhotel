@@ -10,13 +10,15 @@ const tx = pageText('location', lang);
 const tr = lang === 'tr';
 const walk = walkRows(places.filter((p) => p.walk_min), lang);
 const steps = tr ? [
-  ['İstanbul Havalimanı', 'IST', 'M11 metro ile Gayrettepe\'ye, oradan M2 ile Şişli-Mecidiyeköy\'e. Otelin ücretli transferini de kullanabilirsiniz.'],
-  ['Sabiha Gökçen Havalimanı', 'SAW', 'Otelin ücretli transferini rezervasyonda belirtebilir ya da taksiyle doğrudan otele gelebilirsiniz.'],
+  ['İstanbul Havalimanı', 'IST', 'M11 metro ile Gayrettepe\'ye, oradan M2 ile Şişli-Mecidiyeköy\'e.'],
+  ['Sabiha Gökçen Havalimanı', 'SAW', 'Taksiyle doğrudan otele gelebilirsiniz.'],
   ['Taksim', 'M2', 'M2 metro hattıyla Taksim\'den Şişli-Mecidiyeköy istasyonuna aktarmasız.'],
+  ['Havalimanı transferi', 'VIP', 'Ekibimiz sizi yolcu karşılama noktasında karşılar ve otele kadar konforlu ulaşımınızı sağlar. Detaylı bilgi için iletişime geçmeniz yeterli.'],
 ] : [
-  ['Istanbul Airport', 'IST', 'Take the M11 to Gayrettepe, then the M2 to Şişli-Mecidiyeköy. The hotel’s paid transfer is also available.'],
-  ['Sabiha Gökçen Airport', 'SAW', 'Mention the hotel’s paid transfer when you book, or come directly by taxi.'],
+  ['Istanbul Airport', 'IST', 'Take the M11 to Gayrettepe, then the M2 to Şişli-Mecidiyeköy.'],
+  ['Sabiha Gökçen Airport', 'SAW', 'Come directly to the hotel by taxi.'],
   ['Taksim', 'M2', 'Ride the M2 metro from Taksim to Şişli-Mecidiyeköy without changing.'],
+  ['Airport transfer', 'VIP', 'Our host meets you at the arrivals meeting point and you travel comfortably all the way to the hotel. Just get in touch for details.'],
 ];
 ---
 <PageHero title={tx.h1} lead={tx.summary} lang={lang}>
@@ -41,7 +43,7 @@ const steps = tr ? [
 <section class="sec on-marble" aria-label={t(lang, 'location.howDoIGet')}>
   <div class="wrap">
     <SectionHead title={t(lang, 'location.howDoIGet')} />
-    <ol class="bento ways" role="list">
+    <ol class="bento bento--quad ways" role="list">
       {steps.map(([h, code, p]) => <li class="stat" data-reveal><h3>{h}</h3><p class="stat__l">{p}</p></li>)}
     </ol>
   </div>
@@ -53,6 +55,6 @@ const steps = tr ? [
   .loc { display: grid; gap: var(--space-7); justify-items: center; }
   .loc :global(.mf) { inline-size: min(100%, 64rem); }
   .loc__note { margin: 0; color: var(--ink-muted); }
-  .ways { list-style: none; padding: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .ways { list-style: none; padding: 0; }
   .ways h3 { font-size: var(--t-5); }
 </style>
