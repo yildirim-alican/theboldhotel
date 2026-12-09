@@ -33,7 +33,7 @@
   @media (hover: hover) and (pointer: fine) { [dir='rtl'] .btn--arrow:hover::after, [dir='rtl'] .link:hover::after { translate: -0.3rem 0; } }
 
   /* Metin bağlantısı */
-  .link { display: inline-flex; align-items: center; gap: var(--space-3); font-weight: 600; font-size: var(--t-2); text-decoration: none; padding-block: var(--space-2); transition: scale var(--d-2) var(--spring); transform-origin: left center; }
+  .link { display: inline-flex; align-items: center; gap: var(--space-3); font-weight: 600; font-size: var(--t-2); text-decoration: none; padding-block: var(--space-2); }
   .link > span { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-block-end: 2px; transition: background-size var(--d-2) var(--ease-out); }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .link:hover { scale: 1.04; } }
+  @media (hover: hover) and (pointer: fine) { .link:hover > span { background-size: 0 1px; background-position: 100% 100%; } }
 }
