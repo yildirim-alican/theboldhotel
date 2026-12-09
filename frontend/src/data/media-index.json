@@ -1895,5 +1895,404 @@
       "license": "CC BY 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Babylon_Istanbul.jpg"
     }
+  },
+  "ist-karakoy-galataport": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-karakoy-galataport.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-karakoy-galataport",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "Galataport meydanı, Nusretiye Camii ve kıyıdaki saat kulesi – Karaköy, Beyoğlu, İstanbul",
+      "en": "Galataport square with the Nusretiye Mosque and the waterfront clock tower – Karaköy, Beyoğlu, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Antoloji",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/Galataport_meydanı.jpg"
+    }
+  },
+  "ist-pera-muzesi": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-pera-muzesi.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-pera-muzesi",
+    "width": 1600,
+    "height": 958,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 55%",
+    "alt": {
+      "tr": "Pera Müzesi’nin tarihî cephesi ve girişteki afişler – Beyoğlu, İstanbul",
+      "en": "Façade and entrance of the Pera Museum with exhibition banners – Beyoğlu, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Tatiana Matlina",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/Istanbul_Beyoglu_Pera_museum.jpg"
+    }
+  },
+  "ist-istanbul-modern": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-istanbul-modern.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-istanbul-modern",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 55%",
+    "alt": {
+      "tr": "İstanbul Modern’in kıyıdaki modern cephesi – Karaköy, Beyoğlu, İstanbul",
+      "en": "The modern waterfront building of Istanbul Modern – Karaköy, Beyoğlu, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Kurmanbek",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/Istanbul_Modern_in_September_2023.jpg"
+    }
+  },
+  "ist-arter": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-arter.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-arter",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "Arter’in Dolapdere’deki sanat merkezi binası – Şişli, İstanbul",
+      "en": "The Arter art space building in Dolapdere – Şişli, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Flufoto",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/Arter_Dolapdere.jpg"
+    }
+  },
+  "ist-arkeoloji-muzeleri": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-arkeoloji-muzeleri.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-arkeoloji-muzeleri",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "İstanbul Arkeoloji Müzeleri’nin sütunlu neoklasik cephesi – Fatih, İstanbul",
+      "en": "Columned neoclassical façade of the Istanbul Archaeology Museums – Fatih, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Javier Losa",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/Istanbul_PB076001raw_(4116276110).jpg"
+    }
+  },
+  "ist-kariye": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-kariye.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-kariye",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 45%",
+    "alt": {
+      "tr": "Kariye Camii’ndeki Diriliş freskinin kubbe detayı – Fatih, İstanbul",
+      "en": "The Anastasis fresco in the apse of the Chora Church – Fatih, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Till Niermann",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/Anastasis_fresco,_Chora_Church,_Istanbul.jpg"
+    }
+  },
+  "ist-fener": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-fener.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-fener",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 40%",
+    "alt": {
+      "tr": "Fener Rum Lisesi’nin kırmızı tuğla kulesi – Fener, Fatih, İstanbul",
+      "en": "The red-brick tower of the Phanar Greek Orthodox College – Fener, Fatih, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Antoloji",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/Phanar_Greek_Orthodox_College.jpg"
+    }
+  },
+  "ist-eyup-sultan": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-eyup-sultan.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-eyup-sultan",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 45%",
+    "alt": {
+      "tr": "Eyüpsultan Meydanı’ndan Eyüp Sultan Camii ve minareleri – Eyüpsultan, İstanbul",
+      "en": "Eyüp Sultan Mosque and its minarets seen from the square – Eyüpsultan, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Kurmanbek",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/Eyüpsultan_Square_and_Eyüp_Sultan_Mosque_in_April_2024.jpg"
+    }
+  },
+  "ist-bebek": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-bebek.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-bebek",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 55%",
+    "alt": {
+      "tr": "Bebek ve Arnavutköy kıyısındaki tarihî binalar ve iskele – Beşiktaş, İstanbul",
+      "en": "Historic buildings and the pier on the Bebek and Arnavutköy shore – Beşiktaş, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Maksym Kozlenko",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/Arnavutköy,_Bebek_Arnavutköy_Cd_No-111,_34345_Beşiktaş-İstanbul,_Turkey_-_panoramio_(1).jpg"
+    }
+  },
+  "ist-kuzguncuk": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-kuzguncuk.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-kuzguncuk",
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 45%",
+    "alt": {
+      "tr": "Kuzguncuk’ta renkli ahşap evlerin sıralandığı sokak köşesi – Üsküdar, İstanbul",
+      "en": "A street corner of colourful timber houses in Kuzguncuk – Üsküdar, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "İhsan Deniz Kılıçoğlu",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/Kuzguncuk_2.jpg"
+    }
+  },
+  "ist-beylerbeyi-sarayi": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-beylerbeyi-sarayi.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-beylerbeyi-sarayi",
+    "width": 1600,
+    "height": 1065,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "Beylerbeyi Sarayı’nın taş cephesi ve girişteki merdiven – Üsküdar, İstanbul",
+      "en": "The stone façade and entrance steps of Beylerbeyi Palace – Üsküdar, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Dosseman",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/Beylerbeyi_Palace_8920.jpg"
+    }
+  },
+  "ist-anadolu-kavagi": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-anadolu-kavagi.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-anadolu-kavagi",
+    "width": 1600,
+    "height": 1070,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "Anadolu Kavağı iskelesi, kıyıdaki evler ve yeşil tepeler – Beykoz, İstanbul",
+      "en": "Anadolu Kavağı pier with waterfront houses and green hills – Beykoz, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "mike",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/Anadolu_Kavağı_Pier_-_20250825.jpg"
+    }
+  },
+  "ist-ataturk-arboretumu": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-ataturk-arboretumu.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-ataturk-arboretumu",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 55%",
+    "alt": {
+      "tr": "Atatürk Arboretumu’nda çeşmeli yuvarlak meydan ve taş döşeli patikalar – Sarıyer, İstanbul",
+      "en": "A fountain square and paved paths in the Atatürk Arboretum – Sarıyer, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Antimuonium",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/Istanbul,_Atatürk_Arboretumu,_fountain,_2023.jpg"
+    }
+  },
+  "ist-demir-kilise": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-demir-kilise.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-demir-kilise",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 45%",
+    "alt": {
+      "tr": "Sveti Stefan Bulgar Kilisesi’nin beyaz cephesi ve çan kulesi – Balat, Fatih, İstanbul",
+      "en": "The white façade and bell tower of the Bulgarian St. Stephen Church – Balat, Fatih, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Antoloji",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/Bulgarian_St._Stephen_Church_(2020).jpg"
+    }
+  },
+  "ist-aya-irini": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-aya-irini.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-aya-irini",
+    "width": 1600,
+    "height": 1143,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 45%",
+    "alt": {
+      "tr": "Aya İrini Kilisesi’nin tuğla kubbesi ve avludaki çimenlik – Fatih, İstanbul",
+      "en": "The brick dome of the Hagia Irene church and its lawn – Fatih, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Giorgio Galeotti",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/Hagia_Irene_-_Topkapı_Palace,_Cankurtaran,_Fatih,_İstanbul,_Turkey_-_October_10,_2025_02.jpg"
+    }
+  },
+  "ist-rum-patrikhanesi": {
+    "src": "/media/city/the-bold-hotel-istanbul-rehber-fener-rum-patrik-hanesi.jpg",
+    "base": "/media/city/the-bold-hotel-istanbul-rehber-fener-rum-patrik-hanesi",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "focus": "50% 50%",
+    "alt": {
+      "tr": "Fener Rum Patrikhanesi’nin sütunlu ve kemerli cephesi – Fener, Fatih, İstanbul",
+      "en": "The arched façade of the Ecumenical Patriarchate in Fener – Fatih, Istanbul"
+    },
+    "featured": false,
+    "folder": "city",
+    "score": null,
+    "credit": {
+      "author": "Филип Романски",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/Ecumenical_Patriarchate_of_Constantinople.JPG"
+    }
   }
 }

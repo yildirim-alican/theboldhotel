@@ -1900,6 +1900,7 @@
       "art": "ferry",
       "collection": "culture",
       "verified": true,
+      "media": "ist-karakoy-galataport",
       "tr": {
         "name": "Karaköy ve Galataport",
         "district": "Beyoğlu",
@@ -1916,6 +1917,7 @@
       "art": "boulevard",
       "collection": "culture",
       "verified": true,
+      "media": "ist-pera-muzesi",
       "tr": {
         "name": "Pera Müzesi",
         "district": "Beyoğlu",
@@ -1932,6 +1934,7 @@
       "art": "zorlu",
       "collection": "culture",
       "verified": true,
+      "media": "ist-istanbul-modern",
       "tr": {
         "name": "İstanbul Modern",
         "district": "Beyoğlu",
@@ -1948,6 +1951,7 @@
       "art": "mall",
       "collection": "culture",
       "verified": true,
+      "media": "ist-arter",
       "tr": {
         "name": "Arter",
         "district": "Dolapdere",
@@ -1964,6 +1968,7 @@
       "art": "topkapi",
       "collection": "culture",
       "verified": true,
+      "media": "ist-arkeoloji-muzeleri",
       "tr": {
         "name": "Arkeoloji Müzeleri",
         "district": "Fatih",
@@ -1980,6 +1985,7 @@
       "art": "hagia",
       "collection": "culture",
       "verified": true,
+      "media": "ist-kariye",
       "tr": {
         "name": "Kariye Camii",
         "district": "Fatih",
@@ -1996,6 +2002,7 @@
       "art": "cistern",
       "collection": "culture",
       "verified": true,
+      "media": "ist-fener",
       "tr": {
         "name": "Fener",
         "district": "Fatih",
@@ -2012,6 +2019,7 @@
       "art": "hagia",
       "collection": "culture",
       "verified": true,
+      "media": "ist-eyup-sultan",
       "tr": {
         "name": "Eyüp Sultan Camii",
         "district": "Eyüpsultan",
@@ -2028,6 +2036,7 @@
       "art": "ortakoy",
       "collection": "culture",
       "verified": true,
+      "media": "ist-bebek",
       "tr": {
         "name": "Arnavutköy ve Bebek",
         "district": "Beşiktaş",
@@ -2044,6 +2053,7 @@
       "art": "boulevard",
       "collection": "culture",
       "verified": true,
+      "media": "ist-kuzguncuk",
       "tr": {
         "name": "Kuzguncuk",
         "district": "Üsküdar",
@@ -2060,6 +2070,7 @@
       "art": "dolmabahce",
       "collection": "culture",
       "verified": true,
+      "media": "ist-beylerbeyi-sarayi",
       "tr": {
         "name": "Beylerbeyi Sarayı",
         "district": "Üsküdar",
@@ -2076,6 +2087,7 @@
       "art": "ferry",
       "collection": "culture",
       "verified": true,
+      "media": "ist-anadolu-kavagi",
       "tr": {
         "name": "Anadolu Kavağı",
         "district": "Beykoz",
@@ -2092,6 +2104,7 @@
       "art": "boulevard",
       "collection": "culture",
       "verified": true,
+      "media": "ist-ataturk-arboretumu",
       "tr": {
         "name": "Atatürk Arboretumu",
         "district": "Sarıyer",
@@ -2118,6 +2131,57 @@
         "name": "Süreyya Opera House",
         "district": "Kadıköy",
         "note": "A stage on Bahariye dating from 1927."
+      }
+    },
+    {
+      "id": "rum-patrikhanesi",
+      "art": "hagia",
+      "collection": "culture",
+      "verified": true,
+      "media": "ist-rum-patrikhanesi",
+      "tr": {
+        "name": "Fener Rum Patrikhanesi",
+        "district": "Fener",
+        "note": "Rum Ortodoks Kilisesi’nin Fener’deki merkezi ve Aya Yorgi Kilisesi."
+      },
+      "en": {
+        "name": "The Ecumenical Patriarchate",
+        "district": "Fener",
+        "note": "The Fener seat of the Orthodox Church and the Church of St. George."
+      }
+    },
+    {
+      "id": "demir-kilise",
+      "art": "hagia",
+      "collection": "culture",
+      "verified": true,
+      "media": "ist-demir-kilise",
+      "tr": {
+        "name": "Demir Kilise (Sveti Stefan)",
+        "district": "Fatih",
+        "note": "Haliç kıyısında, dökme demir parçalarla kurulan Bulgar kilisesi."
+      },
+      "en": {
+        "name": "Iron Church (St. Stephen)",
+        "district": "Fatih",
+        "note": "A Bulgarian church on the Golden Horn built from cast-iron sections."
+      }
+    },
+    {
+      "id": "aya-irini",
+      "art": "hagia",
+      "collection": "culture",
+      "verified": true,
+      "media": "ist-aya-irini",
+      "tr": {
+        "name": "Aya İrini Kilisesi",
+        "district": "Fatih",
+        "note": "Topkapı Sarayı’nın birinci avlusundaki erken Bizans kilisesi."
+      },
+      "en": {
+        "name": "Hagia Irene",
+        "district": "Fatih",
+        "note": "An early Byzantine church in the first courtyard of Topkapı Palace."
       }
     }
   ]
