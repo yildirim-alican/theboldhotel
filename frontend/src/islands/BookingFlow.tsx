@@ -17,8 +17,9 @@ const L: Record<string, Record<string, string>> = {
     altTitle: '{room} seçtiğiniz tarihlerde dolu. Size uygun müsait odalar:', reqTitle: 'Canlı müsaitlik şu an alınamadı. Oda tercihinizi bırakın; ekibimiz müsaitliği teyit edip size dönsün.',
     cachedTitle: 'Otel sistemine şu an ulaşılamıyor. Gösterilen müsaitlik son bilinen duruma göredir ve kesin değildir; rezervasyonu tamamlarken güncel müsaitlik teyit edilir.', viaChannel: 'Rezervasyon {ch} üzerinden tamamlanır',
     test: 'Test verisi — HMS bağlantısı kurulunca gerçek müsaitlik gösterilir', change: 'Tarihleri değiştir', name: 'Ad soyad', phone: 'Telefon / WhatsApp', email: 'E-posta',
-    consent: 'Gizlilik ve KVKK metnini okudum.', notice: 'Metni aç', terms: 'Rezervasyon koşulları',
-    policy: 'Değişiklik girişten en geç 2 gün önce istenebilir. Kesinleşen rezervasyonda ücret iadesi yoktur. Kişisel eşyalarınızın korunması sizin sorumluluğunuzdadır.', accept: 'Bu koşulları okudum, kabul ediyorum.', sent: 'Talebiniz alındı. Rezervasyonunuz henüz kesinleşmedi; resepsiyonumuz sizinle iletişime geçip doğrulayacak.',
+    consentA: '', consentL: 'Gizlilik ve KVKK', consentB: ' metnini okudum.',
+    stepDates: 'Tarih', stepRoom: 'Oda', stepDetails: 'Bilgiler', changeRoom: 'Odayı değiştir', picked: 'Seçtiğiniz oda', nightsOf: '{n} gece', minus: 'Azalt', plus: 'Artır',
+    policy: 'Değişiklik girişten en geç 2 gün önce istenebilir. Kesinleşen rezervasyonda ücret iadesi yoktur. Kişisel eşyalarınızın korunması sizin sorumluluğunuzdadır.', acceptA: 'Bu ', acceptL: 'koşulları', acceptB: ' okudum, kabul ediyorum.', sent: 'Talebiniz alındı. Rezervasyonunuz henüz kesinleşmedi; resepsiyonumuz sizinle iletişime geçip doğrulayacak.',
     pendingNote: 'Bu bir rezervasyon talebidir; resepsiyonumuz sizinle iletişime geçip doğruladığında kesinleşir.',
     error: 'Gönderilemedi. Lütfen WhatsApp veya telefonla ulaşın.', close: 'Kapat', whatsapp: 'WhatsApp', call: 'Ara', back: 'Geri', total: 'toplam', breakfast: 'Fiyatlar sadece oda içindir; kontinental kahvaltı ayrıca ücretlendirilir.',
     why: 'Direkt rezervasyonda aracı komisyonu yoktur; özel istekleriniz önceden hazırlanır.', datesErr: 'Lütfen geçerli tarihler seçin.' },
@@ -28,8 +29,9 @@ const L: Record<string, Record<string, string>> = {
     altTitle: '{room} is sold out for your dates. Available rooms that fit your party:', reqTitle: 'Live availability is not reachable right now. Leave your room choice and our team will confirm availability.',
     cachedTitle: 'The hotel system is not reachable right now. Availability shown is the last known state and is not guaranteed; it is confirmed when you complete the booking.', viaChannel: 'Booking is completed on {ch}',
     test: 'Test data — real availability appears once HMS is connected', change: 'Change dates', name: 'Full name', phone: 'Phone / WhatsApp', email: 'Email',
-    consent: 'I have read the Privacy Notice.', notice: 'Open the notice', terms: 'Booking terms',
-    policy: 'Changes can be requested up to 2 days before arrival. Confirmed bookings are non-refundable. You are responsible for looking after your belongings.', accept: 'I have read and accept these terms.', sent: 'Request received. Your booking is not confirmed yet; our reception will contact you to confirm it.',
+    consentA: 'I have read the ', consentL: 'Privacy Notice', consentB: '.',
+    stepDates: 'Dates', stepRoom: 'Room', stepDetails: 'Details', changeRoom: 'Change room', picked: 'Your choice', nightsOf: '{n} nights', minus: 'Decrease', plus: 'Increase',
+    policy: 'Changes can be requested up to 2 days before arrival. Confirmed bookings are non-refundable. You are responsible for looking after your belongings.', acceptA: 'I have read and accept these ', acceptL: 'terms', acceptB: '.', sent: 'Request received. Your booking is not confirmed yet; our reception will contact you to confirm it.',
     pendingNote: 'This is a booking request. It is confirmed once our reception has contacted you.',
     error: 'Could not send. Please reach us by WhatsApp or phone.', close: 'Close', whatsapp: 'WhatsApp', call: 'Call', back: 'Back', total: 'total', breakfast: 'Rates are room only; continental breakfast is charged separately.',
     why: 'Booking direct means no middleman commission, and special requests are prepared in advance.', datesErr: 'Please choose valid dates.' },
@@ -110,6 +112,22 @@ export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
   const setQv = (k: string) => (e: any) => setQ({ ...q, [k]: e.currentTarget.type === 'number' ? Number(e.currentTarget.value) : e.currentTarget.value });
   const setFv = (k: string) => (e: any) => setF({ ...f, [k]: e.currentTarget.type === 'checkbox' ? e.currentTarget.checked : e.currentTarget.value });
   const roomInfo = (id: string) => rooms.find((r) => r.id === id);
+  const setCount = (k: 'adults' | 'children', min: number, max: number, d: number) => setQ({ ...q, [k]: Math.min(max, Math.max(min, q[k] + d)) });
+  const onCheckin = (e: any) => { const v = e.currentTarget.value; setQ({ ...q, checkin: v, checkout: v && q.checkout <= v ? addDays(v, 1) : q.checkout }); };
+  const nightsNow = q.checkin && q.checkout > q.checkin ? Math.round((+new Date(q.checkout) - +new Date(q.checkin)) / 864e5) : 0;
+  const order = ['search', 'results', 'request'] as const;
+  const at = order.indexOf(step as any);
+  const goBack = () => setStep(step === 'request' ? 'results' : 'search');
+  const counter = (k: 'adults' | 'children', label: string, min: number, max: number) => (
+    <div class="bf-field" role="group" aria-label={label}>
+      <span class="bf-lab">{label}</span>
+      <div class="bf-count">
+        <button type="button" onClick={() => setCount(k, min, max, -1)} disabled={q[k] <= min} aria-label={`${T.minus}: ${label}`}>−</button>
+        <output aria-live="polite">{q[k]}</output>
+        <button type="button" onClick={() => setCount(k, min, max, 1)} disabled={q[k] >= max} aria-label={`${T.plus}: ${label}`}>+</button>
+      </div>
+    </div>
+  );
 
   function choose(r: Result) {
     setPicked(r.id);
@@ -140,23 +158,37 @@ export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
     <div class="bf-backdrop" onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
       <div class="bf" role="dialog" aria-modal="true" aria-labelledby="bf-title" ref={dlg}>
         <header class="bf-head">
+          {(step === 'results' || step === 'request') && <button type="button" class="bf-back" onClick={goBack} aria-label={T.back}><span aria-hidden="true">‹</span> {T.back}</button>}
           <h2 id="bf-title">{T.title}</h2>
           <button type="button" class="bf-x" onClick={() => setOpen(false)} aria-label={T.close}>×</button>
         </header>
+        {step !== 'sent' && (
+          <ol class="bf-steps" aria-label={T.title}>
+            {[T.stepDates, T.stepRoom, T.stepDetails].map((label, i) => {
+              const reachable = i < at || (i === 1 && at === 2);
+              return (
+                <li class={`bf-step${i === at ? ' is-now' : ''}${i < at ? ' is-done' : ''}`} aria-current={i === at ? 'step' : undefined}>
+                  {reachable ? <button type="button" onClick={() => setStep(order[i])}><b>{i + 1}</b> {label}</button> : <span><b>{i + 1}</b> {label}</span>}
+                </li>
+              );
+            })}
+          </ol>
+        )}
 
         {step === 'search' && (
           <form class="bf-form" onSubmit={(e) => { e.preventDefault(); search(); }}>
             <div class="bf-row">
-              <label class="field">{T.checkin}<input type="date" required min={today()} value={q.checkin} onInput={setQv('checkin')} /></label>
+              <label class="field">{T.checkin}<input type="date" required min={today()} value={q.checkin} onInput={onCheckin} /></label>
               <label class="field">{T.checkout}<input type="date" required min={q.checkin} value={q.checkout} onInput={setQv('checkout')} /></label>
             </div>
+            {nightsNow > 0 && <p class="bf-nights">{nightsNow === 1 ? `1 ${T.night1}` : tt('nightsOf', { n: nightsNow })}</p>}
             <div class="bf-row">
-              <label class="field">{T.adults}<input type="number" min={1} max={6} value={q.adults} onInput={setQv('adults')} /></label>
-              <label class="field">{T.children}<input type="number" min={0} max={4} value={q.children} onInput={setQv('children')} /></label>
+              {counter('adults', T.adults, 1, 6)}
+              {counter('children', T.children, 0, 4)}
             </div>
             <label class="field">{T.promo}<input type="text" value={q.promo} onInput={setQv('promo')} autocomplete="off" /></label>
             {err && <p class="bf-err" role="alert">{err}</p>}
-            <button class="btn btn--filled" type="submit">{T.search}</button>
+            <button class="btn btn--filled bf-cta" type="submit">{T.search}</button>
             <p class="bf-note">{T.why}</p>
           </form>
         )}
@@ -179,9 +211,9 @@ export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
                     const pending = r.status === 'unknown' || r.status === 'unmapped';
                     const disabled = !r.fits || r.status === 'sold_out';
                     return (
-                      <li class={`bf-room${ok ? ' is-ok' : ''}${disabled ? ' is-off' : ''}${r.id === q.room ? ' is-wanted' : ''}`}>
+                      <li class={`bf-room${ok ? ' is-ok' : ''}${disabled ? ' is-off' : ''}${r.id === q.room ? ' is-wanted' : ''}${r.id === picked ? ' is-picked' : ''}`} onClick={(e) => { if (!disabled && !(e.target as HTMLElement).closest('button')) choose(r); }}>
                         <div>
-                          <p class="bf-rname">{r.name}</p>
+                          <p class="bf-rname">{r.name}{r.id === picked && <span class="bf-tag">{T.picked}</span>}</p>
                           <p class="bf-rfacts">{roomInfo(r.id)?.facts.join(' · ')}</p>
                           <p class="bf-status">
                             {!r.fits ? (r.capacity === 1 ? T.noFit1 : tt('noFit', { n: r.capacity }))
@@ -206,18 +238,23 @@ export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
 
         {step === 'request' && (
           <form class="bf-form" onSubmit={sendRequest}>
-            <button type="button" class="bf-summary" onClick={() => setStep('results')}>
-              <span>{roomInfo(picked)?.name} · {showDay(q.checkin, lang)} → {showDay(q.checkout, lang)} · {q.adults + q.children} {q.adults + q.children === 1 ? T.guest1 : T.guests}</span><span class="bf-link">{T.back}</span>
-            </button>
+            <div class="bf-recap">
+              <button type="button" class="bf-summary" onClick={() => setStep('results')}>
+                <span><b>{roomInfo(picked)?.name}</b></span><span class="bf-link">{T.changeRoom}</span>
+              </button>
+              <button type="button" class="bf-summary" onClick={() => setStep('search')}>
+                <span>{showDay(q.checkin, lang)} → {showDay(q.checkout, lang)} · {q.adults + q.children} {q.adults + q.children === 1 ? T.guest1 : T.guests}</span><span class="bf-link">{T.change}</span>
+              </button>
+            </div>
             <label class="field">{T.name}<input type="text" required autocomplete="name" value={f.name} onInput={setFv('name')} /></label>
             <label class="field">{T.phone}<input type="tel" required autocomplete="tel" value={f.contact} onInput={setFv('contact')} /></label>
             <label class="field">{T.email}<input type="email" autocomplete="email" value={f.email} onInput={setFv('email')} /></label>
             <label class="bf-hp" aria-hidden="true">Website<input type="text" tabIndex={-1} value={f.website} onInput={setFv('website')} /></label>
-            <p class="bf-policy">{T.policy} <a href={lang === 'tr' ? '/yasal/rezervasyon-ve-kullanim-kosullari/' : '/en/legal/terms/'} target="_blank" rel="noopener">{T.terms} ↗</a></p>
-            <label class="bf-check"><input type="checkbox" required checked={f.terms} onChange={setFv('terms')} /> <span>{T.accept}</span></label>
-            <label class="bf-check"><input type="checkbox" required checked={f.consent} onChange={setFv('consent')} /> <span>{T.consent} <a href={lang === 'tr' ? '/yasal/gizlilik-ve-kvkk/' : '/en/legal/privacy/'} target="_blank" rel="noopener">{T.notice} ↗</a></span></label>
+            <p class="bf-policy">{T.policy}</p>
+            <label class="bf-check"><input type="checkbox" required checked={f.terms} onChange={setFv('terms')} /> <span>{T.acceptA}<a href={lang === 'tr' ? '/yasal/rezervasyon-ve-kullanim-kosullari/' : '/en/legal/terms/'} target="_blank" rel="noopener">{T.acceptL}</a>{T.acceptB}</span></label>
+            <label class="bf-check"><input type="checkbox" required checked={f.consent} onChange={setFv('consent')} /> <span>{T.consentA}<a href={lang === 'tr' ? '/yasal/gizlilik-ve-kvkk/' : '/en/legal/privacy/'} target="_blank" rel="noopener">{T.consentL}</a>{T.consentB}</span></label>
             {err && <p class="bf-err" role="alert">{err}</p>}
-            <button class="btn btn--filled" type="submit">{T.request}</button>
+            <button class="btn btn--filled bf-cta" type="submit">{T.request}</button>
             <p class="bf-note">{T.pendingNote}</p>
           </form>
         )}
