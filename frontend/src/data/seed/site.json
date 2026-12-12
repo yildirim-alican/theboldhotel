@@ -206,28 +206,28 @@
   "pages": {
     "home": {
       "tr": {
-        "title": "The Bold Hotel Şişli | Anlatmaya Değer Bir İstanbul",
-        "description": "Mecidiyeköy, Şişli’de 2019’dan beri: metroya yaklaşık 7 dakika, 7/24 resepsiyon, yedi oda tipi. Konforlu, güvenli, huzurlu konaklama; her gelişte yeni bir rota.",
+        "title": "Şişli Otel – Jakuzili ve Uygun Fiyatlı Oda | The Bold Hotel",
+        "description": "Mecidiyeköy, Şişli’de otel: jakuzili suit ve uygun fiyatlı oda seçenekleri, metroya 7 dakika, 7/24 resepsiyon. Doğrudan rezervasyonda aracı komisyonu yok.",
         "h1": "Her konaklamanızda anlatmaya değer bir İstanbul.",
         "summary": "The Bold Hotel Şişli, 2019’dan beri Mecidiyeköy’de hizmette. Metroya yürüyerek yaklaşık 7 dakika; resepsiyon 7/24 açık; Single Oda’dan oda içi jakuzili Deluxe Jacuzzi Suit’e yedi oda tipi var. Konforlu, güvenli ve huzurlu bir konaklama."
       },
       "en": {
-        "title": "The Bold Hotel Şişli | Every Stay, an Istanbul Worth Telling",
-        "description": "Since 2019 in Mecidiyeköy, Şişli: about 7 minutes to the metro, 24/7 front desk, seven room types. A safe, peaceful stay and a new route each visit.",
+        "title": "Hotel in Şişli, Istanbul – Jacuzzi Room | The Bold Hotel",
+        "description": "Hotel in Mecidiyeköy, Şişli with a jacuzzi suite and good-value rooms, 7 minutes to the metro, 24/7 front desk. No middleman commission when booking direct.",
         "h1": "Every stay, an Istanbul worth telling.",
         "summary": "The Bold Hotel Şişli has welcomed guests in Mecidiyeköy since 2019. About a 7-minute walk to the metro, a front desk open 24/7, and seven room types from the Single Room to the Deluxe Jacuzzi Suite with an in-room jacuzzi. A comfortable, safe and peaceful stay."
       }
     },
     "rooms": {
       "tr": {
-        "title": "Odalar – Single, Double, Twin, Deluxe, King | The Bold Hotel",
-        "description": "The Bold Hotel Şişli’de yedi oda tipi: 12 m²’lik Single’dan 34 m²’lik Deluxe Jacuzzi Suit’e. Boyut, kapasite ve yatak düzenini karşılaştırın, tarih seçin.",
+        "title": "Şişli Otel Odaları ve Jakuzili Suit | The Bold Hotel",
+        "description": "Şişli’de yedi oda tipi: tek kişilik ekonomik odadan jakuzili suite, 12–34 m². Boyut ve yatak düzenini karşılaştırın, tarih seçip fiyat ve müsaitlik sorun.",
         "h1": "Odalar ve Suitler",
         "summary": "Single Oda’dan Deluxe Jacuzzi Suit’e yedi oda tipi, 12 ile 34 m² arasında. Her odada özel banyo, klima, TV, çay-kahve seti ve havlu vardır."
       },
       "en": {
-        "title": "Rooms – Single, Twin, King & Jacuzzi Suite | The Bold Hotel",
-        "description": "Seven room types at The Bold Hotel Şişli, from the 12 m² Single to the 34 m² Deluxe Jacuzzi Suite. Compare size, capacity and bed layout, then pick your dates.",
+        "title": "Hotel Rooms & Jacuzzi Suite in Şişli | The Bold Hotel",
+        "description": "Seven room types in Şişli, from a budget-friendly single to a jacuzzi suite, 12–34 m². Compare size and beds, pick your dates and ask for rates.",
         "h1": "Rooms & Suites",
         "summary": "Seven room types, from the Single Room to the Deluxe Jacuzzi Suite, between 12 and 34 m². Every room has a private bathroom, air conditioning, TV, a tea and coffee set and towels."
       }
@@ -593,16 +593,16 @@
       "i18n": {
         "tr": {
           "name": "Deluxe Jacuzzi Suit",
-          "title": "Deluxe Jacuzzi Suit Şişli – 34 m² Jakuzili | The Bold Hotel",
-          "description": "The Bold Hotel Şişli Deluxe Jacuzzi Suit: 34 m², oda içi özel jakuzi, king size çift kişilik yatak ve oturma grubu. İki kişilik; yıl dönümü ve balayı için.",
+          "title": "Jakuzili Oda Şişli – Deluxe Jacuzzi Suit | The Bold Hotel",
+          "description": "Şişli’de jakuzili otel odası: 34 m² Deluxe Jacuzzi Suit, oda içi özel jakuzi, king size yatak. Yıl dönümü, balayı ve özel geceler için rezervasyon yapın.",
           "summary": "Bir yıl dönümü ya da çiftler için kısa bir kaçamak. Deluxe Jacuzzi Suit 34 m²’dir; odanın içinde özel jakuzi, king size çift kişilik yatak ve oturma grubu vardır. İki kişiliktir.",
           "highlight": "Oda içi özel jakuzi, 34 m²",
           "view": "Şehir"
         },
         "en": {
           "name": "Deluxe Jacuzzi Suite",
-          "title": "Deluxe Jacuzzi Suite in Şişli, 34 m² | The Bold Hotel",
-          "description": "Deluxe Jacuzzi Suite at The Bold Hotel Şişli: 34 m² for two with a private in-room jacuzzi, king-size double bed and seating group. For special days.",
+          "title": "Jacuzzi Room in Şişli, Istanbul – Suite | The Bold Hotel",
+          "description": "Hotel room with jacuzzi in Şişli: 34 m² Deluxe Jacuzzi Suite with a private in-room jacuzzi and king-size bed. For anniversaries and honeymoons. Book now.",
           "summary": "For an anniversary or a short escape for two. The Deluxe Jacuzzi Suite is 34 m² with a private jacuzzi in the room, a king-size double bed and a seating group. It sleeps two.",
           "highlight": "Private in-room jacuzzi, 34 m²",
           "view": "City"
@@ -915,6 +915,34 @@
       "en": {
         "q": "Which room types are available?",
         "a": "The hotel has 36 rooms in seven types: Single (12 m²), Double Standard (20 m²), Twin and Triple (28 m²), King, Deluxe and Deluxe Jacuzzi Suite (34 m²). The Deluxe sleeps two; a third guest can be added on request."
+      }
+    },
+    {
+      "pages": [
+        "home",
+        "rooms"
+      ],
+      "tr": {
+        "q": "Şişli’de jakuzili otel odası var mı?",
+        "a": "Evet. 34 m² Deluxe Jacuzzi Suit’te oda içinde özel jakuzi ve king size yatak vardır; iki kişiliktir."
+      },
+      "en": {
+        "q": "Is there a hotel room with a jacuzzi in Şişli?",
+        "a": "Yes. The 34 m² Deluxe Jacuzzi Suite has a private jacuzzi in the room and a king-size bed, and sleeps two."
+      }
+    },
+    {
+      "pages": [
+        "home",
+        "rooms"
+      ],
+      "tr": {
+        "q": "Şişli’de uygun fiyatlı otel odası arıyorum; hangisini seçmeliyim?",
+        "a": "Tek kişiyseniz 12 m² Single Oda, iki kişiyseniz 20 m² Double Standart Oda en sade seçeneklerdir. Güncel fiyat için tarih seçip müsaitlik sorabilirsiniz; doğrudan rezervasyonda aracı komisyonu yoktur."
+      },
+      "en": {
+        "q": "Which room should I choose for a good-value stay in Şişli?",
+        "a": "Travelling alone, the 12 m² Single Room, and for two, the 20 m² Double Standard Room are the simplest options. Pick your dates to ask for current rates; booking direct has no middleman commission."
       }
     },
     {
