@@ -27,12 +27,15 @@ const info = [
   </div>
 </section>
 <style>
-  /* Sağ yarıda otelin dış cephesi; üzerinde mermer-yeşil katman metnin okunurluğunu korur, iskelet ve tipografi aynı */
+  /* Sağda otelin dış cephesi. Sol kenar maskeyle erir: zemin degradeli olduğundan düz renk katmanı dikiş izi bırakıyordu. */
   .svc { position: relative; isolation: isolate; overflow: clip; }
-  .svc__photo { position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: 50%; z-index: -1; }
+  .svc__photo { position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: 64%; z-index: -1;
+    --fade: linear-gradient(to right, transparent 0%, color-mix(in srgb, var(--marble) 8%, transparent) 12%, color-mix(in srgb, var(--marble) 28%, transparent) 24%, color-mix(in srgb, var(--marble) 62%, transparent) 36%, color-mix(in srgb, var(--marble) 88%, transparent) 46%, var(--marble) 58%);
+    -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+  [dir='rtl'] .svc__photo { --fade: linear-gradient(to left, transparent 0%, color-mix(in srgb, var(--marble) 28%, transparent) 24%, var(--marble) 58%); }
   .svc__photo :global(picture), .svc__photo :global(img) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
-  .svc__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, var(--marble) 0%, color-mix(in srgb, var(--marble) 62%, transparent) 14%, color-mix(in srgb, var(--marble) 42%, transparent) 100%); }
-  @media (max-width: 899px) { .svc__photo { inline-size: 100%; } .svc__photo::after { background: color-mix(in srgb, var(--marble) 80%, transparent); } }
+  .svc__photo::after { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--marble) 42%, transparent); }
+  @media (max-width: 899px) { .svc__photo { inline-size: 100%; -webkit-mask-image: none; mask-image: none; } .svc__photo::after { background: color-mix(in srgb, var(--marble) 80%, transparent); } }
   @media (min-width: 900px) { .svc__inner { inline-size: 50%; max-inline-size: none; margin-inline: 0; } }
   .svc__inner { display: grid; justify-items: center; text-align: center; gap: var(--space-8); }
   .svc__head { display: grid; justify-items: center; gap: var(--space-4); }
