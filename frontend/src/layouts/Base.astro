@@ -135,7 +135,7 @@ const roomsForFlow = allRooms.map((r) => ({ id: r.id, name: r.i18n[lang].name, c
     })();
   </script>
 </head>
-<body>
+<body data-route={routeKey}>
   <a class="skip-link" href="#main">{t(lang, 'skip')}</a>
   <div class="progress" aria-hidden="true"></div>
   <Header lang={lang} routeKey={routeKey} alternates={alt} />
@@ -151,8 +151,10 @@ const roomsForFlow = allRooms.map((r) => ({ id: r.id, name: r.i18n[lang].name, c
   <ConsentBanner lang={lang} />
   <script>
     import { initTracking } from '../motion/tracking';
+    import { initContactLinks } from '../motion/contact-links';
     import { initLightbox, initImages } from '../motion/ux';
     initTracking();
+    initContactLinks();
     initLightbox(document.documentElement.lang);
     initImages();
   </script>
