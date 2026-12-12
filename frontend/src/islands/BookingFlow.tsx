@@ -152,7 +152,11 @@ export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
   const wanted = resp?.rooms.find((r) => r.id === q.room);
   const showAlt = resp?.mode === 'live' && wanted && (wanted.status === 'sold_out' || !wanted.fits) && resp.alternatives.length > 0;
   const ordered = resp ? (showAlt ? [...resp.rooms.filter((r) => resp.alternatives.includes(r.id)), ...resp.rooms.filter((r) => !resp.alternatives.includes(r.id))] : resp.rooms) : [];
-  const waText = encodeURIComponent(`${T.title}: ${showDay(q.checkin, lang)} → ${showDay(q.checkout, lang)}, ${q.adults}+${q.children}${picked ? ', ' + (roomInfo(picked)?.name ?? '') : ''}`);
+  // "2+0" oda tipi sanılıyor; kişi sayısı açık yazılır
+  const party = lang === 'tr'
+    ? [`${q.adults} yetişkin`, q.children ? `${q.children} çocuk` : ''].filter(Boolean).join(', ')
+    : [`${q.adults} ${q.adults === 1 ? 'adult' : 'adults'}`, q.children ? `${q.children} ${q.children === 1 ? 'child' : 'children'}` : ''].filter(Boolean).join(', ');
+  const waText = encodeURIComponent(`${T.title}: ${showDay(q.checkin, lang)} → ${showDay(q.checkout, lang)}, ${party}${picked ? ', ' + (roomInfo(picked)?.name ?? '') : ''}`);
 
   return (
     <div class="bf-backdrop" onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
