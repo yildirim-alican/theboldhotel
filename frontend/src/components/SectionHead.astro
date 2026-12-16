@@ -1,11 +1,12 @@
 ---
 // Bölüm başlığı: etiket + başlık + açıklama (+ eylem). Varsayılan ortalı (simetrik); bölme içinde align="start".
-interface Props { title: string; lead?: string; dark?: boolean; id?: string; level?: 'h2' | 'h1'; align?: 'center' | 'start'; }
-const { title, lead, id, level = 'h2', align = 'center' } = Astro.props;
+// wide: uzun açıklama paragrafı bölüm genişliğinin tamamını kullanır (sola hizalı).
+interface Props { title: string; lead?: string; dark?: boolean; id?: string; level?: 'h2' | 'h1'; align?: 'center' | 'start'; wide?: boolean; }
+const { title, lead, id, level = 'h2', align = 'center', wide = false } = Astro.props;
 const H = level;
 const plain = title.replace(/\*/g, '');
 ---
-<header class:list={['sh', `sh--${align}`]}>
+<header class:list={['sh', `sh--${align}`, { 'sh--wide': wide }]}>
   <H id={id}>{plain}</H>
   {lead && <p class="lead">{lead}</p>}
   {Astro.slots.has('default') && <div class="sh__act"><slot /></div>}
@@ -16,5 +17,8 @@ const plain = title.replace(/\*/g, '');
   .sh--start { justify-items: start; }
   .sh h2, .sh h1 { max-inline-size: 18em; }
   .sh--center .lead { margin-inline: auto; }
+  .sh--wide { justify-items: stretch; text-align: start; }
+  .sh--wide .lead { max-inline-size: none; margin-inline: 0; line-height: 1.65; }
+  .sh--wide .sh__act { justify-self: start; }
   .sh__act { margin-block-start: var(--space-2); }
 </style>
