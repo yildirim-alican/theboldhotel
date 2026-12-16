@@ -158,10 +158,10 @@ final class AdminContent
         }
         if ($post && $id) {
             $f = fn($k, $max) => mb_substr(trim((string)($_POST[$k] ?? '')), 0, $max);
-            $new = ['name' => $f('name', 120), 'title' => $f('title', 120), 'description' => $f('description', 320), 'summary' => $f('summary', 2000), 'highlight' => $f('highlight', 160), 'view' => $f('view', 80)];
+            $new = ['name' => $f('name', 120), 'title' => $f('title', 120), 'description' => $f('description', 320), 'summary' => $f('summary', 2000), 'highlight' => $f('highlight', 160), 'card' => $f('card', 240), 'view' => $f('view', 80)];
             $new['title'] = $new['title'] ?: (in_array($lang, ['tr', 'en'], true) ? Seo::title($new['name'] . ($lang === 'tr' ? ' Şişli' : ' in Sisli'), $lang) : mb_substr($new['name'], 0, 60));
             $new['description'] = $new['description'] ?: Seo::description($new['summary']);
-            q('REPLACE INTO tbh_room_translations (room_id, lang, name, title, description, summary, highlight, view) VALUES (?,?,?,?,?,?,?,?)', [$id, $lang, ...array_values($new)]);
+            q('REPLACE INTO tbh_room_translations (room_id, lang, name, title, description, summary, highlight, card, view) VALUES (?,?,?,?,?,?,?,?,?)', [$id, $lang, ...array_values($new)]);
             if ($u['role'] !== 'translator' && isset($_POST['size_m2'])) {
                 $size = trim((string)($_POST['size_m2'] ?? ''));
                 q('UPDATE tbh_rooms SET size_m2 = ?, occupancy_min = ?, occupancy_max = ?, occupancy_extra = ?, bed = ?, verified = ? WHERE id = ?', [$size === '' ? null : (float)$size, (int)$_POST['occupancy_min'], (int)$_POST['occupancy_max'], max(0, min(3, (int)($_POST['occupancy_extra'] ?? 0))), in_array($_POST['bed'] ?? '', ['single', 'twin', 'double', 'king', 'double_or_twin'], true) ? $_POST['bed'] : null, (int)!empty($_POST['verified']), $id]);

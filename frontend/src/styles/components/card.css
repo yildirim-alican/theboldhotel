@@ -20,6 +20,7 @@
   .card .link { margin-block-start: var(--space-1); }
   .card__body--row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
   .card__body--row .link { margin: 0; flex: none; }
+  .card__text { margin: calc(-1 * var(--space-2)) 0 0; font-size: var(--t-2); line-height: 1.55; color: var(--ink-muted); }
 
   /* Düz modül (bento): çizgisiz, cam değil; hafif ton farkı */
   .stat { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); border-radius: var(--r-media); background: var(--tile); }

@@ -39,7 +39,14 @@ const hero = {
 const bg = heroBackground();
 const about = h('about');
 const adv = h('advantages');
-const advCards = [1, 2, 3].map((n) => ({ t: adv[`t${n}`], x: adv[`x${n}`] })).filter((c) => c.t && c.x);
+// Avantaj kartları (panel: Ana sayfa → Avantajlar). Simgeler sıraya bağlıdır: konum, fırsat, restoran, otopark.
+const ADV_ICONS = [
+  '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  '<path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9-8-8z"/><circle cx="8" cy="8" r="1.4"/>',
+  '<path d="M7 3v7M5 3v4.5a2 2 0 0 0 4 0V3M7 10v11M17 21V3c-2.2 1.4-3 4.2-3 7v3.5h3"/>',
+  '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M10 16.5v-9h3.2a2.8 2.8 0 0 1 0 5.6H10"/>',
+];
+const advCards = [1, 2, 3, 4].map((n) => ({ t: adv[`t${n}`], x: adv[`x${n}`], icon: ADV_ICONS[n - 1] })).filter((c) => c.t && c.x);
 const globe = tr
   ? 'Dünya haritası: kıtaların ve bölgelerin kara parçalarında İstanbul fotoğrafları; İstanbul altın bir noktayla işaretli.'
   : 'A world map: photographs of Istanbul fill the land of each continent and region; Istanbul is marked with a gold point.';
@@ -101,7 +108,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <a class="link" href={pathFor('rooms', lang)}><span>{h('rooms').link}</span></a>
         </div>
         <div class="hs__view" tabindex="0" role="group" aria-label={h('rooms').title} data-hs-view>
-          <div class="hs__track" data-hs-track>{showcase.map((r) => <div class="hs__item"><RoomCard room={r} lang={lang} /></div>)}</div>
+          <div class="hs__track" data-hs-track>{showcase.map((r) => <div class="hs__item"><RoomCard room={r} lang={lang} blurb /></div>)}</div>
         </div>
         <div class="wrap hs__meta" aria-hidden="true">
           <span class="hs__bar"><i data-hs-bar></i></span>
@@ -116,7 +123,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   location: (
     <section class="sec on-stone" aria-labelledby="loc-title">
       <div class="wrap">
-        <SectionHead id="loc-title" title={h('location').title} lead={h('location').text || undefined} align="start" wide>
+        <SectionHead id="loc-title" title={h('location').title} lead={h('location').text || undefined} wide>
           <a class="link" href={pathFor('location', lang)}><span>{h('location').link}</span></a>
         </SectionHead>
         <div class="split loc__split">
@@ -131,8 +138,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
   advantages: (
     <section class="sec on-stone-low" aria-labelledby="adv-title">
       <div class="wrap">
-        <SectionHead id="adv-title" title={adv.title} lead={adv.text || undefined} align="start" wide />
-        <ul class="adv" role="list">{advCards.map((c) => <li class="adv__card" data-reveal><h3>{c.t}</h3><p>{c.x}</p></li>)}</ul>
+        <SectionHead id="adv-title" title={adv.title} lead={adv.text || undefined} wide />
+        <ul class="adv" role="list">{advCards.map((c, i) => (
+          <li class="adv__card" data-reveal>
+            <span class="adv__top"><svg class="adv__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={c.icon} /><span class="adv__no" aria-hidden="true">{pad(i + 1)}</span></span>
+            <h3>{c.t}</h3>
+            <p>{c.x}</p>
+          </li>
+        ))}</ul>
       </div>
     </section>
   ),
@@ -264,14 +277,26 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .hs__head h2 { font-size: var(--t-7); }
   .hs__intro { display: grid; gap: var(--space-3); max-inline-size: 60rem; }
   .hs__lead { margin: 0; color: var(--ink-muted); }
-  .adv { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); margin: var(--space-7) 0 0; padding: 0; list-style: none; }
-  .adv__card { display: grid; align-content: start; gap: var(--space-3); padding: var(--space-6); border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+  .adv { display: grid; gap: var(--space-5); grid-template-columns: 1fr; margin: var(--space-7) 0 0; padding: 0; list-style: none; }
+  @media (min-width: 640px) { .adv { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .adv { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .adv__card { position: relative; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); overflow: clip; transition: transform var(--d-3) var(--ease-out), border-color var(--d-3) var(--ease-out), box-shadow var(--d-3) var(--ease-out); }
+  .adv__card::before { content: ''; position: absolute; inset: 0 0 auto; block-size: 3px; background: var(--gold); transform: scaleX(0.18); transform-origin: left; transition: transform var(--d-3) var(--ease-out); }
+  .adv__top { display: flex; align-items: center; justify-content: space-between; margin-block-end: var(--space-2); }
+  .adv__icon { inline-size: 3rem; block-size: 3rem; padding: 0.7rem; border-radius: var(--r-pill); background: color-mix(in srgb, var(--gold) 16%, transparent); fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .adv__no { font-family: var(--font-display); font-size: var(--t-4); font-variant-numeric: lining-nums tabular-nums; color: var(--ink-muted); }
   .adv__card h3 { margin: 0; font-size: var(--t-5); }
-  .adv__card p { margin: 0; color: var(--ink-muted); }
+  .adv__card p { margin: 0; color: var(--ink-muted); line-height: 1.6; }
+  @media (hover: hover) and (pointer: fine) {
+    .adv__card:hover { transform: translateY(-4px); border-color: var(--line-strong); box-shadow: var(--glass-shadow); }
+    .adv__card:hover::before { transform: scaleX(1); }
+  }
+  @media (prefers-reduced-motion: reduce) { .adv__card, .adv__card::before { transition: none; } }
   .hs__view { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .hs__view::-webkit-scrollbar { display: none; }
   .hs__track { display: flex; gap: var(--space-5); inline-size: max-content; padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2)); }
-  .hs__item { flex: 0 0 min(78vw, calc(var(--hs-media) * 0.8)); scroll-snap-align: start; }
+  .hs__item { flex: 0 0 min(84vw, calc(var(--hs-media) * 1.25)); scroll-snap-align: start; }
+  .hs__item :global(.card__media) { aspect-ratio: 4 / 3; }   /* şeritte yatay fotoğraf: altındaki açıklamaya yer kalır */
   .hs__meta { display: flex; align-items: center; gap: var(--space-5); margin-block-start: var(--space-6); }
   .hs__bar { flex: 1; block-size: 2px; background: var(--line); border-radius: var(--r-pill); overflow: clip; }
   .hs__bar i { display: block; inline-size: 100%; block-size: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0.14); }
@@ -284,7 +309,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .hs.is-pinned .hs__stage { position: sticky; top: 0; block-size: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: clip; padding-block: var(--header-h) var(--space-6); }
   .hs.is-pinned .hs__view { overflow: visible; scroll-snap-type: none; }
   .hs.is-pinned .hs__track { will-change: transform; }
-  .hs.is-pinned .hs__item { flex-basis: calc(var(--hs-media) * 0.8); }
+  .hs.is-pinned .hs__item { flex-basis: calc(var(--hs-media) * 1.25); }
+  .hs.is-pinned .hs__item :global(.card__text) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }   /* sabit yükseklikli sahnede taşma güvencesi */
   .hs.is-pinned .hs__meta { margin-block-start: var(--space-5); }
 </style>
 <script>

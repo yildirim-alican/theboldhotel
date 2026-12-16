@@ -335,6 +335,7 @@
           "description": "The Bold Hotel Şişli Single Oda: 12 m², tek kişilik yatak, özel banyo, klima, TV ve çay-kahve seti. Tek başına gelenler için; metroya yaklaşık 4 dk yürüme.",
           "summary": "Tek başınıza geldiyseniz fazlasına gerek kalmaz: bir yatak, özel banyo, sakin bir gece. Single Oda 12 m²’dir; klima, TV ve çay-kahve seti vardır.",
           "highlight": "Tek kişilik, 12 m²",
+          "card": "Single odamız tek başına seyahat edenler için tasarlanmıştır. Tek kişilik yatağı, özel banyosu ve kliması ile iş ya da kısa geziler için pratik bir konaklama sunar.",
           "view": null
         },
         "en": {
@@ -343,6 +344,7 @@
           "description": "Single Room at The Bold Hotel Şişli: 12 m², one single bed, private bathroom, air conditioning, TV and a tea and coffee set. About 4 minutes to the metro.",
           "summary": "If you are travelling alone, the essentials are enough: a bed, a private bathroom, a quiet night. The Single Room is 12 m², with air conditioning, TV and a tea and coffee set.",
           "highlight": "One guest, 12 m²",
+          "card": "Our Single room is designed for solo travellers. With a single bed, private bathroom and air conditioning, it offers a practical stay for business or a short trip.",
           "view": null
         }
       }
@@ -380,6 +382,7 @@
           "description": "The Bold Hotel Şişli Double Standart Oda: 20 m², king size çift kişilik yatak, iki kişilik. Özel banyo, klima, TV ve çay-kahve seti. Metroya 4 dk yürüme.",
           "summary": "İş ya da kısa bir gezi için gelen iki kişiye 20 m²’lik oda. King size çift kişilik yatak vardır; özel banyo, klima ve TV içerir. Standart odamız ekonomik konaklamalar için uygundur. Geniş, ferah odamızda her türlü ihtiyacınızı karşılamaya yönelik bir tasarım sunulmuştur.",
           "highlight": "İki kişi için, 20 m²",
+          "card": "Standart odamız ekonomik konaklamalar için uygundur. Geniş, ferah odamızda her türlü ihtiyacınızı karşılamaya yönelik bir tasarım sunulmuştur.",
           "view": null
         },
         "en": {
@@ -388,6 +391,7 @@
           "description": "Double Standard Room at The Bold Hotel Şişli: 20 m² for two guests with a king-size double bed, private bathroom, air conditioning and TV. 4 min to the metro.",
           "summary": "A 20 m² room for two people in town for work or a short break. It has a king-size double bed, a private bathroom, air conditioning and TV. Our standard room suits economical stays. The spacious, airy room is designed to meet all your needs.",
           "highlight": "For two guests, 20 m²",
+          "card": "Our Standard room suits budget-conscious stays. The spacious, airy room is designed to meet all your needs.",
           "view": null
         }
       }
@@ -422,6 +426,7 @@
           "description": "The Bold Hotel Şişli Twin Oda: 28 m², iki ayrı tek kişilik yatak. Arkadaş ve iş arkadaşları için; özel banyo, klima, TV. Metroya yaklaşık 4 dakika yürüme.",
           "summary": "Aynı odada kalan arkadaşlar ya da iş arkadaşları çoğu zaman ayrı yatak ister. Twin Oda 28 m²’dir; iki ayrı tek kişilik yatağı vardır, iki kişiliktir.",
           "highlight": "İki ayrı yatak, 28 m²",
+          "card": "Twin odamız arkadaşlar ve iş arkadaşları için uygundur. İki ayrı tek kişilik yatağı ve geniş yapısı ile aynı odada rahatça konaklamanızı sağlar.",
           "view": null
         },
         "en": {
@@ -430,6 +435,7 @@
           "description": "Twin Room at The Bold Hotel Şişli: 28 m² with two separate single beds, for friends and colleagues. Private bathroom, air conditioning, TV. 4 min to the metro.",
           "summary": "Friends and colleagues sharing a room usually want separate beds. The Twin Room is 28 m², sleeps two guests and has two separate single beds.",
           "highlight": "Two separate beds, 28 m²",
+          "card": "Our Twin room suits friends and colleagues. Two separate single beds and a roomy layout let you share a room comfortably.",
           "view": null
         }
       }
@@ -462,6 +468,7 @@
           "description": "The Bold Hotel Şişli Triple Oda: 28 m², yan yana üç ayrı yatak. Aile ve üç kişilik gruplar için; özel banyo, klima, TV. Cevahir AVM’ye yaklaşık 6 dk yürüme.",
           "summary": "Üç kişi tek odada kalacaksa yatakların ayrı olması işi kolaylaştırır. Triple Oda 28 m²’dir; üç ayrı yatak yan yana durur. Aile ya da üç arkadaş için uygundur.",
           "highlight": "Üç ayrı yatak, 28 m²",
+          "card": "Triple odamız aileler ve üç kişilik gruplar için tasarlanmıştır. Yan yana üç ayrı yatağı ile birlikte seyahat edenlere ferah bir konaklama sunar.",
           "view": null
         },
         "en": {
@@ -470,6 +477,7 @@
           "description": "Triple Room at The Bold Hotel Şişli: 28 m² with three separate beds side by side, for families and groups of three. Private bathroom, air conditioning, TV.",
           "summary": "When three people share a room, separate beds make it easier. The Triple Room is 28 m² with three separate beds side by side. It suits a family or three friends.",
           "highlight": "Three separate beds, 28 m²",
+          "card": "Our Triple room is designed for families and groups of three. Three separate beds side by side give everyone travelling together a roomy stay.",
           "view": null
         }
       }
@@ -506,6 +514,7 @@
           "description": "The Bold Hotel Şişli Deluxe Oda: 34 m², king size çift kişilik yatak, şehir manzarası ve oturma grubu. İki kişilik; özel banyo, klima, TV ve çay-kahve seti.",
           "summary": "Birkaç gün kalacaksanız oturabileceğiniz bir köşe iyi gelir. Deluxe Oda 34 m²’dir; king size çift kişilik yatak, şehir manzarası ve oturma grubu vardır. İki kişiliktir, talep üzerine bir kişi daha eklenebilir. Konfordan vazgeçemeyen ziyaretçilerimiz için tasarlanan bu oda, şehir manzaralı, modern tasarımlı ve geniştir.",
           "highlight": "34 m², şehir manzarası ve oturma grubu",
+          "card": "Deluxe odamız konfordan vazgeçemeyen ziyaretçilerimiz için tasarlanmıştır. Şehir manzaralı, modern tasarımlı ve geniş bir odadır.",
           "view": "Şehir manzarası"
         },
         "en": {
@@ -514,6 +523,7 @@
           "description": "Deluxe Room at The Bold Hotel Şişli: 34 m² for two with a king-size double bed, city view and seating group. Private bathroom, air conditioning, TV.",
           "summary": "For a stay of several days, a corner to sit in helps. The Deluxe Room is 34 m² with a king-size double bed, a city view and a seating group. It sleeps two guests, and a third can be added on request. Designed for guests who will not give up comfort, this room is spacious and modern, with a city view.",
           "highlight": "34 m², city view and seating group",
+          "card": "Our Deluxe room is designed for guests who won’t compromise on comfort. It is spacious, modern in design and has a city view.",
           "view": "City view"
         }
       },
@@ -551,6 +561,7 @@
           "description": "The Bold Hotel Şişli King Oda: 34 m², king size çift kişilik yatak ve oturma grubu, iki kişilik. Özel banyo, klima, TV ve çay-kahve seti. Metroya 4 dk yürüme.",
           "summary": "Geniş bir yatakta uyumak isteyen iki kişi için. King Oda 34 m²’dir; king size çift kişilik yatak ve oturma grubu, özel banyo, klima ve TV içerir.",
           "highlight": "King size yatak ve oturma grubu, 34 m²",
+          "card": "King odamız geniş bir yatakta dinlenmek isteyen çiftler için uygundur. King size yatağı ve oturma grubu ile şehir yorgunluğunu atacağınız ferah bir odadır.",
           "view": null
         },
         "en": {
@@ -559,6 +570,7 @@
           "description": "King Room at The Bold Hotel Şişli: 34 m² for two with a king-size double bed and a seating group. Private bathroom, air conditioning, TV and tea set.",
           "summary": "For two people who want a wide bed. The King Room is 34 m² with a king-size double bed and a seating group, a private bathroom, air conditioning and TV.",
           "highlight": "King-size bed and seating group, 34 m²",
+          "card": "Our King room suits couples who want a large bed. With a king-size bed and a seating group, it is a roomy place to unwind after a day in the city.",
           "view": null
         }
       }
@@ -597,6 +609,7 @@
           "description": "Şişli’de jakuzili otel odası: 34 m² Deluxe Jacuzzi Suit, oda içi özel jakuzi, king size yatak. Yıl dönümü, balayı ve özel geceler için rezervasyon yapın.",
           "summary": "Bir yıl dönümü ya da çiftler için kısa bir kaçamak. Deluxe Jacuzzi Suit 34 m²’dir; odanın içinde özel jakuzi, king size çift kişilik yatak ve oturma grubu vardır. İki kişiliktir. Jakuzili lüks suit odamız çiftler için özel olarak tasarlanmıştır. Son model teknolojiler ve son moda tasarımlarla donatılan bu odamızda özel jakuzi bulunmaktadır.",
           "highlight": "Oda içi özel jakuzi, 34 m²",
+          "card": "Jakuzili lüks suit odamız çiftler için özel olarak tasarlanmıştır. Son model teknolojiler ve son moda tasarımlarla donatılan bu odamızda özel jakuzi bulunmaktadır.",
           "view": "Şehir"
         },
         "en": {
@@ -605,6 +618,7 @@
           "description": "Hotel room with jacuzzi in Şişli: 34 m² Deluxe Jacuzzi Suite with a private in-room jacuzzi and king-size bed. For anniversaries and honeymoons. Book now.",
           "summary": "For an anniversary or a short escape for two. The Deluxe Jacuzzi Suite is 34 m² with a private jacuzzi in the room, a king-size double bed and a seating group. It sleeps two. Our luxury jacuzzi suite is designed especially for couples. Fitted with up-to-date technology and contemporary design, it has a private jacuzzi.",
           "highlight": "Private in-room jacuzzi, 34 m²",
+          "card": "Our luxury jacuzzi suite is designed especially for couples. Fitted with the latest technology and contemporary design, it has its own private jacuzzi.",
           "view": "City"
         }
       }

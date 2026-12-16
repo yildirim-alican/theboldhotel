@@ -14,7 +14,7 @@ final class HomePage
         'rooms' => ['Odalar', 'bed', 'Yana kayan oda şeridi', ['title' => ['Başlık', 1], 'text' => ['Açıklama', 3], 'link' => ['Bağlantı yazısı', 1]]],
         'facilities' => ['Otel olanakları', 'check', 'Slogan, saatler, olanak listesi ve cephe fotoğrafı', ['title' => ['Başlık', 1], 'text' => ['Açıklama', 4], 'items' => ['Olanaklar (her satıra bir madde)', 14], 'link' => ['Bağlantı yazısı', 1]]],
         'location' => ['Konum', 'eye', 'Harita ve yürüme mesafeleri', ['title' => ['Başlık', 1], 'text' => ['Açıklama', 4], 'link' => ['Bağlantı yazısı', 1]]],
-        'advantages' => ['Avantajlar', 'check', 'Açıklama ve üç avantaj kartı', ['title' => ['Başlık', 1], 'text' => ['Açıklama', 4], 't1' => ['1. kart başlığı', 1], 'x1' => ['1. kart metni', 2], 't2' => ['2. kart başlığı', 1], 'x2' => ['2. kart metni', 2], 't3' => ['3. kart başlığı', 1], 'x3' => ['3. kart metni', 2]]],
+        'advantages' => ['Avantajlar', 'check', 'Açıklama ve dört avantaj kartı', ['title' => ['Başlık', 1], 'text' => ['Açıklama', 4], 't1' => ['1. kart başlığı', 1], 'x1' => ['1. kart metni', 2], 't2' => ['2. kart başlığı', 1], 'x2' => ['2. kart metni', 2], 't3' => ['3. kart başlığı', 1], 'x3' => ['3. kart metni', 2], 't4' => ['4. kart başlığı', 1], 'x4' => ['4. kart metni', 2]]],
         'landmarks' => ["İstanbul'da nereye?", 'grip', 'Yakın çevre ve şehir simgeleri mozaiği', ['title' => ['Başlık', 1]]],
         'blog' => ['Blog', 'blog', 'Seçilen veya en yeni yazılar', ['title' => ['Başlık', 1], 'link' => ['Bağlantı yazısı', 1]]],
         'faq' => ['Sık sorulan sorular', 'inbox', 'Açılır soru ve yanıtlar', ['title' => ['Başlık', 1]]],

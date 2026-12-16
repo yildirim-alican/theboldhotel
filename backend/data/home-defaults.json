@@ -34,7 +34,9 @@
       "t2": "Özel fırsatlar",
       "x2": "Erken rezervasyonlarda, özel günlerde ve toplu konaklamalarda özel fırsatlar ve indirim imkânı.",
       "t3": "Otel restoranı",
-      "x3": "Dünya mutfağına hâkim aşçı ve çalışan ekibiyle, hijyen kurallarına eksiksiz uyan dünya standartlarında otel restoranı."
+      "x3": "Dünya mutfağına hâkim aşçı ve çalışan ekibiyle, hijyen kurallarına eksiksiz uyan dünya standartlarında otel restoranı.",
+      "t4": "Ücretsiz kapalı otopark",
+      "x4": "Araçla gelen misafirlerimiz için ücretsiz kapalı otopark; Mecidiyeköy’de park yeri aramakla vakit kaybetmezsiniz."
     },
     "landmarks": {
       "title": "İstanbul'da nereye?"
@@ -87,7 +89,9 @@
       "t2": "Special offers",
       "x2": "Special offers and discount opportunities for early bookings, special occasions and group stays.",
       "t3": "Hotel restaurant",
-      "x3": "A hotel restaurant of international standard, with a chef and team at home in world cuisine and full compliance with hygiene rules."
+      "x3": "A hotel restaurant of international standard, with a chef and team at home in world cuisine and full compliance with hygiene rules.",
+      "t4": "Free indoor parking",
+      "x4": "Free indoor parking for guests arriving by car, so you don’t lose time hunting for a space in Mecidiyeköy."
     },
     "landmarks": {
       "title": "Where to in Istanbul?"

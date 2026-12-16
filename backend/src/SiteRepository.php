@@ -99,8 +99,8 @@ final class SiteRepository
                     'occupancy_min' => $r['occupancy_min'], 'occupancy_max' => $r['occupancy_max'], 'occupancy_extra' => (int)($r['occupancy_extra'] ?? 0), 'bed' => $r['bed'], 'sort' => $i]);
                 q('DELETE FROM tbh_room_translations WHERE room_id = ? AND lang NOT IN (' . $keep(array_keys($r['i18n'])) . ')', [$r['id']]);
                 foreach ($r['i18n'] as $lang => $t) {
-                    q('REPLACE INTO tbh_room_translations (room_id, lang, name, title, description, summary, highlight, view) VALUES (?,?,?,?,?,?,?,?)',
-                        [$r['id'], $lang, $t['name'], $t['title'], $t['description'], $t['summary'], $t['highlight'], $t['view']]);
+                    q('REPLACE INTO tbh_room_translations (room_id, lang, name, title, description, summary, highlight, card, view) VALUES (?,?,?,?,?,?,?,?,?)',
+                        [$r['id'], $lang, $t['name'], $t['title'], $t['description'], $t['summary'], $t['highlight'], ($t['card'] ?? '') ?: null, $t['view']]);
                 }
                 q('DELETE FROM tbh_room_amenities WHERE room_id = ?', [$r['id']]);
                 foreach (array_values($r['amenities']) as $n => $aid) q('INSERT INTO tbh_room_amenities (room_id, amenity_id, sort) VALUES (?,?,?)', [$r['id'], $aid, $n]);
@@ -177,7 +177,7 @@ final class SiteRepository
         $rtx = [];
         foreach (q('SELECT * FROM tbh_room_translations') as $t) {
             if (!in_array($t['lang'], $active, true)) continue;
-            $rtx[$t['room_id']][$t['lang']] = ['name' => $t['name'], 'title' => $t['title'], 'description' => $t['description'], 'summary' => $t['summary'], 'highlight' => $t['highlight'], 'view' => $t['view']];
+            $rtx[$t['room_id']][$t['lang']] = ['name' => $t['name'], 'title' => $t['title'], 'description' => $t['description'], 'summary' => $t['summary'], 'highlight' => $t['highlight'], 'card' => $t['card'], 'view' => $t['view']];
         }
         $roomAmen = []; $roomMedia = [];
         foreach (q('SELECT ra.room_id, ra.amenity_id FROM tbh_room_amenities ra JOIN tbh_amenities a ON a.id = ra.amenity_id WHERE a.verified = 1 ORDER BY ra.room_id, ra.sort') as $x) $roomAmen[$x['room_id']][] = $x['amenity_id'];
