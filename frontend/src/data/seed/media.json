@@ -430,12 +430,12 @@
     "source": "city/zorlu-center.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-zorlu-center",
     "focus": "50% 40%",
-    "tr": "Zorlu Center'ın gündüz görünümü: dört modern konut ve ofis kulesi, önünde terasları – Beşiktaş, İstanbul",
-    "en": "Daytime view of Zorlu Center: four modern residential and office towers above its terraces – Beşiktaş, Istanbul",
-    "credit": {
-      "author": "CeeGee",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:ZorluCanterTowers.JPG"
+    "tr": "Zorlu Center’ın modern kuleleri ve teraslı alışveriş katları – Beşiktaş, İstanbul",
+    "en": "The modern towers and terraced shopping levels of Zorlu Center – Beşiktaş, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/15787434/"
     }
   },
   {
@@ -443,13 +443,13 @@
     "folder": "city",
     "source": "city/cevahir-avm.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-cevahir-avm",
-    "focus": "50% 40%",
-    "tr": "Cevahir AVM iç atriyumunda palmiyeler, katlar ve yürüyen merdivenler – Şişli, İstanbul",
-    "en": "Cevahir Mall atrium with palms, galleries and escalators – Şişli, Istanbul",
-    "credit": {
-      "author": "Jwslubbock",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Istanbul_photos_by_J.Lubbock_2015_497.jpg"
+    "focus": "50% 45%",
+    "tr": "Cevahir AVM’nin cam cepheli girişi ve önündeki cadde – Şişli, İstanbul",
+    "en": "The glass-fronted entrance of Cevahir Mall and the avenue in front – Şişli, Istanbul",
+    "provenance": {
+      "site": "Wikimedia Commons",
+      "license": "Public domain (atıf gerekmez)",
+      "page": "https://commons.wikimedia.org/wiki/File:Cevahir_AVM.JPG"
     }
   },
   {
@@ -457,13 +457,13 @@
     "folder": "city",
     "source": "city/nisantasi.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-nisantasi",
-    "focus": "50% 55%",
-    "tr": "Nişantaşı’nda turuncu tentelerle süslü tarihî apartman cephesi – Şişli, İstanbul",
-    "en": "Historic apartment facade with orange awnings in Nişantaşı – Şişli, Istanbul",
-    "credit": {
-      "author": "Metuboy",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Ni%C5%9Fanta%C5%9F%C4%B1.jpg"
+    "focus": "50% 45%",
+    "tr": "Nişantaşı Ihlamur Yolu sokak tabelası ve apartman cephesi – Şişli, İstanbul",
+    "en": "Nişantaşı Ihlamur Yolu street sign on an apartment facade – Şişli, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/30445139/"
     }
   },
   {
@@ -474,10 +474,10 @@
     "focus": "50% 70%",
     "tr": "İstiklal Caddesi’nde nostaljik kırmızı tramvay ve yoğun yaya akışı – Beyoğlu, İstanbul",
     "en": "Nostalgic red tram and busy crowds on İstiklal Avenue – Beyoğlu, Istanbul",
-    "credit": {
-      "author": "Zumrasha",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Istiklal_busy_afternoon.JPG"
+    "provenance": {
+      "site": "Wikimedia Commons",
+      "license": "Public domain (atıf gerekmez)",
+      "page": "https://commons.wikimedia.org/wiki/File:Istiklal_busy_afternoon.JPG"
     }
   },
   {
@@ -488,10 +488,10 @@
     "focus": "50% 60%",
     "tr": "Ayasofya’nın alacakaranlıkta aydınlatılmış kubbesi ve minareleri – Fatih, İstanbul",
     "en": "Hagia Sophia’s dome and minarets lit at dusk – Fatih, Istanbul",
-    "credit": {
-      "author": "دانقولا at Persian Wikinews",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_by_Danghula.JPG"
+    "provenance": {
+      "site": "Wikimedia Commons",
+      "license": "Public domain (atıf gerekmez)",
+      "page": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_by_Danghula.JPG"
     }
   },
   {
@@ -499,13 +499,13 @@
     "folder": "city",
     "source": "city/topkapi-sarayi.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-topkapi-sarayi",
-    "focus": "50% 50%",
-    "tr": "Topkapı Sarayı’nda havuz başındaki kemerli Bağdat Köşkü – Fatih, İstanbul",
-    "en": "The arcaded Baghdad Kiosk beside the pool at Topkapı Palace – Fatih, Istanbul",
-    "credit": {
-      "author": "Diego Delso",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Palacio_de_Topkap%C4%B1,_Estambul,_Turqu%C3%ADa,_2024-09-30,_DD_64.jpg"
+    "focus": "50% 35%",
+    "tr": "Topkapı Sarayı’nda altın yaldızlı kameriye ve oymalı sütunlar – Fatih, İstanbul",
+    "en": "Gilded canopy and carved columns at Topkapı Palace – Fatih, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/27634372/"
     }
   },
   {
@@ -516,10 +516,10 @@
     "focus": "50% 50%",
     "tr": "Kapalıçarşı’nın kemerli ana yolunda dükkânlar ve gezenler – Fatih, İstanbul",
     "en": "Shops and visitors along a vaulted street of the Grand Bazaar – Fatih, Istanbul",
-    "credit": {
-      "author": "Nicolas Vigier",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Grand_Bazaar_(Istanbul).jpg"
+    "provenance": {
+      "site": "Wikimedia Commons",
+      "license": "CC0 (atıf gerekmez)",
+      "page": "https://commons.wikimedia.org/wiki/File:Grand_Bazaar_(Istanbul).jpg"
     }
   },
   {
@@ -528,12 +528,12 @@
     "source": "city/yerebatan-sarnici.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-yerebatan-sarnici",
     "focus": "50% 50%",
-    "tr": "Yerebatan Sarnıcı’nda ışıkla aydınlanan sütun sıraları ve su yansıması – Fatih, İstanbul",
-    "en": "Lit rows of columns and water reflections in the Basilica Cistern – Fatih, Istanbul",
-    "credit": {
-      "author": "Joseolgon",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Basilica_Cistern_in_2026_07.jpg"
+    "tr": "Yerebatan Sarnıcı’nda ışıklandırılmış sütun sıraları ve sudaki yansımaları – Fatih, İstanbul",
+    "en": "Lit rows of columns and their reflections in the water of the Basilica Cistern – Fatih, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/18435002/"
     }
   },
   {
@@ -544,10 +544,10 @@
     "focus": "65% 45%",
     "tr": "Haliç’ten Galata Kulesi ve vapurlarla Beyoğlu silueti – İstanbul",
     "en": "Galata Tower and the Beyoğlu skyline with ferries on the Golden Horn – Istanbul",
-    "credit": {
-      "author": "xxoktayxx",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Galata_tower_view.jpg"
+    "provenance": {
+      "site": "Wikimedia Commons",
+      "license": "CC0 (atıf gerekmez)",
+      "page": "https://commons.wikimedia.org/wiki/File:Galata_tower_view.jpg"
     }
   },
   {
@@ -555,13 +555,13 @@
     "folder": "city",
     "source": "city/dolmabahce-sarayi.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-dolmabahce-sarayi",
-    "focus": "50% 40%",
-    "tr": "Dolmabahçe Sarayı’nda altın bezemeli Kristal Merdiven atriyumu – Beşiktaş, İstanbul",
-    "en": "Gilded Crystal Staircase atrium of Dolmabahçe Palace – Beşiktaş, Istanbul",
-    "credit": {
-      "author": "Julian Lupyan",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Atrium_of_the_Crystal_Staircase,_Dolmabah%C3%A7e_Palace,_Istanbul.jpg"
+    "focus": "50% 55%",
+    "tr": "Boğaz kıyısında Dolmabahçe Sarayı’nın beyaz mermer cephesi ve rıhtımı – Beşiktaş, İstanbul",
+    "en": "The white marble facade and quay of Dolmabahçe Palace on the Bosphorus shore – Beşiktaş, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/12566298/"
     }
   },
   {
@@ -572,10 +572,10 @@
     "focus": "50% 50%",
     "tr": "Gün batımında Kız Kulesi’nin Boğaz’daki silueti – Üsküdar, İstanbul",
     "en": "Maiden’s Tower silhouetted on the Bosphorus at sunset – Üsküdar, Istanbul",
-    "credit": {
-      "author": "Hamdigumus",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:G%C3%BCnbat%C4%B1m%C4%B1_ve_K%C4%B1z_Kulesi.jpg"
+    "provenance": {
+      "site": "Wikimedia Commons",
+      "license": "CC0 (atıf gerekmez)",
+      "page": "https://commons.wikimedia.org/wiki/File:G%C3%BCnbat%C4%B1m%C4%B1_ve_K%C4%B1z_Kulesi.jpg"
     }
   },
   {
@@ -584,12 +584,12 @@
     "source": "city/bogaz-koprusu.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-bogaz-koprusu",
     "focus": "50% 55%",
-    "tr": "Alacakaranlıkta kırmızı ışıklı Boğaz Köprüsü ve şehir siluetinin görünümü – İstanbul",
+    "tr": "Alacakaranlıkta kırmızı ışıklı 15 Temmuz Şehitler Köprüsü ve şehir silueti – İstanbul",
     "en": "The red-lit Bosphorus Bridge and city skyline at twilight – Istanbul",
-    "credit": {
-      "author": "Huseyinakbas63",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:HCA_2764.jpg"
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/20444716/"
     }
   },
   {
@@ -598,12 +598,12 @@
     "source": "city/ortakoy.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-ortakoy",
     "focus": "45% 55%",
-    "tr": "Ortaköy Camii ve arkasında Boğaz Köprüsü – Beşiktaş, İstanbul",
-    "en": "Ortaköy Mosque with the Bosphorus Bridge behind – Beşiktaş, Istanbul",
-    "credit": {
-      "author": "Moataz1997",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Ortak%C3%B6y_Mosque,_Istanbul_2019.jpg"
+    "tr": "Gün batımında Ortaköy Camii ve arkasında Boğaz Köprüsü – Beşiktaş, İstanbul",
+    "en": "Ortaköy Mosque at sunset with the Bosphorus Bridge behind – Beşiktaş, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/10705956/"
     }
   },
   {
@@ -611,13 +611,13 @@
     "folder": "city",
     "source": "city/kadikoy.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-kadikoy",
-    "focus": "50% 50%",
-    "tr": "Kadıköy’ün simgesi Boğa Heykeli, taş döşeli meydanda – Kadıköy, İstanbul",
-    "en": "The Bull Statue, Kadıköy’s landmark, on its pebble-paved square – Kadıköy, Istanbul",
-    "credit": {
-      "author": "Sakhalinio",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Bull_Statue_in_Kadıköy_20210127.jpg"
+    "focus": "35% 60%",
+    "tr": "Kadıköy’ün simgesi Boğa Heykeli ve desenli taş meydan – Kadıköy, İstanbul",
+    "en": "The Bull Statue, Kadıköy’s landmark, on its patterned stone square – Kadıköy, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/15651636/"
     }
   },
   {
@@ -625,13 +625,13 @@
     "folder": "city",
     "source": "city/trump-towers.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-trump-towers",
-    "focus": "62% 15%",
-    "tr": "Trump Towers’ın cam kulesi ve alışveriş merkezi girişi, mavi gökyüzü önünde – Şişli, İstanbul",
-    "en": "The glass tower of Trump Towers above the shopping mall entrance against a blue sky – Şişli, Istanbul",
-    "credit": {
-      "author": "Bill Rand",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D1%88%D0%BD%D1%8F_%D0%A2%D1%80%D0%B0%D0%BC%D0%BF%D0%B0_%D0%B2_%D0%A1%D1%82%D0%B0%D0%BC%D0%B1%D1%83%D0%BB%D0%B5.jpg"
+    "focus": "50% 30%",
+    "tr": "Trump Towers’ın mavi cam kulesi – Şişli, İstanbul",
+    "en": "The blue glass tower of Trump Towers – Şişli, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/15079363/"
     }
   },
   {
@@ -639,13 +639,13 @@
     "folder": "city",
     "source": "city/metrocity.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-metrocity",
-    "focus": "50% 40%",
-    "tr": "MetroCity kulesinin mavi camlı gövdesi ve Büyükdere Caddesi – Şişli, İstanbul",
-    "en": "The blue-glass MetroCity tower on Büyükdere Avenue – Şişli, Istanbul",
-    "credit": {
-      "author": "CeeGee",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:MetroCityTower.JPG"
+    "focus": "50% 45%",
+    "tr": "Metrocity tabelası ve yanındaki cam ofis kulesi – Levent, İstanbul",
+    "en": "The Metrocity sign and the glass office tower beside it – Levent, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/10003517/"
     }
   },
   {
@@ -653,13 +653,13 @@
     "folder": "city",
     "source": "city/levent.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-levent",
-    "focus": "45% 40%",
-    "tr": "Levent iş merkezlerinin beyaz ve camlı kuleleri – İstanbul",
-    "en": "The white and glass towers of the Levent business district – Istanbul",
-    "credit": {
-      "author": "Maurice Flesier",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Levent_Business_Center_from_Zincirlikuyu_Cemetery.jpg"
+    "focus": "45% 60%",
+    "tr": "Levent iş merkezinin gökdelenleri ve şehir silueti – İstanbul",
+    "en": "The skyscrapers of the Levent business district above the city – Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/27269975/"
     }
   },
   {
@@ -670,10 +670,10 @@
     "focus": "50% 50%",
     "tr": "Kanyon alışveriş merkezinin kıvrımlı katları, yeşil balkonları ve iç avlusu – Levent, İstanbul",
     "en": "Curved levels, green balconies and inner courtyard of Kanyon shopping mall – Levent, Istanbul",
-    "credit": {
-      "author": ".o.",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Kanyon_Shopping_Mall,_Istanbul_-_day_shot.jpg"
+    "provenance": {
+      "site": "Wikimedia Commons",
+      "license": "Public domain (atıf gerekmez)",
+      "page": "https://commons.wikimedia.org/wiki/File:Kanyon_Shopping_Mall,_Istanbul_-_day_shot.jpg"
     }
   },
   {
@@ -681,9 +681,14 @@
     "folder": "city",
     "source": "city/astoria.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-astoria-kuleleri-sisli",
-    "focus": "50% 45%",
-    "tr": "Astoria ikiz kuleleri akşam ışıklarıyla, Büyükdere Caddesi – Esentepe, Şişli, İstanbul",
-    "en": "The Astoria twin towers lit at dusk on Büyükdere Avenue – Esentepe, Şişli, Istanbul"
+    "focus": "50% 40%",
+    "tr": "Büyükdere Caddesi aksında yükselen ikiz cam iş kuleleri – Şişli, İstanbul",
+    "en": "Twin glass office towers rising along the Büyükdere Avenue business axis – Şişli, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/13316323/"
+    }
   },
   {
     "id": "ist-sisli-camii",
@@ -691,12 +696,12 @@
     "source": "city/sisli-camii.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-sisli-camii",
     "focus": "50% 50%",
-    "tr": "Şişli Camii’nin cephesi – Şişli Meydanı, İstanbul",
-    "en": "Facade of the Şişli Mosque – Şişli Square, Istanbul",
-    "credit": {
-      "author": "Elmacenderesi",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:%C5%9Ei%C5%9Fli_Mosque_Facade.jpg"
+    "tr": "Şişli’de tarihî apartmanlar, iş kuleleri ve cadde tabelaları – Şişli, İstanbul",
+    "en": "Historic apartment blocks, office towers and street signs in Şişli – Şişli, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/12478240/"
     }
   },
   {
@@ -705,12 +710,12 @@
     "source": "city/sultanahmet-camii.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-sultanahmet-camii",
     "focus": "50% 50%",
-    "tr": "Sultanahmet Camii’nin dış cephesi – Fatih, İstanbul",
-    "en": "Exterior of the Sultan Ahmed Mosque – Fatih, Istanbul",
-    "credit": {
-      "author": "Moonik",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Exterior_of_Sultan_Ahmed_I_Mosque_in_Istanbul,_Turkey_002.jpg"
+    "tr": "Sultanahmet Camii’nin kubbeleri ve minareleri – Fatih, İstanbul",
+    "en": "The domes and minarets of the Sultan Ahmed Mosque – Fatih, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/32570928/"
     }
   },
   {
@@ -718,13 +723,13 @@
     "folder": "city",
     "source": "city/rumeli-hisari.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-rumeli-hisari",
-    "focus": "50% 50%",
-    "tr": "Rumeli Hisarı’nın surları ve kuleleri – Sarıyer, İstanbul",
-    "en": "Walls and towers of Rumeli Fortress – Sarıyer, Istanbul",
-    "credit": {
-      "author": "Jwslubbock",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Rumelihisar%C4%B1,_Kale,_Istanbul.jpg"
+    "focus": "40% 50%",
+    "tr": "Rumeli Hisarı’nın taş kuleleri ve arkasında Fatih Sultan Mehmet Köprüsü – Sarıyer, İstanbul",
+    "en": "The stone towers of Rumeli Fortress with the Fatih Sultan Mehmet Bridge behind – Sarıyer, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/20807953/"
     }
   },
   {
@@ -732,13 +737,13 @@
     "folder": "city",
     "source": "city/emirgan.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-emirgan",
-    "focus": "50% 50%",
-    "tr": "Emirgan Korusu’nda lale festivali – Sarıyer, İstanbul",
-    "en": "Tulip festival in Emirgan Park – Sarıyer, Istanbul",
-    "credit": {
-      "author": "Husain007",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Tulip_Festival_Emirgan_2018.jpg"
+    "focus": "50% 60%",
+    "tr": "Emirgan Korusu’nda Lale Festivali’nde rengârenk lale tarhları – Sarıyer, İstanbul",
+    "en": "Colourful tulip beds during the Tulip Festival in Emirgan Park – Sarıyer, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/30210340/"
     }
   },
   {
@@ -746,13 +751,13 @@
     "folder": "city",
     "source": "city/suleymaniye.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-suleymaniye",
-    "focus": "50% 50%",
-    "tr": "Süleymaniye Camii’nin iç kubbesi ve hat panoları – Fatih, İstanbul",
-    "en": "The inner dome and calligraphic panels of the Süleymaniye Mosque – Fatih, Istanbul",
-    "credit": {
-      "author": "Arild Vågen",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:S%C3%BCleymaniye_Mosque_February_2013_01.jpg"
+    "focus": "50% 45%",
+    "tr": "Gün batımında ışıkları yanan Süleymaniye Camii ve Tarihî Yarımada – Fatih, İstanbul",
+    "en": "Süleymaniye Mosque lit up at sunset above the historic peninsula – Fatih, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/34461178/"
     }
   },
   {
@@ -761,12 +766,12 @@
     "source": "city/misir-carsisi.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-misir-carsisi",
     "focus": "50% 45%",
-    "tr": "Mısır Çarşısı’nın kemerli, tezgâhlı ana koridoru – Eminönü, İstanbul",
-    "en": "The vaulted main aisle of the Spice Bazaar with its shops – Eminönü, Istanbul",
-    "credit": {
-      "author": "Tarikkaanmuslu",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Interior_of_Spice_Bazaar_(Misir_Carsisi),_Istanbul_-_Tarik_Kaan_Muslu.jpg"
+    "tr": "Baharat çarşısında çuvallar, kavanozlar ve asılı kurutulmuş biberler – Eminönü, İstanbul",
+    "en": "Sacks, jars and hanging dried peppers in the spice bazaar – Eminönü, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/8431143/"
     }
   },
   {
@@ -775,12 +780,12 @@
     "source": "city/balat.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-balat-renkli-evler",
     "focus": "50% 50%",
-    "tr": "Balat’ın renkli, cumbalı tarihî evleri – Fatih, İstanbul",
-    "en": "The colourful historic bay-windowed houses of Balat – Fatih, Istanbul",
-    "credit": {
-      "author": "Antoloji",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Balat_houses.jpg"
+    "tr": "Balat’ın rengârenk cumbalı tarihî evleri – Fatih, İstanbul",
+    "en": "The colourful bay-windowed historic houses of Balat – Fatih, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/31846995/"
     }
   },
   {
@@ -791,10 +796,10 @@
     "focus": "50% 55%",
     "tr": "Yıldız Parkı’nda ağaçlıklı yürüyüş yolu – Beşiktaş, İstanbul",
     "en": "A tree-lined walking road in Yıldız Park – Beşiktaş, Istanbul",
-    "credit": {
-      "author": "Chapultepec",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Yildiz_Park_02.jpg"
+    "provenance": {
+      "site": "Wikimedia Commons",
+      "license": "Public domain (atıf gerekmez)",
+      "page": "https://commons.wikimedia.org/wiki/File:Yildiz_Park_02.jpg"
     }
   },
   {
@@ -802,13 +807,13 @@
     "folder": "city",
     "source": "city/yedikule-hisari.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-yedikule-hisari",
-    "focus": "50% 50%",
-    "tr": "Yedikule Hisarı’nın taş surları ve arkada Marmara Denizi – Fatih, İstanbul",
-    "en": "Stone walls of Yedikule Fortress with the Sea of Marmara behind – Fatih, Istanbul",
-    "credit": {
-      "author": "Richard Nevell",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Yedikule_Fortress,_September_2025_10.jpg"
+    "focus": "50% 45%",
+    "tr": "Yedikule Hisarı’nın yuvarlak taş kulesi ve surları – Fatih, İstanbul",
+    "en": "The round stone tower and walls of Yedikule Fortress – Fatih, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/7492138/"
     }
   },
   {
@@ -816,13 +821,13 @@
     "folder": "city",
     "source": "city/gulhane-parki.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-gulhane-parki",
-    "focus": "50% 60%",
-    "tr": "Gülhane Parkı’nda ağaçların altında yürüyüş alanı ve laleler – Fatih, İstanbul",
-    "en": "Walking area under trees and tulips in Gülhane Park – Fatih, Istanbul",
-    "credit": {
-      "author": "Maurice Flesier",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:G%C3%BClhane_Park,_Istanbul.jpg"
+    "focus": "50% 65%",
+    "tr": "Gülhane Parkı’nda ulu çınarlar altında lale tarhları – Fatih, İstanbul",
+    "en": "Tulip beds beneath tall plane trees in Gülhane Park – Fatih, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/34193640/"
     }
   },
   {
@@ -831,12 +836,12 @@
     "source": "city/moda-sahili.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-moda-sahili",
     "focus": "50% 50%",
-    "tr": "Moda Sahili’nde gün batımında deniz ve Moda İskelesi – Kadıköy, İstanbul",
-    "en": "Sea and the Moda pier at sunset on the Moda shore – Kadıköy, Istanbul",
-    "credit": {
-      "author": "Vikimedyahesap",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Moda_%C4%B0skelesi_2019-08.jpg"
+    "tr": "Moda İskelesi’nin tarihî binası ve deniz – Kadıköy, İstanbul",
+    "en": "The historic Moda Pier building on the sea – Kadıköy, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/31711063/"
     }
   },
   {
@@ -847,10 +852,10 @@
     "focus": "50% 55%",
     "tr": "İstanbul Akvaryum’da büyük bir tankta yüzen balıklar – Florya, Bakırköy, İstanbul",
     "en": "Fish swimming in a large tank at Istanbul Aquarium – Florya, Bakırköy, Istanbul",
-    "credit": {
-      "author": "Mostafameraji",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Istanbul_Aquarium_01.jpg"
+    "provenance": {
+      "site": "Wikimedia Commons",
+      "license": "CC0 (atıf gerekmez)",
+      "page": "https://commons.wikimedia.org/wiki/File:Istanbul_Aquarium_01.jpg"
     }
   },
   {
@@ -859,12 +864,12 @@
     "source": "city/miniaturk.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-miniaturk",
     "focus": "50% 55%",
-    "tr": "Miniatürk’te sarı cepheli tarihî bir yapının maketi ve çevresindeki bahçe – Beyoğlu, İstanbul",
-    "en": "Scale model of a pale historic building and its garden at Miniatürk – Beyoğlu, Istanbul",
-    "credit": {
-      "author": "Alexxx1979",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Istanbul_Miniat%C3%BCrk_IMG_8341_1920.jpg"
+    "tr": "Miniatürk’te çift minareli tarihî bir yapının taş maketi – Beyoğlu, İstanbul",
+    "en": "Stone scale model of a twin-minaret historic building at Miniatürk – Beyoğlu, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/36547156/"
     }
   },
   {
@@ -872,13 +877,13 @@
     "folder": "city",
     "source": "city/pierre-loti.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-pierre-loti",
-    "focus": "50% 45%",
-    "tr": "Pierre Loti Tepesi’nden Haliç ve karşı kıyıdaki yerleşim – Eyüpsultan, İstanbul",
-    "en": "The Golden Horn and the opposite shore seen from Pierre Loti Hill – Eyüpsultan, Istanbul",
-    "credit": {
-      "author": "Joseolgon",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:View_from_Pierre_Loti_Hill_1.jpg"
+    "focus": "50% 50%",
+    "tr": "Pierre Loti Tepesi yönünden Haliç ve karşı kıyı – Eyüpsultan, İstanbul",
+    "en": "The Golden Horn and the opposite shore seen from the Pierre Loti hillside – Eyüpsultan, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/32911536/"
     }
   },
   {
@@ -886,13 +891,13 @@
     "folder": "city",
     "source": "city/camlica-kulesi.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-camlica-kulesi",
-    "focus": "50% 70%",
-    "tr": "Çamlıca Kulesi, ormanlık tepenin üzerinde yükselen beyaz kule – Üsküdar, İstanbul",
-    "en": "Çamlıca Tower rising above a wooded hill – Üsküdar, Istanbul",
-    "credit": {
-      "author": "Diego Delso",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Torre_%C3%87aml%C4%B1ca,_Estambul,_Turqu%C3%ADa,_2024-09-29,_DD_25.jpg"
+    "focus": "50% 55%",
+    "tr": "Çamlıca Kulesi ve önünde Üsküdar’ın evleri – Üsküdar, İstanbul",
+    "en": "Çamlıca Tower above the houses of Üsküdar – Üsküdar, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/28484615/"
     }
   },
   {
@@ -900,13 +905,13 @@
     "folder": "city",
     "source": "city/galata-koprusu.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-galata-koprusu",
-    "focus": "50% 50%",
-    "tr": "Galata Köprüsü’nde olta atan balıkçılar ve arkada Yeni Cami – Beyoğlu, Fatih, İstanbul",
-    "en": "Fishermen casting lines on Galata Bridge with the New Mosque behind – Beyoğlu and Fatih, Istanbul",
-    "credit": {
-      "author": "Martin Falbisoner",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Fishermen_on_Galata_Bridge.JPG"
+    "focus": "50% 55%",
+    "tr": "Galata Köprüsü’nde olta atan balıkçılar ve arkada Galata Kulesi – Beyoğlu, Fatih, İstanbul",
+    "en": "Fishermen casting lines on Galata Bridge with Galata Tower behind – Beyoğlu, Fatih, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/15950019/"
     }
   },
   {
@@ -915,12 +920,12 @@
     "source": "city/sureyya-operasi.jpg",
     "slug": "the-bold-hotel-istanbul-blog-sureyya-operasi",
     "focus": "50% 40%",
-    "tr": "Süreyya Operası’nın tarihî cephesi ve önünden geçen yayalar – Kadıköy, İstanbul",
-    "en": "Historic façade of the Süreyya Opera House with pedestrians passing – Kadıköy, Istanbul",
-    "credit": {
-      "author": "Sakhalinio",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:S%C3%BCreyya_Opera_House_20190727_(1).jpg"
+    "tr": "Süreyya Operası’nın tarihî cephesi ve girişi – Kadıköy, İstanbul",
+    "en": "The historic facade and entrance of the Süreyya Opera House – Kadıköy, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/8037584/"
     }
   },
   {
@@ -929,12 +934,12 @@
     "source": "city/mecidiyekoy-metro.jpg",
     "slug": "the-bold-hotel-istanbul-blog-mecidiyekoy-metro",
     "focus": "50% 50%",
-    "tr": "Mecidiyeköy M7 metro istasyonunda peron kapıları ve istasyon tabelası – Mecidiyeköy, Şişli, İstanbul",
-    "en": "Platform screen doors and station sign at Mecidiyeköy M7 metro station – Mecidiyeköy, Şişli, Istanbul",
-    "credit": {
-      "author": "Kayra",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Mecidiyek%C3%B6y_Metro_%C4%B0stasyonu_M7_2024.jpg"
+    "tr": "Şişli-Mecidiyeköy M2 metro istasyonunda istasyon tabelası ve peron – Mecidiyeköy, Şişli, İstanbul",
+    "en": "Station sign and platform at Şişli-Mecidiyeköy M2 metro station – Mecidiyeköy, Şişli, Istanbul",
+    "provenance": {
+      "site": "Wikimedia Commons",
+      "license": "CC0 (atıf gerekmez)",
+      "page": "https://commons.wikimedia.org/wiki/File:%C5%9Ei%C5%9Fli-Mecidiyek%C3%B6y_Metro_%C4%B0stasyonu_M2_2024.jpg"
     }
   },
   {
@@ -942,13 +947,13 @@
     "folder": "city",
     "source": "city/sinema-salonu.jpg",
     "slug": "the-bold-hotel-blog-sinema-salonu",
-    "focus": "50% 50%",
-    "tr": "Koyu sinema salonunda mavi ışıklı merdiven ve masalı deri koltuklar",
-    "en": "Dark cinema auditorium with a blue-lit stair and leather seats with side tables",
-    "credit": {
-      "author": "JIP",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Auditorium_at_Gilda_on_an_afternoon_in_January_2025.jpg"
+    "focus": "50% 55%",
+    "tr": "Perde ışığına bakan kırmızı koltuklu boş sinema salonu",
+    "en": "Empty cinema hall with red seats facing the lit screen",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/7991381/"
     }
   },
   {
@@ -956,13 +961,13 @@
     "folder": "city",
     "source": "city/durum.jpg",
     "slug": "the-bold-hotel-blog-durum",
-    "focus": "50% 60%",
-    "tr": "Tabakta dilimlenmiş dürümler ve yanında turşu, ahşap tahta üzerinde",
-    "en": "Sliced dürüm wraps served on a wooden board with pickles on the side",
-    "credit": {
-      "author": "E4024",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:D%C3%BCr%C3%BCm_and_pickled_vegetables.jpg"
+    "focus": "50% 50%",
+    "tr": "Izgarada kızaran dürümler",
+    "en": "Dürüm wraps browning on the grill",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/27744717/"
     }
   },
   {
@@ -973,10 +978,10 @@
     "focus": "50% 55%",
     "tr": "Ihlamur Kasrı bahçesinde havuz, ağaçlar ve kasrın cephesi – Beşiktaş, İstanbul",
     "en": "Pond, trees and the pavilion façade in the garden of Ihlamur Pavilion – Beşiktaş, Istanbul",
-    "credit": {
-      "author": "Hamdigumus",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Ihlamur_Kasr%C4%B1,_Be%C5%9Fikta%C5%9F_2014-1.jpg"
+    "provenance": {
+      "site": "Wikimedia Commons",
+      "license": "CC0 (atıf gerekmez)",
+      "page": "https://commons.wikimedia.org/wiki/File:Ihlamur_Kasr%C4%B1,_Be%C5%9Fikta%C5%9F_2014-1.jpg"
     }
   },
   {
@@ -984,13 +989,13 @@
     "folder": "city",
     "source": "city/istanbul-havalimani.jpg",
     "slug": "the-bold-hotel-istanbul-blog-istanbul-havalimani",
-    "focus": "50% 45%",
-    "tr": "İstanbul Havalimanı terminalinin dış cephesinde geniş çatı ve cam yüzey – Arnavutköy, İstanbul",
-    "en": "Wide canopy roof and glass façade outside the Istanbul Airport terminal – Arnavutköy, Istanbul",
-    "credit": {
-      "author": "CeeGee",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:IstanbulAirport_(1).jpg"
+    "focus": "50% 50%",
+    "tr": "İstanbul Havalimanı terminalinin geniş cam cepheli iç koridoru – Arnavutköy, İstanbul",
+    "en": "The wide glass-walled concourse of the Istanbul Airport terminal – Arnavutköy, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/12658928/"
     }
   },
   {
@@ -998,13 +1003,13 @@
     "folder": "city",
     "source": "city/misir-carsisi-giris.jpg",
     "slug": "the-bold-hotel-istanbul-blog-misir-carsisi-giris",
-    "focus": "50% 55%",
-    "tr": "Mısır Çarşısı’nın taş kemerli girişi ve baharat dükkânları – Eminönü, Fatih, İstanbul",
-    "en": "Stone-arched entrance and spice shops of the Spice Bazaar – Eminönü, Fatih, Istanbul",
-    "credit": {
-      "author": "Sourabh.biswas003",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:PXL_20241211_081724127.MP_Egyptian_Bazaar_M%C4%B1s%C4%B1r_%C3%87ar%C5%9F%C4%B1s%C4%B1_Spice_Bazar_Istanbul,_Turkiye_01.jpg"
+    "focus": "50% 50%",
+    "tr": "Mısır Çarşısı’nın kemerli girişinden geçen kalabalık – Eminönü, Fatih, İstanbul",
+    "en": "Crowds passing through the arched entrance of the Spice Bazaar – Eminönü, Fatih, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/33831302/"
     }
   },
   {
@@ -1013,12 +1018,12 @@
     "source": "city/cocuk-oyun-parki.jpg",
     "slug": "the-bold-hotel-istanbul-blog-cocuk-oyun-parki",
     "focus": "50% 55%",
-    "tr": "Ağaçların arasında kaydıraklı çocuk oyun parkı, kimse yok – İstanbul",
-    "en": "Children’s playground with a slide among trees, empty of people – Istanbul",
-    "credit": {
-      "author": "Another Believer",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Istanbul,_Turkey_(November_2023)_-_637.jpg"
+    "tr": "Ağaçlar arasında kaydıraklı çocuk oyun parkı – İstanbul",
+    "en": "Children’s playground with slides among trees – Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/38437142/"
     }
   },
   {
@@ -1027,12 +1032,12 @@
     "source": "city/babylon-bomonti.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-babylon-bomonti",
     "focus": "50% 40%",
-    "tr": "Bomontiada avlusunda eski fabrika binasının cephesindeki Babylon yazısı, önünde masalar – Bomonti, Şişli, İstanbul",
-    "en": "The Babylon sign on the facade of the former factory building in the Bomontiada courtyard, with tables in front – Bomonti, Şişli, Istanbul",
-    "credit": {
-      "author": "Vano111ru",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Babylon_Istanbul.jpg"
+    "tr": "Işıklı sahnede canlı konser ve kalabalık seyirci",
+    "en": "A live concert on a lit stage in front of a large crowd",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/4218027/"
     }
   },
   {
@@ -1043,10 +1048,10 @@
     "focus": "50% 50%",
     "tr": "Galataport meydanı, Nusretiye Camii ve kıyıdaki saat kulesi – Karaköy, Beyoğlu, İstanbul",
     "en": "Galataport square with the Nusretiye Mosque and the waterfront clock tower – Karaköy, Beyoğlu, Istanbul",
-    "credit": {
-      "author": "Antoloji",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/Galataport_meydanı.jpg"
+    "provenance": {
+      "site": "Wikimedia Commons",
+      "license": "CC0 (atıf gerekmez)",
+      "page": "https://commons.wikimedia.org/wiki/Galataport_meydanı.jpg"
     }
   },
   {
@@ -1055,12 +1060,12 @@
     "source": "city/pera-muzesi.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-pera-muzesi",
     "focus": "50% 55%",
-    "tr": "Pera Müzesi’nin tarihî cephesi ve girişteki afişler – Beyoğlu, İstanbul",
-    "en": "Façade and entrance of the Pera Museum with exhibition banners – Beyoğlu, Istanbul",
-    "credit": {
-      "author": "Tatiana Matlina",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/Istanbul_Beyoglu_Pera_museum.jpg"
+    "tr": "Meşrutiyet Caddesi’nde Pera Müzesi’nin cephesi – Beyoğlu, İstanbul",
+    "en": "The facade of the Pera Museum on Meşrutiyet Street – Beyoğlu, Istanbul",
+    "provenance": {
+      "site": "Wikimedia Commons",
+      "license": "CC0 1.0 (atıf gerekmez)",
+      "page": "https://commons.wikimedia.org/wiki/File:Pera_Museum,_2024.jpg"
     }
   },
   {
@@ -1069,12 +1074,12 @@
     "source": "city/istanbul-modern.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-istanbul-modern",
     "focus": "50% 55%",
-    "tr": "İstanbul Modern’in kıyıdaki modern cephesi – Karaköy, Beyoğlu, İstanbul",
-    "en": "The modern waterfront building of Istanbul Modern – Karaköy, Beyoğlu, Istanbul",
-    "credit": {
-      "author": "Kurmanbek",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/Istanbul_Modern_in_September_2023.jpg"
+    "tr": "İstanbul Modern’in yeni binası ve önündeki kırmızı tabela – Karaköy, Beyoğlu, İstanbul",
+    "en": "The new Istanbul Modern building with its red sign in front – Karaköy, Beyoğlu, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/28036700/"
     }
   },
   {
@@ -1083,12 +1088,12 @@
     "source": "city/arter.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-arter",
     "focus": "50% 50%",
-    "tr": "Arter’in Dolapdere’deki sanat merkezi binası – Şişli, İstanbul",
-    "en": "The Arter art space building in Dolapdere – Şişli, Istanbul",
-    "credit": {
-      "author": "Flufoto",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/Arter_Dolapdere.jpg"
+    "tr": "Çağdaş sanat galerisinde duvarda sergilenen fotoğraflar",
+    "en": "Photographs on display along a wall in a contemporary art gallery",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/27584011/"
     }
   },
   {
@@ -1098,11 +1103,11 @@
     "slug": "the-bold-hotel-istanbul-rehber-arkeoloji-muzeleri",
     "focus": "50% 50%",
     "tr": "İstanbul Arkeoloji Müzeleri’nin sütunlu neoklasik cephesi – Fatih, İstanbul",
-    "en": "Columned neoclassical façade of the Istanbul Archaeology Museums – Fatih, Istanbul",
-    "credit": {
-      "author": "Javier Losa",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/Istanbul_PB076001raw_(4116276110).jpg"
+    "en": "The columned neoclassical facade of the Istanbul Archaeology Museums – Fatih, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/18335892/"
     }
   },
   {
@@ -1110,13 +1115,13 @@
     "folder": "city",
     "source": "city/kariye.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-kariye",
-    "focus": "50% 45%",
-    "tr": "Kariye Camii’ndeki Diriliş freskinin kubbe detayı – Fatih, İstanbul",
-    "en": "The Anastasis fresco in the apse of the Chora Church – Fatih, Istanbul",
-    "credit": {
-      "author": "Till Niermann",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/Anastasis_fresco,_Chora_Church,_Istanbul.jpg"
+    "focus": "50% 50%",
+    "tr": "Kariye’de Bizans freskleriyle bezeli kubbe – Fatih, İstanbul",
+    "en": "A dome covered in Byzantine frescoes at Chora – Fatih, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/41265141/"
     }
   },
   {
@@ -1125,12 +1130,12 @@
     "source": "city/fener.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-fener",
     "focus": "50% 40%",
-    "tr": "Fener Rum Lisesi’nin kırmızı tuğla kulesi – Fener, Fatih, İstanbul",
-    "en": "The red-brick tower of the Phanar Greek Orthodox College – Fener, Fatih, Istanbul",
-    "credit": {
-      "author": "Antoloji",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/Phanar_Greek_Orthodox_College.jpg"
+    "tr": "Fener Rum Lisesi’nin kırmızı tuğla cephesi – Fener, Fatih, İstanbul",
+    "en": "The red-brick facade of the Phanar Greek Orthodox College – Fener, Fatih, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/41307840/"
     }
   },
   {
@@ -1138,13 +1143,13 @@
     "folder": "city",
     "source": "city/eyup-sultan.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-eyup-sultan",
-    "focus": "50% 45%",
-    "tr": "Eyüpsultan Meydanı’ndan Eyüp Sultan Camii ve minareleri – Eyüpsultan, İstanbul",
-    "en": "Eyüp Sultan Mosque and its minarets seen from the square – Eyüpsultan, Istanbul",
-    "credit": {
-      "author": "Kurmanbek",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/Eyüpsultan_Square_and_Eyüp_Sultan_Mosque_in_April_2024.jpg"
+    "focus": "50% 50%",
+    "tr": "Eyüp Sultan Camii, minareleri ve önündeki meydan – Eyüpsultan, İstanbul",
+    "en": "Eyüp Sultan Mosque, its minarets and the square in front – Eyüpsultan, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/9325786/"
     }
   },
   {
@@ -1152,13 +1157,13 @@
     "folder": "city",
     "source": "city/bebek.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-bebek",
-    "focus": "50% 55%",
-    "tr": "Bebek ve Arnavutköy kıyısındaki tarihî binalar ve iskele – Beşiktaş, İstanbul",
-    "en": "Historic buildings and the pier on the Bebek and Arnavutköy shore – Beşiktaş, Istanbul",
-    "credit": {
-      "author": "Maksym Kozlenko",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/Arnavutköy,_Bebek_Arnavutköy_Cd_No-111,_34345_Beşiktaş-İstanbul,_Turkey_-_panoramio_(1).jpg"
+    "focus": "50% 50%",
+    "tr": "Bebek İskelesi’nin ahşap binası ve bekleyen yolcular – Beşiktaş, İstanbul",
+    "en": "The wooden Bebek pier building with waiting passengers – Beşiktaş, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/40802165/"
     }
   },
   {
@@ -1167,12 +1172,12 @@
     "source": "city/kuzguncuk.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-kuzguncuk",
     "focus": "50% 45%",
-    "tr": "Kuzguncuk’ta renkli ahşap evlerin sıralandığı sokak köşesi – Üsküdar, İstanbul",
-    "en": "A street corner of colourful timber houses in Kuzguncuk – Üsküdar, Istanbul",
-    "credit": {
-      "author": "İhsan Deniz Kılıçoğlu",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/Kuzguncuk_2.jpg"
+    "tr": "Kuzguncuk’ta renkli ahşap evler ve taş sokak – Üsküdar, İstanbul",
+    "en": "Colourful timber houses on a cobbled street in Kuzguncuk – Üsküdar, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/8491181/"
     }
   },
   {
@@ -1181,12 +1186,12 @@
     "source": "city/beylerbeyi-sarayi.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-beylerbeyi-sarayi",
     "focus": "50% 50%",
-    "tr": "Beylerbeyi Sarayı’nın taş cephesi ve girişteki merdiven – Üsküdar, İstanbul",
-    "en": "The stone façade and entrance steps of Beylerbeyi Palace – Üsküdar, Istanbul",
-    "credit": {
-      "author": "Dosseman",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/Beylerbeyi_Palace_8920.jpg"
+    "tr": "Boğaz kıyısında Beylerbeyi Sarayı’nın cephesi – Üsküdar, İstanbul",
+    "en": "The facade of Beylerbeyi Palace on the Bosphorus shore – Üsküdar, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/23999564/"
     }
   },
   {
@@ -1194,13 +1199,13 @@
     "folder": "city",
     "source": "city/anadolu-kavagi.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-anadolu-kavagi",
-    "focus": "50% 50%",
-    "tr": "Anadolu Kavağı iskelesi, kıyıdaki evler ve yeşil tepeler – Beykoz, İstanbul",
-    "en": "Anadolu Kavağı pier with waterfront houses and green hills – Beykoz, Istanbul",
-    "credit": {
-      "author": "mike",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/Anadolu_Kavağı_Pier_-_20250825.jpg"
+    "focus": "50% 55%",
+    "tr": "Anadolu Kavağı limanında tekneler, renkli binalar ve tepede Yoros Kalesi – Beykoz, İstanbul",
+    "en": "Boats, colourful buildings and Yoros Castle above Anadolu Kavağı harbour – Beykoz, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/37714400/"
     }
   },
   {
@@ -1209,12 +1214,12 @@
     "source": "city/ataturk-arboretumu.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-ataturk-arboretumu",
     "focus": "50% 55%",
-    "tr": "Atatürk Arboretumu’nda çeşmeli yuvarlak meydan ve taş döşeli patikalar – Sarıyer, İstanbul",
-    "en": "A fountain square and paved paths in the Atatürk Arboretum – Sarıyer, Istanbul",
-    "credit": {
-      "author": "Antimuonium",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/Istanbul,_Atatürk_Arboretumu,_fountain,_2023.jpg"
+    "tr": "Atatürk Arboretumu’nda sonbahar ağaçları, göl ve kıyıdaki ahşap kulübe – Sarıyer, İstanbul",
+    "en": "Autumn trees, the lake and a lakeside wooden hut in the Atatürk Arboretum – Sarıyer, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/7506354/"
     }
   },
   {
@@ -1223,12 +1228,12 @@
     "source": "city/demir-kilise.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-demir-kilise",
     "focus": "50% 45%",
-    "tr": "Sveti Stefan Bulgar Kilisesi’nin altın işlemeli ikonostasisi ve avizeleri – Balat, Fatih, İstanbul",
-    "en": "The gilded iconostasis and chandeliers of the Bulgarian St. Stephen Church – Balat, Fatih, Istanbul",
-    "credit": {
-      "author": "Antoloji",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/Bulgarian_St._Stephen_Church_2022_(2).jpg"
+    "tr": "Bulgar Sveti Stefan Kilisesi’nin (Demir Kilise) beyaz cephesi ve çan kulesi – Balat, Fatih, İstanbul",
+    "en": "The white facade and bell tower of the Bulgarian St. Stephen (Iron) Church – Balat, Fatih, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/18724776/"
     }
   },
   {
@@ -1236,13 +1241,13 @@
     "folder": "city",
     "source": "city/aya-irini.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-aya-irini",
-    "focus": "50% 45%",
-    "tr": "Aya İrini Kilisesi’nin tuğla kubbesi ve avludaki çimenlik – Fatih, İstanbul",
-    "en": "The brick dome of the Hagia Irene church and its lawn – Fatih, Istanbul",
-    "credit": {
-      "author": "Giorgio Galeotti",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/Hagia_Irene_-_Topkapı_Palace,_Cankurtaran,_Fatih,_İstanbul,_Turkey_-_October_10,_2025_02.jpg"
+    "focus": "50% 50%",
+    "tr": "Aya İrini’nin tuğla kubbesi ve çevresindeki ağaçlar – Fatih, İstanbul",
+    "en": "The brick dome of Hagia Irene among the trees – Fatih, Istanbul",
+    "provenance": {
+      "site": "Pexels",
+      "license": "Pexels License (atıf gerekmez)",
+      "page": "https://www.pexels.com/photo/17864837/"
     }
   },
   {
@@ -1250,13 +1255,13 @@
     "folder": "city",
     "source": "city/rum-patrikhanesi.jpg",
     "slug": "the-bold-hotel-istanbul-rehber-fener-rum-patrik-hanesi",
-    "focus": "50% 50%",
-    "tr": "Fener Rum Patrikhanesi’nin sütunlu ve kemerli cephesi – Fener, Fatih, İstanbul",
-    "en": "The arched façade of the Ecumenical Patriarchate in Fener – Fatih, Istanbul",
-    "credit": {
-      "author": "Филип Романски",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/Ecumenical_Patriarchate_of_Constantinople.JPG"
+    "focus": "50% 45%",
+    "tr": "Fener Rum Patrikhanesi’ndeki Aya Yorgi Kilisesi’nin kemerli pencereli cephesi – Fener, Fatih, İstanbul",
+    "en": "The arched-window facade of the Church of St George at the Ecumenical Patriarchate – Fener, Fatih, Istanbul",
+    "provenance": {
+      "site": "Wikimedia Commons",
+      "license": "Public domain (atıf gerekmez)",
+      "page": "https://commons.wikimedia.org/wiki/File:Stgeorgeistanbul3.JPG"
     }
   }
 ]

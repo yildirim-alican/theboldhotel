@@ -53,9 +53,6 @@ const imgOf = (l: any) => { const m = l.media && media[l.media]; return m ? { sr
                       <span>{l[lang].district}</span>
                       {l[lang].note && <em>{l[lang].note}</em>}
                     </figcaption>
-                    {l.media && media[l.media]?.credit && (() => { const c = media[l.media].credit!; return (
-                      <a class="lm__by" href={c.source} target="_blank" rel="noopener" title={c.author}><span>© {c.author.replace(/ at .*$/, '')}</span></a>
-                    ); })()}
                     <button type="button" class="lm__open" data-lm-open aria-haspopup="dialog" aria-label={tr ? `${l[lang].name}: ayrıntılar ve yol tarifi` : `${l[lang].name}: details and directions`}
                       data-name={l[lang].name} data-district={l[lang].district} data-note={l[lang].note ?? ''} data-dir={dirUrl(l)}
                       data-src={imgOf(l)?.src} data-srcset={imgOf(l)?.srcset} data-alt={imgOf(l)?.alt}></button>
@@ -75,7 +72,7 @@ const imgOf = (l: any) => { const m = l.media && media[l.media]; return m ? { sr
         <p class="lmd__district" data-lm-district></p>
         <h3 id="lmd-title" data-lm-title></h3>
         <p id="lmd-note" class="lmd__note" data-lm-note></p>
-        <a class="btn btn--filled lmd__go" data-lm-go href="#" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn--filled lmd__go" data-lm-go href="#" target="_blank" rel="nofollow noopener noreferrer">
           <span>{t(lang, 'common.getDirections')}</span><span class="visually-hidden">{t(lang, 'landmarks.googleMapsOpensIn')}</span>
         </a>
         <p class="lmd__from">{t(lang, 'landmarks.startingFrom')}{S.hotel_name}</p>
@@ -87,11 +84,6 @@ const imgOf = (l: any) => { const m = l.media && media[l.media]; return m ? { sr
   .lm__head { display: grid; justify-items: center; text-align: center; gap: var(--space-3); margin-block-end: var(--space-8); }
   .lm__head .lead { max-inline-size: 36em; margin: 0; }
   .lm__group:not([data-k='icon']) { --h: 21rem; }
-  /* Fotoğrafçı adı: sağ altta küçük etiket (karoyla birlikte hareket eder); yalnızca ad; lisans türü yazılmaz, bağlantı kaynağa gider */
-  .lm__by { position: absolute; z-index: 3; inset-block-end: var(--space-3); inset-inline-end: var(--space-3); max-inline-size: 46%; display: flex; gap: var(--space-2); align-items: baseline; padding: 0.2rem 0.6rem; border-radius: var(--r-pill); background: color-mix(in srgb, var(--marble) 55%, transparent); color: var(--on-marble); font-size: 0.6875rem; line-height: 1.3; text-decoration: none; white-space: nowrap; pointer-events: auto; }
-  .lm__tile .lm__by span { overflow: hidden; text-overflow: ellipsis; text-transform: none; letter-spacing: 0; color: inherit; font-size: inherit; }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .lm__by:hover { scale: 1.06; } }
-  .lm__by { transition: scale var(--d-2) var(--spring); transform-origin: right bottom; }
   .lm__group + .lm__group { margin-block-start: var(--space-9); }
   .lm__gh { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-5); margin-block-end: var(--space-5); }
   .lm__gh h3 { font-size: var(--t-6); }

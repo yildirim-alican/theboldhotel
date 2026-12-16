@@ -4,19 +4,12 @@ import venues from '../data/venues.json';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-/** Fotoğrafçı etiketi: görselin sağ altında küçük rozet; bağlantı kaynağa, lisans başlıkta. */
-export function creditHtml(m: { credit?: { author: string; license: string; source: string } | null }): string {
-  const c = m.credit;
-  if (!c) return '';
-  return `<a class="photo-by" href="${esc(c.source)}" target="_blank" rel="noopener" title="${esc(c.author)} · ${esc(c.license)}"><span>© ${esc(c.author.replace(/ at .*$/, ''))}</span></a>`;
-}
-
 export function pictureHtml(id: string, lang: string, sizes = '(min-width: 860px) 760px, 100vw'): string {
   const m = media[id];
   if (!m) return '';
   const set = (f: string) => m.variants.map((w) => `${m.base}-${w}.${f} ${w}w`).join(', ');
   const alt = esc(m.alt[lang] ?? m.alt.en);
-  return `<figure class="post-fig"><picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img src="${m.src}" width="${m.width}" height="${m.height}" alt="${alt}" loading="lazy" decoding="async"></picture>${creditHtml(m)}</figure>`;
+  return `<figure class="post-fig"><picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img src="${m.src}" width="${m.width}" height="${m.height}" alt="${alt}" loading="lazy" decoding="async"></picture></figure>`;
 }
 
 const slugify = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -56,7 +49,7 @@ export function linkVenues(html: string, lang: string): string {
     return tok.replace(VENUE_RE, (name) => {
       const v: any = VENUE_BY_NAME.get(name); if (!v || seen.has(v.q)) return name;
       seen.add(v.q);
-      return `<a class="maplink" href="${dirUrl(v)}" target="_blank" rel="noopener" title="${title}" data-track="click_directions" data-loc="blog_venue">${name}</a>`;
+      return `<a class="maplink" href="${dirUrl(v)}" target="_blank" rel="nofollow noopener" title="${title}" data-track="click_directions" data-loc="blog_venue">${name}</a>`;
     });
   }).join('');
 }
@@ -73,7 +66,11 @@ const MANUAL_RELATED = /<h2>(?:İlgili yazılar|Related articles)<\/h2>\s*<ul>[\
 export const renderBody = (source: string, lang: string, self = '') => {
   const html = tidyLinks(source.replace(MANUAL_RELATED, ''), self);
   const hs = headingsOf(html); let i = 0;
-  return linkVenues(html, lang).replace(/<h2>(.*?)<\/h2>/g, (_, inner) => `<h2 id="${hs[i++].id}">${inner}</h2>`)
+  return linkVenues(html, lang).replace(/<a ([^>]*?)href="(https?:\/\/[^"]+)"([^>]*)>/g, (all, pre, url, post) => {
+      if (url.startsWith(S.site_url) || /\brel=/.test(pre + post)) return all.replace(/rel="(?![^"]*nofollow)([^"]*)"/, (r, v) => url.startsWith(S.site_url) ? r : `rel="nofollow ${v}"`);
+      return `<a ${pre}href="${url}"${post} rel="nofollow noopener">`;
+    })
+    .replace(/<h2>(.*?)<\/h2>/g, (_, inner) => `<h2 id="${hs[i++].id}">${inner}</h2>`)
     .replace(/<img data-media="([^"]+)">/g, (_, id) => pictureHtml(id, lang));
 };
 

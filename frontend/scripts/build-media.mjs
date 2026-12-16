@@ -32,19 +32,21 @@ const keywords = (item) => [...AREA, S.hotel_name, item.folder.startsWith('rooms
 
 function xmp(item) {
   const year = new Date().getFullYear();
+  // Şehir fotoğrafları otelin değildir: telif, yaratıcı ve otel konumu yalnızca otel/oda fotoğraflarına yazılır
+  const own = item.folder !== 'city';
   return `<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?>
 <x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
 <rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:photoshop="http://ns.adobe.com/photoshop/1.0/" xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/" xmlns:Iptc4xmpCore="http://iptc.org/std/Iptc4xmpCore/1.0/xmlns/" xmlns:exif="http://ns.adobe.com/exif/1.0/">
 <dc:title><rdf:Alt><rdf:li xml:lang="x-default">${esc(item.en)}</rdf:li><rdf:li xml:lang="tr">${esc(item.tr)}</rdf:li></rdf:Alt></dc:title>
 <dc:description><rdf:Alt><rdf:li xml:lang="x-default">${esc(item.en)}</rdf:li><rdf:li xml:lang="tr">${esc(item.tr)}</rdf:li></rdf:Alt></dc:description>
 <dc:subject><rdf:Bag>${keywords(item).map((k) => `<rdf:li>${esc(k)}</rdf:li>`).join('')}</rdf:Bag></dc:subject>
-<dc:creator><rdf:Seq><rdf:li>${esc(S.hotel_name)}</rdf:li></rdf:Seq></dc:creator>
+${own ? `<dc:creator><rdf:Seq><rdf:li>${esc(S.hotel_name)}</rdf:li></rdf:Seq></dc:creator>
 <dc:rights><rdf:Alt><rdf:li xml:lang="x-default">© ${year} ${esc(S.hotel_name)}</rdf:li></rdf:Alt></dc:rights>
 <photoshop:Credit>${esc(S.hotel_name)}</photoshop:Credit>
 <photoshop:City>İstanbul</photoshop:City><photoshop:State>Şişli</photoshop:State><photoshop:Country>Türkiye</photoshop:Country>
 <Iptc4xmpCore:Location>Mecidiyeköy</Iptc4xmpCore:Location>
 <xmpRights:WebStatement>${S.site_url}/</xmpRights:WebStatement>
-<exif:GPSLatitude>${dms(S.lat, 'N', 'S')}</exif:GPSLatitude><exif:GPSLongitude>${dms(S.lng, 'E', 'W')}</exif:GPSLongitude>
+<exif:GPSLatitude>${dms(S.lat, 'N', 'S')}</exif:GPSLatitude><exif:GPSLongitude>${dms(S.lng, 'E', 'W')}</exif:GPSLongitude>` : `<photoshop:City>İstanbul</photoshop:City><photoshop:Country>Türkiye</photoshop:Country>`}
 </rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>`;
 }
 

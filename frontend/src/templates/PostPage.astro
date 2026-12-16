@@ -7,7 +7,7 @@ import Picture from '../components/Picture.astro';
 import RoomCard from '../components/RoomCard.astro';
 import { rooms, pathFor, pageText, routeByKey, media, settings as S } from '../lib/data';
 import { postGraph } from '../lib/schema';
-import { renderBody, formatDate, readingMinutes, headingsOf, creditHtml } from '../lib/content';
+import { renderBody, formatDate, readingMinutes, headingsOf } from '../lib/content';
 import { kindLabel, campaignState, fmtRange, relatedPosts } from '../lib/posts';
 
 const { post, alt = {} } = Astro.props;
@@ -20,7 +20,6 @@ const page: PageMeta = {
 };
 const relRoute = post.related_route ? routeByKey(post.related_route) : null;
 const relRoom = rooms.find((r) => r.id === (post.related_room || relRoute?.room));
-const credit = media[post.cover]?.credit;
 const toc = headingsOf(post.body).filter((h) => !/^(Sık sorulan sorular|Frequently asked questions|İlgili yazılar|Related articles)$/.test(h.text));
 const others = relatedPosts(post, lang);
 ---
@@ -33,7 +32,7 @@ const others = relatedPosts(post, lang);
         <h1>{post.title}</h1>
       </div>
     </header>
-    <div class="wrap"><div class="post__cover card__media"><Picture id={post.cover} lang={lang} eager sizes="(min-width: 1280px) 1280px, 100vw" />{credit && <Fragment set:html={creditHtml({ credit })} />}</div></div>
+    <div class="wrap"><div class="post__cover card__media"><Picture id={post.cover} lang={lang} eager sizes="(min-width: 1280px) 1280px, 100vw" /></div></div>
     {post.summary && <div class="wrap"><p class="post__summary"><strong>{t(lang, 'postpage.inShort')}</strong>{post.summary}</p></div>}
 
     {post.kind === 'campaign' && (
