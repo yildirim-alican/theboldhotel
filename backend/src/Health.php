@@ -68,6 +68,15 @@ final class Health
             $pct = (int)round($free / $total * 100);
             $add('Sistem', $pct < 5 ? 'bad' : ($pct < 15 ? 'warn' : 'ok'), 'Sunucu disk alanı', "Boş alan: %$pct");
         }
+        // cPanel Cron Jobs: betikler her başarılı çalışmada storage/cron/<iş>.last dosyasını günceller
+        $beat = fn(string $job) => @filemtime(storage_path('cron') . "/$job.last") ?: 0;
+        $d = $beat('daily');
+        $add('Sistem', $d > time() - 2 * 86400 ? 'ok' : 'bad', 'Günlük cron (yedek ve temizlik)', $d ? 'Son çalışma: ' . date('d.m.Y H:i', $d) : 'Henüz çalışmadı. cPanel > Cron Jobs satırını ekleyin. ' . self::SUPPORT);
+        if (env('HMS_API_BASE') || (int)q('SELECT COUNT(*) FROM tbh_leads WHERE hms_state = \'queued\'')->fetchColumn()) {
+            $c = $beat('channels');
+            $add('Sistem', $c > time() - 3600 ? 'ok' : 'warn', 'Kanal cron’u (HMS iletimi)', $c ? 'Son çalışma: ' . date('d.m.Y H:i', $c) : 'Henüz çalışmadı. cPanel > Cron Jobs satırını ekleyin.');
+        }
+        $add('Sistem', PHP_VERSION_ID >= 80200 ? 'ok' : 'bad', 'PHP sürümü', 'Sunucuda PHP ' . PHP_VERSION . (PHP_VERSION_ID >= 80200 ? '.' : '. 8.2 ya da üzeri gerekir (cPanel > MultiPHP Manager).'));
         // Site henüz yayında değilken sunucuya ait maddeler sorun sayılmaz.
         if (env('APP_ENV') === 'development') {
             foreach ($out as &$c) if (($c['group'] === 'Sistem' || $c['title'] === 'Son yayın') && $c['level'] !== 'ok') {

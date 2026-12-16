@@ -5,6 +5,7 @@
 // --mail: bulgu varsa SECURITY_ALERT_TO adresine özet gönderir. Sır değerleri çıktıya asla yazılmaz.
 declare(strict_types=1);
 require __DIR__ . '/../src/bootstrap.php';
+require_cli();
 
 use TBH\Secrets;
 

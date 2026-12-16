@@ -1,8 +1,10 @@
 <?php
-// Günlük cron (cPanel > Cron Jobs):  15 4 * * *  php /home/<user>/tbh-backend/cron/daily.php
+// Günlük cron (cPanel > Cron Jobs):  15 4 * * *  /usr/local/bin/php ~/tbh-backend/cron/daily.php >> ~/tbh-backend/storage/cron.log 2>&1
+// Ayrıntı: docs/cpanel-kurulum.md
 // 1) GSC senkronu  2) MySQL yedeği  3) KVKK anonimleştirme  4) eski rate-limit kayıtları
 declare(strict_types=1);
 require __DIR__ . '/../src/bootstrap.php';
+require_cli();
 
 $log = fn(string $m) => print(date('c') . " $m\n");
 
@@ -11,30 +13,15 @@ try {
     if (env('GSC_SERVICE_ACCOUNT_FILE')) $log('GSC satır: ' . TBH\Gsc::sync(date('Y-m-d', strtotime('-5 days')), date('Y-m-d', strtotime('-2 days'))));
 } catch (Throwable $e) { $log('GSC hata: ' . $e->getMessage()); }
 
-// 2) Yedek: mysqldump (hosting'de mevcutsa) → BACKUP_DIR, 30 gün saklama
+// 2) Yedek: mysqldump, exec() kapalı paylaşımlı hostingde PHP ile döküm → BACKUP_DIR, 30 gün saklama
 $dir = env('BACKUP_DIR', TBH_ROOT . '/../tbh-backups');
 if (!is_dir($dir)) @mkdir($dir, 0750, true);
 $file = "$dir/db-" . date('Ymd-His') . '.sql.gz';
-$sql = "$file.tmp";
-// Döküm önce dosyaya yazılır: boru hattında (| gzip) mysqldump hatası görünmez ve boş yedek "alındı" sayılırdı
-$cmd = sprintf('mysqldump --single-transaction --no-tablespaces --default-character-set=utf8mb4 -h%s -P%s -u%s --result-file=%s %s',
-    escapeshellarg(env('DB_HOST', '127.0.0.1')), escapeshellarg(env('DB_PORT', '3306')), escapeshellarg(env('DB_USER', 'root')), escapeshellarg($sql), escapeshellarg(env('DB_NAME', 'theboldhotel')));
-putenv('MYSQL_PWD=' . env('DB_PASS', ''));
-$old_umask = umask(0077);   // yedek yalnızca sahibi tarafından okunur
-exec($cmd, $o, $code);
-$done = $code === 0 && is_file($sql) && filesize($sql) > 0 && ($gz = gzopen($file, 'wb9')) !== false;
-if ($done) {
-    $in = fopen($sql, 'rb');
-    while (!feof($in)) gzwrite($gz, (string)fread($in, 1 << 20));
-    fclose($in);
-    gzclose($gz);
-}
-if (is_file($sql)) unlink($sql);
-umask($old_umask);
-if ($done) $log("Yedek: $file");
+$res = TBH\Backup::dump($file);
+if ($res['ok']) $log("Yedek ({$res['method']}): $file");
 else {
-    $log("Yedek alınamadı (kod $code) — hosting panelinin yedek özelliğini kullanın.");
-    if ($to = env('SECURITY_ALERT_TO')) { try { TBH\Mailer::send((string)$to, '[The Bold Hotel] Veritabanı yedeği alınamadı', "Günlük yedek başarısız oldu (kod $code). Sunucudaki cron günlüğüne bakın."); } catch (Throwable $e) { $log('Uyarı e-postası gönderilemedi: ' . $e->getMessage()); } }
+    $log('Yedek alınamadı: ' . $res['error'] . ' — cPanel > Yedekleme ile elle yedek alın.');
+    if ($to = env('SECURITY_ALERT_TO')) { try { TBH\Mailer::send((string)$to, '[The Bold Hotel] Veritabanı yedeği alınamadı', "Günlük yedek başarısız oldu: {$res['error']}. Sunucudaki cron günlüğüne bakın."); } catch (Throwable $e) { $log('Uyarı e-postası gönderilemedi: ' . $e->getMessage()); } }
 }
 foreach (glob("$dir/db-*.sql.gz") as $old) if (filemtime($old) < strtotime('-30 days')) unlink($old);
 
@@ -60,3 +47,5 @@ if (is_file($sl) && filesize($sl) > 5 * 1024 * 1024) {
     @rename($sl, "$sl.1");
     @touch($sl); @chmod($sl, 0600);
 }
+
+cron_heartbeat('daily');

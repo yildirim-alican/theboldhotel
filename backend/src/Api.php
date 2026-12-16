@@ -101,7 +101,7 @@ final class Api
         if (!preg_match('/^[a-z0-9_-]{1,30}$/', $room)) $room = null;
         header('Cache-Control: private, max-age=60');
         // Kısa sunucu önbelleği: aynı tarih/kişi sorgusu 60 sn içinde HMS'e tekrar gitmez (hızlı rezervasyon çubuğu anlık sorgular).
-        $key = sys_get_temp_dir() . '/tbh-avail-' . md5(implode('|', [$ci, $co, $adults, $children, $lang, (string)$promo, (string)$room]));
+        $key = storage_path('cache') . '/avail-' . md5(implode('|', [$ci, $co, $adults, $children, $lang, (string)$promo, (string)$room]));
         if (is_file($key) && time() - filemtime($key) < 60 && ($hit = file_get_contents($key)) !== false) {
             header('X-Availability-Cache: hit');
             json_out(json_decode($hit, true));

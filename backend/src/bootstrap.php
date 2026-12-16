@@ -39,6 +39,29 @@ function public_dir(): string
     return rtrim(env('PUBLIC_DIR') ?: dirname(__DIR__, 2) . '/public_html', '/');
 }
 
+/**
+ * Uygulamanın yazılabilir klasörü (web kökü dışında: tbh-backend/storage). Kilit, önbellek ve cron izleri buraya yazılır;
+ * paylaşımlı hostingde ortak /tmp yerine kullanıcının kendi klasörü kullanılır.
+ */
+function storage_path(string $sub = ''): string
+{
+    $dir = rtrim(TBH_ROOT . '/storage/' . trim($sub, '/'), '/');
+    if (!is_dir($dir)) @mkdir($dir, 0750, true);
+    return $dir;
+}
+
+/** Cron işi tamamlandığında iz bırakır; panel sağlık ekranı cron'un çalışıp çalışmadığını buradan anlar. */
+function cron_heartbeat(string $job): void
+{
+    @file_put_contents(storage_path('cron') . "/$job.last", date('c'), LOCK_EX);
+}
+
+/** Cron betikleri yalnızca komut satırından (cPanel > Cron Jobs) çalışır; web isteğiyle tetiklenemez. */
+function require_cli(): void
+{
+    if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
+}
+
 function db(): PDO
 {
     static $pdo = null;

@@ -3,6 +3,7 @@
 // Parola terminalden gizli sorulur; ilk girişte TOTP kurulumu zorunludur.
 declare(strict_types=1);
 require __DIR__ . '/../src/bootstrap.php';
+require_cli();
 
 [$_, $email, $name, $role] = array_pad($argv, 4, null);
 $roles = array_keys(TBH\Auth::roles());

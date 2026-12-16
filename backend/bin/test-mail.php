@@ -3,6 +3,7 @@
 // .env içindeki MAIL_* / SMTP_* ayarlarını sınar. Alıcı verilmezse LEAD_NOTIFY_TO kullanılır.
 declare(strict_types=1);
 require __DIR__ . '/../src/bootstrap.php';
+require_cli();
 
 $to = $argv[1] ?? env('LEAD_NOTIFY_TO');
 if (!$to) { fwrite(STDERR, "Alıcı yok. Kullanım: php bin/test-mail.php <alıcı>\n"); exit(1); }
