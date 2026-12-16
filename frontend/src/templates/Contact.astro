@@ -27,7 +27,7 @@ const channels = [
       <h2 class="title-md">{t(lang, 'contact.waysToReachUs')}</h2>
       <ul class="ct__list" role="list">
         {channels.map((c) => (
-          <li><a class="ct__ch" href={c.href} target={c.ext ? '_blank' : undefined} rel={c.ext ? 'noopener' : undefined} data-track={c.track} data-loc="contact">
+          <li><a class="ct__ch" href={c.href} target={c.ext ? '_blank' : undefined} rel={c.ext ? 'nofollow noopener' : undefined} data-track={c.track} data-loc="contact">
             <span class="ct__i"><BrandIcon name={c.icon} /></span>
             <span class="ct__k">{c.k}</span>
             <span class="ct__v">{c.v}</span>

@@ -150,7 +150,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <ul class="ct" role="list">
           {S.phone && <li><a href={`tel:${S.phone.replace(/\s/g, '')}`}>{S.phone_display ?? S.phone}</a></li>}
           {S.email && <li><a href={`mailto:${S.email}`}>{S.email}</a></li>}
-          {S.whatsapp && <li><a href={`https://wa.me/${S.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener">WhatsApp</a></li>}
+          {S.whatsapp && <li><a href={`https://wa.me/${S.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="nofollow noopener">WhatsApp</a></li>}
         </ul>
         <p class="ct__addr">{[S.street, S.district, S.city].filter(Boolean).join(', ')}</p>
       </div>

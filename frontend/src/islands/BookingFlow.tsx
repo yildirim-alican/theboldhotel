@@ -266,7 +266,7 @@ export default function BookingFlow({ lang, rooms, whatsapp, phone }: Props) {
         {step === 'sent' && <p class="bf-ok" role="status">{T.sent}</p>}
 
         <footer class="bf-foot">
-          <a class="btn btn--sm btn--outline" href={`https://wa.me/${whatsapp}?text=${waText}`} target="_blank" rel="noopener" data-track="click_whatsapp" data-loc="booking_flow">{T.whatsapp}</a>
+          <a class="btn btn--sm btn--outline" href={`https://wa.me/${whatsapp}?text=${waText}`} target="_blank" rel="nofollow noopener" data-track="click_whatsapp" data-loc="booking_flow">{T.whatsapp}</a>
           <a class="btn btn--sm btn--outline" href={`tel:${phone}`} data-track="click_call" data-loc="booking_flow">{T.call}</a>
         </footer>
       </div>

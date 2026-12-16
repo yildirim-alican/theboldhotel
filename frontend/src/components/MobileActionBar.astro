@@ -7,7 +7,7 @@ const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t(lang, 'mobil
 ---
 <nav class="mab on-marble" aria-label={t(lang, 'common.quickContact')}>
   <a href={`tel:${S.phone}`} data-track="click_call" data-loc="sticky"><BrandIcon name="phone" /><span>{t(lang, 'cta.call')}</span></a>
-  <a href={wa} rel="noopener" target="_blank" data-track="click_whatsapp" data-loc="sticky"><BrandIcon name="whatsapp" /><span>{t(lang, 'cta.whatsapp')}</span></a>
+  <a href={wa} rel="nofollow noopener" target="_blank" data-track="click_whatsapp" data-loc="sticky"><BrandIcon name="whatsapp" /><span>{t(lang, 'cta.whatsapp')}</span></a>
   <button type="button" class="btn btn--filled btn--sm" data-open-booking data-loc="sticky">{t(lang, 'cta.book')}</button>
 </nav>
 <style>

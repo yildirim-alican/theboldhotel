@@ -14,7 +14,7 @@ const items = [
 ---
 <nav class="sdock" aria-label={t(lang, 'common.quickContact')}>
   {items.map((i) => (
-    <a href={i.href} aria-label={i.label} title={i.label} data-track={i.track} data-loc="side-dock" target={i.ext ? '_blank' : undefined} rel={i.ext ? (i.k === 'instagram' ? 'noopener me' : 'noopener') : undefined}>
+    <a href={i.href} aria-label={i.label} title={i.label} data-track={i.track} data-loc="side-dock" target={i.ext ? '_blank' : undefined} rel={i.ext ? (i.k === 'instagram' ? 'noopener me' : 'nofollow noopener') : undefined}>
       <BrandIcon name={i.k as 'phone' | 'whatsapp' | 'instagram' | 'location'} />
     </a>
   ))}

@@ -22,7 +22,7 @@ const steps = tr ? [
 ];
 ---
 <PageHero title={tx.h1} lead={tx.summary} lang={lang}>
-  <a class="btn btn--outline btn--arrow" href={`https://www.google.com/maps/dir/?api=1&destination=${S.lat},${S.lng}`} target="_blank" rel="noopener" data-track="click_directions" data-loc="location_hero">{t(lang, 'cta.directions')}</a>
+  <a class="btn btn--outline btn--arrow" href={`https://www.google.com/maps/dir/?api=1&destination=${S.lat},${S.lng}`} target="_blank" rel="nofollow noopener" data-track="click_directions" data-loc="location_hero">{t(lang, 'cta.directions')}</a>
 </PageHero>
 
 <section class="sec sec--tight on-stone" aria-label={t(lang, 'location.mapAndWalkingDistances')}>

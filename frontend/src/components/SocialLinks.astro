@@ -8,7 +8,7 @@ const { lang, class: cls } = Astro.props;
 const wa = S.whatsapp ? `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t(lang, 'common.helloIWouldLike'))}` : null;
 const items = [
   S.instagram && { k: 'instagram', href: S.instagram, label: 'Instagram', rel: 'noopener me', track: 'click_instagram' },
-  wa && { k: 'whatsapp', href: wa, label: 'WhatsApp', rel: 'noopener', track: 'click_whatsapp' },
+  wa && { k: 'whatsapp', href: wa, label: 'WhatsApp', rel: 'nofollow noopener', track: 'click_whatsapp' },
 ].filter(Boolean) as { k: string; href: string; label: string; rel: string; track: string }[];
 ---
 {items.length > 0 && (

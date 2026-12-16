@@ -70,7 +70,7 @@ const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t(lang, 'lead.
     <div class="lf-foot">
       <button class="btn btn--filled" type="submit">{t(lang, 'booking.request')}</button>
       <span class="lf-or" aria-hidden="true">{t(lang, 'lead.or')}</span>
-      <a class="btn btn--outline lf-wa" href={wa} target="_blank" rel="noopener" data-track="click_whatsapp" data-loc="lead_form"><BrandIcon name="whatsapp" />{t(lang, 'lead.whatsapp')}</a>
+      <a class="btn btn--outline lf-wa" href={wa} target="_blank" rel="nofollow noopener" data-track="click_whatsapp" data-loc="lead_form"><BrandIcon name="whatsapp" />{t(lang, 'lead.whatsapp')}</a>
       <p class="lf-status" role="status" aria-live="polite" data-err={t(lang, 'booking.error')}></p>
     </div>
   </form>
