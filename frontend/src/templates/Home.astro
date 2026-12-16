@@ -18,8 +18,8 @@ import { homeText, homeOpts, homePicks, heroBackground } from '../lib/home';
 const { lang, routeKey } = Astro.props as { lang: string; routeKey: string };
 const tx = pageText('home', lang);
 const tr = lang === 'tr';
-// Ana sayfada 20 dakikadan yakın noktalar ve hastane (tamamı konum sayfasında); panelde kapatılanlar çıkar
-const walk = places.filter((p) => p.walk_min && (p.walk_min < 20 || p.id === 'florence-nightingale') && !homeOpts.places_hidden.includes(p.id));
+// Ana sayfada 7 dakikadan yakın noktalar ve hastane (tamamı konum sayfasında); panelde kapatılanlar çıkar
+const walk = places.filter((p) => p.walk_min && (p.walk_min < 7 || p.id === 'florence-nightingale') && !homeOpts.places_hidden.includes(p.id));
 const h = (section: string) => homeText(section, lang);
 const picks = homePicks(lang);
 const all = pathIn('blog', lang) ? orderedPosts(lang) : [];
@@ -38,10 +38,12 @@ const hero = {
 };
 const bg = heroBackground();
 const about = h('about');
+const adv = h('advantages');
+const advCards = [1, 2, 3].map((n) => ({ t: adv[`t${n}`], x: adv[`x${n}`] })).filter((c) => c.t && c.x);
 const globe = tr
   ? 'Dünya haritası: kıtaların ve bölgelerin kara parçalarında İstanbul fotoğrafları; İstanbul altın bir noktayla işaretli.'
   : 'A world map: photographs of Istanbul fill the land of each continent and region; Istanbul is marked with a gold point.';
-const DEFAULT_SECTIONS = ['about', 'rooms', 'facilities', 'location', 'landmarks', 'blog', 'faq'];
+const DEFAULT_SECTIONS = ['about', 'rooms', 'facilities', 'location', 'advantages', 'landmarks', 'blog', 'faq'];
 const sections = ordered('home_sections', [...DEFAULT_SECTIONS, 'contact'], DEFAULT_SECTIONS);
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
@@ -92,7 +94,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <section class="hs on-stone-low" data-hscroll aria-labelledby="rooms-title">
       <div class="hs__stage">
         <div class="wrap hs__head">
-          <h2 id="rooms-title">{h('rooms').title}</h2>
+          <div class="hs__intro">
+            <h2 id="rooms-title">{h('rooms').title}</h2>
+            {h('rooms').text && <p class="hs__lead">{h('rooms').text}</p>}
+          </div>
           <a class="link" href={pathFor('rooms', lang)}><span>{h('rooms').link}</span></a>
         </div>
         <div class="hs__view" tabindex="0" role="group" aria-label={h('rooms').title} data-hs-view>
@@ -111,7 +116,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   location: (
     <section class="sec on-stone" aria-labelledby="loc-title">
       <div class="wrap">
-        <SectionHead id="loc-title" title={h('location').title}>
+        <SectionHead id="loc-title" title={h('location').title} lead={h('location').text || undefined}>
           <a class="link" href={pathFor('location', lang)}><span>{h('location').link}</span></a>
         </SectionHead>
         <div class="split loc__split">
@@ -120,6 +125,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <ol class="walk" role="list">{walkRows(walk, lang).map((r) => <li><strong>{r.min}<small>{t(lang, 'common.min')}</small></strong><span>{r.names}</span></li>)}</ol>
           </div>
         </div>
+      </div>
+    </section>
+  ),
+  advantages: (
+    <section class="sec on-stone-low" aria-labelledby="adv-title">
+      <div class="wrap">
+        <SectionHead id="adv-title" title={adv.title} lead={adv.text || undefined} />
+        <ul class="adv" role="list">{advCards.map((c) => <li class="adv__card" data-reveal><h3>{c.t}</h3><p>{c.x}</p></li>)}</ul>
       </div>
     </section>
   ),
@@ -245,10 +258,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   /* Oda şeridi: bölüm ekran yüksekliğindedir (100svh); kartlar boyutunu ekrandan alır. Varsayılan: kaydırılabilir şerit */
-  .hs { --hs-media: clamp(15rem, calc(100svh - 22rem), 42rem); min-block-size: 100svh; display: flex; align-items: center; padding-block: var(--header-h) var(--space-6); }
+  .hs { --hs-media: clamp(14rem, calc(100svh - 27rem), 42rem); min-block-size: 100svh; display: flex; align-items: center; padding-block: var(--header-h) var(--space-6); }
   .hs__stage { inline-size: 100%; }
   .hs__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); margin-block-end: var(--space-6); }
   .hs__head h2 { font-size: var(--t-7); }
+  .hs__intro { display: grid; gap: var(--space-3); max-inline-size: 60rem; }
+  .hs__lead { margin: 0; color: var(--ink-muted); }
+  .adv { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); margin: var(--space-7) 0 0; padding: 0; list-style: none; }
+  .adv__card { display: grid; align-content: start; gap: var(--space-3); padding: var(--space-6); border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+  .adv__card h3 { margin: 0; font-size: var(--t-5); }
+  .adv__card p { margin: 0; color: var(--ink-muted); }
   .hs__view { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .hs__view::-webkit-scrollbar { display: none; }
   .hs__track { display: flex; gap: var(--space-5); inline-size: max-content; padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2)); }

@@ -8,20 +8,49 @@
     "about": {
       "seal": "2019’dan beri",
       "lead": "Dünyanın neresinden gelirseniz gelin, yolunuz İstanbul’da kesişir.",
-      "text": "2019’da otuz altı oda ve yedi oda tipiyle hizmete başladık. O günden beri her konuğumuza, konforlu, güvenli ve huzurlu bir konaklama sunuyoruz. Her gelişinizde başka bir İstanbul; her dönüşünüzde aynı özen. Dönmeye ve anlatmaya değer bir adres olmak için hizmetinizdeyiz."
+      "text": "Değerli misafirlerimize, İstanbul’un kalbi Şişli’de üst sınıf konaklama hizmeti sunuyoruz. The Bold Hotel, İstanbul’un en merkezi ilçelerinden biri olan Şişli’de jakuzili odaları ile konforlu ve kaliteli bir konaklama deneyimi sunmaktadır. Rahat edebileceğiniz geniş odalar, dinlenme alanları, restoran ve kafe hizmetleri konaklamanızı keyifli hâle getirecektir. Şişli Mecidiyeköy ve çevresinde otel arayan misafirler için The Bold Hotel merkezi bir konuma sahiptir. Hastanelere, kültür ve sanat mekânlarına yakınlık avantajı ile kısa ve uzun süreli konaklamalar için ideal bir tercihtir."
     },
-    "rooms": { "title": "Oda tipleri", "link": "Tümünü karşılaştır" },
+    "rooms": {
+      "title": "Şişli’de merkezi konumda konforlu odalar",
+      "text": "Odalarımız, kendinizi Şişli’de evinizde gibi hissettirecek özelliklerle donatılmıştır ve en ince ayrıntılarla konforunuz için tasarlanmıştır. Otelimizde toplam 36 oda bulunmaktadır. Farklı konfor seviyelerine sahip ekonomik, süit ve jakuzili oda seçeneklerimiz mevcuttur.",
+      "link": "Tümünü karşılaştır"
+    },
     "facilities": {
       "title": "Şehrin ortasında, sakin bir konaklama.",
-      "text": "Her konuğun yolculuğu farklı, beklentisi ortak: güven, rahatlık ve özen. Biz ayrıntıları üstleniyoruz; siz yalnızca dinlenmeye ve sizi buraya getiren şeye odaklanın.",
-      "items": "Merkezi ve güvenilir konum\nUlaşım ağlarının kalbinde\nKontinental kahvaltı seçeneği\nSıcak içecek servisi\nHavalimanı karşılama ve transfer\nÜcretsiz kapalı otopark\nHer gün özenli oda temizliği\nKablosuz internet",
+      "text": "Otelimiz dünya standartlarında turizm anlayışına göre tasarlandı ve bu standartlara göre hizmet veriyor. Yurtdışından gelen misafirlerimiz için özel hizmetlerimiz var; kurumsal müşterilerimize özel çözümler üretiyoruz.",
+      "items": "Metro ve metrobüs birkaç dakika uzaklıkta\nÜcretsiz ütü hizmeti\nOda içi jakuzili suit\n7/24 restoran ve dünya mutfağı\nKontinental kahvaltı seçeneği\nSıcak içecek servisi\nHavalimanı karşılama ve transfer\nÜcretsiz kapalı otopark\nHer gün özenli oda temizliği\nKablosuz internet\nKısa ve uzun süreli konaklama\nÖzel günler için süsleme, pasta ve çiçek",
       "link": "Sorunuz mu var?"
     },
-    "location": { "title": "Konum", "link": "Konum ve ulaşım" },
-    "landmarks": { "title": "İstanbul'da nereye?" },
-    "blog": { "title": "Blog", "link": "Tüm yazılar" },
-    "faq": { "title": "Sık sorulan sorular" },
-    "contact": { "title": "İletişim", "text": "Sorularınız ve rezervasyon için resepsiyonumuz her saat açık.", "link": "İletişim sayfası" }
+    "location": {
+      "title": "Konum ve avantajlar",
+      "text": "The Bold Hotel’in Şişli Mecidiyeköy merkezinde olması büyük avantajdır; bu nedenle Şişli’deki iş, alışveriş ve eğlence merkezlerine kolayca ulaşabilirsiniz. Metro, metrobüs gibi toplu taşıma noktaları ise otelin hemen yanındadır. Cevahir Alışveriş ve Eğlence Merkezi’ne yürüyerek yaklaşık 6, Mecidiyeköy Alışveriş Merkezi’ne 2, Astoria’ya 5 dakika; Kent Fasıl yaklaşık 5 dakika uzaklıkta, Büyük Sahne, Artı Sahne ve Mayadroom da otelin çevresinde.",
+      "link": "Konum ve ulaşım"
+    },
+    "advantages": {
+      "title": "Neden The Bold Hotel?",
+      "text": "Güler yüzlü hizmet anlayışımız ve misafir memnuniyetini ön planda tutan yaklaşımımız ile sizleri evinizde gibi hissettirmeyi amaçlıyoruz. Bizi Şişli otel seçeneklerinde avantajlı kılan diğer özelliğimiz ise taze ve lezzetli sabah kahvaltımız ve ikramlarımız ile güne keyifli başlayacak olmanızdır. Misafirlerimiz için havalimanlarından Şişli’deki otelimize transfer hizmetimiz mevcuttur.",
+      "t1": "Merkezi konum",
+      "x1": "İstanbul’un en merkezi bölgesinde konumlanan otelimizden şehrin her yerine kolay ulaşım imkânı.",
+      "t2": "Özel fırsatlar",
+      "x2": "Erken rezervasyonlarda, özel günlerde ve toplu konaklamalarda özel fırsatlar ve indirim imkânı.",
+      "t3": "Otel restoranı",
+      "x3": "Dünya mutfağına hâkim aşçı ve çalışan ekibiyle, hijyen kurallarına eksiksiz uyan dünya standartlarında otel restoranı."
+    },
+    "landmarks": {
+      "title": "İstanbul'da nereye?"
+    },
+    "blog": {
+      "title": "Blog",
+      "link": "Tüm yazılar"
+    },
+    "faq": {
+      "title": "Sık sorulan sorular"
+    },
+    "contact": {
+      "title": "İletişim",
+      "text": "Bize 7/24 ulaşabilirsiniz; sorularınız ve rezervasyon için resepsiyonumuz her saat açık.",
+      "link": "İletişim sayfası"
+    }
   },
   "en": {
     "hero": {
@@ -32,20 +61,62 @@
     "about": {
       "seal": "Since 2019",
       "lead": "Wherever in the world you come from, your road crosses in Istanbul.",
-      "text": "We opened in 2019 with thirty-six rooms and seven room types. Ever since, we have offered every guest, whatever the reason, a comfortable, safe and peaceful stay. A different Istanbul every time you come; the same care every time you return. We are at your service to be an address worth returning to and telling about."
+      "text": "We offer our valued guests a first-class stay in Şişli, at the heart of Istanbul. In Şişli, one of Istanbul’s most central districts, The Bold Hotel offers a comfortable, quality stay with jacuzzi rooms. Spacious rooms, places to unwind, and restaurant and café services make your stay enjoyable. For guests looking for a hotel in and around Şişli Mecidiyeköy, The Bold Hotel has a central location. Close to hospitals and to culture and arts venues, it is an ideal choice for short and long stays."
     },
-    "rooms": { "title": "Room types", "link": "Compare all" },
+    "rooms": {
+      "title": "Comfortable rooms in central Şişli",
+      "text": "Our rooms are equipped to make you feel at home in Şişli and designed down to the finest detail for your comfort. The hotel has 36 rooms in total, with economy, suite and jacuzzi room options at different levels of comfort.",
+      "link": "Compare all"
+    },
     "facilities": {
       "title": "A calm stay in the middle of the city.",
-      "text": "Every guest travels for a different reason and expects the same things: trust, comfort and care. We look after the details, so you can focus on rest and on what brought you here.",
-      "items": "Central, dependable location\nAt the heart of transport links\nContinental breakfast option\nHot beverage service\nAirport welcome and transfer\nFree covered parking\nThorough room cleaning every day\nWireless internet",
+      "text": "Our hotel is designed around international standards of hospitality and is run to those standards. We offer dedicated services for guests arriving from abroad and tailored solutions for our corporate clients.",
+      "items": "Metro and Metrobüs a few minutes away\nFree ironing\nSuite with an in-room jacuzzi\nRestaurant open 24/7 with world cuisine\nContinental breakfast option\nHot beverage service\nAirport welcome and transfer\nFree covered parking\nThorough room cleaning every day\nWireless internet\nShort and long stays\nDecorations, cake and flowers for special days",
       "link": "Any questions?"
     },
-    "location": { "title": "Location", "link": "Location & getting here" },
-    "landmarks": { "title": "Where to in Istanbul?" },
-    "blog": { "title": "Blog", "link": "All articles" },
-    "faq": { "title": "Frequently asked questions" },
-    "contact": { "title": "Contact", "text": "Our front desk is open at every hour for questions and bookings.", "link": "Contact page" }
+    "location": {
+      "title": "Location and advantages",
+      "text": "Being in the centre of Şişli Mecidiyeköy is a real advantage: business, shopping and entertainment centres in Şişli are easy to reach. Public transport such as the metro and the Metrobüs is right next to the hotel. Cevahir Shopping and Entertainment Centre is about 6 minutes on foot, Mecidiyeköy Shopping Mall 2 and Astoria 5; Kent Fasıl is about 5 minutes away, and Büyük Sahne, Artı Sahne and Mayadroom are nearby too.",
+      "link": "Location & getting here"
+    },
+    "advantages": {
+      "title": "Why The Bold Hotel?",
+      "text": "With friendly service and an approach that puts guest satisfaction first, we aim to make you feel at home. Another thing that sets us apart among Şişli hotels is a fresh, tasty breakfast and our treats, so you can start the day well. We offer guests a transfer from the airports to our hotel in Şişli.",
+      "t1": "Central location",
+      "x1": "From our hotel in Istanbul’s most central area, every part of the city is easy to reach.",
+      "t2": "Special offers",
+      "x2": "Special offers and discount opportunities for early bookings, special occasions and group stays.",
+      "t3": "Hotel restaurant",
+      "x3": "A hotel restaurant of international standard, with a chef and team at home in world cuisine and full compliance with hygiene rules."
+    },
+    "landmarks": {
+      "title": "Where to in Istanbul?"
+    },
+    "blog": {
+      "title": "Blog",
+      "link": "All articles"
+    },
+    "faq": {
+      "title": "Frequently asked questions"
+    },
+    "contact": {
+      "title": "Contact",
+      "text": "You can reach us 24/7; our front desk is open at every hour for questions and bookings.",
+      "link": "Contact page"
+    }
   },
-  "opts": { "rooms_hidden": [], "places_hidden": ["mayadroom"], "facilities_photo": "dis-cephe-aksam-01", "blog_count": 4, "hero_mode": "video", "hero_clips": null, "hero_videos": "", "hero_photos": ["dis-cephe-aksam-01"] }
+  "opts": {
+    "rooms_hidden": [],
+    "places_hidden": [
+      "mayadroom"
+    ],
+    "facilities_photo": "dis-cephe-aksam-01",
+    "blog_count": 4,
+    "hero_mode": "video",
+    "hero_clips": null,
+    "hero_videos": "",
+    "hero_photos": [
+      "dis-cephe-aksam-01"
+    ]
+  }
 }

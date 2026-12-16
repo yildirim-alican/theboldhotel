@@ -10,10 +10,11 @@ final class HomePage
 {
     /** bölüm => [ad, simge, ne gösterir, metin alanları [anahtar => [etiket, satır sayısı]]] */
     public const MODULES = [
-        'about' => ['Otel tanıtımı', 'page', 'Kuruluş etiketi, ana cümle ve dünya haritası', ['seal' => ['Küçük etiket', 1], 'lead' => ['Ana cümle', 2], 'text' => ['Tanıtım metni', 5]]],
-        'rooms' => ['Odalar', 'bed', 'Yana kayan oda şeridi', ['title' => ['Başlık', 1], 'link' => ['Bağlantı yazısı', 1]]],
-        'facilities' => ['Otel olanakları', 'check', 'Slogan, saatler, olanak listesi ve cephe fotoğrafı', ['title' => ['Başlık', 1], 'text' => ['Açıklama', 4], 'items' => ['Olanaklar (her satıra bir madde)', 7], 'link' => ['Bağlantı yazısı', 1]]],
-        'location' => ['Konum', 'eye', 'Harita ve yürüme mesafeleri', ['title' => ['Başlık', 1], 'link' => ['Bağlantı yazısı', 1]]],
+        'about' => ['Otel tanıtımı', 'page', 'Kuruluş etiketi, ana cümle ve dünya haritası', ['seal' => ['Küçük etiket', 1], 'lead' => ['Ana cümle', 2], 'text' => ['Tanıtım metni', 8]]],
+        'rooms' => ['Odalar', 'bed', 'Yana kayan oda şeridi', ['title' => ['Başlık', 1], 'text' => ['Açıklama', 3], 'link' => ['Bağlantı yazısı', 1]]],
+        'facilities' => ['Otel olanakları', 'check', 'Slogan, saatler, olanak listesi ve cephe fotoğrafı', ['title' => ['Başlık', 1], 'text' => ['Açıklama', 4], 'items' => ['Olanaklar (her satıra bir madde)', 14], 'link' => ['Bağlantı yazısı', 1]]],
+        'location' => ['Konum', 'eye', 'Harita ve yürüme mesafeleri', ['title' => ['Başlık', 1], 'text' => ['Açıklama', 4], 'link' => ['Bağlantı yazısı', 1]]],
+        'advantages' => ['Avantajlar', 'check', 'Açıklama ve üç avantaj kartı', ['title' => ['Başlık', 1], 'text' => ['Açıklama', 4], 't1' => ['1. kart başlığı', 1], 'x1' => ['1. kart metni', 2], 't2' => ['2. kart başlığı', 1], 'x2' => ['2. kart metni', 2], 't3' => ['3. kart başlığı', 1], 'x3' => ['3. kart metni', 2]]],
         'landmarks' => ["İstanbul'da nereye?", 'grip', 'Yakın çevre ve şehir simgeleri mozaiği', ['title' => ['Başlık', 1]]],
         'blog' => ['Blog', 'blog', 'Seçilen veya en yeni yazılar', ['title' => ['Başlık', 1], 'link' => ['Bağlantı yazısı', 1]]],
         'faq' => ['Sık sorulan sorular', 'inbox', 'Açılır soru ve yanıtlar', ['title' => ['Başlık', 1]]],
@@ -22,7 +23,7 @@ final class HomePage
     public const HERO = ['slogan' => ['Slogan ({1} ve {2} değişen kelimelerin yeri)', 1], 'words1' => ['{1} için kelimeler (her satıra bir tane)', 6], 'words2' => ['{2} için kelimeler (her satıra bir tane)', 6]];
 
     /** Kayıt yokken sitede görünen bölümler; iletişim istenirse açılır. */
-    public const DEFAULT_ON = ['about', 'rooms', 'facilities', 'location', 'landmarks', 'blog', 'faq'];
+    public const DEFAULT_ON = ['about', 'rooms', 'facilities', 'location', 'advantages', 'landmarks', 'blog', 'faq'];
     private const LANGS = ['tr' => 'Türkçe', 'en' => 'English'];
 
     public static function defaults(): array
@@ -79,7 +80,7 @@ final class HomePage
         render('home_modules', ['title' => 'Ana sayfa', 'lang' => $lang, 'names' => self::LANGS, 'order' => self::order(), 'text' => $text,
             'opts' => array_merge($def['opts'], $saved['opts'] ?? []), 'picks' => $saved[$lang]['blog']['picks'] ?? [], 'translator' => $translator,
             'rooms' => Labels::rooms(), 'faqs' => $faqs, 'clips' => self::clips(),
-            'places' => q('SELECT p.id, t.name, p.walk_min FROM tbh_places p JOIN tbh_place_translations t ON t.place_id = p.id AND t.lang = "tr" WHERE p.verified = 1 AND p.walk_min > 0 AND p.walk_min < 20 ORDER BY p.sort')->fetchAll(),
+            'places' => q('SELECT p.id, t.name, p.walk_min FROM tbh_places p JOIN tbh_place_translations t ON t.place_id = p.id AND t.lang = "tr" WHERE p.verified = 1 AND p.walk_min > 0 AND p.walk_min < 7 ORDER BY p.sort')->fetchAll(),
             'posts' => q('SELECT slug, title FROM tbh_posts WHERE lang = ? AND status = "published" ORDER BY published_at DESC, id DESC', [$lang])->fetchAll(),
             'media' => q('SELECT id, folder FROM tbh_media ORDER BY folder, id')->fetchAll()]);
     }
@@ -108,7 +109,7 @@ final class HomePage
         $photo = (string)($_POST['facilities_photo'] ?? '');
         $saved['opts'] = [
             'rooms_hidden' => array_values(array_diff(array_keys(Labels::rooms()), $strings('rooms'))),
-            'places_hidden' => array_values(array_diff(q('SELECT id FROM tbh_places WHERE verified = 1 AND walk_min > 0 AND walk_min < 20')->fetchAll(\PDO::FETCH_COLUMN), $strings('places'))),
+            'places_hidden' => array_values(array_diff(q('SELECT id FROM tbh_places WHERE verified = 1 AND walk_min > 0 AND walk_min < 7')->fetchAll(\PDO::FETCH_COLUMN), $strings('places'))),
             'facilities_photo' => q('SELECT 1 FROM tbh_media WHERE id = ?', [$photo])->fetchColumn() ? $photo : $def['opts']['facilities_photo'],
             'blog_count' => in_array($count, [4, 8], true) ? $count : 4,
         ];
