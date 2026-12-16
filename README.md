@@ -4,12 +4,12 @@
 
 # The Bold Hotel Şişli
 
-**Mecidiyeköy'deki 36 odalı The Bold Hotel Şişli'nin dijital kimliği: iki dilli web sitesi ve yönetim paneli.**
+**Mecidiyeköy'deki 36 odalı The Bold Hotel Şişli için geliştirdiğim iki dilli web sitesi ve yönetim paneli.**
 Sakin, malzemeli, güvenilir.
 
-[Canlı önizleme](https://yildirim-alican.github.io/theboldhotel/) · [Tasarım sistemi](#4-tasarım-sistemi) · [Mimari](#7-mimari)
+[Canlı önizleme](https://yildirim-alican.github.io/theboldhotel/) · [Tasarım sistemi](#4-tasarım-sistemi) · [Mimari](#7-mimari) · [Yayın](#15-yayın-ve-işletim)
 
-<sub>Önizleme `noindex`; panel ve `/api` olmadığı için formlar orada gönderilmez.</sub>
+<sub>Önizleme `noindex` ve statiktir; panel ve `/api` orada çalışmadığı için formlar gönderilmez.</sub>
 
 <p>
   <img src=".github/readme/home-desktop.webp" alt="Ana sayfa, masaüstü" width="64%">
@@ -25,7 +25,7 @@ Sakin, malzemeli, güvenilir.
 1. [Proje özeti](#1-proje-özeti)
 2. [Marka kimliği](#2-marka-kimliği)
 3. [Konsept ve tema](#3-konsept-ve-tema)
-4. [Tasarım sistemi](#4-tasarım-sistemi) — renk, tipografi, boşluk, şekil, ışık
+4. [Tasarım sistemi](#4-tasarım-sistemi)
 5. [Hareket ve etkileşim](#5-hareket-ve-etkileşim)
 6. [Sayfa mimarisi ve ana sayfa kurgusu](#6-sayfa-mimarisi-ve-ana-sayfa-kurgusu)
 7. [Mimari](#7-mimari)
@@ -45,12 +45,14 @@ Sakin, malzemeli, güvenilir.
 
 ## 1. Proje özeti
 
-The Bold Hotel Şişli 2019'dan beri Mecidiyeköy'de konuk ağırlıyor. Bu depo, otelin kimliğini web'e taşıyan sistemin tamamı: eski WordPress sitesinin yerini alan, sıralama kaybı olmadan taşınan, hızlı, erişilebilir, çok dilli ve doğrudan rezervasyona yönelik bir site ve onu yöneten panel. İki parçadan oluşuyor:
+The Bold Hotel Şişli 2019'dan beri Mecidiyeköy'de konuk ağırlıyor. Bu depo, otelin eski WordPress sitesinin yerine tasarlayıp geliştirdiğim sistemin tamamını içeriyor. Hedefim dört şeydi: arama sıralamasını kaybetmeden taşınmak, mobilde hızlı ve erişilebilir olmak, birden fazla dile hazır olmak ve konuğu aracı kanallar yerine doğrudan rezervasyona yönlendirmek.
+
+Sistem iki parçadan oluşuyor:
 
 | Parça | Ne yapıyor |
 |---|---|
 | **Genel site** | Astro ile statik HTML olarak derleniyor. JavaScript kapalıyken de içeriğin tamamı görünüyor. |
-| **Panel ve API** | Küçük, bağımlılıksız bir PHP 8.2 + MySQL 8 uygulaması. İçerik, oda, blog, medya, rezervasyon talepleri, mesajlar ve müsaitlik burada yönetiliyor. |
+| **Panel ve API** | Bağımlılıksız, küçük bir PHP 8.2 uygulaması. İçerik, odalar, blog, medya, rezervasyon talepleri, mesajlar ve müsaitlik buradan yönetiliyor. |
 
 Bir bakışta:
 
@@ -58,13 +60,13 @@ Bir bakışta:
 |---|---|
 | Otel | The Bold Hotel Şişli · Selahattin Pınar Cd. No:28, Mecidiyeköy, Şişli/İstanbul |
 | Oda | 36 oda, 7 oda tipi |
-| Diller | Türkçe ve İngilizce yayında; Almanca, Rusça, Arapça planlı |
-| İçerik | 68 TR + 68 EN blog yazısı, 7 oda sayfası, 33 SSS, 49 İstanbul simgesi/durağı |
-| Ön yüz | Astro 7, tek Preact adası, saf katmanlı CSS |
-| Arka yüz | PHP 8.2+ (Composer yok), MySQL 8, AES-256-GCM, argon2id, TOTP |
-| Yayın | FTP paketi, Apache `.htaccess`, Node ve SSH gerektirmeyen hosting |
+| Diller | Türkçe ve İngilizce yayında; Almanca, Rusça ve Arapça planlı |
+| İçerik | 68 TR + 68 EN blog yazısı, 7 oda sayfası, 34 SSS, 52 İstanbul simgesi ve durağı |
+| Ön yüz | Astro 7, tek Preact adası, katmanlı saf CSS |
+| Arka yüz | PHP 8.2+ (Composer yok), MySQL 8 / MariaDB, AES-256-GCM, argon2id, TOTP |
+| Yayın | cPanel paylaşımlı hosting: Apache, PHP-FPM, MySQL/MariaDB ve cron. Sunucuda Node, Docker ve SSH gerekmiyor |
 
-**Kimlik ölçüttür:** bu projede marka bir süs değil, her kararın sınandığı ölçüt. Renk, yazı tipi, hareket, metin ve kod kararlarından biri otelin marka ifadesini ("sakin, malzemeli, güvenilir") taşımıyorsa siteye girmez.
+**Kimliği ölçüt olarak kullandım.** Marka bu projede bir süs değil; renk, yazı tipi, hareket, metin ve kod kararlarının her birini otelin "sakin, malzemeli, güvenilir" ifadesine göre sınadım. Bu ifadeyi taşımayan bir öğe siteye girmedi.
 
 ---
 
@@ -78,7 +80,7 @@ Otelin dört sözü: **konfor · güven · huzur · özen.** Beşincisi: her gel
 
 ### Marka ifadesi
 
-**Sakin, malzemeli, güvenilir.** Otelin kendini anlatış biçimi bu üç sıfatta toplanıyor. Her biri hem otelin dilinde hem sitenin davranışında somut bir kurala dönüşüyor:
+**Sakin, malzemeli, güvenilir.** Otelin kendini anlatış biçimi bu üç sıfatta toplanıyor. Her birini hem metinde hem sitenin davranışında somut bir kurala çevirdim:
 
 | Sıfat | Otelin dilinde | Sitenin davranışında |
 |---|---|---|
@@ -111,7 +113,7 @@ Ana sayfa H1'i tek satır, alt başlıksız:
 > *"Her konaklamanızda anlatmaya değer bir İstanbul."*
 > EN: *"Every stay, an Istanbul worth telling."*
 
-İki sözcük yuvası **aynı anda** değişiyor; biri yukarı çıkarken öteki aşağı iniyor. 9 × 10 − 1 = **89 Türkçe**, 9 × 9 − 1 = **80 İngilizce** varyant var ve hepsi eşit olasılıklı. Seçim "karıştırılmış torba" ile yapılıyor: her tur her geçerli çift tam bir kez gösteriliyor. Gerçek ilk sözcükler HTML'de duruyor; hareket azaltmada ve JavaScript yokken sabit kalıyor (`src/motion/rotator.ts`).
+İki sözcük yuvasını **aynı anda** değiştiriyorum; biri yukarı çıkarken öteki aşağı iniyor. 9 × 10 − 1 = **89 Türkçe**, 9 × 9 − 1 = **80 İngilizce** varyant var ve hepsi eşit olasılıklı. Seçimi "karıştırılmış torba" ile yapıyorum: her turda her geçerli çift tam bir kez görünüyor. Gerçek ilk sözcükler HTML'de duruyor; hareket azaltmada ve JavaScript yokken sabit kalıyor (`src/motion/rotator.ts`).
 
 ---
 
@@ -131,7 +133,7 @@ Tema adı **"Konak"**: kireç taşı, kâğıt, mermer yeşili ve mürekkep. Ote
 
 ## 4. Tasarım sistemi
 
-**Tek doğruluk kaynağı:** [`frontend/src/styles/tokens.css`](frontend/src/styles/tokens.css). Çelişkide token dosyası geçerli; bileşenler yalnızca `var(--…)` kullanıyor ve `check-design` kapısı bunu derlemede denetliyor.
+**Tek doğruluk kaynağı:** [`frontend/src/styles/tokens.css`](frontend/src/styles/tokens.css). Çelişkide token dosyası geçerli. Bileşenlerde yalnızca `var(--…)` kullanıyorum; `check-design` kapısı bunu her derlemede denetliyor.
 
 ### Renk: 60 / 30 / 10
 
@@ -228,7 +230,7 @@ Yükseklik tonal yüzey + ince çizgiyle kuruluyor; gölge yalnızca hover'da ve
 | Koruma | `prefers-reduced-motion`, `saveData`, zayıf ağ; klipler ve WebGL ayrıca kapanır |
 | Performans | Yalnızca `transform`, `opacity`, `translate`, `scale` canlandırılır; CLS bütçesi ≤ 0.05 |
 
-**Yeni efekt eklerken:** token kullan · hover'ı `hover: hover` içine al · reduced-motion altında kapat · yalnızca transform/opacity · `npm run build` kapılarını geçir · 375 ve 1280 px'te bak.
+**Yeni bir efekt eklerken izlediğim sıra:** token kullan · hover'ı `hover: hover` içine al · reduced-motion altında kapat · yalnızca transform/opacity · `npm run build` kapılarını geçir · 375 ve 1280 px'te bak.
 
 ---
 
@@ -280,19 +282,27 @@ Her sayfada atlama bağlantısı, `header` + `nav[aria-label]`, tek `main`, `foo
 ## 7. Mimari
 
 ```
-Ziyaretçi ──► statik HTML (hosting/CDN)             JavaScript kapalıyken de tam içerik
-              └─► /api/*  (PHP)                      talep, müsaitlik, sağlık, yönlendirme
-Editör ─────► /admin (PHP panel, 2FA)                içerik, oda, blog, medya, talepler, mesajlar
-Geliştirici ─► npm run paket: içeriği çek ► derle ► kapılar ► FTP paketi ► sunucuya yükle
+Ziyaretçi ──► statik HTML (public_html)               JavaScript kapalıyken de tam içerik
+              └─► /api/*  (PHP, _app/index.php)        talep, müsaitlik, sağlık, yönlendirme
+Editör ─────► /admin (PHP panel, 2FA)                  içerik, oda, blog, medya, talepler, mesajlar
+cPanel cron ► cron/daily.php · cron/channels.php       yedek, temizlik, HMS iletimi (kısa işler)
+Geliştirici ► npm run paket: içeriği çek ► derle ► kapılar ► tek zip ► cPanel'e yükle
+```
+
+Sunucuda PHP kaynak kodu web kökünün dışında duruyor. `public_html` içinde yalnızca derlenmiş site, `.htaccess` ve kaynak koda yönlenen tek satırlık bir ön denetleyici var:
+
+```
+~/public_html/   statik site, .htaccess, .user.ini, _app/index.php
+~/tbh-backend/   panel ve API, .env (600), storage/  ← web kökü dışında
+~/tbh-backups/   günlük veritabanı ve fotoğraf yedekleri
 ```
 
 ### Depo düzeni
 
 ```
-frontend/   Astro sitesi (pages, templates, components, islands, styles, motion, i18n, data, lib)
-backend/    Panel ve API: src/, templates/, migrations/ (21), bin/, cron/, tests/
-ops/        .htaccess şablonu, yayın paketi, önizleme uyarlayıcı, Docker, Lighthouse
-legacy/     Eski WordPress sitesinin arşivi (301 haritası için)
+frontend/   Astro sitesi: pages, templates, components, islands, styles, motion, i18n, data, lib, scripts
+backend/    Panel ve API: src/, templates/, migrations/ (23), bin/, cron/, tests/
+ops/        .htaccess şablonu, yayın paketi, önizleme uyarlayıcı, yerel Docker, Lighthouse bütçesi
 ```
 
 ### Ön yüz katmanları
@@ -306,14 +316,14 @@ legacy/     Eski WordPress sitesinin arşivi (301 haritası için)
 | Stil | `src/styles/` | `@layer reset, tokens, base, layout, components, utilities`; `!important` yok |
 | Hareket | `src/motion/` | CSS yetiyorsa JS yok; `rotator`, `worldmap`, `city-transition`, `hero-clips` |
 | Metin | `src/i18n/ui.ts` | Arayüz sözlüğü; eksik anahtar EN'e düşer |
-| Veri | `src/data/` | `seed/` kaynak, `generated/` panelden çekilen içerik (git'e girmez) |
+| Veri | `src/data/` | `seed/` kaynak, `generated/` panelden çekilen içerik (depoya girmez) |
 
 ### Veri akışı
 
-- **Üretim:** yayın paketi içeriği panelden (`/api/export`) çekip siteyi derliyor.
-- **Geliştirme:** panel yoksa `frontend/src/data/seed/` (`site.json`, `posts.json`, `posts.en.json`, `media.json`, `policies.json`, `venues.json`).
-- **Round-trip kuralı:** veritabanı dışa aktarımı `seed/site.json` ile aynı yapıda. Alan eklenirse migration ve dışa aktarım aynı değişiklikte güncellenir; uyuşmazlık CI'da düşer.
-- Saat, telefon, mesafe gibi sabit bilgiler şablona gömülmez; `src/lib/data.ts` üzerinden okunur.
+- **Üretim:** Yayın paketi içeriği canlı panelden (`/api/export`) çekip siteyi derliyor.
+- **Geliştirme:** Panel yoksa site `frontend/src/data/seed/` içeriğiyle derleniyor (`site.json`, `posts.json`, `posts.en.json`, `media.json`, `policies.json`, `venues.json`).
+- **Round-trip kuralı:** Veritabanı dışa aktarımı `seed/site.json` ile aynı yapıda. Yeni bir alan eklediğimde migration'ı ve dışa aktarımı aynı değişiklikte güncelliyorum; uyuşmazlık CI'da yakalanıyor.
+- Saat, telefon, mesafe gibi sabit bilgileri şablona gömmüyorum; hepsi `src/lib/data.ts` üzerinden okunuyor.
 
 ### Veritabanı ilişkileri
 
@@ -342,22 +352,24 @@ erDiagram
 
 | Karar | Gerekçe |
 |---|---|
-| Statik çıktı + küçük PHP çalışma zamanı | Hız, güvenlik, düşük bakım |
-| Tek doğruluk kaynağı: panel / seed | Aynı bilgi iki yerde tutulmaz |
-| Token'lı, saf CSS | Performans ve bakım |
+| Statik çıktı + küçük PHP çalışma zamanı | Hız, güvenlik ve düşük bakım; paylaşımlı hostingde sorunsuz çalışıyor |
+| Composer ve framework yok | Sunucuda kurulum adımı yok; bağımlılık güncellemesi gerektirmiyor |
+| Tek doğruluk kaynağı: panel / seed | Aynı bilgi iki yerde tutulmuyor |
+| Token'lı, saf CSS | Performans ve bakım kolaylığı |
 | Tek Preact adası | Yalnızca rezervasyon akışı etkileşimli |
-| HMS birincil, devre kesicili ve önbellekli yedek | HMS arızasında site çalışmaya devam eder |
-| FTP paketiyle yayın | Hosting'de Node ve SSH gerekmiyor; yüklenen şey elimde dosya olarak duruyor |
-| Kanallara fiyat/stok yazma kapsam dışı | Sertifikalı channel manager gerekir |
+| HMS birincil, devre kesicili ve önbellekli yedek | HMS arızasında site çalışmaya devam ediyor |
+| Worker yerine cron'la tetiklenen kısa işler | Paylaşımlı hostingde kalıcı süreç çalıştırılamıyor |
+| Tek zip paketiyle yayın | Sunucuda Node ve SSH gerekmiyor; yüklenen sürüm elimde dosya olarak duruyor ve geri alınabiliyor |
+| Kanallara fiyat/stok yazma kapsam dışı | Sertifikalı bir channel manager gerektiriyor |
 | Ücretli reklam yok | Organik görünürlük ve doğrudan rezervasyon |
-| "Kısaca" kutusu yalnızca blogda | Sayfalarda tekrar yaratıyordu |
+| "Kısaca" kutusu yalnızca blogda | Diğer sayfalarda tekrar yaratıyordu |
 | Oda ölçüleri otelden (2026-11-30) | Eski 14/18/22 m² değerleri geçersiz |
 
 ---
 
 ## 8. Rezervasyon ve entegrasyonlar
 
-`GET /api/availability?checkin&checkout&adults&children&lang&room&promo` sonuçları 7 oda kategorisine eşliyor. **Müsaitlik hiçbir koşulda tahmin edilmez.**
+`GET /api/availability?checkin&checkout&adults&children&lang&room&promo` sonuçları 7 oda kategorisine eşliyor. Tasarladığım akışın tek değişmez kuralı: **müsaitlik hiçbir koşulda tahmin edilmez.**
 
 | Durum | Site ne yapar |
 |---|---|
@@ -368,6 +380,7 @@ erDiagram
 
 - **Devre kesici:** 3 ardışık hata → 60 sn çağrı yok → yeniden deneme. ARI önbelleği en çok 12 saat.
 - **Rezervasyon akışı:** form talebi kaydeder ve HMS'ye `pending` gönderir (HMS'de mor); resepsiyon misafiri arayıp doğrular; kabulde yeşil, rette silinir. HMS kararı `POST /api/hms-webhook` (HMAC-SHA256 imzalı) ile dönüyor. Gönderilemeyen talep artan aralıkla yaklaşık bir gün deneniyor; **e-posta hatası talebi kaybettirmez.**
+- **Arka plan işleri:** HMS iletimi ve senkron kuyruğu kalıcı bir süreçte değil, cPanel cron'unun birkaç dakikada bir tetiklediği kısa işlerde çalışıyor; dosya kilidi aynı anda tek kopyaya izin veriyor.
 - **Yedek kanallar:** Booking.com ve Expedia yalnızca okuma ve yönlendirme.
 - **Ölçüm:** GTM + Consent Mode (reddedilirse analitik ve reklam etiketleri tetiklenmez); GA4 olayları `click_call`, `click_whatsapp`, `booking_search`, `begin_booking`, `generate_lead`… Search Console günlük senkron, IndexNow sınıfı hazır.
 
@@ -377,7 +390,7 @@ Durum: **HMS API belgesi bekleniyor**; o zamana kadar talep modu çalışıyor (
 
 ## 9. Yönetim paneli
 
-`/admin`, `backend/public/index.php` tek giriş noktasından çalışıyor. Giriş + zorunlu TOTP.
+Paneli otel ekibinin teknik bilgi gerektirmeden kullanabileceği şekilde kurdum. `/admin`, `backend/public/index.php` tek giriş noktasından çalışıyor; giriş parola ve zorunlu TOTP ile yapılıyor.
 
 | Alan | İçerik |
 |---|---|
@@ -411,37 +424,36 @@ Sitede, blogda, şemada ve `llms.txt`'te yazılan her otel bilgisi otelin doğru
 
 ### Kurumsal konumlandırma
 
-Kurumsal sayfa "kapasite ve konaklama güvencesi" üzerine kurulu: 36 oda + otel ağı ile **100 odaya kadar**, aynı koşul ve kalite, **tek plan, tek muhatap**. Dil sakin ve somut; otel adı, sayısı ve mesafe verilmiyor.
+Kurumsal sayfayı "kapasite ve konaklama güvencesi" üzerine kurdum: 36 oda + otel ağı ile **100 odaya kadar**, aynı koşul ve kalite, **tek plan, tek muhatap**. Dil sakin ve somut; otel adı, sayısı ve mesafe verilmiyor.
 
 ---
 
 ## 11. Medya hattı
 
-- Ham fotoğraflar (8K, ~600 MB) **depoya girmez**; yayın varyantları girer.
-- `npm run media:build`: yön düzeltme, sRGB, EXIF/GPS silme; **480 / 960 / 1600 / 2400 px** genişliklerde **AVIF + WebP + JPEG**.
-- Alt metin 8–16 kelime, konum son ekiyle; anahtar kelime doldurulmaz.
-- Oda kapağı: yatağın açılı göründüğü geniş kadraj. Fotoğraf yoksa tipografik yer tutucu; başka odanın fotoğrafı gösterilmez.
-- Şehir görselleri yalnızca Wikimedia Commons'tan (CC0, kamu malı, CC BY, CC BY-SA); kredi zorunlu ve sitede otomatik listelenir.
+- Ham fotoğrafları (8K, yaklaşık 600 MB) depoya koymuyorum; depoda yalnızca yayın varyantları var.
+- `npm run media:build` yönü düzeltiyor, sRGB'ye çeviriyor, EXIF ve GPS verisini siliyor; **480 / 960 / 1600 / 2400 px** genişliklerde **AVIF, WebP ve JPEG** üretiyor. Otel fotoğraflarına telif ve konum bilgisi XMP olarak yazılıyor; şehir fotoğraflarına yazılmıyor.
+- Alt metinler 8–16 sözcük, konum son ekiyle; anahtar sözcük doldurulmuyor.
+- Oda kapağı yatağın açılı göründüğü geniş kadraj. Fotoğraf yoksa tipografik yer tutucu kullanıyorum; başka bir odanın fotoğrafını göstermiyorum.
+- **Şehir fotoğrafları** yalnızca atıf gerektirmeyen kaynaklardan geliyor: Pexels Lisansı, CC0 ve kamu malı. Bu sayede sitede fotoğrafçı rozeti ve dış kaynak bağlantısı bulunmuyor.
 - Çekim brifi: sıcak ışık (3200–4000 K), yeşil mermer, meşe, kadife; ağır filtre ve HDR yok.
-
 
 ---
 
 ## 12. SEO, GEO ve yapay zekâ görünürlüğü
 
-- **Şema:** `Hotel/LodgingBusiness`, `HotelRoom`, `FAQPage`, `BlogPosting`, `BreadcrumbList`, `speakable`; işaretlenen her bilgi sayfada görünür.
-- **Dil:** karşılıklı hreflang %100; TR ve EN yayında, diğer diller ana dil revizyonu olmadan indekslenmez.
-- **`llms.txt` / `llms-full.txt`:** site verisinden üretilir, elle düzenlenmez.
+- **Şema:** `Hotel/LodgingBusiness`, `HotelRoom`, `FAQPage`, `BlogPosting`, `BreadcrumbList`, `speakable`. Şemada işaretlediğim her bilgi sayfada da görünüyor.
+- **Dil:** Karşılıklı hreflang %100. TR ve EN yayında; diğer diller ana dil revizyonu olmadan indekslenmiyor.
+- **`llms.txt` / `llms-full.txt`:** Site verisinden üretiliyor, elle düzenlenmiyor.
 - **Kurallar:** `seo_title` 50–60, `description` 140–160 karakter; her yazıda en az 3 iç bağlantı.
-- **"Kapı sayfası" açılmaz:** her bölge × ihtiyaç için ayrı sayfa yok; birleşimler `llms-full.txt` ve hedef soru listesinde.
-- **Dürüstlük:** yapay zekâ yanıtlarında sıralama garantisi verilemez; asıl etki Google İşletme Profili, Bing Places ve kanal tutarlılığı gibi site dışı işlerde.
-
+- **Dış bağlantılar:** Harita, WhatsApp ve yazı içi dış bağlantılar `nofollow` ile işaretli; sayfa değeri sitede kalıyor.
+- **Kapı sayfası açmıyorum:** Her bölge × ihtiyaç birleşimi için ayrı sayfa yok; bu birleşimler `llms-full.txt` dosyasında ve hedef soru listesinde.
+- **Dürüstlük:** Yapay zekâ yanıtlarında sıralama garantisi verilemez. Asıl etki Google İşletme Profili, Bing Places ve kanal tutarlılığı gibi site dışı işlerden geliyor.
 
 ---
 
 ## 13. Kalite kapıları
 
-`npm run build` derlemeden sonra şu kapıları sırayla koşar; biri düşerse derleme başarısızdır.
+`npm run build` derlemeden sonra aşağıdaki kapıları sırayla çalıştırıyor; biri düşerse derleme başarısız sayılıyor ve yayın paketi oluşmuyor.
 
 | Kapı | Denetlediği |
 |---|---|
@@ -452,7 +464,7 @@ Kurumsal sayfa "kapasite ve konaklama güvencesi" üzerine kurulu: 36 oda + otel
 | `check-hreflang` | Dil alternatifleri karşılıklı |
 | `check-llms` | `llms.txt` dosyaları geçerli |
 
-CI ayrıca iç bağlantıları ve Lighthouse bütçesini denetliyor: erişilebilirlik, en iyi uygulamalar, SEO ≥ 0.95 ve CLS ≤ 0.05 hata; performans, LCP, TBT şimdilik uyarı. Backend için `backend/tests/` (birim, şema, veritabanı).
+CI bunlara ek olarak iç bağlantıları ve Lighthouse bütçesini denetliyor: erişilebilirlik, en iyi uygulamalar ve SEO ≥ 0.95, CLS ≤ 0.05 hata; performans, LCP ve TBT şimdilik uyarı. Backend testleri (`backend/tests/`) hem MySQL 8.4 hem MariaDB 10.11 üzerinde çalışıyor; canlı sunucu büyük olasılıkla MariaDB kullanacağı için migration'ları ikisinde de sınıyorum.
 
 ---
 
@@ -460,46 +472,58 @@ CI ayrıca iç bağlantıları ve Lighthouse bütçesini denetliyor: erişilebil
 
 | Katman | Davranış |
 |---|---|
-| Giriş | İnsan doğrulaması (kendi ürettiğim kod + tuzak alan), IP başına hız sınırı, 5 hatalı parolada 15 dk kilit |
+| Giriş | Kendi ürettiğim görsel kod ve tuzak alanla insan doğrulaması, IP başına hız sınırı, 5 hatalı parolada 15 dakika kilit |
 | Parola | argon2id, en az 12 karakter |
-| İkinci adım | Zorunlu TOTP, kod tek kullanımlık |
-| Oturum | `HttpOnly`, `Secure`, `SameSite=Strict`; 15 dk boşta, 8 saat mutlak |
-| Veri | Her POST'ta CSRF; gizli alanlar AES-256-GCM; ham IP saklanmaz; 2 yıldan eski talepler anonimleşir |
-| Sunucu | Backend web kökü **dışında**, `.env` izni 600, FTPS, HSTS ve güvenlik başlıkları |
-| Denetim | Haftalık `security-audit.php`, işlem geçmişi, günlük yedek (geri yükleme denenir) |
+| İkinci adım | Zorunlu TOTP; kod tek kullanımlık |
+| Oturum | `HttpOnly`, `Secure`, `SameSite=Strict`; 15 dakika boşta, 8 saat mutlak ömür |
+| Veri | Her POST'ta CSRF; gizli alanlar AES-256-GCM ile şifreli; ham IP saklanmıyor; 2 yıldan eski talepler anonimleşiyor |
+| Sunucu | Kaynak kod ve `.env` web kökü **dışında**, `.env` izni 600; HSTS, CSP ve güvenlik başlıkları `.htaccess` ile |
+| Kurulum | İlk kurulum ekranı yalnızca hiç kullanıcı yokken ve 128 bit rastgele kurulum anahtarıyla açılıyor |
+| Denetim | Haftalık `security-audit.php`, işlem geçmişi, günlük yedek; geri yüklemeyi ayrı bir veritabanında deniyorum |
 
-Güvenlik açığı bildirimi: [SECURITY.md](SECURITY.md). Yasal metinler (KVKK, çerez, koşullar) hukukçu onayı bekleyen taslaklardır ve depoya dahil değildir.
+Güvenlik açığı bildirimi: [SECURITY.md](SECURITY.md). Yasal metinler (KVKK, çerez, koşullar) hukukçu onayı bekleyen taslaklar olduğu için depoda yer almıyor.
 
 ---
 
 ## 15. Yayın ve işletim
 
-Canlıya **FTP paketiyle** çıkıyorum; panel siteyi derlemiyor. GitHub yalnızca kod, denetim (`ci.yml`) ve herkese açık önizleme (`pages.yml`) için.
+Site cPanel'li paylaşımlı bir hostingde çalışıyor. Paylaşımlı hostingde Node, Docker ve kalıcı süreç olmadığı için mimariyi bu sınırlara göre kurdum. Paketi kendi bilgisayarımda hazırlıyorum; sunucuya yalnızca tek bir zip dosyası gidiyor. Panel siteyi derlemiyor. GitHub kodu, denetimi (`ci.yml`) ve herkese açık önizlemeyi (`pages.yml`) barındırıyor.
 
-| Komut (`frontend/` içinde) | Üretir |
+| Komut (`frontend/` içinde) | Ürettiği |
 |---|---|
-| `npm run paket` | Canlı güncelleme: `public_html/` + `tbh-backend/` |
-| `npm run paket -- --ilk-kurulum` | Ek olarak rastgele sırlı `.env`, `veritabani.sql`, yüklenen fotoğraflar |
-| `npm run paket -- --yerel` | Yerel panel içeriğiyle paket |
+| `npm run paket` | Canlı güncelleme: `public_html/` ve `tbh-backend/` |
+| `npm run paket -- --ilk-kurulum` | Ek olarak rastgele sırlı `.env`, `.user.ini` ve yazılabilir klasörler; Docker açıksa `veritabani.sql` ve yüklenen fotoğraflar |
+| `npm run paket -- --yerel` | Canlı güncellemeyi yerel panel içeriğiyle hazırlar |
 | `npm run paket -- --onizleme` | Deneme alan adı için `noindex` statik site |
 
-Paket derleme ve kalite kapılarından geçmezse oluşmaz. Geri alma: bir önceki `release/*.zip` paketini yeniden yüklemek. Gereksinim: PHP 8.2+, MySQL 8 / MariaDB 10.6+, `mod_rewrite`, cron; **SSH gerekmez.**
+Ortamın gerektirdiği uyarlamalar:
+
+| Konu | Çözüm |
+|---|---|
+| Veritabanı kurulumu | Tarayıcıdaki korumalı `/admin/kurulum` ekranı tabloları kuruyor, içerik boşsa başlangıç içeriğini yüklüyor ve ilk yöneticiyi oluşturuyor. İstenirse phpMyAdmin'e aktarılacak bir SQL dökümü de pakette geliyor |
+| Arka plan işleri | Kalıcı worker yok; cPanel cron'u kısa işleri tetikliyor (`daily.php`, `channels.php`) |
+| Yedek | Önce `mysqldump` deneniyor; hosting `exec()` işlevini kapattıysa döküm PHP ile alınıyor |
+| PHP sürümü | `.env.paket` içindeki `PHP_HANDLER`, her pakette `.htaccess` dosyasına cPanel'in kendi sürüm bloğu olarak yazılıyor |
+| Adlandırma | cPanel'in `kullanıcı_` önekli veritabanı ve kullanıcı adları `.env` içinde tam adıyla tanımlanıyor |
+| Güncelleme | Paket sunucudaki `.env`, `storage/`, `.user.ini` ve yedeklere dokunmuyor; bekleyen migration'lar panelden tek düğmeyle uygulanıyor |
+
+Paket derleme ve kalite kapılarından geçmezse oluşmuyor. Geri almak için bir önceki `release/*.zip` paketini yeniden yüklüyorum. Gereksinimler: PHP 8.2+, MySQL 8 ya da MariaDB 10.6+, `mod_rewrite`, `mod_headers` ve cron. Adım adım kurulum rehberini (`docs/cpanel-kurulum.md`) depo dışında, iç belgelerle birlikte tutuyorum.
 
 ---
 
 ## 16. Geliştirme ortamı
 
-Ön yüz için yalnızca Node 22+ yeterli; içerik `seed/` içinde.
+Ön yüz için Node 22 ve üzeri yeterli; içerik `seed/` klasöründe hazır.
 
 ```bash
 cd frontend
 npm ci
 npm run dev      # http://localhost:4321
 npm run build    # derleme + kalite kapıları
-npm run paket    # FTP ile yüklenecek yayın paketi
+npm run paket    # cPanel'e yüklenecek yayın paketi
 ```
 
-Panel ve veritabanıyla birlikte (Docker Desktop gerekir):
+Panel ve veritabanıyla birlikte çalışmak için Docker Desktop kullanıyorum. Docker yalnızca yerel geliştirme içindir; canlı ortama taşınmıyor.
 
 ```bash
 npm run yerel    # site :4321, panel :4321/admin, phpMyAdmin :8081, mailpit :8025
@@ -508,8 +532,8 @@ npm run yerel    # site :4321, panel :4321/admin, phpMyAdmin :8081, mailpit :802
 | Komut | Ne yapar |
 |---|---|
 | `npm run build:only` | Kapılar olmadan derler |
-| `npm run fetch:content` | İçeriği panelden çeker; ayar yoksa seed |
-| `npm run map:build` | Konum haritasını OpenStreetMap'ten üretir |
+| `npm run fetch:content` | İçeriği panelden çeker; ayar yoksa seed kullanılır |
+| `npm run map:build` | Konum haritasını OpenStreetMap verisinden üretir |
 | `npm run media:build` | Görsel varyantlarını üretir |
 | `npm run world:build` | Dünya haritası şekillerini üretir |
 
@@ -519,51 +543,52 @@ php backend/tests/schema.php    # veritabanı gerektirir
 php backend/tests/db.php        # veritabanı gerektirir
 ```
 
-**Çalışma düzeni:** `main` her zaman derlenebilir kalıyor; küçük değişiklikler doğrudan, riskliler kısa ömürlü dalda (`feature/…`, `fix/…`, `docs/…` dal adları). `dist/`, `release/`, `src/data/generated/` ve sırlar commit edilmez. Commit ve sürüm kuralları bir sonraki bölümde, katkı kuralları [CONTRIBUTING.md](CONTRIBUTING.md) içinde.
+**Çalışma düzeni:** `main` her zaman derlenebilir kalıyor. Küçük değişiklikleri doğrudan, riskli olanları kısa ömürlü dallarda (`feature/…`, `fix/…`, `docs/…`) yapıyorum. `dist/`, `release/`, `src/data/generated/` ve sırlar commit edilmiyor. Katkı kuralları [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında.
 
-**Gönderim öncesi:** build geçiyor · yeni renk/boşluk/yarıçap/gölge yalnızca `tokens.css`'te · yeni metin TR ve EN birlikte · 375 / 768 / 1280 px'te iki dilde bakıldı, JavaScript kapalıyken içerik görünüyor · metin olgu kaynağıyla uyumlu · yeni görselin `credit` alanı dolu.
-
----
+**Göndermeden önce:** build geçiyor · yeni renk, boşluk, yarıçap ve gölge yalnızca `tokens.css` içinde · yeni metin TR ve EN birlikte · 375 / 768 / 1280 px'te iki dilde kontrol edildi ve JavaScript kapalıyken içerik görünüyor · metin olgu kaynağıyla uyumlu · yeni şehir fotoğrafı atıf gerektirmeyen bir lisansla geliyor.
 
 ### Commit ve sürüm standardı
 
-Commit'ler [Conventional Commits 1.0](https://www.conventionalcommits.org/tr/v1.0.0/) biçimindedir:
+Commit'leri [Conventional Commits 1.0](https://www.conventionalcommits.org/tr/v1.0.0/) biçiminde, Türkçe yazıyorum:
 
 ```
-<tür>(<kapsam>): <ne değişti>      başlık en çok 72 karakter, cümle sonunda nokta yok
+<tür>(<kapsam>): <ne değişti>      başlık en çok 72 karakter, sonunda nokta yok
 
-<neden ve ayrıntı>                  gövde: bir satır boş bırakılır, satırlar ~72 karakter
+<neden ve ayrıntı>                  gövde: bir boş satırdan sonra, satırlar ~72 karakter
 ```
 
 | | |
 |---|---|
 | Türler | `feat` · `fix` · `docs` · `style` · `refactor` · `perf` · `test` · `build` · `ci` · `chore` · `revert` |
-| Kapsamlar | `frontend` · `backend` · `content` · `media` · `ci` (gerekmiyorsa yazılmaz) |
-| Başlık | Tek mantıksal değişikliği anlatır; çok parçalı açıklama gövdeye madde madde yazılır |
+| Kapsamlar | `frontend` · `backend` · `content` · `media` · `ops` · `ci` (gerekmiyorsa yazılmaz) |
+| Başlık | Tek mantıksal değişikliği anlatır; çok parçalı açıklama gövdede madde madde yazılır |
 | Geri alma | `Revert "<özgün başlık>"` ve gövdede `This reverts commit <hash>.` |
 | Yazar | GitHub noreply adresi |
 
-**Sürümler** [Semantic Versioning](https://semver.org/lang/tr/) ile etiketlenir (`vMAJOR.MINOR.PATCH`): `fix` → PATCH, `feat` → MINOR, uyumsuz değişiklik → MAJOR. Herkese açık önizleme (GitHub Pages) her push'ta değil, yalnızca `v*` etiketi atıldığında ya da elle başlatıldığında yayınlanır; böylece Deployments listesinde her sürüm tek satırdır. Canlı yayın bundan bağımsız, FTP paketiyle yapılır.
+**Sürümleri** [Semantic Versioning](https://semver.org/lang/tr/) ile etiketliyorum (`vMAJOR.MINOR.PATCH`): `fix` → PATCH, `feat` → MINOR, uyumsuz değişiklik → MAJOR. Herkese açık önizleme (GitHub Pages) her push'ta değil, yalnızca `v*` etiketiyle ya da elle başlatıldığında yayınlanıyor; böylece Deployments listesinde her sürüm tek satır oluyor. Canlı yayın bundan bağımsız olarak yayın paketiyle yapılıyor.
+
+---
 
 ## 17. Durum ve yol haritası
 
-**12 aylık hedefler:** göçten 30 gün sonra organik tıklama önceki 28 günün ≥ %95'i · "Şişli otel", "Mecidiyeköy otel" sorgularında ilk 3 · yapay zekâ aramalarında anılma oranı ≥ %40 · yabancı dil sayfalarından organik oturum ≥ %35 · doğrudan rezervasyon ve talep payında +%30 · tüm şablonlarda Core Web Vitals "İyi", Lighthouse ≥ 95, WCAG 2.2 AA.
+**12 aylık hedefler:** göçten 30 gün sonra organik tıklamanın önceki 28 günün en az %95'i olması · "Şişli otel" ve "Mecidiyeköy otel" sorgularında ilk 3 · yapay zekâ aramalarında anılma oranının en az %40 olması · yabancı dil sayfalarından gelen organik oturumların en az %35 olması · doğrudan rezervasyon ve talep payında %30 artış · tüm şablonlarda Core Web Vitals "İyi", Lighthouse ≥ 95, WCAG 2.2 AA.
 
 | Başlık | Durum |
 |---|---|
 | Eski siteden geçiş, marka ve tasarım sistemi, ön yüz, panel ve API, SEO/GEO | Tamam |
-| Blog içeriği (68 TR + 68 EN) | Süren, aylık döngü |
+| cPanel paylaşımlı hosting uyarlaması (kurulum ekranı, cron işleri, yedek, tek zip paketi) | Tamam |
+| Blog içeriği (68 TR + 68 EN) | Sürüyor, aylık döngü |
 | Rezervasyon ve HMS | HMS API belgesi bekleniyor; talep modu çalışıyor |
 | Kalite ve lansman | Otel doğrulamaları bekleniyor |
-| Diller (de, ru, ar) | Planlı; ana dil revizyonu olmadan indekslenmez |
+| Diller (de, ru, ar) | Planlı; ana dil revizyonu olmadan indekslenmeyecek |
 
-**Açık işler:** yürüme sürelerinin otelle doğrulanması · Single, Twin, King, Triple ve restoran için yeni fotoğraf çekimi · ana sayfa mobil LCP'si (simüle yavaş ağda ~3.5–3.8 sn, hedef ≤ 2.5 sn) · logonun SVG sürümü · canlıya geçiş (hosting, DNS, e-posta bilgileri).
+**Açık işler:** yürüme sürelerinin otelle doğrulanması · Single, Twin, King, Triple ve restoran için yeni fotoğraf çekimi · ana sayfanın mobil LCP'si (simüle yavaş ağda yaklaşık 3.5–3.8 sn, hedef ≤ 2.5 sn) · logonun SVG sürümü · canlıya geçiş (hosting, DNS ve e-posta bilgileri).
 
 ---
 
 ## 18. Lisans
 
-Kaynak kodu ve marka varlıkları (logo, fotoğraf, metin) The Bold Hotel Şişli'ye aittir; depo yalnızca inceleme ve önizleme amacıyla görünür. Ayrıntı: [LICENSE](LICENSE). Harita verisi © OpenStreetMap katkıda bulunanlar (ODbL); şehir fotoğraflarının kendi açık lisansları sitede gösterilir.
+Kaynak kodu ve marka varlıkları (logo, fotoğraf, metin) The Bold Hotel Şişli'ye aittir; depo yalnızca inceleme ve önizleme amacıyla görünür. Ayrıntılar: [LICENSE](LICENSE). Harita verisi © OpenStreetMap katkıda bulunanlar (ODbL). Şehir fotoğrafları Pexels Lisansı, CC0 ve kamu malı kapsamında, atıf gerektirmeden kullanılıyor.
 
 <div align="center">
 <sub>The Bold Hotel Şişli · Selahattin Pınar Cd. No:28, Mecidiyeköy, Şişli / İstanbul</sub>
