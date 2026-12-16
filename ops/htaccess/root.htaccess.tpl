@@ -1,5 +1,9 @@
 # ==== The Bold Hotel — public_html/.htaccess (Apache / LiteSpeed) ====
 # Otomatik üretilir: ops/deploy/render-htaccess.mjs. Elle düzenlemeyin; şablon: ops/htaccess/root.htaccess.tpl
+# Her yayın paketi bu dosyayı yeniden yazar. cPanel > MultiPHP Manager'ın eklediği PHP sürüm satırı aşağıdaki
+# blokta paketle birlikte gelir (.env.paket > PHP_HANDLER); boşsa sunucunun varsayılan PHP sürümü kullanılır.
+
+{{PHP_HANDLER}}
 
 Options -Indexes -MultiViews
 DirectoryIndex index.html
@@ -11,14 +15,24 @@ ErrorDocument 410 /410.html
 RewriteEngine On
 
 # --- Kanonik alan adı: HTTPS + www (tek adım, zincirsiz) ---
-RewriteCond %{HTTPS} !=on [OR]
+# cPanel AutoSSL / Let's Encrypt doğrulaması (.well-known) yönlendirilmez.
+# Cloudflare ya da başka bir vekil HTTPS'i önde sonlandırıyorsa X-Forwarded-Proto'ya bakılır (yönlendirme döngüsü olmaz).
+RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteCond %{HTTP_HOST} !^www\. [NC]
-RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+RewriteCond %{HTTP_HOST} ^(.+)$
 RewriteRule ^ https://www.%1%{REQUEST_URI} [R=301,L,NE]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
+# --- /Kanonik alan adı ---
 
 # --- Gizli dosyalar ---
 RewriteRule (^|/)\.(?!well-known/) - [F,L]
-RewriteRule ^(composer\.(json|lock)|\.env.*|.*\.sql(\.gz)?)$ - [F,L]
+RewriteRule ^(composer\.(json|lock)|\.env.*|.*\.sql(\.gz)?|error_log|php\.ini|.*\.(log|bak|zip))$ - [F,L]
+RewriteRule (^|/)error_log$ - [F,L]
+# /_app yalnızca ön denetleyiciyi barındırır
+RewriteRule ^_app/(?!index\.php$) - [F,L]
 
 # --- Panel ve API → PHP ön denetleyici (Authorization başlığını PHP'ye geçir) ---
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

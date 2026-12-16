@@ -1,3 +1,4 @@
+# Yalnızca yerel geliştirme (docker-compose.yml). Canlı ortam cPanel'dir; bu imaj oraya taşınmaz.
 FROM php:8.3-apache
 RUN docker-php-ext-install pdo_mysql \
  && a2enmod rewrite headers expires deflate \

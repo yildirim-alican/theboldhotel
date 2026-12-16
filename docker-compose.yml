@@ -1,4 +1,6 @@
+# YALNIZCA YEREL GELİŞTİRME. Canlı site cPanel paylaşımlı hostingde Docker'sız çalışır (docs/cpanel-kurulum.md).
 # Yerel geliştirme: MySQL 8 + phpMyAdmin + PHP 8.3/Apache (panel ve API) + derlenmiş site.
+# Sunucudaki MariaDB ile uyumu denemek için db imajı mariadb:10.11 yapılabilir (migration'lar ikisinde de çalışır).
 #   Kolay yol: cd frontend && npm run yerel
 #   docker compose up -d
 #   docker compose exec php php bin/migrate.php && docker compose exec php php bin/import-seed.php /seed
