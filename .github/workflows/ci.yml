@@ -25,12 +25,20 @@ jobs:
 
   backend:
     runs-on: ubuntu-latest
+    # Canlı sunucu cPanel paylaşımlı hosting: çoğunlukla MariaDB. Migration ve testler iki veritabanında da çalışmalı.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { db: 'mysql:8.4', health: 'mysqladmin ping -pci' }
+          - { db: 'mariadb:10.11', health: 'mariadb-admin ping -pci' }
+    name: backend (${{ matrix.db }})
     services:
       mysql:
-        image: mysql:8.4
+        image: ${{ matrix.db }}
         env: { MYSQL_DATABASE: theboldhotel, MYSQL_ROOT_PASSWORD: ci }
         ports: ["3306:3306"]
-        options: --health-cmd="mysqladmin ping -pci" --health-interval=5s --health-retries=20
+        options: --health-cmd="${{ matrix.health }}" --health-interval=5s --health-retries=20
     env: { DB_HOST: 127.0.0.1, DB_USER: root, DB_PASS: ci, DB_NAME: theboldhotel }
     steps:
       - uses: actions/checkout@v4
@@ -50,3 +58,6 @@ jobs:
         run: php backend/tests/schema.php
       - name: Kanal yönetimi entegrasyon testleri (DB)
         run: php backend/tests/db.php
+      - name: exec() kapalı paylaşımlı hostingde PHP ile yedek
+        run: |
+          php -d disable_functions=exec -r 'require "backend/src/bootstrap.php"; $r = TBH\Backup::dump("/tmp/yedek.sql.gz"); var_export($r); exit($r["ok"] && $r["method"] === "php" ? 0 : 1);'
