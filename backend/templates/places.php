@@ -14,7 +14,7 @@
     <a class="btn ghost" href="/admin/noktalar" data-close>Vazgeç</a></div>
 </form>
 <?php else: ?>
-<header class="head"><div><h1>Yakın noktalar</h1><p class="muted">Konum sayfasında ve ana sayfada listelenen yerler; yürüme süresine göre sıralanır. 20 dakikadan kısa olanlar ana sayfada görünebilir.</p></div>
+<header class="head"><div><h1>Yakın noktalar</h1><p class="muted">Konum sayfasında ve ana sayfada listelenen yerler; yürüme süresine göre sıralanır. 7 dakikadan kısa olanlar ana sayfada görünebilir.</p></div>
   <span class="row"><input type="search" class="search" placeholder="Nokta ara" aria-label="Nokta ara" data-filter="#places tbody tr"><a class="btn gold" href="?id=" data-modal><?= icon('plus') ?> Yeni nokta</a></span></header>
 <table id="places"><thead><tr><th>Ad</th><th>Tür</th><th>Yürüme</th><th></th></tr></thead><tbody>
 <?php foreach ($list as $p): ?>

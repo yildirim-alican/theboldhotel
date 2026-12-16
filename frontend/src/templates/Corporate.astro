@@ -15,7 +15,7 @@ const tx = pageText('corporate', lang);
 const tr = lang === 'tr';
 const walk = (id: string) => places.find((p) => p.id === id);
 const min = (id: string, fallback: number) => walk(id)?.walk_min ?? fallback;
-const metro = min('metro', 7);
+const metro = min('metro', 4);
 const hospital = walk('florence-nightingale');
 
 const stats = [
@@ -75,18 +75,18 @@ const audiences = [
       : 'A hotel with seven room types in the busy centre of the city, for your groups and individual guests alike.',
     points: tr
       ? [
-          `Metroya yaklaşık ${metro} dk; ${min('cevahir', 15)} dk Cevahir, ${min('trump-avm', 12)} dk Trump AVM, ${min('astoria', 12)} dk Astoria`,
+          `Metroya yaklaşık ${metro} dk; ${min('cevahir', 6)} dk Cevahir, ${min('trump-avm', 5)} dk Trump AVM, ${min('astoria', 5)} dk Astoria`,
           'Single’dan Deluxe Jacuzzi Suit’e 12–34 m² arası yedi oda tipi',
           'Aileler ve arkadaş grupları için yan yana üç ayrı yataklı Triple oda',
-          'Çevredeki vize başvuru merkezlerine yürüyerek yaklaşık 12 dakika',
+          `Çevredeki vize başvuru merkezlerine yürüyerek yaklaşık ${min('astoria-vize', 5)} dakika`,
           'Günlük, haftalık ve uzun süreli konaklama; havalimanı transferi',
           'Fiyat ve müsaitlik bilgisi talebinize göre ekibimizce iletilir',
         ]
       : [
-          `About ${metro} min to the metro; ${min('cevahir', 15)} min to Cevahir, ${min('trump-avm', 12)} min to Trump Mall, ${min('astoria', 12)} min to Astoria`,
+          `About ${metro} min to the metro; ${min('cevahir', 6)} min to Cevahir, ${min('trump-avm', 5)} min to Trump Mall, ${min('astoria', 5)} min to Astoria`,
           'Seven room types from Single to Deluxe Jacuzzi Suite, 12–34 m²',
           'A Triple room with three separate beds side by side for families and friends',
-          'Visa application centres nearby, about 12 minutes on foot',
+          `Visa application centres nearby, about ${min('astoria-vize', 5)} minutes on foot`,
           'Daily, weekly and long stays; airport transfer',
           'Our team shares rates and availability on request',
         ],
@@ -100,7 +100,7 @@ const audiences = [
       : 'Regular stays for your staff and guests, close to the Mecidiyeköy and Şişli business districts.',
     points: tr
       ? [
-          `Trump Towers ve Astoria iş merkezlerine yürüyerek yaklaşık ${min('astoria', 12)} dakika`,
+          `Trump Towers ve Astoria iş merkezlerine yürüyerek yaklaşık ${min('astoria', 5)} dakika`,
           'Tek kişilik odalardan geniş suitlere, ihtiyaca göre oda seçimi',
           'Kısa iş seyahatlerinden uzun görevlere günlük, haftalık ve uzun süreli konaklama',
           'Her odada kablosuz internet, klima, TV ve özel banyo',
@@ -108,7 +108,7 @@ const audiences = [
           '7/24 resepsiyon ve havalimanı transferi',
         ]
       : [
-          `Trump Towers and Astoria business centres about ${min('astoria', 12)} minutes on foot`,
+          `Trump Towers and Astoria business centres about ${min('astoria', 5)} minutes on foot`,
           'Room choice to suit the need, from single rooms to spacious suites',
           'Daily, weekly and long stays for short business trips and longer assignments',
           'Wireless internet, air conditioning, TV and a private bathroom in every room',
