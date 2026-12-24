@@ -228,7 +228,7 @@ NE KURULUYOR?
     /admin/        yönetim paneli
     /api/          formların kaydedildiği uç noktalar
   Rezervasyon: misafir formu doldurur, WhatsApp mesajı hazır açılır. Talep yalnızca WhatsApp'a gelir; panele KAYDEDİLMEZ, e-posta GÖNDERİLMEZ.
-  Diğer konular (iletişim, kurumsal, sağlık turizmi, acenta): SMTP ile e-postaya gider ve panele kaydolur.
+  Diğer konular (iletişim, kurumsal, sağlık turizmi, acenta): SMTP ile doğrudan e-postaya gider; sitede ve veritabanında SAKLANMAZ.
 
 GEREKENLER
   cPanel ve FTP erişimi, PHP 8.2+ (önerilen 8.3; pdo_mysql, mbstring, openssl, curl), MySQL 8 ya da MariaDB 10.6+, Apache ya da LiteSpeed.
@@ -269,8 +269,8 @@ Formlar sistemin kendi parçasıdır; eklenti ya da dış form hizmeti kurulmaz.
 
   KONU                                    SAYFA                          NASIL ULAŞIR               PANELDE
   Rezervasyon                             her sayfadaki Rezervasyon      yalnızca WhatsApp          kaydedilmez
-  İletişim                                /tr/iletisim/ /en/contact/     e-posta (SMTP)             Mesajlar
-  Kurumsal, sağlık turizmi, acenta        /tr/kurumsal/ /en/corporate/  e-posta (SMTP)             Mesajlar
+  İletişim                                /tr/iletisim/ /en/contact/     e-posta (SMTP)             kaydedilmez
+  Kurumsal, sağlık turizmi, acenta        /tr/kurumsal/ /en/corporate/   e-posta (SMTP)             kaydedilmez
 
   1) WhatsApp (rezervasyon)
      Numara: Panel > Ayarlar > Otel bilgileri > WhatsApp numarası (şu an +905421743434).
@@ -284,6 +284,8 @@ Formlar sistemin kendi parçasıdır; eklenti ya da dış form hizmeti kurulmaz.
        SMTP_PASS=            <-- posta kutusunun mevcut parolası; YAZILMASI GEREKEN TEK ALAN
        MAIL_FROM=info@theboldhotel.com       (SMTP_USER ile aynı kutu olmalı)
        LEAD_NOTIFY_TO=info@theboldhotel.com  (iletilerin geleceği adres)
+     ÖNEMLİ: tek kopya e-postadır. SMTP çalışmazsa ziyaretçi hata mesajı görür ve WhatsApp ya da telefona yönlenir; siteyi SMTP'yi denemeden açmayın.
+     Ek kütüphane (PHPMailer vb.) gerekmez; SMTP gönderimi sistemin içindedir.
      Gelen iletide "Yanıtla" doğrudan formu dolduran kişiye gider. Kutunun parolası değişirse SMTP_PASS da güncellenir.
   [ ] cPanel > Email Accounts: info@theboldhotel.com kutusunu doğrulayın. Parolayı bilmiyorsanız kutunun sahibine sorun; sıfırlarsanız kutuyu kullanan telefon ve bilgisayarlarda da değiştirmek gerekir.
   [ ] cPanel > Email Deliverability: SPF ve DKIM satırları "Valid" olmalı; değilse Repair deyin (iletiler spam'e düşmesin).
@@ -297,7 +299,7 @@ const after = `
 D. ZAMANLANMIŞ GÖREVLER (CRON) — elle eklenir
 Yer: cPanel > Cron Jobs > Add New Cron Job. Zaman alanlarını ve komutu ayrı ayrı girin. Saatler sunucu saatidir.
 
-[ ] 1. Günlük bakım (ZORUNLU): veritabanı yedeği (30 gün saklanır), 2 yıldan eski taleplerin KVKK gereği anonimleştirilmesi, günlük kayıtlarının temizliği.
+[ ] 1. Günlük bakım (ZORUNLU): veritabanı yedeği (30 gün saklanır), geçici ve eski günlük kayıtlarının temizliği.
        Dakika 15 | Saat 4 | Gün * | Ay * | Haftanın günü *
        ${phpBin} $HOME/tbh-backend/cron/daily.php >> $HOME/tbh-backend/storage/cron.log 2>&1
 [ ] 2. Haftalık güvenlik denetimi (ÖNERİLİR): bulguları SECURITY_ALERT_TO adresine e-postayla gönderir.
@@ -325,7 +327,7 @@ F. ÇALIŞIYOR MU? SON KONTROL
 [ ] /tr/ ve /en/ açılıyor, dil değiştirme çalışıyor
 [ ] /api/health adresinde "ok": true yazıyor (false ise .env içindeki DB_ bilgileri yanlıştır)
 [ ] Panel > Ayarlar > Bağlantılar > "Deneme iletisi gönder": ileti geldi (spam klasörüne de bakın)
-[ ] /tr/iletisim/ ve /tr/kurumsal/ formlarından birer deneme: hem e-postaya hem panelde Mesajlar ekranına düştü
+[ ] /tr/iletisim/ ve /tr/kurumsal/ formlarından birer deneme: ileti e-postaya düştü (panele kaydolmaz)
 [ ] Rezervasyon denemesi: bir oda sayfasından tarih seçildi, WhatsApp mesajı o oda, bilgiler ve site adresiyle hazır açıldı (panele kaydolmaz, e-posta gelmez; doğrusu budur)
 [ ] Ertesi gün: panelde Genel bakış > Site sağlığı bölümünde "Günlük cron" ve "Veri yedeği" satırları sorunsuz
 [ ] Google Search Console > Site haritaları: https://www.theboldhotel.com/sitemap-index.xml

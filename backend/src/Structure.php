@@ -15,7 +15,7 @@ final class Structure
         'contact' => [[null, 'Sayfa başlığı ve tanıtım', 'Bu ekrandaki metinler', null], ['channels', 'İletişim kartları', 'Telefon, e-posta, WhatsApp', '/admin/ayarlar'], [null, 'İletişim formu', 'Gelen mesajlar Mesajlar’a düşer', '/admin/mesajlar'], ['map', 'Formun yanındaki harita', 'Adres', '/admin/ayarlar'], ['faq', 'Sık sorulan sorular', 'Bu sayfaya bağlı sorular', '/admin/sss']],
         'gallery' => [[null, 'Sayfa başlığı ve tanıtım', 'Bu ekrandaki metinler', null], [null, 'Fotoğraf grupları', 'Görseller', '/admin/medya'], ['faq', 'Sık sorulan sorular', 'Bu sayfaya bağlı sorular', '/admin/sss']],
         'blog' => [[null, 'Sayfa başlığı ve tanıtım', 'Bu ekrandaki metinler', null], [null, 'Yazı kartları', 'Yayındaki yazılar', '/admin/blog'], ['kind', 'Kartta tür etiketi', 'Rehber, Kampanya, Duyuru', null], ['meta', 'Kartta okuma süresi / tarih', 'Yazıdan hesaplanır', null], ['summary', 'Kartta açıklama', 'Yazının arama açıklaması', '/admin/blog']],
-        'corporate' => [[null, 'Kurumsal içerik ve teklif formu', 'Mesajlar’a düşer', '/admin/mesajlar'], ['faq', 'Sık sorulan sorular', 'Bu sayfaya bağlı sorular', '/admin/sss']],
+        'corporate' => [[null, 'Kurumsal içerik ve teklif formu', 'E-postayla iletilir', '/admin/entegrasyonlar'], ['faq', 'Sık sorulan sorular', 'Bu sayfaya bağlı sorular', '/admin/sss']],
     ];
 
     /** @return list<string> kapalı bölümler ("şablon.bölüm") */

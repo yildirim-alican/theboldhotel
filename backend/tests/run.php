@@ -129,7 +129,9 @@ check('Analytics: değişim yüzdesi', TBH\Analytics::change(150, 100) === 50 &&
 proc_close($srv);
 $log = is_file($rec) ? (string)file_get_contents($rec) : '';
 check('e-posta: SMTP oturumu tamamlanır', $ok && str_contains($log, 'MAIL FROM:<info@theboldhotel.com>') && str_contains($log, 'RCPT TO:<info@theboldhotel.com>') && str_contains($log, 'S: 250 2.0.0 queued'));
-check('e-posta: rezervasyon bildirilmez, diğer konular bildirilir', booking_api() || (!Mailer::notifies('booking_request') && Mailer::notifies('contact') && Mailer::notifies('partner') && Mailer::notifies('medical') && Mailer::notifies('agent')));
+[$cs, $cb] = Mailer::contactBody(['type' => 'partner', 'subtype' => 'agency', 'name' => "Ada\r\nBcc: x@y.z", 'contact' => '+90 500', 'email' => 'a@b.co', 'company' => 'Tur AŞ', 'message' => "İlk satır\nikinci", 'page' => '/tr/kurumsal/', 'lang' => 'tr', 'notice' => '2026-12-25']);
+check('e-posta: form iletisi konu, bilgiler ve mesajla kurulur', str_starts_with($cs, '[The Bold] Acenta') && str_contains($cb, "Ad Soyad: Ada Bcc: x@y.z\n") && str_contains($cb, "Mesaj:\nİlk satır\nikinci") && str_contains($cb, 'sürüm 2026-12-25'));
+check('e-posta: konu satırına başlık eklenemez', !preg_match('/^Bcc:/mi', explode("\r\n\r\n", Mailer::build('i@t.co', 'T', ['i@t.co'], $cs, $cb))[0]));
 check('e-posta: SMTP kimlik doğrulama', str_contains($log, 'C: AUTH LOGIN') && str_contains($log, 'S: 235 ok'));
 @unlink($rec); @unlink($rec . '.ready');
 

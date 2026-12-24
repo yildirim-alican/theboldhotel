@@ -1,4 +1,4 @@
-// Yasal metinler (TR + EN). İçerik sitenin gerçek veri akışını anlatır: iletişim ve kurumsal formlar (/api/lead: panel kaydı ve e-posta),
+// Yasal metinler (TR + EN). İçerik sitenin gerçek veri akışını anlatır: iletişim ve kurumsal formlar (/api/lead: kaydedilmeden e-postayla iletilir),
 // hiçbir yere kaydedilmeden WhatsApp mesajına dönüşen rezervasyon formu, onaya bağlı ölçüm/reklam etiketleri, tıklamayla yüklenen harita.
 // Altyapıda bu akışlardan biri değişirse metin de güncellenir.
 import { settings as S } from '../lib/data';
@@ -46,7 +46,7 @@ ${ul('Verilerinizin işlenip işlenmediğini öğrenme ve bilgi isteme,', 'İşl
 <h2>Yurt dışındaki misafirler</h2>
 <p>Otel Türkiye’de kuruludur ve verileriniz burada Türk hukukuna göre işlenir. Nerede yaşarsanız yaşayın verilerinize erişme, düzeltme, silme, kısıtlama, pazarlama dâhil kullanımına itiraz etme ve rızanızı geri alma taleplerinizi iletebilirsiniz. Size uygulanan emredici veri koruma mevzuatından doğan diğer haklarınız saklıdır.</p>
 <h2>Güvenlik</h2>
-<p>Form verileri şifreli bağlantı (HTTPS) üzerinden iletilir. Yönetim paneline yalnızca yetkili personel, parola korumalı hesaplarla erişir; yapılan işlemler kayıt altına alınır.</p>
+<p>Form verileri şifreli bağlantı (HTTPS) üzerinden iletilir. İletişim ve kurumsal formlara yazdıklarınız sitede saklanmaz; otelin e-posta kutusuna iletilir ve yalnızca yetkili personel tarafından görülür.</p>
 <h2>Üçüncü taraf bağlantıları</h2>
 <p>Rezervasyon formunu tamamladığınızda ad soyad, telefon, e-posta, tarih, kişi sayısı ve oda tipi bilgilerinizle hazır bir WhatsApp mesajı açılır. Mesaj, siz gönderdiğinizde WhatsApp (Meta) üzerinden bize ulaşır. Rezervasyon formuna yazdıklarınız sitede saklanmaz.</p>
 <p>WhatsApp, Instagram, harita uygulamaları ya da rezervasyon kanallarına giden bağlantılara tıkladığınızda ilgili hizmetin kendi gizlilik koşulları geçerlidir. Sayfadaki canlı Google haritası yalnızca “Haritayı göster” düğmesine bastığınızda yüklenir.</p>
@@ -88,7 +88,7 @@ ${ul('To learn whether your data is processed and request information,', 'To lea
 <h2>International guests</h2>
 <p>The hotel is established in Türkiye and your data is processed there under Turkish law. Wherever you live, you may ask us to access, correct, delete or restrict your data, object to its use (including for marketing, at any time) or withdraw a consent. Any further rights given to you by mandatory data protection law that applies to you are unaffected.</p>
 <h2>Security</h2>
-<p>Form data travels over an encrypted connection (HTTPS). Only authorised staff can access the management panel, with password-protected accounts, and actions are logged.</p>
+<p>Form data travels over an encrypted connection (HTTPS). What you enter in the contact and corporate forms is not stored on this site; it is sent to the hotel’s mailbox and seen only by authorised staff.</p>
 <h2>Third-party links</h2>
 <p>When you complete the booking form, a WhatsApp message opens with your name, phone number, email, dates, number of guests and room type. The message reaches us through WhatsApp (Meta) once you send it. What you enter in the booking form is not stored on this site.</p>
 <p>When you follow a link to WhatsApp, Instagram, a map application or a booking channel, that service’s own privacy terms apply. The live Google map on our pages loads only when you press “Show map”.</p>

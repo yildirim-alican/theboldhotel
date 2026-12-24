@@ -14,7 +14,6 @@ $tally = array_count_values(array_column($checks, 'level'));
   <?php if (Auth::can('leads')): ?>
   <?php if (booking_api()): ?><a class="card stat" href="/admin/talepler"><b><?= (int)$stats['leads_new'] ?></b><span>Bekleyen rezervasyon</span></a>
   <a class="card stat" href="/admin/talepler?sekme=kabul"><b><?= (int)$stats['arrivals'] ?></b><span>Yaklaşan giriş · 7 gün</span></a><?php endif ?>
-  <a class="card stat" href="/admin/mesajlar?sekme=okunmamis"><b><?= (int)$stats['msg_new'] ?></b><span>Okunmamış mesaj</span></a>
   <?php endif ?>
   <div class="card stat"><b><?= number_format((int)$stats['clicks'], 0, ',', '.') ?></b><span>Google tıklaması · 28 gün</span></div>
   <div class="card stat"><b><?= number_format((int)$stats['impr'], 0, ',', '.') ?></b><span>Google gösterimi · 28 gün</span></div>
@@ -43,13 +42,13 @@ $tally = array_count_values(array_column($checks, 'level'));
     </section>
   </div>
   <div>
-    <?php if (Auth::can('leads')): ?>
+    <?php if (Auth::can('leads') && booking_api()): ?>
     <section class="card">
       <h2>Gelen kayıtlar · son 14 gün</h2>
       <div class="bars" role="img" aria-label="Son 14 günde <?= array_sum($days) ?> kayıt">
         <?php foreach ($days as $d => $c): ?><i style="height:<?= max(3, (int)round($c / $max * 100)) ?>%" title="<?= date('d.m', strtotime($d)) ?>: <?= $c ?>"></i><?php endforeach ?>
       </div>
-      <p class="muted">Toplam <?= array_sum($days) ?> rezervasyon ve mesaj</p>
+      <p class="muted">Toplam <?= array_sum($days) ?> rezervasyon</p>
     </section>
     <?php endif ?>
     <?php if ($ideas): ?>

@@ -4,21 +4,37 @@ namespace TBH;
 
 /**
  * E-posta altyapısı (Composer yok). İletişim ve kurumsal form iletileri LEAD_NOTIFY_TO adresine gider.
- * Rezervasyon talepleri e-postayla gönderilmez: misafirin WhatsApp mesajıyla gelir ve panele kaydolur (bkz. notifies).
+ * Bu iletiler sitede saklanmaz; tek kopya e-postadır. Rezervasyon e-postayla gönderilmez, misafirin WhatsApp mesajıyla gelir.
  *
  * MAIL_TRANSPORT:
  *   smtp : SMTP sunucusuna doğrudan bağlanır (önerilen; info@theboldhotel.com posta kutusuyla kimlik doğrulama)
  *   mail : PHP mail() (hosting MTA'sı)
  *   log  : gönderilmez, storage/mail.log dosyasına yazılır (geliştirme)
- * Gönderim hatası talebi asla bozmaz: hata günlüğe yazılır, talep veritabanında kalır.
+ * Form gönderimi başarısız olursa ziyaretçiye hata gösterilir; hata nedeni panelde Bağlantılar ekranında görünür.
  */
 final class Mailer
 {
     private const LABELS = ['booking_request' => 'Rezervasyon talebi', 'medical' => 'Sağlık turizmi mesajı', 'agent' => 'Acenta mesajı', 'contact' => 'İletişim mesajı', 'partner' => 'Kurumsal mesaj'];
     private const TOPICS = ['medical' => 'Sağlık turizmi', 'agency' => 'Acenta ve tur operatörü', 'corporate' => 'Kurumsal anlaşma'];
 
-    /** Bu form türü e-postayla bildirilir mi? Rezervasyon yalnızca WhatsApp ile alınır (HMS bağlantısı açıksa e-posta da gider). */
-    public static function notifies(string $type): bool { return $type !== 'booking_request' || booking_api(); }
+    /** İletişim ve kurumsal formun e-postası: [konu, gövde]. */
+    public static function contactBody(array $f): array
+    {
+        $topic = $f['type'] === 'partner' && isset(self::TOPICS[$f['subtype'] ?? '']) ? self::TOPICS[$f['subtype']] : (self::LABELS[$f['type']] ?? 'Form iletisi');
+        $lines = [];
+        foreach (['name' => 'Ad Soyad', 'contact' => 'Telefon', 'email' => 'E-posta', 'company' => 'Firma'] as $k => $label) if (($f[$k] ?? '') !== '') $lines[] = "$label: " . self::clean($f[$k]);
+        $lines[] = "Konu: $topic";
+        array_push($lines, '', 'Mesaj:', $f['message'] ?? '', '', '--', 'Sayfa: ' . rtrim((string)env('SITE_URL', ''), '/') . self::clean($f['page'] ?? ''), 'Dil: ' . (($f['lang'] ?? 'tr') === 'en' ? 'İngilizce' : 'Türkçe'),
+            'Tarih: ' . date('d.m.Y H:i'), 'Gizlilik ve KVKK metni okundu' . (($f['notice'] ?? '') !== '' ? " (sürüm {$f['notice']})" : ''));
+        return ['[The Bold] ' . $topic . ' – ' . $f['name'], implode("\n", $lines)];
+    }
+
+    /** Form iletisini doğrudan LEAD_NOTIFY_TO adresine gönderir; hiçbir yere kaydetmez. Başarısızlıkta istisna fırlatır. */
+    public static function contactForm(array $f): void
+    {
+        [$subject, $body] = self::contactBody($f);
+        self::notify($subject, $body, ($f['email'] ?? '') ?: null);
+    }
 
     /** Gönderim ayarı eksikse nedeni, tamamsa null. */
     public static function missing(): ?string
@@ -47,20 +63,20 @@ final class Mailer
         $save(true, null);
     }
 
+    /** Rezervasyon bildirimi: yalnızca dış rezervasyon bağlantısı (BOOKING_API=1) açıkken kayıt oluşur ve bildirilir. */
     public static function notifyLead(int $id): void
     {
         try {
             $l = q('SELECT * FROM tbh_leads WHERE id = ?', [$id])->fetch();
-            if (!$l || !self::notifies($l['type'])) return;
-            $topic = $l['type'] === 'partner' && isset(self::TOPICS[$l['subtype']]) ? ' (' . self::TOPICS[$l['subtype']] . ')' : '';
-            $subject = '[The Bold] ' . (self::LABELS[$l['type']] ?? $l['type']) . $topic . ' #' . $id . ' – ' . $l['name'];
+            if (!$l || !booking_api()) return;
+            $subject = '[The Bold] ' . (self::LABELS[$l['type']] ?? $l['type']) . ' #' . $id . ' – ' . $l['name'];
             $lines = [];
             foreach (['name' => 'Ad', 'contact' => 'Telefon', 'email' => 'E-posta', 'company' => 'Firma', 'checkin' => 'Giriş', 'checkout' => 'Çıkış', 'adults' => 'Yetişkin', 'children' => 'Çocuk', 'room' => 'Oda', 'partner_code' => 'Partner kodu', 'lang' => 'Dil', 'page' => 'Sayfa'] as $k => $label) {
                 if ($l[$k] !== null && $l[$k] !== '') $lines[] = "$label: " . ($k === 'room' ? (Leads::roomNames()[$l[$k]] ?? $l[$k]) : $l[$k]);
             }
             foreach (json_decode($l['payload'] ?? '{}', true) ?: [] as $k => $v) $lines[] = ($k === 'message' ? 'Mesaj' : $k) . ': ' . $v;
             $lines[] = '';
-            $lines[] = 'Panel: ' . rtrim(env('SITE_URL', ''), '/') . '/admin/' . ($l['type'] === 'booking_request' ? 'talepler' : 'mesajlar') . '?id=' . $id;
+            $lines[] = 'Panel: ' . rtrim(env('SITE_URL', ''), '/') . '/admin/talepler?id=' . $id;
             self::notify($subject, implode("\n", $lines), $l['email'] ?: null);
         } catch (\Throwable $e) {
             error_log('[tbh] e-posta bildirimi gönderilemedi: ' . $e->getMessage());

@@ -59,7 +59,19 @@ final class Api
         $extra = array_intersect_key($in, array_flip(['message']));
         $extra = array_map(fn($v) => mb_substr((string)$v, 0, 1000), $extra);
         if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $str('notice_version', 10))) $extra['aydınlatma_metni_sürümü'] = $str('notice_version', 10);   // ispat: hangi metin onaylandı
-        if ($type === 'booking_request') $extra += ['rezervasyon_koşulları' => 'Kabul edildi'];
+        if ($type === 'booking_request') $extra['rezervasyon_koşulları'] = 'Kabul edildi';
+        // İletişim ve kurumsal iletiler sitede saklanmaz: doğrudan e-postayla gider. Kayıt olmadığı için gönderim beklenir;
+        // başarısız olursa ziyaretçi "alındı" yerine hata ve diğer iletişim yollarını görür.
+        if ($type !== 'booking_request') {
+            try {
+                Mailer::contactForm(['type' => $type, 'subtype' => $str('subtype', 30), 'name' => $name, 'contact' => $contact, 'email' => $email, 'company' => $str('company'),
+                    'lang' => strtolower($str('lang', 10)) === 'en' ? 'en' : 'tr', 'page' => $str('page', 300), 'message' => $str('message', 1000), 'notice' => $extra['aydınlatma_metni_sürümü'] ?? '']);
+            } catch (\Throwable $e) {
+                error_log('[tbh] form iletisi gönderilemedi: ' . $e->getMessage());
+                json_out(['error' => 'mail'], 502);
+            }
+            json_out(['ok' => true], 201);
+        }
         q('INSERT INTO tbh_leads (type, subtype, lang, name, contact, email, company, checkin, checkout, adults, children, room, partner_code, payload, page, utm, consent_at, ip_hash)
            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,NOW(),?)', [
             $type, $str('subtype', 30) ?: null, preg_match('/^[a-z]{2}(-[a-z]{2,4})?$/i', $str('lang', 10)) ? strtolower($str('lang', 10)) : 'tr', $name, $contact, $email ?: null, $str('company') ?: null,
@@ -69,7 +81,7 @@ final class Api
             hash('sha256', $ip . env('APP_SALT', 'change-me')),
         ]);
         $id = (int)db()->lastInsertId();
-        $forHms = $type === 'booking_request' && HmsReservations::enqueue($id);
+        $forHms = HmsReservations::enqueue($id);
         json_then(['ok' => true, 'id' => $id], 201, function () use ($id, $forHms) {
             Mailer::notifyLead($id);
             if ($forHms) HmsReservations::send($id);

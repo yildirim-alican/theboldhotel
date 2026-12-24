@@ -52,7 +52,7 @@ Sistem iki parçadan oluşuyor:
 | Parça | Ne yapıyor |
 |---|---|
 | **Genel site** | Astro ile statik HTML olarak derleniyor. JavaScript kapalıyken de içeriğin tamamı görünüyor. |
-| **Panel ve API** | Bağımlılıksız, küçük bir PHP 8.2 uygulaması. İçerik, odalar, blog, medya, rezervasyon talepleri ve mesajlar buradan yönetiliyor. |
+| **Panel ve API** | Bağımlılıksız, küçük bir PHP 8.2 uygulaması. İçerik, odalar, blog, medya, site ayarları ve kullanıcılar buradan yönetiliyor. |
 
 Bir bakışta:
 
@@ -286,7 +286,7 @@ Her sayfada atlama bağlantısı, `header` + `nav[aria-label]`, tek `main`, `foo
 ```
 Ziyaretçi ──► statik HTML (public_html)               JavaScript kapalıyken de tam içerik
               └─► /api/*  (PHP, _app/index.php)        talep kaydı, sağlık
-Editör ─────► /admin (PHP panel, 2FA)                  içerik, oda, blog, medya, talepler, mesajlar
+Editör ─────► /admin (PHP panel, 2FA)                  içerik, oda, blog, medya, ayarlar
 cPanel cron ► cron/daily.php                           yedek, temizlik
 Geliştirici ► npm run paket: içeriği çek ► derle ► kapılar ► tek zip ► cPanel'e yükle
 ```
@@ -376,7 +376,7 @@ Dış rezervasyon sistemine bağlantı yok. Misafir talebini kendi WhatsApp'ınd
 1. Tarih ve kişi sayısı, sonra oda tipi seçilir. Kapasitesi yetmeyen oda seçilemez; oda sayfasından gelindiyse oda seçili gelir.
 2. Misafir ad soyad, telefon ve isterse e-posta yazar, koşulları ve gizlilik metnini tek kutuyla onaylar.
 3. **WhatsApp ile gönder** düğmesi otelin numarasına hazır bir mesaj açar: ad soyad, telefon, e-posta, giriş, çıkış, gece sayısı, oda tipi, kişi sayısı, varsa kampanya kodu ve sitenin adresi. Mesaj sitenin dilindedir.
-4. Rezervasyon bilgisi sitede saklanmaz ve e-postayla gönderilmez; tek kayıt WhatsApp mesajıdır. İletişim ve kurumsal formlar panele kaydolur ve SMTP ile e-postaya gider.
+4. Rezervasyon bilgisi sitede saklanmaz ve e-postayla gönderilmez; tek kayıt WhatsApp mesajıdır. İletişim ve kurumsal formlar da saklanmaz, SMTP ile doğrudan otelin e-postasına gider.
 
 - **Müsaitlik tahmin edilmez:** site müsaitlik ya da fiyat göstermez; ikisini de resepsiyon teyit eder.
 - **HMS ve satış kanalı kodu duruyor ama kapalı:** `.env` içinde `BOOKING_API=0` iken ilgili uç noktalar 404 döner, panel ekranları görünmez, cron iş yapmaz.
@@ -391,8 +391,7 @@ Paneli otel ekibinin teknik bilgi gerektirmeden kullanabileceği şekilde kurdum
 | Alan | İçerik |
 |---|---|
 | İçerik | Sayfalar, odalar, SSS, İstanbul rehberi, blog, görseller, menü, ana sayfa bölümleri |
-| Rezervasyonlar | Tümü · Bekleyen · Kabul edilen · Reddedilen · İşaretli |
-| Mesajlar | İletişim · Kurumsal · Sağlık turizmi · Acenta |
+| Rezervasyonlar | Yalnızca `BOOKING_API=1` iken: Tümü · Bekleyen · Kabul edilen · Reddedilen · İşaretli |
 | Raporlar | Genel bakış, ziyaretçi raporu (GA4 Data API, saatlik önbellek), arama ve yapay zekâ takibi |
 | Sistem | Yönlendirmeler, bulunamayan sayfalar, işlem geçmişi, bağlantılar |
 | Dışa aktarım | Listeler Excel, PDF, CSV olarak iniyor (ekrandaki süzgeçle aynı kayıtlar) |

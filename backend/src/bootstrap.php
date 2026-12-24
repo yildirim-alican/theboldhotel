@@ -351,5 +351,5 @@ function icon(string $name): string
     return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' . ($paths[$name] ?? '') . '"/></svg>';
 }
 
-/** Dış rezervasyon sistemi (HMS) ve satış kanalı bağlantıları. Kapalıyken (varsayılan) talepler WhatsApp mesajıyla gelir ve panele kaydedilir. */
+/** Dış rezervasyon sistemi (HMS) ve satış kanalı bağlantıları. Kapalıyken (varsayılan) talepler WhatsApp mesajıyla gelir, sitede saklanmaz. */
 function booking_api(): bool { return env('BOOKING_API', '0') === '1'; }

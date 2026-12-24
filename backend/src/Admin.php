@@ -48,7 +48,7 @@ final class Admin
             'medya' => AdminContent::media($post),
             'medya/dosya' => AdminContent::mediaFile(),
             'talepler' => booking_api() ? Leads::screen($p, $post) : redirect('/admin/rezervasyon'),
-            'mesajlar' => Leads::screen($p, $post),
+            'mesajlar' => redirect('/admin/entegrasyonlar'),   // form iletileri saklanmaz, e-postayla gider
             'ai-gorunurluk' => AdminContent::ai($post),
             'blog', 'kampanyalar' => Posts::screen($post),
             'kullanicilar' => Users::screen($post),
