@@ -24,22 +24,35 @@ final class Leads
     {
         $tr = ($l['lang'] ?? 'tr') === 'tr';
         $day = fn(?string $d) => $d ? date('d.m.Y', strtotime($d)) : '____';
+        $nights = ($l['checkin'] ?? null) && ($l['checkout'] ?? null) ? (int)round((strtotime($l['checkout']) - strtotime($l['checkin'])) / 86400) : '____';
         $site = rtrim((string)env('SITE_URL', 'https://www.theboldhotel.com'), '/');
         return implode("\n", $tr ? [
             "Sayın {$l['name']}, The Bold Hotel Şişli rezervasyon onayı #{$l['id']}",
-            "Giriş: {$day($l['checkin'])} 14:00 · Çıkış: {$day($l['checkout'])} 12:00",
-            "Oda: $room · Yetişkin: " . (int)$l['adults'] . " · Çocuk: " . (int)$l['children'],
+            '',
+            "Giriş: {$day($l['checkin'])} 14:00",
+            "Çıkış: {$day($l['checkout'])} 12:00",
+            "Toplam Gece: $nights",
+            "Oda Tipi: $room",
+            "Kişi Sayısı: " . (int)$l['adults'] . ' yetişkin' . ((int)$l['children'] ? ', ' . (int)$l['children'] . ' çocuk' : ''),
+            '',
             "Toplam fiyat (vergiler dahil): ________",
             "Ödeme şekli: ________",
+            '',
             "Koşullar: Değişiklik girişten en geç 2 gün önce istenebilir. Kesinleşen rezervasyonda ücret iadesi yoktur (otelin hizmet verememesi ve yasal zorunluluk hâlleri hariç). Kişisel eşyalarınızın korunması sizin sorumluluğunuzdadır; yasal haklarınız saklıdır.",
             "Tüm koşullar: $site/tr/yasal/rezervasyon-ve-kullanim-kosullari/",
             "Onaylıyorsanız lütfen \"KABUL EDİYORUM\" yazın.",
         ] : [
             "Dear {$l['name']}, The Bold Hotel Şişli booking confirmation #{$l['id']}",
-            "Check-in: {$day($l['checkin'])} 14:00 · Check-out: {$day($l['checkout'])} 12:00",
-            "Room: $room · Adults: " . (int)$l['adults'] . " · Children: " . (int)$l['children'],
+            '',
+            "Check-in: {$day($l['checkin'])} 14:00",
+            "Check-out: {$day($l['checkout'])} 12:00",
+            "Total Nights: $nights",
+            "Room Type: $room",
+            "Guests: " . (int)$l['adults'] . ' adult(s)' . ((int)$l['children'] ? ', ' . (int)$l['children'] . ' child(ren)' : ''),
+            '',
             "Total price (taxes included): ________",
             "Payment method: ________",
+            '',
             "Terms: Changes may be requested up to 2 days before arrival. Confirmed bookings are non-refundable (except where the hotel cannot provide the stay or the law requires). You are responsible for looking after your belongings; your statutory rights are unaffected.",
             "Full terms: $site/en/legal/terms/",
             "Please reply \"I ACCEPT\" to confirm.",

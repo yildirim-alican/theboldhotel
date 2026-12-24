@@ -221,7 +221,7 @@ export default function BookingFlow({ lang, hotel, rooms, whatsapp, phone, terms
             </div>
             <label class="field">{T.name}<input type="text" required minLength={2} maxLength={160} autocomplete="name" value={f.name} onInput={setFv('name')} /></label>
             <label class="field">{T.phone}<input type="tel" required pattern="[+0-9][0-9 \(\)\.\-]{6,}" title={T.phoneHint} maxLength={40} autocomplete="tel" value={f.contact} onInput={setFv('contact')} /></label>
-            <label class="field">{T.email}<input type="email" autocomplete="email" value={f.email} onInput={setFv('email')} /></label>
+            <label class="field">{T.email}<input type="email" maxLength={190} pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" autocomplete="email" value={f.email} onInput={setFv('email')} /></label>
             <label class="bf-hp" aria-hidden="true">Website<input type="text" tabIndex={-1} value={f.website} onInput={setFv('website')} /></label>
             <p class="bf-policy">{T.policy}</p>
             <label class="bf-check"><input type="checkbox" required checked={f.terms} onChange={setFv('terms')} /> <span>{T.acceptA}<a href={terms} target="_blank" rel="noopener">{T.acceptL}</a>{T.acceptB}</span></label>

@@ -206,6 +206,13 @@ putenv('BOOKING_API=1');
 check('rezervasyon: BOOKING_API=1 bağlantıyı açar', booking_api() && TBH\HmsReservations::active());
 foreach (['BOOKING_API', 'HMS_API_BASE', 'HMS_API_KEY', 'HMS_HOTEL_ID', 'HMS_WEBHOOK_SECRET'] as $k) putenv($k);
 check('HMS: deneme aralığı artar ve bir saatte kalır', TBH\HmsReservations::retryDelay(1) === 60 && TBH\HmsReservations::retryDelay(4) === 900 && TBH\HmsReservations::retryDelay(25) === 3600);
+$conf = TBH\Leads::confirmation(['id' => 7, 'lang' => 'tr', 'name' => 'Ayşe Örnek', 'checkin' => '2027-03-10', 'checkout' => '2027-03-12', 'adults' => 2, 'children' => 1], 'King Oda');
+check('onay mesajı: konaklama bilgileri alt alta', str_contains($conf, "\n\nGiriş: 10.03.2027 14:00\nÇıkış: 12.03.2027 12:00\nToplam Gece: 2\nOda Tipi: King Oda\nKişi Sayısı: 2 yetişkin, 1 çocuk\n\n"));
+$envFile = tempnam(sys_get_temp_dir(), 'env');
+file_put_contents($envFile, "\xEF\xBB\xBFDENEME_ILK=bir\r\n  # yorum=olmaz\r\nDENEME_SON=\"i=ki\"\r\n");
+$out = shell_exec('TBH_ENV_FILE=' . escapeshellarg($envFile) . ' ' . PHP_BINARY . ' -r ' . escapeshellarg('require "' . __DIR__ . '/../src/bootstrap.php"; echo env("DENEME_ILK"), "|", env("DENEME_SON"), "|", env("# yorum") ?? "yok";'));
+unlink($envFile);
+check('.env: Windows düzenleyicisinin BOM ve CRLF izleri ilk satırı bozmaz', $out === 'bir|i=ki|yok');
 check('talep tarihleri: eksik, geçmiş, ters, olmayan gün ve uzun konaklama reddedilir', TBH\Api::validStay('2027-03-10', '2027-03-12', '2027-03-10')
     && !TBH\Api::validStay(null, '2027-03-12', '2027-03-01') && !TBH\Api::validStay('2027-02-27', '2027-03-02', '2027-03-01')
     && !TBH\Api::validStay('2027-03-12', '2027-03-12', '2027-03-01') && !TBH\Api::validStay('2027-02-30', '2027-03-05', '2027-02-01')

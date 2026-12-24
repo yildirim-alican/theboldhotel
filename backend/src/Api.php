@@ -48,7 +48,7 @@ final class Api
         if ($checkin && $checkout && $checkout <= $checkin) $errors[] = 'dates';
         if ($type === 'booking_request') {
             if (empty($in['terms'])) $errors[] = 'terms';
-            if (!self::validStay($checkin, $checkout, date('Y-m-d'))) $errors[] = 'dates';
+            if (!self::validStay($checkin, $checkout, date('Y-m-d', strtotime('-1 day')))) $errors[] = 'dates';   // İstanbul'un gerisindeki saat dilimlerinde 'bugün' bir gün önce olabilir
             if (!q('SELECT 1 FROM tbh_rooms WHERE id = ?', [$str('room', 30)])->fetchColumn()) $errors[] = 'room';
         }
         if ($errors) json_out(['error' => 'validation', 'fields' => array_values(array_unique($errors))], 422);
@@ -60,8 +60,8 @@ final class Api
         if ($type === 'booking_request') $extra += ['rezervasyon_koşulları' => 'Kabul edildi'] + (booking_api() ? [] : ['gönderim' => 'WhatsApp mesajı hazırlandı']);
         q('INSERT INTO tbh_leads (type, subtype, lang, name, contact, email, company, checkin, checkout, adults, children, room, partner_code, payload, page, utm, consent_at, ip_hash)
            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,NOW(),?)', [
-            $type, $str('subtype', 30) ?: null, $str('lang', 10) ?: 'tr', $name, $contact, $email ?: null, $str('company') ?: null,
-            $checkin, $checkout, isset($in['adults']) ? min(20, (int)$in['adults']) : null, isset($in['children']) ? min(20, (int)$in['children']) : null,
+            $type, $str('subtype', 30) ?: null, preg_match('/^[a-z]{2}(-[a-z]{2,4})?$/i', $str('lang', 10)) ? strtolower($str('lang', 10)) : 'tr', $name, $contact, $email ?: null, $str('company') ?: null,
+            $checkin, $checkout, isset($in['adults']) ? max(0, min(20, (int)$in['adults'])) : null, isset($in['children']) ? max(0, min(20, (int)$in['children'])) : null,
             $str('room', 30) ?: null, $str('promo', 60) ?: ($str('partner_code', 60) ?: null),
             $extra ? json_encode($extra, JSON_UNESCAPED_UNICODE) : null, $str('page', 300), $str('utm', 500),
             hash('sha256', $ip . env('APP_SALT', 'change-me')),

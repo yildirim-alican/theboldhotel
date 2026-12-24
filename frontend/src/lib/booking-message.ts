@@ -5,18 +5,21 @@ export type BookingRequest = {
 };
 
 const L = {
-  tr: { hello: 'Merhaba, {h} için rezervasyon talebinde bulunmak istiyorum.', name: 'Ad soyad', phone: 'Telefon', email: 'E-posta', checkin: 'Giriş', checkout: 'Çıkış', nights: 'Gece', room: 'Oda tipi', adults: 'Yetişkin', children: 'Çocuk', promo: 'Kampanya kodu' },
-  en: { hello: 'Hello, I would like to request a booking at {h}.', name: 'Name', phone: 'Phone', email: 'Email', checkin: 'Check-in', checkout: 'Check-out', nights: 'Nights', room: 'Room type', adults: 'Adults', children: 'Children', promo: 'Offer code' },
+  tr: { hello: 'Merhaba, {h} için rezervasyon talebinde bulunmak istiyorum.', name: 'Ad Soyad', phone: 'Telefon', email: 'E-posta', checkin: 'Giriş', checkout: 'Çıkış', nights: 'Toplam Gece', room: 'Oda Tipi', guests: 'Kişi Sayısı', adults: 'yetişkin', child: 'çocuk', adult: 'yetişkin', children: 'çocuk', promo: 'Kampanya Kodu' },
+  en: { hello: 'Hello, I would like to request a booking at {h}.', name: 'Full Name', phone: 'Phone', email: 'Email', checkin: 'Check-in', checkout: 'Check-out', nights: 'Total Nights', room: 'Room Type', guests: 'Guests', adults: 'adults', child: 'child', adult: 'adult', children: 'children', promo: 'Offer Code' },
 };
 const day = (iso: string, lang: string) => new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long', timeZone: 'UTC' }).format(new Date(iso));
 
 export function bookingMessage(b: BookingRequest): string {
   const T = b.lang === 'tr' ? L.tr : L.en;
-  const rows: [string, string | number | undefined][] = [
-    [T.name, b.name.trim()], [T.phone, b.phone.trim()], [T.email, b.email?.trim()],
-    [T.checkin, day(b.checkin, b.lang)], [T.checkout, day(b.checkout, b.lang)], [T.nights, b.nights],
-    [T.room, b.room], [T.adults, b.adults], [T.children, b.children || undefined], [T.promo, b.promo?.trim()],
-  ];
-  return [T.hello.replace('{h}', b.hotel), '', ...rows.filter(([, v]) => v).map(([k, v]) => `*${k}:* ${v}`)].join('\n');
+  const line = (label: string, value: string | number) => `*${label}:* ${value}`;
+  const guests = `${b.adults} ${b.adults === 1 ? T.adult : T.adults}` + (b.children ? `, ${b.children} ${b.children === 1 ? T.child : T.children}` : '');
+  // Sıra sabittir: resepsiyon her mesajda aynı satırda aynı bilgiyi bulur. E-posta isteğe bağlıdır; boşsa tire yazılır.
+  return [
+    T.hello.replace('{h}', b.hotel), '',
+    line(T.name, b.name.trim()), line(T.phone, b.phone.trim()), line(T.email, b.email?.trim() || '-'), '',
+    line(T.checkin, day(b.checkin, b.lang)), line(T.checkout, day(b.checkout, b.lang)), line(T.nights, b.nights), line(T.room, b.room), line(T.guests, guests),
+    ...(b.promo?.trim() ? [line(T.promo, b.promo.trim())] : []),
+  ].join('\n');
 }
 export const whatsappUrl = (number: string, text: string) => `https://wa.me/${number.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;

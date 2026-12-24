@@ -127,7 +127,10 @@ if (setup) {
 
   // Yerel veritabanı: tüm tabloların yapısı, kişisel ve günlük kayıtlar hariç veriler
   const skip = ['users', 'user_sessions', 'login_attempts', 'audit_log', 'leads', 'rate_limits', 'not_found_log', 'build_jobs', 'availability_log', 'route_log', 'sync_jobs', 'webhook_events', 'integrations', 'gsc_metrics', 'ari_inventory'];
-  const dump = (extra) => execFileSync('docker', ['compose', 'exec', '-T', 'db', 'mysqldump', '-uroot', '-ptbh_dev_root', '--default-character-set=utf8mb4', '--single-transaction', '--set-gtid-purged=OFF', '--no-tablespaces', '--skip-comments', '--skip-triggers', ...extra], { cwd: root, maxBuffer: 256e6, stdio: ['ignore', 'pipe', 'pipe'] });
+  const dump = (extra) => execFileSync('docker', ['compose', 'exec', '-T', 'db', 'mysqldump', '-uroot', '-ptbh_dev_root', '--default-character-set=utf8mb4', '--single-transaction', '--set-gtid-purged=OFF', '--no-tablespaces', '--skip-comments', '--skip-triggers',
+    // phpMyAdmin: DROP TABLE yok (canlı veritabanına yanlışlıkla ikinci kez aktarılırsa kayıtlar silinmez, hata verir);
+    // satırlar 64 KB'a bölünür (küçük max_allowed_packet ve süre sınırı olan hostinglerde de içe aktarılır)
+    '--skip-add-drop-table', '--net-buffer-length=65536', ...extra], { cwd: root, maxBuffer: 256e6, stdio: ['ignore', 'pipe', 'pipe'] });
   // cPanel sunucularının çoğu MariaDB'dir: MySQL 8'e özgü harmanlama ve DEFINER (SUPER yetkisi ister) temizlenir
   const portable = (sql) => sql
     .replace(/utf8mb4_0900_ai_ci/g, 'utf8mb4_unicode_ci')
@@ -156,9 +159,9 @@ const steps = preview
   ? ['public_html klasörünün İÇİNDEKİLERİ deneme alan adının (ör. onizleme.theboldhotel.com) klasörüne yükleyin.', 'Önizleme statiktir: formlar ve panel çalışmaz.']
   : [
     ...(setup ? [
-      'Yeni site www.theboldhotel.com adresindeki mevcut WordPress sitesinin yerine geçer. Önce cPanel > Backup ile tam yedek alın. Sonra Dosya Yöneticisi ile public_html içindeki WordPress dosyalarını (wp-admin, wp-content, wp-includes, wp-*.php, index.php, xmlrpc.php, .htaccess) ev dizininde açacağınız eski-wordpress klasörüne taşıyın; WordPress veritabanına dokunmayın. Alt klasörlerdeki başka sitelere ve .well-known klasörüne dokunmayın.',
-      'cPanel > MySQL Databases: WordPress veritabanından ayrı, yeni bir veritabanı ve kullanıcı açın (adlar hesap_ önekiyle başlar), kullanıcıya veritabanında ALL PRIVILEGES verin.',
-      ...(hasDump ? ['İsteğe bağlı: phpMyAdmin > İçe Aktar ile veritabani.sql dosyasını yükleyin (yerel paneldeki içerik). Yüklemezseniz aşağıdaki /admin/kurulum ekranı tabloları ve başlangıç içeriğini kendisi kurar. Bu dosyayı sunucuda bırakmayın.'] : []),
+      'cPanel > Backup ile sunucunun tam yedeğini alın. public_html içinde eski siteden kalan dosyalar varsa (index.php ve .htaccess dahil) ev dizininde açacağınız eski-site klasörüne taşıyın; .well-known klasörüne dokunmayın.',
+      'cPanel > MySQL Databases: yeni ve boş bir veritabanı ile kullanıcı açın (adlar hesap_ önekiyle başlar), kullanıcıya veritabanında ALL PRIVILEGES verin. Parola en az 20 karakter olsun.',
+      ...(hasDump ? ['cPanel > phpMyAdmin: soldan bu boş veritabanını seçin > İçe Aktar (Import) > bilgisayarınızdan veritabani.sql > karakter kümesi utf-8, biçim SQL > Git. Tablolar ve mevcut içeriğiniz gelir. Dosya yalnızca boş veritabanı içindir: dolu veritabanında "tablo zaten var" hatası verir ve kayıtlarınıza dokunmaz. Yarıda kalırsa tüm tabloları seçip Kaldır (Drop) deyin ve yeniden içe aktarın.'] : []),
     ] : []),
     `Dosyaları iki yoldan biriyle yükleyin.
    a) FTP: önce FTPS (şifreli bağlantı) ile ana cPanel hesabınızla bağlanın; açılan klasör ev dizinidir (içinde public_html görünür). Bu klasördeki public_html/ ve tbh-backend/${setup ? ' ve tbh-backups/' : ''} klasörlerini oraya sürükleyin (public_html mevcut klasörle birleşir). Aktarım türü "İkili/Binary" ya da "Otomatik", gizli dosyaları göster AÇIK olmalı: .htaccess${setup ? ', .env ve .user.ini' : ''} dosyalarının gittiğini kontrol edin. OKU.txt${hasDump ? ' ve veritabani.sql' : ''} sunucuya yüklenmez.
@@ -169,7 +172,7 @@ const steps = preview
       'Dosya Yöneticisi > tbh-backend/.env: DB_NAME, DB_USER, DB_PASS (önekli tam adlar), SMTP_PASS ve gerekirse BEHIND_CLOUDFLARE alanlarını doldurun. APP_KEY değerini güvenli bir yere de kaydedin. Dosya iznini 600 yapın (kurulum ekranı da kendiliğinden düzeltmeyi dener).',
       `https://www.theboldhotel.com/admin/kurulum adresini açın, .env içindeki SETUP_KEY ile ${hasDump ? '' : 'tabloları ve başlangıç içeriğini kurup '}ilk yöneticiyi oluşturun. Sonra SETUP_KEY satırını boşaltın.`,
       `cPanel > Cron Jobs:  15 4 * * *  ${phpBin} $HOME/tbh-backend/cron/daily.php >> $HOME/tbh-backend/storage/cron.log 2>&1`,
-      'Bu zip dosyasını ve (yüklediyseniz) veritabani.sql dosyasını sunucudan silin.',
+      'Zip ile yüklediyseniz zip dosyasını sunucudan silin; veritabani.sql dosyasını sunucuya yüklemeyin (phpMyAdmin bilgisayarınızdan okur).',
     ] : [
       'Panele girin; veritabanı güncellemesi istenirse "Veritabanını güncelle" düğmesine basın.',
       'Zip dosyasını sunucudan silin. Kaldırılan sayfaların klasörlerini public_html içinden elle silin.',

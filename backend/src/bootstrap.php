@@ -18,7 +18,8 @@ function env(string $key, ?string $default = null): ?string
         $file = getenv('TBH_ENV_FILE') ?: TBH_ROOT . '/.env';
         if (is_file($file)) {
             foreach (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
-                if ($line[0] === '#' || !str_contains($line, '=')) continue;
+                $line = preg_replace('/^\xEF\xBB\xBF/', '', $line);   // Windows düzenleyicilerinin eklediği BOM
+                if (str_starts_with(ltrim($line), '#') || !str_contains($line, '=')) continue;
                 [$k, $v] = explode('=', $line, 2);
                 $vars[trim($k)] = trim(trim($v), "\"'");
             }
@@ -135,7 +136,7 @@ function start_session(): void
 {
     if (session_status() === PHP_SESSION_ACTIVE) return;
     $secure = (($_SERVER['HTTPS'] ?? '') === 'on') || !is_dev();
-    session_name('tbh_admin');
+    session_name($secure ? '__Secure-tbh_admin' : 'tbh_admin');   // önek: tarayıcı çerezi yalnızca HTTPS'ten kabul eder
     ini_set('session.use_strict_mode', '1');      // sunucunun üretmediği oturum kimliği kabul edilmez (session fixation)
     ini_set('session.use_only_cookies', '1');
     ini_set('session.use_trans_sid', '0');
