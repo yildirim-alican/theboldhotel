@@ -87,7 +87,7 @@ final class Posts
         $data = [
             'slug' => $slug, 'kind' => $kind, 'title' => $s('title', 200), 'seo_title' => $s('seo_title', 120), 'description' => $s('description', 320),
             'tags' => $s('tags', 300) ?: null, 'summary' => $s('summary', 600) ?: null,
-            'body' => self::sanitize(str_replace("\r\n", "\n", (string)($_POST['body'] ?? ''))), 'cover' => $s('cover', 120) ?: null, 'related_room' => $s('related_room', 30) ?: null,
+            'body' => Html::clean(str_replace("\r\n", "\n", (string)($_POST['body'] ?? ''))), 'cover' => $s('cover', 120) ?: null, 'related_room' => $s('related_room', 30) ?: null,
             'valid_from' => $date('valid_from'), 'valid_to' => $date('valid_to'), 'promo_code' => $s('promo_code', 60) ?: null, 'terms' => $s('terms', 3000) ?: null, 'status' => $status,
         ];
         // Boş bırakılan arama başlığı, açıklaması ve etiketler yazıdan üretilir.
@@ -126,14 +126,5 @@ final class Posts
         audit($id ? 'update' : 'create', 'post', (string)$id, null, ['slug' => $slug, 'status' => $status]);
         flash('Kaydedildi. Siteye bir sonraki yayında yansır.' . ($kind === 'campaign' && $data['promo_code'] ? ' Not: kampanya kodunun rezervasyon sisteminde tanımlı olduğundan emin olun.' : ''));
         redirect('/admin/blog?id=' . $id);
-    }
-
-    /** İzin verilen etiketler dışındakiler temizlenir (script, style, on* öznitelikleri vb.). */
-    private static function sanitize(string $html): string
-    {
-        $html = strip_tags($html, '<p><h2><h3><h4><ul><ol><li><strong><em><a><blockquote><br><table><thead><tbody><tr><th><td><img><figure><figcaption>');
-        $html = preg_replace('/\s(on\w+|style|class|id)\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $html);
-        $html = preg_replace('/href\s*=\s*(["\'])\s*javascript:[^"\']*\1/i', 'href="#"', $html);
-        return preg_replace('/<img(?![^>]*data-media=)[^>]*>/i', '', $html); // yalnızca medya kütüphanesindeki görseller
     }
 }

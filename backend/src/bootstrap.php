@@ -28,8 +28,14 @@ function env(string $key, ?string $default = null): ?string
     return $v !== false ? $v : ($vars[$key] ?? $default);
 }
 
-// Üretimde hata ayrıntısı ziyaretçiye gösterilmez (günlüğe yazılır); sürüm bilgisi sızdırılmaz.
-if (env('APP_ENV') === 'production') {
+/** Geliştirme kolaylıkları yalnızca APP_ENV=development iken açılır: .env eksik ya da hatalıysa site güvenli (üretim) ayarında kalır. */
+function is_dev(): bool
+{
+    return env('APP_ENV') === 'development';
+}
+
+// Hata ayrıntısı ziyaretçiye gösterilmez (günlüğe yazılır); sürüm bilgisi sızdırılmaz.
+if (!is_dev() && PHP_SAPI !== 'cli') {
     ini_set('display_errors', '0'); ini_set('display_startup_errors', '0'); ini_set('log_errors', '1'); ini_set('expose_php', '0');
 }
 
@@ -48,6 +54,27 @@ function storage_path(string $sub = ''): string
     $dir = rtrim(TBH_ROOT . '/storage/' . trim($sub, '/'), '/');
     if (!is_dir($dir)) @mkdir($dir, 0750, true);
     return $dir;
+}
+
+/** Yedek klasörü: BACKUP_DIR boşsa tbh-backend ile yan yana duran tbh-backups. */
+function backup_dir(): string
+{
+    return rtrim(env('BACKUP_DIR') ?: dirname(__DIR__, 2) . '/tbh-backups', '/');
+}
+
+/**
+ * FTP istemcileri dosyaları çoğunlukla 644/755 ile yazar: paylaşımlı sunucuda .env'i yalnızca sahibinin okuyabilmesi sağlanır.
+ * Yalnızca bu kullanıcının dosyalarında çalışır; Windows'ta etkisizdir. @return bool .env artık başkalarına kapalı mı
+ */
+function harden_permissions(): bool
+{
+    $file = getenv('TBH_ENV_FILE') ?: TBH_ROOT . '/.env';
+    if (PHP_OS_FAMILY === 'Windows' || !is_file($file)) return true;
+    foreach ([[$file, 0600], [storage_path(), 0750], [storage_path('uploads'), 0750], [storage_path('sessions'), 0700], [backup_dir(), 0750]] as [$path, $mode]) {
+        if (file_exists($path) && (fileperms($path) & 0777 & ~$mode)) @chmod($path, $mode);
+    }
+    clearstatcache();
+    return !(fileperms($file) & 077);
 }
 
 /** Cron işi tamamlandığında iz bırakır; panel sağlık ekranı cron'un çalışıp çalışmadığını buradan anlar. */
@@ -107,12 +134,21 @@ function redirect(string $to): never
 function start_session(): void
 {
     if (session_status() === PHP_SESSION_ACTIVE) return;
-    $secure = (($_SERVER['HTTPS'] ?? '') === 'on') || env('APP_ENV') === 'production';
+    $secure = (($_SERVER['HTTPS'] ?? '') === 'on') || !is_dev();
     session_name('tbh_admin');
     ini_set('session.use_strict_mode', '1');      // sunucunun üretmediği oturum kimliği kabul edilmez (session fixation)
     ini_set('session.use_only_cookies', '1');
     ini_set('session.use_trans_sid', '0');
-    ini_set('session.sid_length', '48');
+    if (PHP_VERSION_ID < 80400) ini_set('session.sid_length', '48');   // 8.4'te kullanımdan kalktı; varsayılanı yeterli
+    // Paylaşımlı hostingde ortak /tmp yerine uygulamanın kendi klasörü: oturum dosyaları komşu hesaplara açık kalmaz
+    $dir = storage_path('sessions');
+    if (is_dir($dir) && is_writable($dir)) {
+        if (fileperms($dir) & 077) @chmod($dir, 0700);
+        session_save_path($dir);
+        ini_set('session.gc_maxlifetime', '3600');
+        ini_set('session.gc_probability', '1');
+        ini_set('session.gc_divisor', '100');
+    }
     session_set_cookie_params(['lifetime' => 0, 'path' => '/admin', 'secure' => $secure, 'httponly' => true, 'samesite' => 'Strict']);
     session_start();
     // 15 dk boşta kalma + 8 saat mutlak ömür
@@ -127,6 +163,13 @@ function start_session(): void
 function csrf_token(): string
 {
     return $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
+}
+
+/** İstek başına tek kullanımlık CSP anahtarı: panelde yalnızca bu anahtarı taşıyan <script> çalışır. */
+function csp_nonce(): string
+{
+    static $nonce = null;
+    return $nonce ??= base64_encode(random_bytes(18));
 }
 
 function csrf_field(): string
@@ -231,18 +274,20 @@ function security_log(string $event, array $ctx = []): void
 ", FILE_APPEND | LOCK_EX);
 }
 
-/** Basit sabit pencere hız sınırı. true = izin verildi. */
+/** Hız sınırı anahtarı: IPv6'da /64 ağı esas alınır (tek abone milyarlarca adres kullanabilir). */
+function client_net(): string
+{
+    $ip = client_ip();
+    $bin = @inet_pton($ip);
+    return $bin !== false && strlen($bin) === 16 ? inet_ntop(substr($bin, 0, 8) . str_repeat("\0", 8)) . '/64' : $ip;
+}
+
+/** Sabit pencere hız sınırı; sayaç tek sorguda artar, eşzamanlı istekler sınırı aşamaz. true = izin verildi. */
 function rate_limit(string $bucket, int $max, int $windowSec): bool
 {
-    $row = q('SELECT hits, window_start FROM tbh_rate_limits WHERE bucket = ?', [$bucket])->fetch();
-    $now = time();
-    if (!$row || $now - strtotime($row['window_start']) > $windowSec) {
-        q('REPLACE INTO tbh_rate_limits (bucket, hits, window_start) VALUES (?, 1, NOW())', [$bucket]);
-        return true;
-    }
-    if ($row['hits'] >= $max) return false;
-    q('UPDATE tbh_rate_limits SET hits = hits + 1 WHERE bucket = ?', [$bucket]);
-    return true;
+    q('INSERT INTO tbh_rate_limits (bucket, hits, window_start) VALUES (?, 1, NOW())
+       ON DUPLICATE KEY UPDATE hits = IF(window_start < NOW() - INTERVAL ? SECOND, 1, hits + 1), window_start = IF(hits = 1, NOW(), window_start)', [$bucket, $windowSec]);
+    return (int)q('SELECT hits FROM tbh_rate_limits WHERE bucket = ?', [$bucket])->fetchColumn() <= $max;
 }
 
 function audit(string $action, string $entity, ?string $id = null, mixed $old = null, mixed $new = null): void
@@ -304,3 +349,6 @@ function icon(string $name): string
     ];
     return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' . ($paths[$name] ?? '') . '"/></svg>';
 }
+
+/** Dış rezervasyon sistemi (HMS) ve satış kanalı bağlantıları. Kapalıyken (varsayılan) talepler WhatsApp mesajıyla gelir ve panele kaydedilir. */
+function booking_api(): bool { return env('BOOKING_API', '0') === '1'; }

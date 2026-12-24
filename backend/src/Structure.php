@@ -115,6 +115,7 @@ final class Structure
     public static function reservationScreen(bool $post): never
     {
         Auth::require('channels');
+        if (!booking_api()) render('reservation_whatsapp', ['title' => 'Rezervasyon', 'number' => preg_replace('/\D/', '', (string)q('SELECT `value` FROM tbh_settings WHERE `key` = "whatsapp"')->fetchColumn())]);
         if ($post) {
             $url = trim((string)($_POST['hms_booking_url'] ?? ''));
             if ($url !== '' && !(filter_var($url, FILTER_VALIDATE_URL) && str_starts_with($url, 'https://'))) { flash('Rezervasyon adresi https:// ile başlamalı.', 'err'); redirect('/admin/rezervasyon'); }

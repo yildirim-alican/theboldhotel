@@ -32,7 +32,7 @@ final class Leads
             "Toplam fiyat (vergiler dahil): ________",
             "Ödeme şekli: ________",
             "Koşullar: Değişiklik girişten en geç 2 gün önce istenebilir. Kesinleşen rezervasyonda ücret iadesi yoktur (otelin hizmet verememesi ve yasal zorunluluk hâlleri hariç). Kişisel eşyalarınızın korunması sizin sorumluluğunuzdadır; yasal haklarınız saklıdır.",
-            "Tüm koşullar: $site/yasal/rezervasyon-ve-kullanim-kosullari/",
+            "Tüm koşullar: $site/tr/yasal/rezervasyon-ve-kullanim-kosullari/",
             "Onaylıyorsanız lütfen \"KABUL EDİYORUM\" yazın.",
         ] : [
             "Dear {$l['name']}, The Bold Hotel Şişli booking confirmation #{$l['id']}",

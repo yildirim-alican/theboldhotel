@@ -11,6 +11,8 @@ final class Auth
 {
     public const MIN_PASSWORD = 12;
     public const IDLE_SECONDS = 900;
+    private const MAX_PASSWORD_BYTES = 1024;
+    private const PENDING_SECONDS = 600;
 
     /** Veritabanı henüz kurulmadıysa (ilk migration öncesi) kullanılan yedek izin matrisi. */
     private const FALLBACK = [
@@ -96,25 +98,30 @@ final class Auth
     public static function attemptPassword(string $email, string $password): ?string
     {
         $email = mb_strtolower(trim($email));
-        if (!rate_limit('login:' . client_ip(), 10, 900)) { self::logAttempt($email, false, 'rate_limited'); return 'Çok fazla deneme. 15 dakika sonra tekrar deneyin.'; }
+        $wrong = 'E-posta veya parola hatalı ya da hesap geçici olarak kilitli.';   // tek ileti: hesabın varlığı ve kilidi dışarıya sızmaz
+        $password = substr($password, 0, self::MAX_PASSWORD_BYTES);
+        if (!rate_limit('login:' . client_net(), 10, 900)) { self::logAttempt($email, false, 'rate_limited'); return 'Çok fazla deneme. 15 dakika sonra tekrar deneyin.'; }
         $u = q('SELECT * FROM tbh_users WHERE email = ? AND active = 1', [$email])->fetch();
-        if (!$u) password_verify($password, self::dummyHash());   // kullanıcı yokken de aynı süre harcanır (zamanlama ile hesap keşfi engellenir)
-        if ($u && $u['locked_until'] && strtotime($u['locked_until']) > time()) { self::logAttempt($email, false, 'locked'); return 'Hesap geçici olarak kilitli. Daha sonra deneyin.'; }
-        if (!$u || !password_verify($password, $u['password_hash'])) {
-            if ($u) {
-                $fails = $u['failed_logins'] + 1;
-                q('UPDATE tbh_users SET failed_logins = ?, locked_until = IF(? >= 5, DATE_ADD(NOW(), INTERVAL 15 MINUTE), NULL) WHERE id = ?', [$fails, $fails, $u['id']]);
-            }
-            self::logAttempt($email, false, 'bad_password');
-            security_log('login_failed', ['reason' => 'bad_password', 'known' => (bool)$u]);
+        // Kullanıcı yokken ya da kilitliyken de aynı süre harcanır (zamanlama ile hesap keşfi engellenir)
+        $match = password_verify($password, $u ? $u['password_hash'] : self::dummyHash());
+        $locked = $u && $u['locked_until'] && strtotime($u['locked_until']) > time();
+        if (!$u || $locked || !$match) {
+            // Süresi dolan kilitten sonra sayaç baştan başlar; artış tek sorguda yapılır (eşzamanlı denemeler sayacı atlatamaz)
+            if ($u && !$locked) q('UPDATE tbh_users SET failed_logins = IF(locked_until IS NULL, failed_logins + 1, 1), locked_until = IF(failed_logins >= 5, DATE_ADD(NOW(), INTERVAL 15 MINUTE), NULL) WHERE id = ?', [$u['id']]);
+            $reason = $locked ? 'locked' : 'bad_password';
+            self::logAttempt($email, false, $reason);
+            security_log('login_failed', ['reason' => $reason, 'known' => (bool)$u]);
             usleep(random_int(200000, 500000));
-            return 'E-posta veya parola hatalı.';
+            return $wrong;
         }
         if (password_needs_rehash($u['password_hash'], PASSWORD_ARGON2ID)) {
-            q('UPDATE tbh_users SET password_hash = ? WHERE id = ?', [password_hash($password, PASSWORD_ARGON2ID), $u['id']]);
+            $u['password_hash'] = password_hash($password, PASSWORD_ARGON2ID);
+            q('UPDATE tbh_users SET password_hash = ? WHERE id = ?', [$u['password_hash'], $u['id']]);
         }
         session_regenerate_id(true);
         $_SESSION['pending_uid'] = (int)$u['id'];
+        $_SESSION['pending_until'] = time() + self::PENDING_SECONDS;
+        $_SESSION['pending_key'] = hash('sha256', $u['password_hash']);
         $_SESSION['mfa'] = false;
         return null;
     }
@@ -142,28 +149,32 @@ final class Auth
 
     public static function pendingUser(): ?array
     {
-        if (empty($_SESSION['pending_uid'])) return null;
-        return q('SELECT * FROM tbh_users WHERE id = ?', [$_SESSION['pending_uid']])->fetch() ?: null;
+        if (empty($_SESSION['pending_uid']) || time() > (int)($_SESSION['pending_until'] ?? 0)) return null;
+        $u = q('SELECT * FROM tbh_users WHERE id = ? AND active = 1', [$_SESSION['pending_uid']])->fetch();
+        // Parola bu arada değiştiyse ya da sıfırlandıysa yarım kalan giriş geçersizdir
+        return $u && hash_equals((string)($_SESSION['pending_key'] ?? ''), hash('sha256', $u['password_hash'])) ? $u : null;
     }
 
     public static function completeMfa(array $u, string $code, ?string $newSecret = null): bool
     {
         // 2FA kaba kuvvet koruması: kullanıcı ve IP başına 15 dk'da 8 deneme (6 haneli kod = 1.000.000 olasılık)
-        if (!rate_limit('mfa:u' . $u['id'], 8, 900) || !rate_limit('mfa:ip:' . client_ip(), 20, 900)) {
+        if (!rate_limit('mfa:u' . $u['id'], 8, 900) || !rate_limit('mfa:ip:' . client_net(), 20, 900)) {
             security_log('mfa_rate_limited', ['uid' => (int)$u['id']]);
             return false;
         }
         $secret = $newSecret ?? self::totpSecret($u['totp_secret']);
         $step = $secret ? Totp::verifyStep($secret, $code) : null;
         // Replay: aynı (ya da daha eski) 30 sn adımı bir kez kullanılmışsa kabul edilmez
-        if ($step === null || (!$newSecret && $u['totp_last_step'] !== null && $step <= (int)$u['totp_last_step'])) {
+        // Koşul sorgunun içindedir: aynı kodla gelen iki eşzamanlı istekten yalnızca biri geçer, kurulu 2FA üzerine yazılmaz
+        if ($step === null || !($newSecret
+            ? q('UPDATE tbh_users SET totp_secret = ?, totp_last_step = ? WHERE id = ? AND totp_secret IS NULL', [self::sealTotp($newSecret), $step, $u['id']])
+            : q('UPDATE tbh_users SET totp_last_step = ? WHERE id = ? AND (totp_last_step IS NULL OR totp_last_step < ?)', [$step, $u['id'], $step]))->rowCount()) {
             self::logAttempt($u['email'], false, 'bad_totp');
             security_log('mfa_failed', ['uid' => (int)$u['id']]);
             return false;
         }
-        q('UPDATE tbh_users SET totp_secret = ?, totp_last_step = ? WHERE id = ?', [$newSecret ? self::sealTotp($newSecret) : $u['totp_secret'], $step, $u['id']]);
         session_regenerate_id(true);
-        unset($_SESSION['pending_uid'], $_SESSION['totp_setup']);
+        unset($_SESSION['pending_uid'], $_SESSION['pending_until'], $_SESSION['pending_key'], $_SESSION['totp_setup']);
         $_SESSION['uid'] = (int)$u['id'];
         $_SESSION['mfa'] = true;
         $token = bin2hex(random_bytes(32));
@@ -179,13 +190,13 @@ final class Auth
     /** Yerel geliştirmede 2FA kurmamış kullanıcı için kod istenmez; üretimde 2FA zorunludur. */
     public static function mfaOptional(array $u): bool
     {
-        return env('APP_ENV') === 'development' && !$u['totp_secret'];
+        return is_dev() && !$u['totp_secret'];
     }
 
     public static function signInWithoutMfa(array $u): void
     {
         session_regenerate_id(true);
-        unset($_SESSION['pending_uid'], $_SESSION['totp_setup']);
+        unset($_SESSION['pending_uid'], $_SESSION['pending_until'], $_SESSION['pending_key'], $_SESSION['totp_setup']);
         $_SESSION['uid'] = (int)$u['id'];
         $_SESSION['mfa'] = true;
         $token = bin2hex(random_bytes(32));
@@ -207,6 +218,7 @@ final class Auth
     /** Parola politikası. @return string|null hata mesajı */
     public static function validatePassword(string $password, string $email = ''): ?string
     {
+        if (strlen($password) > self::MAX_PASSWORD_BYTES) return 'Parola çok uzun.';
         if (mb_strlen($password) < self::MIN_PASSWORD) return 'Parola en az ' . self::MIN_PASSWORD . ' karakter olmalı.';
         if (!preg_match('/\p{L}/u', $password) || !preg_match('/\d/', $password)) return 'Parola en az bir harf ve bir rakam içermeli.';
         if ($email !== '' && str_contains(mb_strtolower($password), mb_strtolower(explode('@', $email)[0]))) return 'Parola e-posta adresinizi içeremez.';

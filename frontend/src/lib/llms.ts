@@ -54,7 +54,7 @@ export function llmsTxt(lang: string, full = false): string {
     L.push('', tr ? '## Diğer diller' : '## Other languages');
     for (const l of others) L.push(`- [${l.name}](${absUrl((l.prefix ? '/' + l.prefix : '') + '/llms.txt')})`);
   }
-  L.push('', '## Optional', `- [llms-full.txt](${absUrl((tr ? '' : '/' + langPrefix(lang)) + '/llms-full.txt')})`);
+  L.push('', '## Optional', `- [llms-full.txt](${absUrl('/' + langPrefix(lang) + '/llms-full.txt')})`);
   return L.join('\n') + '\n';
 }
 const langPrefix = (code: string) => languages.find((l) => l.code === code)?.prefix ?? code;

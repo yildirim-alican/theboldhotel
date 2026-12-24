@@ -6,6 +6,7 @@
 declare(strict_types=1);
 require __DIR__ . '/../src/bootstrap.php';
 require_cli();
+if (!booking_api()) exit(0);   // dış rezervasyon bağlantısı kapalı
 set_time_limit(110);   // sonraki tetiklemeyle üst üste binmesin; kilit zaten ikinci kopyayı durdurur
 
 $lock = fopen(storage_path('cron') . '/channels.lock', 'c');

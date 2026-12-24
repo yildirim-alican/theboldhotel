@@ -15,6 +15,7 @@ for (const file of files) {
   const rel = '/' + path.relative(DIST, file).replace(/\\/g, '/').replace(/index\.html$/, '');
   if (rel.startsWith('/404')) continue;
   const root = parse(fs.readFileSync(file, 'utf8'));
+  if (root.querySelector('meta[http-equiv="refresh"]')) continue;   // kök adresin yönlendirme sayfası
   const err = (m) => errors.push(`${rel}: ${m}`);
   const title = root.querySelector('title')?.text.trim() ?? '';
   const desc = root.querySelector('meta[name="description"]')?.getAttribute('content') ?? '';

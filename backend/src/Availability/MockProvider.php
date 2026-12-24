@@ -13,7 +13,7 @@ final class MockProvider implements Provider
 
     public function search(string $checkin, string $checkout, int $adults, int $children, ?string $promo = null): array
     {
-        if (env('APP_ENV') === 'production') throw new NotConfigured('Test sağlayıcısı üretimde kapalı.');
+        if (!is_dev()) throw new NotConfigured('Test sağlayıcısı üretimde kapalı.');
         $out = [];
         foreach (q('SELECT id, hms_code FROM tbh_rooms ORDER BY sort') as $r) {
             $code = $r['hms_code'] ?: 'TEST-' . strtoupper($r['id']);

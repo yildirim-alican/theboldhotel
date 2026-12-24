@@ -1,6 +1,6 @@
 -- 0024 · Yürüme süreleri eski sitedeki otel beyanına göre kısaltıldı (Mecidiyeköy AVM 2, Astoria 5, Cevahir 6 dk);
 -- diğer noktalar orantılı. Panelde elle değiştirilmiş metinlere dokunmaz: yalnızca eski cümle hâlâ duruyorsa değiştirir.
--- Ana sayfaya iki yeni SSS (toplu taşıma, restoran) eklenir.
+-- Ana sayfaya iki yeni SSS (toplu taşıma, restoran) eklenir. Boş veritabanında (ilk kurulum) atlanır: diller henüz yoktur, sorular başlangıç içeriğiyle gelir.
 
 UPDATE tbh_places SET walk_min = 4 WHERE id = 'metro' AND walk_min = 7;
 UPDATE tbh_places SET walk_min = 5 WHERE id = 'metrobus' AND walk_min = 11;
@@ -63,7 +63,7 @@ UPDATE tbh_faq_translations SET answer = REPLACE(answer, 'Büyük Sahne is about
 
 -- Yeni SSS: Otel çevresinde ulaşım imkânları nelerdir?
 SET @after = (SELECT f.sort FROM tbh_faqs f JOIN tbh_faq_translations t ON t.faq_id = f.id AND t.lang = 'tr' WHERE t.question = 'The Bold Hotel Şişli nerede?' LIMIT 1);
-SET @exists = (SELECT COUNT(*) FROM tbh_faq_translations WHERE lang = 'tr' AND question = 'Otel çevresinde ulaşım imkânları nelerdir?');
+SET @exists = (SELECT COUNT(*) FROM tbh_faq_translations WHERE lang = 'tr' AND question = 'Otel çevresinde ulaşım imkânları nelerdir?') + (SELECT COUNT(*) < 2 FROM tbh_languages WHERE code IN ('tr', 'en'));
 UPDATE tbh_faqs SET sort = sort + 1 WHERE @exists = 0 AND @after IS NOT NULL AND sort > @after;
 INSERT INTO tbh_faqs (sort) SELECT COALESCE(@after + 1, (SELECT COALESCE(MAX(sort), 0) + 1 FROM tbh_faqs AS x)) FROM DUAL WHERE @exists = 0;
 SET @fid = IF(@exists = 0, LAST_INSERT_ID(), NULL);
@@ -74,7 +74,7 @@ INSERT INTO tbh_faq_translations (faq_id, lang, question, answer) SELECT @fid, '
 
 -- Yeni SSS: Otelde restoran bulunuyor mu?
 SET @after = (SELECT f.sort FROM tbh_faqs f JOIN tbh_faq_translations t ON t.faq_id = f.id AND t.lang = 'tr' WHERE t.question = 'Otel çevresinde ulaşım imkânları nelerdir?' LIMIT 1);
-SET @exists = (SELECT COUNT(*) FROM tbh_faq_translations WHERE lang = 'tr' AND question = 'Otelde restoran bulunuyor mu?');
+SET @exists = (SELECT COUNT(*) FROM tbh_faq_translations WHERE lang = 'tr' AND question = 'Otelde restoran bulunuyor mu?') + (SELECT COUNT(*) < 2 FROM tbh_languages WHERE code IN ('tr', 'en'));
 UPDATE tbh_faqs SET sort = sort + 1 WHERE @exists = 0 AND @after IS NOT NULL AND sort > @after;
 INSERT INTO tbh_faqs (sort) SELECT COALESCE(@after + 1, (SELECT COALESCE(MAX(sort), 0) + 1 FROM tbh_faqs AS x)) FROM DUAL WHERE @exists = 0;
 SET @fid = IF(@exists = 0, LAST_INSERT_ID(), NULL);

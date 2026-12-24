@@ -9,7 +9,7 @@ foreach ($checks as $c) $groups[$c['group']][] = $c;
 $tally = array_count_values(array_column($checks, 'level'));
 ?>
 <header class="head dash"><div><h1>Genel bakış</h1><p class="muted">Merhaba <?= e($u['name']) ?> · <?= date('d.m.Y H:i') ?></p></div>
-  <div class="row noprint"><?= download_menu('/admin/saglik') ?><button class="btn ghost" type="button" onclick="print()">Yazdır</button></div></header>
+  <div class="row noprint"><?= download_menu('/admin/saglik') ?><button class="btn ghost" type="button" data-print>Yazdır</button></div></header>
 <div class="grid">
   <?php if (Auth::can('leads')): ?>
   <a class="card stat" href="/admin/talepler"><b><?= (int)$stats['leads_new'] ?></b><span>Bekleyen rezervasyon</span></a>

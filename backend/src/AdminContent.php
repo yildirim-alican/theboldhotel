@@ -139,6 +139,7 @@ final class AdminContent
         $id = (string)($_GET['id'] ?? $_POST['id'] ?? '');
         $lang = (string)($_GET['lang'] ?? $_POST['lang'] ?? 'tr');
         $action = (string)($_POST['action'] ?? '');
+        if ($post && $u['role'] === 'translator' && $lang !== $u['translator_lang']) { http_response_code(403); exit('Yalnızca atandığınız dili düzenleyebilirsiniz.'); }
         if (!q('SELECT 1 FROM tbh_languages WHERE code = ?', [$lang])->fetchColumn()) redirect('/admin/odalar');
         if ($post && $action !== '') {
             if ($u['role'] === 'translator') { flash('Bu işlem için yetkiniz yok.', 'err'); redirect('/admin/odalar'); }

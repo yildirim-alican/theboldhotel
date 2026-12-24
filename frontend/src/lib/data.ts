@@ -52,7 +52,7 @@ export function ordered(setting: 'nav_menu' | 'home_sections', all: string[], fa
 export const langInfo = (code: string) => languages.find((l) => l.code === code)!;
 export const routeByKey = (key: string) => routes.find((r) => r.key === key)!;
 
-/** Bir rotanın verilen dildeki yolu: "/", "/odalar/", "/en/rooms/standard-room/". Rota o dilde yoksa anasayfa. */
+/** Bir rotanın verilen dildeki yolu: "/tr/", "/tr/odalar/", "/en/rooms/standard-room/". Rota o dilde yoksa anasayfa. */
 export function pathFor(key: string, lang: string): string {
   // Panelden kaldırılan bir odaya verilen bağlantı Odalar sayfasına gider.
   return pathIn(key, lang) ?? (key.startsWith('room-') ? pathIn('rooms', lang) : null) ?? pathIn('home', lang)!;

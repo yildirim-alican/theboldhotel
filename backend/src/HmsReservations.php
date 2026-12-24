@@ -26,7 +26,7 @@ final class HmsReservations
 
     public static function active(): bool
     {
-        return (bool)(env('HMS_API_BASE') && (env('HMS_API_KEY') || env('HMS_API_USER')) && env('HMS_HOTEL_ID') && env('HMS_WEBHOOK_SECRET'));
+        return booking_api() && (bool)(env('HMS_API_BASE') && (env('HMS_API_KEY') || env('HMS_API_USER')) && env('HMS_HOTEL_ID') && env('HMS_WEBHOOK_SECRET'));
     }
 
     public static function payload(array $lead, ?string $roomCode, string $hotel): array

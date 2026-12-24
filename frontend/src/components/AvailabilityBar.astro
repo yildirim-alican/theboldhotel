@@ -1,15 +1,10 @@
 ---
 import { t } from '../i18n/ui';
-// Hızlı rezervasyon çubuğu — HMS'e doğrudan bağlı.
-// Tarih/kişi değiştikçe /api/availability (HMS) anlık sorgulanır ve çubuğun altında canlı durum gösterilir.
-// "Müsaitlik" düğmesi rezervasyon çekmecesini sonuç adımında açar (oda kartları, alternatifler, HMS rezervasyon bağlantısı).
+// Hızlı rezervasyon çubuğu: tarih ve kişi sayısıyla rezervasyon penceresini oda seçiminde açar.
 const { lang, variant = 'light' } = Astro.props as { lang: string; variant?: 'light' | 'dock' };
 const tr = lang === 'tr';
-const T = tr
-  ? { checking: 'Müsaitlik otel sisteminden sorgulanıyor…', avail: '{n} oda tipi bu tarihlerde müsait', from: 'en uygun {p} / {g} gece', none: 'Bu tarihlerde uygun oda görünmüyor — yakın tarihleri deneyin ya da bize ulaşın.', request: 'Anlık müsaitlik şu an alınamıyor; talebiniz otel ekibine iletilir ve hızla teyit edilir.', test: 'test verisi', see: 'Odaları gör' }
-  : { checking: 'Checking availability with the hotel system…', avail: '{n} room types available for these dates', from: 'from {p} for {g} nights', none: 'No suitable rooms for these dates — try nearby dates or contact us.', request: 'Live availability is unavailable right now; your request goes to the hotel team for quick confirmation.', test: 'test data', see: 'See rooms' };
 ---
-<form class:list={['ab', `ab--${variant}`]} data-availability-bar data-lang={lang} data-t={JSON.stringify(T)} aria-label={t(lang, 'availabilitybar.checkAvailability')}>
+<form class:list={['ab', `ab--${variant}`]} data-availability-bar aria-label={t(lang, 'availabilitybar.checkAvailability')}>
   <div class="ab__row">
     <label class="ab__f"><span>{t(lang, 'common.checkIn')}</span><input type="date" name="checkin" required /></label>
     <label class="ab__f"><span>{t(lang, 'common.checkOut')}</span><input type="date" name="checkout" required /></label>
@@ -19,7 +14,6 @@ const T = tr
     </label>
     <button class="btn btn--filled btn--arrow ab__go" type="submit">{t(lang, 'common.bookNow')}</button>
   </div>
-  <p class="ab-live" data-live aria-live="polite" hidden></p>
 </form>
 <style>
   /* Tek düze şerit: etiket seçimin ÜSTÜNDE değil SOLUNDA, tüm alanlar aynı satırda ve eşit genişlikte; ince ayırıcı çizgiler, keskin köşeler.
@@ -40,14 +34,6 @@ const T = tr
   .ab__n { flex: 0 0 auto; line-height: 1; font-size: var(--t-2); font-weight: 600; font-variant-numeric: lining-nums tabular-nums; min-block-size: 1.75rem; display: flex; align-items: center; }
   .ab__go { min-block-size: var(--h); padding-inline: var(--space-6); font-size: var(--t-2); margin-inline-start: var(--space-2); border-radius: var(--r-inner); }
 
-  .ab-live { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-1) var(--space-4); padding: var(--space-2) var(--space-4); border-radius: var(--r-pill); background: var(--paper); font-size: var(--t-2); color: var(--ink-muted); }
-  .ab-live[hidden] { display: none; }
-  .ab--dock .ab-live { background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
-  .ab-live :global(strong) { color: var(--ink); font-weight: 600; }
-  .ab-live :global(.ok) { color: var(--success); }
-  .ab-live :global(.tst) { padding: 0 var(--space-2); border-radius: var(--r-pill); background: var(--surface-high); color: var(--ink); font-size: var(--t-1); }
-  .ab-live :global(button) { border: 0; background: none; padding: var(--space-1) 0; font: inherit; font-size: var(--t-2); font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 0.3em; }
-
   @container (max-width: 56rem) {
     .ab__row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
     .ab__f { background: color-mix(in srgb, var(--ink) 5%, transparent); }
@@ -63,9 +49,6 @@ const T = tr
 <script>
   import { today, addDays } from '../lib/local-date';
   document.querySelectorAll<HTMLFormElement>('[data-availability-bar]').forEach((form) => {
-    const T = JSON.parse(form.dataset.t || '{}');
-    const lang = form.dataset.lang || 'tr';
-    const live = form.querySelector<HTMLElement>('[data-live]')!;
     const ci = form.elements.namedItem('checkin') as HTMLInputElement;
     const co = form.elements.namedItem('checkout') as HTMLInputElement;
     ci.min = ci.value = today();
@@ -81,40 +64,5 @@ const T = tr
     const data = () => Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
     const open = () => { const d = data(); dispatchEvent(new CustomEvent('tbh:booking-search', { detail: { checkin: d.checkin, checkout: d.checkout, adults: Number(d.adults), children: 0, room: d.room } })); };
     form.addEventListener('submit', (e) => { e.preventDefault(); open(); });
-
-    // Anlık HMS sorgusu: değişiklikten 450 ms sonra; önceki istek iptal edilir. Sunucu 60 sn önbellekler.
-    let timer = 0, ctrl: AbortController | null = null;
-    const fmt = (n: number, c: string | null) => { try { return new Intl.NumberFormat(lang === 'tr' ? 'tr-TR' : 'en-GB', { style: 'currency', currency: c || 'TRY', maximumFractionDigits: 0 }).format(n); } catch { return String(n); } };
-    const show = (html: string) => { live.innerHTML = html; live.hidden = false; };
-    const check = async () => {
-      const d = data();
-      if (!d.checkin || !d.checkout || d.checkout <= d.checkin) return;
-      ctrl?.abort(); ctrl = new AbortController();
-      show(`<span>${T.checking}</span>`);
-      try {
-        const p = new URLSearchParams({ checkin: d.checkin, checkout: d.checkout, adults: d.adults, children: '0', lang, ...(d.room ? { room: d.room } : {}) });
-        const r = await fetch(`/api/availability?${p}`, { headers: { Accept: 'application/json' }, signal: ctrl.signal });
-        if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) throw new Error(String(r.status));
-        const j = await r.json();
-        const test = j.source === 'mock' ? ` <span class="tst">${T.test}</span>` : '';
-        const btn = `<button type="button" data-see>${T.see}</button>`;
-        if (j.mode !== 'live') { show(`<span>${T.request}</span>${btn}`); }
-        else {
-          const ok = (j.rooms || []).filter((x: any) => x.fits && x.status === 'available');
-          if (!ok.length) show(`<span>${T.none}</span>${test}${btn}`);
-          else {
-            const priced = ok.filter((x: any) => typeof x.total === 'number').sort((a: any, b: any) => a.total - b.total)[0];
-            const from = priced ? ` · ${T.from.replace('{p}', fmt(priced.total, priced.currency)).replace('{g}', String(j.nights))}` : '';
-            show(`<strong class="ok">● ${T.avail.replace('{n}', String(ok.length))}</strong><span>${from}</span>${test}${btn}`);
-          }
-        }
-        dispatchEvent(new CustomEvent('tbh:track', { detail: { event: 'availability_peek', mode: j.mode } }));
-      } catch (e: any) {
-        if (e?.name === 'AbortError') return;
-        live.hidden = true; // API yoksa (statik önizleme) sessizce gizle
-      }
-    };
-    form.addEventListener('change', () => { clearTimeout(timer); timer = window.setTimeout(check, 450); });
-    live.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-see]')) open(); });
   });
 </script>

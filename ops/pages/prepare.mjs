@@ -21,6 +21,7 @@ const fixCandidate = (u) => { const t = u.trimStart(); const pad = u.slice(0, u.
 const prefix = (s) => s
   .replace(new RegExp('(=\\s*["\'])/(?!/)' + skip, 'g'), `$1${base}/`)
   .replace(new RegExp('url\\(\\s*(["\']?)/(?!/)' + skip, 'g'), `url($1${base}/`)
+  .replace(new RegExp('(http-equiv="refresh" content="\\d+;\\s*url=)/(?!/)' + skip, 'g'), `$1${base}/`)
   .replace(/((?:image)?srcset=")([^"]*)"/g, (_, k, v) => k + v.split(',').map(fixCandidate).join(',') + '"');
 
 let changed = 0;

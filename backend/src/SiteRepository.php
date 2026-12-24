@@ -249,7 +249,7 @@ final class SiteRepository
     }
 
     /** Yayındaki yazının sitedeki adresi (dile göre). */
-    public static function postUrl(string $lang, string $slug): string { return ($lang === 'en' ? '/en/blog/' : '/the-bold-hotel/') . $slug . '/'; }
+    public static function postUrl(string $lang, string $slug): string { return ($lang === 'en' ? '/en/blog/' : '/tr/the-bold-hotel/') . $slug . '/'; }
 
     public static function exportPosts(string $lang = 'tr'): array
     {

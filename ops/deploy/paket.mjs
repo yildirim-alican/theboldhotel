@@ -6,6 +6,7 @@
 // İçerik kaynağı: depo kökündeki .env.paket (PANEL_URL, EXPORT_TOKEN) varsa o panel, yoksa yereldeki Docker paneli.
 // İlk kurulumda Docker kapalıysa depodaki seed içeriği kullanılır; veritabanını sunucuda /admin/kurulum ekranı kurar.
 // .env.paket > PHP_HANDLER (ör. ea-php83): cPanel MultiPHP sürüm satırı her pakette .htaccess'e yazılır.
+// İlk kurulum paketi FTP ile de yüklenebilir: release/<ad>/ klasörünün içi olduğu gibi ev dizinine gider.
 // Zip'in kökü cPanel ev dizinidir (~): public_html/ ve web kökü dışındaki tbh-backend/ yan yana açılır.
 // Ayrıntılı rehber: docs/cpanel-kurulum.md
 import fs from 'node:fs';
@@ -41,9 +42,21 @@ console.log(`İçerik kaynağı: ${panel}`);
 const generated = path.join(front, 'src/data/generated');
 for (const f of ['site.json', 'redirects.json', 'posts.json', 'posts.en.json']) fs.rmSync(path.join(generated, f), { force: true });
 let fromSeed = false;
+// Yerel panel derlenmiş siteyi sunan Apache'dedir: kuralları (dist/.htaccess) eksikse /api 404 döner. Çekimden önce yenilenir.
+let dockerUp = false;
+if (local) {
+  try { dockerUp = execFileSync('docker', ['compose', 'ps', '--status', 'running', '--services'], { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().split(/\s+/).includes('php'); } catch { /* Docker yok ya da kapalı */ }
+  if (dockerUp) {
+    fs.mkdirSync(path.join(front, 'dist'), { recursive: true });
+    node(['ops/deploy/render-htaccess.mjs', '-', path.join(front, 'dist/.htaccess'), '--dev']);
+    // Döküm ve içerik bekleyen migration'larla birlikte güncel olsun
+    run('docker', ['compose', 'exec', '-T', 'php', 'php', 'bin/migrate.php']);
+  }
+}
 try {
   node(['scripts/fetch-content.mjs'], { cwd: front, env: { ...process.env, PANEL_URL: panel, EXPORT_TOKEN: token } });
 } catch {
+  if (setup && dockerUp) fail('Yerel panel açık ama içerik alınamadı (hata yukarıda). Mevcut veriler pakete girmeyeceği için durduruldu.');
   if (setup) {
     // Docker yoksa da ilk kurulum yapılabilir: site seed içeriğiyle derlenir, veritabanını sunucudaki kurulum ekranı kurar
     for (const f of ['site.json', 'redirects.json', 'posts.json', 'posts.en.json']) fs.rmSync(path.join(generated, f), { force: true });
@@ -113,7 +126,7 @@ if (setup) {
   ].join('\n'));
 
   // Yerel veritabanı: tüm tabloların yapısı, kişisel ve günlük kayıtlar hariç veriler
-  const skip = ['users', 'user_sessions', 'login_attempts', 'audit_log', 'leads', 'rate_limits', 'not_found_log', 'build_jobs', 'availability_log', 'route_log', 'sync_jobs', 'webhook_events', 'integrations', 'gsc_metrics'];
+  const skip = ['users', 'user_sessions', 'login_attempts', 'audit_log', 'leads', 'rate_limits', 'not_found_log', 'build_jobs', 'availability_log', 'route_log', 'sync_jobs', 'webhook_events', 'integrations', 'gsc_metrics', 'ari_inventory'];
   const dump = (extra) => execFileSync('docker', ['compose', 'exec', '-T', 'db', 'mysqldump', '-uroot', '-ptbh_dev_root', '--default-character-set=utf8mb4', '--single-transaction', '--set-gtid-purged=OFF', '--no-tablespaces', '--skip-comments', '--skip-triggers', ...extra], { cwd: root, maxBuffer: 256e6, stdio: ['ignore', 'pipe', 'pipe'] });
   // cPanel sunucularının çoğu MariaDB'dir: MySQL 8'e özgü harmanlama ve DEFINER (SUPER yetkisi ister) temizlenir
   const portable = (sql) => sql
@@ -126,10 +139,12 @@ if (setup) {
       fs.writeFileSync(path.join(out, 'veritabani.sql'), portable(
         // Yerel sayaçlar taşınmaz: canlıda ilk talep 1 numaradan başlar (veri aktarımı sayacı kendisi ilerletir)
         dump(['--no-data', 'theboldhotel']).toString('utf8').replace(/ AUTO_INCREMENT=\d+/g, '')
-        + dump(['--no-create-info', ...skip.map((t) => `--ignore-table=theboldhotel.tbh_${t}`), 'theboldhotel']).toString('utf8'),
+        + dump(['--no-create-info', ...skip.map((t) => `--ignore-table=theboldhotel.tbh_${t}`), 'theboldhotel']).toString('utf8')
+        // Taşınmayan yerel kullanıcılara ve yerel APP_KEY ile şifrelenmiş anahtarlara bağlı alanlar boşaltılır
+        + "\nUPDATE `tbh_page_translations` SET `updated_by` = NULL;\nUPDATE `tbh_channels` SET `webhook_secret_enc` = NULL, `breaker_state` = 'closed', `breaker_failures` = 0, `breaker_opened_at` = NULL, `last_ok_at` = NULL, `last_error` = NULL;\n",
       ));
     } catch (e) {
-      console.warn(`\nVeritabanı dökümü alınamadı (${String(e.stderr || e.message).slice(0, 200).trim()}); veritabanı sunucuda /admin/kurulum ekranından kurulacak.`);
+      fail(`veritabanı dökümü alınamadı (${String(e.stderr || e.message).slice(0, 200).trim()}).`);
     }
   }
 }
@@ -141,16 +156,19 @@ const steps = preview
   ? ['public_html klasörünün İÇİNDEKİLERİ deneme alan adının (ör. onizleme.theboldhotel.com) klasörüne yükleyin.', 'Önizleme statiktir: formlar ve panel çalışmaz.']
   : [
     ...(setup ? [
-      'cPanel > MultiPHP Manager: alan adı için PHP 8.2 ya da 8.3 seçin. Seçtiğiniz işleyiciyi (ör. ea-php83) .env.paket dosyasına PHP_HANDLER olarak yazın; sonraki paketler bu ayarı korur.',
-      'cPanel > MySQL Databases: veritabanı ve kullanıcı açın (adlar hesap_ önekiyle başlar), kullanıcıya veritabanında ALL PRIVILEGES verin.',
-      ...(hasDump ? ['İsteğe bağlı: phpMyAdmin > İçe Aktar ile veritabani.sql dosyasını yükleyin (yerel paneldeki içerik). Yüklemezseniz 6. adımdaki kurulum ekranı tabloları ve başlangıç içeriğini kendisi kurar. Bu dosyayı sunucuda bırakmayın.'] : []),
+      'Yeni site www.theboldhotel.com adresindeki mevcut WordPress sitesinin yerine geçer. Önce cPanel > Backup ile tam yedek alın. Sonra Dosya Yöneticisi ile public_html içindeki WordPress dosyalarını (wp-admin, wp-content, wp-includes, wp-*.php, index.php, xmlrpc.php, .htaccess) ev dizininde açacağınız eski-wordpress klasörüne taşıyın; WordPress veritabanına dokunmayın. Alt klasörlerdeki başka sitelere ve .well-known klasörüne dokunmayın.',
+      'cPanel > MySQL Databases: WordPress veritabanından ayrı, yeni bir veritabanı ve kullanıcı açın (adlar hesap_ önekiyle başlar), kullanıcıya veritabanında ALL PRIVILEGES verin.',
+      ...(hasDump ? ['İsteğe bağlı: phpMyAdmin > İçe Aktar ile veritabani.sql dosyasını yükleyin (yerel paneldeki içerik). Yüklemezseniz aşağıdaki /admin/kurulum ekranı tabloları ve başlangıç içeriğini kendisi kurar. Bu dosyayı sunucuda bırakmayın.'] : []),
     ] : []),
-    `Zip dosyasını cPanel > Dosya Yöneticisi ile EV DİZİNİNE (~, public_html'in bir üstü) yükleyip orada "Extract" edin. public_html/ ve web kökü dışındaki tbh-backend/ yan yana açılır${setup ? '' : '; sunucudaki .env, storage/ ve .user.ini korunur'}.`,
+    `Dosyaları iki yoldan biriyle yükleyin.
+   a) FTP: önce FTPS (şifreli bağlantı) ile ana cPanel hesabınızla bağlanın; açılan klasör ev dizinidir (içinde public_html görünür). Bu klasördeki public_html/ ve tbh-backend/${setup ? ' ve tbh-backups/' : ''} klasörlerini oraya sürükleyin (public_html mevcut klasörle birleşir). Aktarım türü "İkili/Binary" ya da "Otomatik", gizli dosyaları göster AÇIK olmalı: .htaccess${setup ? ', .env ve .user.ini' : ''} dosyalarının gittiğini kontrol edin. OKU.txt${hasDump ? ' ve veritabani.sql' : ''} sunucuya yüklenmez.
+   b) Zip (daha hızlı): zip dosyasını cPanel > Dosya Yöneticisi ile EV DİZİNİNE (~, public_html'in bir üstü) yükleyip orada "Extract" edin. public_html/ ve web kökü dışındaki tbh-backend/ yan yana açılır${setup ? '' : '; sunucudaki .env, storage/ ve .user.ini korunur'}.`,
+    // Sürüm seçimi public_html/.htaccess dosyasına yazılır: yüklemeden ÖNCE yapılırsa paketteki .htaccess onu siler
+    ...(setup || !phpHandler ? [`cPanel > MultiPHP Manager: dosyalar yüklendikten SONRA alan adı için PHP 8.3 (en az 8.2) seçip Apply deyin (seçili görünse de).${phpHandler ? '' : ' Bu paket sürüm satırı içermez; bu ayarı her yüklemeden sonra yineleyin ya da seçtiğiniz işleyiciyi (ör. ea-php83) .env.paket dosyasına PHP_HANDLER olarak yazıp paketi yeniden üretin.'}`] : []),
     ...(setup ? [
-      'Dosya Yöneticisi > tbh-backend/.env: DB_NAME, DB_USER, DB_PASS (önekli tam adlar), SMTP_PASS ve gerekirse BEHIND_CLOUDFLARE alanlarını doldurun. APP_KEY değerini güvenli bir yere de kaydedin. Dosya izni 600 olmalı.',
+      'Dosya Yöneticisi > tbh-backend/.env: DB_NAME, DB_USER, DB_PASS (önekli tam adlar), SMTP_PASS ve gerekirse BEHIND_CLOUDFLARE alanlarını doldurun. APP_KEY değerini güvenli bir yere de kaydedin. Dosya iznini 600 yapın (kurulum ekranı da kendiliğinden düzeltmeyi dener).',
       `https://www.theboldhotel.com/admin/kurulum adresini açın, .env içindeki SETUP_KEY ile ${hasDump ? '' : 'tabloları ve başlangıç içeriğini kurup '}ilk yöneticiyi oluşturun. Sonra SETUP_KEY satırını boşaltın.`,
       `cPanel > Cron Jobs:  15 4 * * *  ${phpBin} $HOME/tbh-backend/cron/daily.php >> $HOME/tbh-backend/storage/cron.log 2>&1`,
-      `cPanel > Cron Jobs (HMS bağlıysa):  */2 * * * *  ${phpBin} $HOME/tbh-backend/cron/channels.php >> $HOME/tbh-backend/storage/cron.log 2>&1`,
       'Bu zip dosyasını ve (yüklediyseniz) veritabani.sql dosyasını sunucudan silin.',
     ] : [
       'Panele girin; veritabanı güncellemesi istenirse "Veritabanını güncelle" düğmesine basın.',
@@ -160,7 +178,18 @@ const steps = preview
 if (!preview && !phpHandler) console.warn('\nUyarı: .env.paket içinde PHP_HANDLER (ör. ea-php83) yok; .htaccess cPanel PHP sürüm satırı içermiyor, sunucu varsayılan PHP sürümü kullanılır.');
 fs.writeFileSync(path.join(out, 'OKU.txt'), `The Bold Hotel — yayın paketi ${name}\nİçerik kaynağı: ${panel}\nPHP işleyicisi: ${phpHandler || '(tanımsız: sunucu varsayılanı)'}\nAyrıntılı rehber: docs/cpanel-kurulum.md\n\n${steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n`);
 
-// 4) Sıkıştır (cPanel Dosya Yöneticisi'nde tek dosya yükleyip açmak FTP'den hızlıdır)
+// 4) Paketi denetle: yanlışlıkla giren bir sır ya da betik yüklemeden önce yakalanır
+const files = fs.readdirSync(out, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => path.relative(out, path.join(f.parentPath, f.name)).replaceAll('\\', '/'));
+const problems = files.filter((f) => f.startsWith('public_html/') && f !== 'public_html/_app/index.php' && /\.(php\d?|phtml|phar|cgi|sql|gz|zip|bak|map|log)$|\/\.env/i.test(f)).map((f) => `web kökünde olmamalı: ${f}`);
+for (const f of ['public_html/index.html', 'public_html/tr/index.html', 'public_html/en/index.html', 'public_html/404.html', 'public_html/.htaccess', ...(preview ? [] : ['public_html/_app/index.php', 'tbh-backend/src/bootstrap.php', 'tbh-backend/.htaccess'])]) if (!files.includes(f)) problems.push(`eksik: ${f}`);
+if (!setup && files.includes('tbh-backend/.env')) problems.push('güncelleme paketinde .env olmamalı (sunucudakini ezer)');
+for (const f of files.filter((f) => /^(public_html\/(?!_astro|media).*\.(html|txt|json|xml)|public_html\/\.htaccess|veritabani\.sql|tbh-backend\/\.env)$/.test(f))) {
+  if (/localhost:\d|tbh_dev_|dev-export-token|\$argon2id\$/.test(fs.readFileSync(path.join(out, f), 'utf8'))) problems.push(`yerel geliştirme değeri ya da parola özeti içeriyor: ${f}`);
+}
+if (problems.length) fail(`paket denetimi geçmedi:\n  - ${problems.slice(0, 20).join('\n  - ')}`);
+console.log(`Paket denetimi: ${files.length} dosya, sorun yok`);
+
+// 5) Sıkıştır (cPanel Dosya Yöneticisi'nde tek dosya yükleyip açmak FTP'den hızlıdır)
 const zip = `${out}.zip`;
 fs.rmSync(zip, { force: true });
 // Girdiler "./" öneki olmadan, doğrudan public_html/ ve tbh-backend/ olarak yazılır (cPanel Extract ev dizinine açar)

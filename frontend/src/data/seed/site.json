@@ -51,7 +51,7 @@
       "hreflang": "tr",
       "name": "Türkçe",
       "dir": "ltr",
-      "prefix": "",
+      "prefix": "tr",
       "og_locale": "tr_TR",
       "indexable": true,
       "active": true
@@ -236,13 +236,13 @@
       "tr": {
         "title": "Mecidiyeköy Otel – Metroya Yürüme Mesafesi | The Bold Hotel",
         "description": "The Bold Hotel Şişli, Selahattin Pınar Cd. No:28, Mecidiyeköy’de. Metroya yaklaşık 4, metrobüse 5, Cevahir AVM’ye 6 dakika yürüme. Yol tarifi.",
-        "h1": "Mecidiyeköy’de, metroya yedi dakika",
+        "h1": "Mecidiyeköy’de, metroya dört dakika",
         "summary": "The Bold Hotel Şişli, Selahattin Pınar Caddesi No:28, Mecidiyeköy, Şişli/İstanbul adresindedir. Mecidiyeköy metro istasyonu otele yaklaşık 4, Mecidiyeköy metrobüs durağı yaklaşık 5, Cevahir AVM yaklaşık 6 dakika yürüme mesafesindedir."
       },
       "en": {
         "title": "Hotel a Short Walk from Mecidiyeköy Metro | The Bold Hotel",
         "description": "The Bold Hotel Şişli is at Selahattin Pınar Cd. No:28, Mecidiyeköy: about 4 minutes on foot to the metro, 5 to the Metrobüs, 6 to Cevahir. Directions.",
-        "h1": "In Mecidiyeköy, seven minutes from the metro",
+        "h1": "In Mecidiyeköy, four minutes from the metro",
         "summary": "The Bold Hotel Şişli is located at Selahattin Pınar Caddesi No:28, Mecidiyeköy, Şişli, Istanbul. Mecidiyeköy metro station is about a 4-minute walk away, the Mecidiyeköy Metrobüs stop about 5, and Cevahir Mall about 6."
       }
     },

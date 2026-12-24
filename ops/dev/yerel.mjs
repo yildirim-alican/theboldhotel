@@ -23,7 +23,7 @@ if (!dockerReady()) {
 }
 
 // Derlenmiş site yoksa üret; derleme dist klasörünü sıfırladığı için yerel .htaccess her seferinde yazılır
-if (!fs.existsSync(path.join(front, 'dist/index.html'))) run('npm', ['run', 'build:only'], { cwd: front, shell: true });
+if (!fs.existsSync(path.join(front, 'dist/tr/index.html'))) run('npm', ['run', 'build:only'], { cwd: front, shell: true });
 run(process.execPath, ['ops/deploy/render-htaccess.mjs', '-', path.join(front, 'dist/.htaccess'), '--dev']);
 
 try { run('docker', ['compose', 'up', '-d']); } catch { fail(`Konteynerler başlatılamadı. ${port} portu doluysa WEB_PORT değişkeniyle başka bir port verin.`); }

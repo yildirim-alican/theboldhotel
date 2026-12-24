@@ -21,7 +21,7 @@ final class AdminAuth
             $name = trim((string)($_POST['name'] ?? ''));
             $password = (string)($_POST['password'] ?? '');
             // Tablolar henüz yokken hız sınırı tutulamaz; anahtar 128 bit rastgeledir
-            if ($state['schema'] && !rate_limit('setup:' . client_ip(), 5, 900)) $error = 'Çok fazla deneme. 15 dakika sonra yeniden deneyin.';
+            if ($state['schema'] && !rate_limit('setup:' . client_net(), 5, 900)) $error = 'Çok fazla deneme. 15 dakika sonra yeniden deneyin.';
             elseif (!hash_equals($key, trim((string)($_POST['setup_key'] ?? '')))) { $error = 'Kurulum anahtarı hatalı.'; security_log('setup_key_failed'); }
             elseif (!filter_var($email, FILTER_VALIDATE_EMAIL) || $name === '') $error = 'Ad ve geçerli bir e-posta girin.';
             else $error = Auth::validatePassword($password, $email);
@@ -51,7 +51,7 @@ final class AdminAuth
     {
         $state = ['db' => false, 'schema' => false, 'content' => false, 'php' => PHP_VERSION, 'php_ok' => PHP_VERSION_ID >= 80200,
             'ext' => array_values(array_filter(['pdo_mysql', 'mbstring', 'openssl', 'curl', 'zlib'], fn($x) => !extension_loaded($x))),
-            'argon' => defined('PASSWORD_ARGON2ID'), 'storage' => is_writable(storage_path()), 'seed' => Seed::defaultDir() !== null];
+            'argon' => defined('PASSWORD_ARGON2ID'), 'storage' => is_writable(storage_path()), 'private' => harden_permissions(), 'seed' => Seed::defaultDir() !== null];
         try { db(); $state['db'] = true; } catch (\Throwable) { return $state; }
         try { q('SELECT 1 FROM tbh_schema_version LIMIT 1'); $state['schema'] = true; } catch (\Throwable) { return $state; }
         try { $state['content'] = !Seed::isEmpty(); } catch (\Throwable) {}
@@ -79,7 +79,7 @@ final class AdminAuth
     /** "Ben robot değilim" kutusu, görünmeyen tuzak alan ve harf-rakam kodu; hata metni döndürür. */
     private static function humanCheck(): ?string
     {
-        if (!rate_limit('captcha:' . client_ip(), 30, 900)) return 'Çok fazla deneme. 15 dakika sonra yeniden deneyin.';
+        if (!rate_limit('captcha:' . client_net(), 30, 900)) return 'Çok fazla deneme. 15 dakika sonra yeniden deneyin.';
         $code = Captcha::verify((string)($_POST['captcha'] ?? ''));
         if (($_POST['website'] ?? '') !== '' || empty($_POST['human'])) { security_log('captcha_failed', ['reason' => 'checkbox']); return '“Ben robot değilim” kutusunu işaretleyin.'; }
         if (!$code) { security_log('captcha_failed', ['reason' => 'code']); return 'Doğrulama kodu hatalı veya süresi doldu; yeni kodu girin.'; }

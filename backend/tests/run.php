@@ -200,10 +200,33 @@ $event = ['event_id' => 'e1', 'type' => 'reservation.deleted', 'ts' => 1000, 'ex
 check('HMS: silinen kayıt ret sayılır, eski ve bozuk bildirim geçmez', TBH\HmsReservations::parse($event, 1000) === ['id' => 7, 'status' => 'lost', 'event' => 'e1', 'ts' => 1000]
     && TBH\HmsReservations::parse($event, 5000) === null && TBH\HmsReservations::parse(['external_id' => '7'] + $event, 1000) === null);
 check('HMS: kimliksiz bildirim geçmez', TBH\HmsReservations::parse(['event_id' => ''] + $event, 1000) === null);
+foreach (['HMS_API_BASE' => 'https://hms.invalid', 'HMS_API_KEY' => 'test', 'HMS_HOTEL_ID' => 'H1', 'HMS_WEBHOOK_SECRET' => str_repeat('a', 40)] as $k => $v) putenv("$k=$v");
+check('rezervasyon: BOOKING_API kapalıyken HMS bilgisi dolu olsa da dışarı talep gitmez', !booking_api() && !TBH\HmsReservations::active());
+putenv('BOOKING_API=1');
+check('rezervasyon: BOOKING_API=1 bağlantıyı açar', booking_api() && TBH\HmsReservations::active());
+foreach (['BOOKING_API', 'HMS_API_BASE', 'HMS_API_KEY', 'HMS_HOTEL_ID', 'HMS_WEBHOOK_SECRET'] as $k) putenv($k);
 check('HMS: deneme aralığı artar ve bir saatte kalır', TBH\HmsReservations::retryDelay(1) === 60 && TBH\HmsReservations::retryDelay(4) === 900 && TBH\HmsReservations::retryDelay(25) === 3600);
 check('talep tarihleri: eksik, geçmiş, ters, olmayan gün ve uzun konaklama reddedilir', TBH\Api::validStay('2027-03-10', '2027-03-12', '2027-03-10')
     && !TBH\Api::validStay(null, '2027-03-12', '2027-03-01') && !TBH\Api::validStay('2027-02-27', '2027-03-02', '2027-03-01')
     && !TBH\Api::validStay('2027-03-12', '2027-03-12', '2027-03-01') && !TBH\Api::validStay('2027-02-30', '2027-03-05', '2027-02-01')
     && !TBH\Api::validStay('2027-03-01', '2027-06-01', '2027-03-01'));
+
+// --- Yazı metni temizleyicisi ---
+$c = [TBH\Html::class, 'clean'];
+$post = '<h2>Rota</h2><p>Bir <strong>gün</strong>, <a href="/odalar/">odalar</a> ve <a href="https://maps.example/?a=1&amp;b=2" target="_blank" rel="noopener">harita</a>.</p><img data-media="oda-01"><ul><li>x</li></ul>';
+check('temizleyici: geçerli yazı aynen kalır', $c($post) === $post);
+$attacks = ['<p/onclick=alert(1)>a</p>', '<p onclick="alert(1)">a</p>', '<a href=javascript:alert(1)>a</a>', '<a href="jav&#x61;script:alert(1)">a</a>', "<a href='java\tscript:alert(1)'>a</a>",
+    '<a href="data:text/html,<script>alert(1)</script>">a</a>', '<script>alert(1)</script>', '<img src=x onerror=alert(1)>', '<img data-media="oda-01" src=x onerror=alert(1)>', '<img data-media="x\' onerror=alert(1)">',
+    '<svg/onload=alert(1)>', '<iframe src="javascript:alert(1)"></iframe>', '<scr<script>ipt>alert(1)</scr</script>ipt>', '<p title="x" style="background:url(javascript:alert(1))">a</p>', '<a title="&quot; onclick=&quot;alert(1)" href="/x">a</a>', '<p <img onerror=alert(1) src=x>>'];
+$bad = array_filter($attacks, function (string $a) use ($c): bool {
+    foreach (preg_match_all('/<[a-z][^>]*>/i', $c($a), $m) ? $m[0] : [] as $tag) {
+        $bare = preg_replace('/="[^"]*"/', '=', $tag);   // değerlerin dışında kalan kısım: yalnızca izinli öznitelik adları
+        if (!preg_match('/^<(p|a|img)( (href|title|data-media)=)*>$/', $bare) || preg_match('/href="\s*(javascript|data)/i', $tag)) return true;
+    }
+    return false;
+});
+check('temizleyici: betik, olay ve şema enjeksiyonları geçmez', !$bad);
+check('temizleyici: yarım etiket metne çevrilir', $c('3 < 5 <img src=x onerror=alert(1)') === '3 &lt; 5 &lt;img src=x onerror=alert(1)');
+check('temizleyici: adres şemaları', TBH\Html::safeUrl('tel:+90') && TBH\Html::safeUrl('/x/') && !TBH\Html::safeUrl('//evil.example') && !TBH\Html::safeUrl('/\evil.example') && !TBH\Html::safeUrl('vbscript:x'));
 
 exit($fail ? 1 : 0);

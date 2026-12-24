@@ -43,13 +43,13 @@ final class Seed
 
         // Yalnızca arama sonuçlarında hâlâ karşılaşılabilecek, adı veya yeri değişen sayfalar
         $redirects = [
-            ['/suit-oda/', '/deluxe-oda/', 301, 'Eski 18 m² Suit Oda = Deluxe Oda (kullanıcı onayı 2026-11-24)'],
-            ['/standart-oda/', '/double-standart-oda/', 301, 'Oda adı güncellendi (Double Standart)'],
-            ['/lux-suit-oda/', '/deluxe-jacuzzi-suit/', 301, 'Oda adı güncellendi (Deluxe Jacuzzi Suit)'],
-            ['/saglik-turizmi/', '/kurumsal/', 301, 'Kurumsal sayfasında birleşti'],
-            ['/acentalar/', '/kurumsal/', 301, 'Kurumsal sayfasında birleşti'],
-            ['^the-bold-hotel/?$', '/blog/', 301, 'Kategori kökü'],
-            ['^uncategorized/([^/]+)/?$', '/politikalar/$1/', 301, 'Politika yazıları → /politikalar/'],
+            ['/suit-oda/', '/tr/deluxe-oda/', 301, 'Eski 18 m² Suit Oda = Deluxe Oda (kullanıcı onayı 2026-11-24)'],
+            ['/standart-oda/', '/tr/double-standart-oda/', 301, 'Oda adı güncellendi (Double Standart)'],
+            ['/lux-suit-oda/', '/tr/deluxe-jacuzzi-suit/', 301, 'Oda adı güncellendi (Deluxe Jacuzzi Suit)'],
+            ['/saglik-turizmi/', '/tr/kurumsal/', 301, 'Kurumsal sayfasında birleşti'],
+            ['/acentalar/', '/tr/kurumsal/', 301, 'Kurumsal sayfasında birleşti'],
+            ['^the-bold-hotel/?$', '/tr/blog/', 301, 'Kategori kökü'],
+            ['^uncategorized/([^/]+)/?$', '/tr/politikalar/$1/', 301, 'Politika yazıları → /tr/politikalar/'],
         ];
         foreach ($redirects as [$s, $t, $c, $n]) {
             q('INSERT INTO tbh_redirects (source, target, code, is_regex, note) VALUES (?,?,?,?,?) ON DUPLICATE KEY UPDATE target = VALUES(target), code = VALUES(code), note = VALUES(note), active = 1', [$s, $t, $c, (int)str_starts_with($s, '^'), $n]);

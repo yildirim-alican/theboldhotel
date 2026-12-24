@@ -15,15 +15,17 @@ final class AdminSystem
                 $cur = json_decode((string)q("SELECT `value` FROM tbh_settings WHERE `key` = 'verification'")->fetchColumn(), true) ?: [];
                 $input['verification'] = json_encode(array_merge($cur, array_map(fn($x) => trim((string)$x), (array)$_POST['verify'])), JSON_UNESCAPED_UNICODE);
             }
+            $errors = [];
             foreach ($input as $k => $v) {
                 $row = q('SELECT `value`, `type` FROM tbh_settings WHERE `key` = ?', [$k])->fetch();
                 if (!$row || $row['type'] === 'secret') continue;
                 $v = trim((string)$v);
-                if ($row['type'] === 'json' && json_decode($v) === null && $v !== 'null') { flash('Bir alan okunamadı ve kaydedilmedi.', 'err'); continue; }
-                if ($row['type'] === 'url' && $v !== '' && !filter_var($v, FILTER_VALIDATE_URL)) { flash('Bağlantı adresi geçersiz; kaydedilmedi.', 'err'); continue; }
+                if ($row['type'] === 'json' && json_decode($v) === null && $v !== 'null') { $errors[] = 'Bir alan okunamadı ve kaydedilmedi.'; continue; }
+                if ($row['type'] === 'url' && $v !== '' && (!filter_var($v, FILTER_VALIDATE_URL) || !preg_match('~^https?://~i', $v))) { $errors[] = 'Bağlantı adresi geçersiz; kaydedilmedi.'; continue; }
+                if (preg_match('/^\s*(javascript|data|vbscript):/i', $v)) { $errors[] = 'Bağlantı adresi geçersiz; kaydedilmedi.'; continue; }
                 if ($v !== $row['value']) { q('UPDATE tbh_settings SET `value` = ? WHERE `key` = ?', [$v, $k]); audit('update', 'setting', $k, $row['value'], $v); }
             }
-            flash('Ayarlar kaydedildi. Siteye bir sonraki yayında yansır.');
+            $errors ? flash(implode(' ', array_unique($errors)) . ' Diğer alanlar kaydedildi.', 'err') : flash('Ayarlar kaydedildi. Siteye bir sonraki yayında yansır.');
             redirect('/admin/ayarlar');
         }
         $rows = q('SELECT * FROM tbh_settings ORDER BY `group`, `key`')->fetchAll();

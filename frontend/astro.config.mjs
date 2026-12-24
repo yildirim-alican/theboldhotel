@@ -8,6 +8,8 @@ export default defineConfig({
   site: 'https://www.theboldhotel.com',
   // Geliştirmede eğik çizgi zorlanmaz: yoksa panel adresleri aktarılmadan 404 olur. Derleme her zaman 'always'.
   trailingSlash: process.argv.includes('dev') ? 'ignore' : 'always',
+  // Kök adres Türkçe siteye gider; sunucuda bunu .htaccess 301 ile yapar, buradaki sayfa yalnızca yedektir
+  redirects: { '/': '/tr/' },
   build: { format: 'directory', inlineStylesheets: 'auto' },
   compressHTML: true,
   integrations: [preact()],

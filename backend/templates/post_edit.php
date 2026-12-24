@@ -67,7 +67,7 @@ $pretty = fn(array $m) => str_replace('-', ' ', $m['id']);
   </div>
 </form>
 <?php if (!empty($row['id']) && TBH\Auth::user()['role'] !== 'translator'): ?><form method="post" data-confirm="Bu yazı kalıcı olarak silinsin mi?"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$row['id'] ?>"><button class="btn danger" name="action" value="delete"><?= icon('trash') ?> Yazıyı sil</button></form><?php endif ?>
-<script>
+<script nonce="<?= e(csp_nonce()) ?>">
 (() => {
   const images = <?= json_encode($images, JSON_HEX_TAG | JSON_HEX_AMP) ?>;
   const editor = document.getElementById('editor'), body = document.getElementById('body');

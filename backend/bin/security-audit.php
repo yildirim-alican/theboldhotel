@@ -20,6 +20,7 @@ $posix = PHP_OS_FAMILY !== 'Windows';
 // ---- 1) .env ve sırlar ----
 $prod = env('APP_ENV') === 'production';
 $prod ? $ok('env', 'APP_ENV=production') : $warn('env', 'APP_ENV production değil (yerel/staging ise beklenir)');
+if (is_dev() && str_starts_with((string)env('SITE_URL', ''), 'https://')) $crit('env', 'Canlı adreste APP_ENV=development: 2FA zorunluluğu ve hata gizleme kapalı!');
 $envFile = getenv('TBH_ENV_FILE') ?: TBH_ROOT . '/.env';
 if (is_file($envFile) && $posix) {
     $mode = fileperms($envFile) & 0777;
@@ -49,7 +50,19 @@ if (is_dir($st) && $posix) {
     $m = fileperms($st) & 0777;
     ($m & 007) ? $crit('dosya', sprintf('storage izinleri %04o: "diğer" erişimini kapatın (chmod 750)', $m)) : $ok('dosya', 'storage izinleri uygun');
 }
-$bdir = (string)env('BACKUP_DIR', TBH_ROOT . '/../tbh-backups');
+if ($pub !== '') {
+    // Web kökünde yalnızca ön denetleyici çalıştırılabilir; döküm ve arşiv dosyaları bırakılmaz
+    $stray = [];
+    $walk = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($pub, FilesystemIterator::SKIP_DOTS));
+    foreach ($walk as $f) {
+        $rel = str_replace('\\', '/', substr($f->getPathname(), strlen($pub) + 1));
+        if ($rel !== '_app/index.php' && !str_starts_with($rel, '.well-known/') && preg_match('/\.(php\d?|phtml|phar|cgi|sql|gz|zip|bak|env)$/i', $rel)) $stray[] = $rel;
+    }
+    $stray ? $crit('dosya', count($stray) . ' beklenmeyen dosya web kökünde: ' . implode(', ', array_slice($stray, 0, 5))) : $ok('dosya', 'Web kökünde beklenmeyen betik, döküm ya da arşiv yok');
+    $left = array_map('basename', array_merge(glob(dirname($pub) . '/veritabani.sql') ?: [], glob(dirname($pub) . '/*-ilk-kurulum.zip') ?: []));
+    if ($left) $warn('dosya', 'Kurulum dosyası sunucuda kalmış, silin: ' . implode(', ', $left));
+}
+$bdir = backup_dir();
 if ($pub !== '' && is_dir($bdir) && str_starts_with((string)realpath($bdir), $pub . DIRECTORY_SEPARATOR)) $crit('yedek', 'BACKUP_DIR web kökü içinde!');
 $backups = is_dir($bdir) ? (glob("$bdir/db-*.sql.gz") ?: []) : [];
 if ($backups) {
@@ -66,6 +79,7 @@ try {
     $who = (string)q('SELECT CURRENT_USER()')->fetchColumn();
     str_ends_with($who, '@%') ? $warn('db', "DB kullanıcısı her hosttan bağlanabilir ($who): localhost/özel IP ile sınırlayın") : $ok('db', "DB kullanıcı kapsamı: $who");
 
+    if (strlen((string)env('SETUP_KEY', '')) > 0 && q('SELECT 1 FROM tbh_users LIMIT 1')->fetchColumn()) $warn('sır', 'SETUP_KEY hâlâ dolu: kurulum bitti, .env içindeki değeri boşaltın');
     $admins = (int)q("SELECT COUNT(*) FROM tbh_users WHERE role = 'admin' AND active = 1")->fetchColumn();
     if ($admins === 0) $crit('hesap', 'Etkin yönetici yok');
     elseif ($admins === 1) $warn('hesap', 'Tek yönetici var: erişim kaybına karşı ikinci (acil durum) yönetici hesabı açın');

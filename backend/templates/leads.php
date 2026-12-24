@@ -63,7 +63,7 @@ $th = function (string $key, string $label) use ($link, $sort, $dir): string {
   </nav>
   <?= download_menu($link([])) ?>
 </div>
-<?php if (!$messages): ?><p class="flow muted"><?= $hms ? 'HMS bağlı: talepler HMS’ye düşer, karar orada verilir.' : 'HMS bağlı değil: misafiri arayıp kararı listeden ya da kaydı açarak işleyin.' ?></p><?php endif ?>
+<?php if (!$messages): ?><p class="flow muted"><?= $hms ? 'HMS bağlı: talepler HMS’ye düşer, karar orada verilir.' : 'Misafir aynı bilgileri WhatsApp mesajıyla da gönderir. WhatsApp’ta mesajı yoksa göndermeden çıkmıştır; arayabilirsiniz. Kararı listeden ya da kaydı açarak işleyin.' ?></p><?php endif ?>
 <?php if ($chips): ?><nav class="chips" aria-label="Kategori">
   <?php foreach ($chips as $k => $v): $on = ($filters['tur'] ?? '') === $k; ?><a class="chip <?= $on ? 'on' : '' ?>" <?= $on ? 'aria-current="true"' : '' ?> href="<?= e($link(['tur' => $on ? null : $k])) ?>"><?= e($v) ?> <b><?= (int)($chipCounts[$k] ?? 0) ?></b></a><?php endforeach ?>
 </nav><?php endif ?>

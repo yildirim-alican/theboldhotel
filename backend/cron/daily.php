@@ -14,7 +14,8 @@ try {
 } catch (Throwable $e) { $log('GSC hata: ' . $e->getMessage()); }
 
 // 2) Yedek: mysqldump, exec() kapalı paylaşımlı hostingde PHP ile döküm → BACKUP_DIR, 30 gün saklama
-$dir = env('BACKUP_DIR', TBH_ROOT . '/../tbh-backups');
+harden_permissions();
+$dir = backup_dir();
 if (!is_dir($dir)) @mkdir($dir, 0750, true);
 $file = "$dir/db-" . date('Ymd-His') . '.sql.gz';
 $res = TBH\Backup::dump($file);
@@ -37,6 +38,8 @@ $log("Anonimleştirilen talep: $n");
 // 4) Temizlik
 q('DELETE FROM tbh_rate_limits WHERE window_start < NOW() - INTERVAL 1 DAY');
 q('DELETE FROM tbh_not_found_log WHERE last_seen < NOW() - INTERVAL 180 DAY AND hits < 3');
+q("DELETE FROM tbh_sync_jobs WHERE status IN ('done','failed') AND created_at < NOW() - INTERVAL 30 DAY");
+foreach (glob(storage_path('cache') . '/avail-*') ?: [] as $c) if (filemtime($c) < time() - 3600) @unlink($c);
 
 // 5) Güvenlik günlükleri: giriş denemeleri 180 gün, oturum kayıtları 90 gün; security.log 5 MB'ı aşarsa döndür (5 arşiv)
 q('DELETE FROM tbh_login_attempts WHERE created_at < NOW() - INTERVAL 180 DAY');

@@ -10,7 +10,7 @@
 dialog.up{width:min(720px,94vw);max-height:92dvh;border:0;border-radius:var(--r-card);padding:18px 20px;background:var(--paper)}dialog.up::backdrop{background:rgba(28,33,39,.6)}dialog.up h2{margin:0}
 .up canvas{display:block;max-width:100%;max-height:44dvh;margin:10px auto;border-radius:var(--r);cursor:move;touch-action:none;background:var(--soft)}
 </style>
-<script>
+<script nonce="<?= e(csp_nonce()) ?>">
 (() => {
   const token = <?= json_encode(csrf_token()) ?>;
   // Kırp → adlandır → yükle. Dosyalar sırayla işlenir; küçültme tarayıcıda yapılır, konum gibi gizli bilgiler silinir.

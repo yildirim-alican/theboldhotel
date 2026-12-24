@@ -10,9 +10,12 @@ use TBH\{Admin, Api};
 
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 // Apache ErrorDocument ile gelindiyse orijinal yol REDIRECT_URL'dedir
-if (isset($_SERVER['REDIRECT_STATUS']) && $_SERVER['REDIRECT_STATUS'] == '404') Api::notFound();
+$missing = ($_SERVER['REDIRECT_STATUS'] ?? '') == '404';
 
 try {
+    if ($missing) Api::notFound();
+    // Dış rezervasyon bağlantısı kapalıysa bu uç noktalar yoktur
+    if (!booking_api() && in_array($path, ['/api/availability', '/api/go', '/api/channel-webhook', '/api/hms-webhook'], true)) json_out(['error' => 'not_found'], 404);
     match (true) {
         $path === '/api/lead' => Api::lead(),
         $path === '/api/availability' => Api::availability(),
@@ -30,7 +33,8 @@ try {
     };
 } catch (Throwable $e) {
     error_log('[tbh] ' . $e);
+    if ($missing) Api::staticPage('404', 404);   // veritabanı yokken de ziyaretçi 404 sayfasını görür
     if (str_starts_with($path, '/api/')) json_out(['error' => 'server'], 500);
     http_response_code(500);
-    echo env('APP_ENV') === 'production' ? 'Beklenmeyen bir hata oluştu.' : '<pre>' . e($e) . '</pre>';
+    echo is_dev() ? '<pre>' . e($e) . '</pre>' : 'Beklenmeyen bir hata oluştu.';
 }

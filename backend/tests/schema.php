@@ -92,6 +92,35 @@ try {
     check('hatalı denemeler kayda geçer', (int)q('SELECT COUNT(*) FROM tbh_login_attempts')->fetchColumn() - $before === 5);
     check('kilitliyken doğru parola da reddedilir', str_contains((string)Auth::attemptPassword('test.kullanici@example.test', 'yeni-guvenli-parola-9'), 'kilitli'));
     q('DELETE FROM tbh_rate_limits');
+    check('ileti hesabın varlığını sızdırmaz', Auth::attemptPassword('olmayan@example.test', 'x') === Auth::attemptPassword('test.kullanici@example.test', 'x'));
+    q('UPDATE tbh_users SET locked_until = NOW() - INTERVAL 1 MINUTE WHERE id = ?', [$uid]);
+    Auth::attemptPassword('test.kullanici@example.test', 'hatali');
+    $row = q('SELECT failed_logins, locked_until FROM tbh_users WHERE id = ?', [$uid])->fetch();
+    check('süresi dolan kilitten sonra tek hata yeniden kilitlemez', (int)$row['failed_logins'] === 1 && $row['locked_until'] === null);
+
+    // ── İkinci adım: bekleyen giriş, kurulum ve tekrar oynatma ──
+    $login = fn() => @Auth::attemptPassword('test.kullanici@example.test', 'yeni-guvenli-parola-9');
+    check('doğru parola ikinci adıma geçirir', $login() === null && (Auth::pendingUser()['id'] ?? 0) == $uid && empty($_SESSION['mfa']));
+    $_SESSION['pending_until'] = time() - 1;
+    check('bekleyen giriş süresi dolunca düşer', Auth::pendingUser() === null);
+    $login(); q('UPDATE tbh_users SET password_hash = ? WHERE id = ?', [password_hash('baska-parola-777', PASSWORD_ARGON2ID), $uid]);
+    check('parola değişince bekleyen giriş düşer', Auth::pendingUser() === null);
+    q('UPDATE tbh_users SET password_hash = ?, totp_secret = NULL, totp_last_step = NULL WHERE id = ?', [password_hash('yeni-guvenli-parola-9', PASSWORD_ARGON2ID), $uid]);
+    $login(); $u = Auth::pendingUser(); $secret = TBH\Totp::secret(); $code = TBH\Totp::code($secret);
+    check('2FA: hatalı kod geçmez', !Auth::completeMfa($u, '000000' === $code ? '111111' : '000000', $secret));
+    check('2FA: kurulum doğru kodla tamamlanır', @Auth::completeMfa($u, $code, $secret) && $_SESSION['mfa'] === true);
+    check('2FA: kurulu anahtarın üzerine yazılmaz', !@Auth::completeMfa($u, $code, $secret));
+    $login(); $u = Auth::pendingUser();
+    check('2FA: aynı kod ikinci kez geçmez', !@Auth::completeMfa($u, $code));
+
+    // ── Hız sınırı ──
+    q('DELETE FROM tbh_rate_limits');
+    check('hız sınırı: üçüncüden sonrası reddedilir', rate_limit('t', 3, 60) && rate_limit('t', 3, 60) && rate_limit('t', 3, 60) && !rate_limit('t', 3, 60));
+    q("UPDATE tbh_rate_limits SET window_start = NOW() - INTERVAL 61 SECOND WHERE bucket = 't'");
+    check('hız sınırı: pencere dolunca sıfırlanır', rate_limit('t', 3, 60) && (int)q("SELECT hits FROM tbh_rate_limits WHERE bucket = 't'")->fetchColumn() === 1);
+    $_SERVER['REMOTE_ADDR'] = '2001:db8:1:2:aaaa::1'; $a = client_net(); $_SERVER['REMOTE_ADDR'] = '2001:db8:1:2:bbbb::9';
+    check('hız sınırı: IPv6 aynı /64 ağı tek sayılır', $a === client_net());
+    q('DELETE FROM tbh_rate_limits');
 } finally {
     $pdo->rollBack();
 }

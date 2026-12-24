@@ -8,7 +8,7 @@ $menu = [
     'Mesajlar' => [['/admin/mesajlar', 'Mesajlar', 'leads']],
     'Site içeriği' => [['/admin/sayfalar', 'Sayfalar', 'pages'], ['/admin/anasayfa', 'Ana sayfa', 'pages'], ['/admin/yapi', 'Menü', 'pages'], ['/admin/sss', 'Sık sorulanlar', 'pages'], ['/admin/medya', 'Görseller', 'media'], ['/admin/mekanlar', 'İstanbul rehberi', 'landmarks'], ['/admin/noktalar', 'Yakın noktalar', 'places']],
     'Blog' => [['/admin/blog', 'Blog', 'posts']],
-    'Odalar ve rezervasyon' => [['/admin/odalar', 'Odalar', 'rooms'], ['/admin/olanaklar', 'Olanaklar', 'rooms'], ['/admin/rezervasyon', 'Rezervasyon sistemi', 'channels'], ['/admin/kanallar', 'Satış kanalları', 'channels']],
+    'Odalar ve rezervasyon' => [['/admin/odalar', 'Odalar', 'rooms'], ['/admin/olanaklar', 'Olanaklar', 'rooms'], ['/admin/rezervasyon', booking_api() ? 'Rezervasyon sistemi' : 'Rezervasyon', 'channels'], ...(booking_api() ? [['/admin/kanallar', 'Satış kanalları', 'channels']] : [])],
     'Ayarlar' => [['/admin/ayarlar', 'Otel bilgileri', 'settings'], ['/admin/diller', 'Diller', 'settings'], ['/admin/entegrasyonlar', 'Bağlantılar', 'integrations'], ['/admin/kullanicilar', 'Kullanıcılar', 'users'], ['/admin/denetim', 'İşlem geçmişi', 'settings']],
 ];
 $icons = ['Genel' => 'home', 'Rezervasyonlar' => 'inbox', 'Mesajlar' => 'mail', 'Site içeriği' => 'page', 'Blog' => 'blog', 'Odalar ve rezervasyon' => 'bed', 'Ayarlar' => 'gear'];
@@ -27,7 +27,7 @@ $badges = $inbox ? ['Rezervasyonlar' => $inbox['counts']['talepler'], 'Mesajlar'
 <body>
 <?php if (!empty($bare)): ?>
 <div class="bare"><div class="login">
-  <img class="logo" src="/media/brand/logo/the-bold-hotel-logo-gold.webp" alt="The Bold Hotel" width="260" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'logo-fallback',textContent:'THE BOLD HOTEL'}))">
+  <img class="logo" src="/media/brand/logo/the-bold-hotel-logo-gold.webp" alt="The Bold Hotel" width="260">
   <div class="card"><?php if ($f): ?><div class="flash <?= e($f[0]) ?>"><?= e($f[1]) ?></div><?php endif ?><?= $content ?></div>
   <p class="foot">Yetkili personel içindir. Giriş denemeleri kaydedilir.</p>
 </div></div>
@@ -76,7 +76,23 @@ $badges = $inbox ? ['Rezervasyonlar' => $inbox['counts']['talepler'], 'Mesajlar'
 </div>
 <?php endif ?>
 <?php if ($u) require __DIR__ . '/photo_tools.php'; ?>
-<script>
+<script nonce="<?= e(csp_nonce()) ?>">
+// Giriş ekranı logosu yüklenemezse (site dosyaları henüz yokken) yazı gösterilir
+document.querySelectorAll('.bare .logo').forEach(img => {
+  const text = () => img.replaceWith(Object.assign(document.createElement('div'), { className: 'logo-fallback', textContent: 'THE BOLD HOTEL' }));
+  img.complete && !img.naturalWidth ? text() : img.addEventListener('error', text);
+});
+// Yazdır, fotoğraf yükle ve odak noktası (pencerede açılan formlarda da çalışır)
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-print]')) return print();
+  const up = e.target.closest('[data-upload]');
+  if (up) return uploadPhotos(up.dataset.upload, () => location.reload());
+  const box = e.target.closest('[data-focus]');
+  if (!box) return;
+  const r = box.getBoundingClientRect(), x = Math.round((e.clientX - r.left) / r.width * 100), y = Math.round((e.clientY - r.top) / r.height * 100);
+  box.closest('form').elements.focus.value = x + '% ' + y + '%';
+  Object.assign(box.lastElementChild.style, { left: x + '%', top: y + '%' });
+});
 // Ortak soru penceresi: onay ve tek satır girdi. Esc ve dışına tıklama vazgeçer, odak geldiği yere döner.
 const tbhAsk = ({ text, yes = 'Tamam', no = 'Vazgeç', danger = false, input = null }) => new Promise(done => {
   const dlg = Object.assign(document.createElement('dialog'), { className: 'ask' });

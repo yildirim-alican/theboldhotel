@@ -1,0 +1,10 @@
+---
+// Blog / kampanya / rehber yazıları: /tr/the-bold-hotel/<slug>/. WordPress'teki öneksiz adresler 301 ile buraya gelir.
+import PostPage from '../../../templates/PostPage.astro';
+import { posts, enOfTr } from '../../../lib/data';
+
+export const getStaticPaths = () => posts.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+const { post } = Astro.props;
+const en = enOfTr(post.slug);
+---
+<PostPage post={post} alt={en ? { en: en.url } : {}} />

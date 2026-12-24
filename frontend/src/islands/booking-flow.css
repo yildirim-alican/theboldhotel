@@ -41,8 +41,6 @@
 .bf-recap { display: grid; gap: var(--space-2); }
 .bf-summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); inline-size: 100%; min-block-size: 3rem; text-align: start; padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--r-field); background: var(--surface-low); color: var(--ink); font-size: var(--t-2); line-height: 1.35; }
 .bf-link { text-decoration: underline; text-underline-offset: 0.25em; white-space: nowrap; font-weight: 600; font-size: var(--t-1); }
-.bf-loading { color: var(--ink-muted); }
-.bf-badge { padding: var(--space-2) var(--space-3); border-radius: var(--r-field); background: var(--surface-high); font-size: var(--t-1); }
 .bf-info { padding: var(--space-3) var(--space-4); border-radius: var(--r-field); background: var(--marble); color: var(--on-marble); font-size: var(--t-2); line-height: 1.45; }
 .bf-results { display: grid; gap: var(--space-4); }
 
@@ -60,8 +58,6 @@
 .bf-status { font-size: var(--t-1); margin-block-start: var(--space-2); font-weight: 600; color: var(--success); }
 .is-off .bf-status { color: var(--ink-muted); }
 .bf-act { display: grid; justify-items: end; gap: var(--space-2); flex: none; }
-.bf-price { font-weight: 600; }
-.bf-price small { font-weight: 400; color: var(--ink-muted); }
 .bf-act .btn:disabled { cursor: not-allowed; }
 
 /* Onaylar */
@@ -70,7 +66,8 @@
 .bf-check input { flex: none; inline-size: 1.4rem; block-size: 1.4rem; margin-block-start: 1px; accent-color: var(--ink); }
 .bf-check a { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 0.2em; font-weight: 600; }
 .bf-hp { position: absolute; inset-inline-start: -9999px; }
-.bf-ok { font-family: var(--font-display); font-size: var(--t-5); line-height: 1.3; }
+.bf-ok { display: grid; gap: var(--space-4); padding-block-end: var(--space-6); font-size: var(--t-3); line-height: 1.5; }
+.bf-ok b { font-family: var(--font-display); font-size: var(--t-5); line-height: 1.3; }
 
 /* Alt çubuk: kaydırırken de görünür */
 .bf-foot { position: sticky; inset-block-end: 0; display: flex; gap: var(--space-3); margin-block-start: auto; margin-inline: calc(var(--space-6) * -1); padding: var(--space-4) var(--space-6) var(--space-5); background: var(--paper); border-block-start: 1px solid var(--line); }

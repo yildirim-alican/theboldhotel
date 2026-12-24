@@ -27,10 +27,10 @@ final class Service
     public static function provider(): ?Provider
     {
         if (self::$useOverride) return self::$override;
-        $name = env('AVAILABILITY_PROVIDER', env('APP_ENV') === 'production' ? 'hms' : 'mock');
+        $name = env('AVAILABILITY_PROVIDER', is_dev() ? 'mock' : 'hms');
         return match ($name) {
             'hms' => HmsProvider::configured() ? new HmsProvider() : null,
-            'mock' => env('APP_ENV') === 'production' ? null : new MockProvider(),
+            'mock' => is_dev() ? new MockProvider() : null,
             default => null,
         };
     }

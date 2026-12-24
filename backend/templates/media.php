@@ -5,7 +5,7 @@
   <?= csrf_field() ?><input type="hidden" name="id" value="<?= e($edit) ?>"><input type="hidden" name="focus" value="<?= (int)$fx ?>% <?= (int)$fy ?>%">
   <h2>Fotoğraf</h2>
   <p class="hint">Odak noktası için fotoğrafta öne çıkan yere tıklayın; dar ekranlarda kırpma bu noktayı korur.</p>
-  <span style="position:relative;display:inline-block;cursor:crosshair" onclick="const r=this.getBoundingClientRect(),x=Math.round((event.clientX-r.left)/r.width*100),y=Math.round((event.clientY-r.top)/r.height*100);this.closest('form').elements.focus.value=x+'% '+y+'%';this.lastElementChild.style.left=x+'%';this.lastElementChild.style.top=y+'%'">
+  <span style="position:relative;display:inline-block;cursor:crosshair" data-focus>
     <img src="<?= e($m['src']) ?>" alt="" style="display:block;max-width:100%;max-height:340px">
     <span style="position:absolute;left:<?= (int)$fx ?>%;top:<?= (int)$fy ?>%;width:18px;height:18px;margin:-9px;border-radius:50%;border:3px solid #fff;background:var(--gold);box-shadow:0 0 0 1px #000"></span></span>
   <p class="muted"><?= ($usage[$edit] ?? []) ? 'Kullanıldığı yer: ' . e(implode(', ', $usage[$edit])) : 'Henüz bir yerde kullanılmıyor.' ?></p>
@@ -17,7 +17,7 @@
 </form>
 <?php else: ?>
 <header class="head"><div><h1>Görseller</h1><p class="muted">Fotoğraflar kullanıldıkları bölüme göre gruplu. Oda, galeri ve kapak fotoğrafları kendi ekranlarından eklenip sıralanır; burada açıklama, odak ve silme yapılır.</p></div>
-  <span class="row"><input type="search" class="search" placeholder="Fotoğraf ara" aria-label="Fotoğraf ara" data-filter=".lib li"><?php if ($staff): ?><button type="button" class="btn gold" onclick="uploadPhotos('Otel', () => location.reload())"><?= icon('plus') ?> Fotoğraf yükle</button><?php endif ?></span></header>
+  <span class="row"><input type="search" class="search" placeholder="Fotoğraf ara" aria-label="Fotoğraf ara" data-filter=".lib li"><?php if ($staff): ?><button type="button" class="btn gold" data-upload="Otel"><?= icon('plus') ?> Fotoğraf yükle</button><?php endif ?></span></header>
 <?php foreach ($groups as $name => $ids): ?>
 <h2><?= e($name) ?> <span class="pill"><?= count($ids) ?></span></h2>
 <ul class="pm__grid lib">

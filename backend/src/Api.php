@@ -15,7 +15,7 @@ final class Api
         $site = env('SITE_URL', 'https://www.theboldhotel.com');
         if ($origin && !in_array($origin, [$site, preg_replace('#//www\.#', '//', $site), env('DEV_ORIGIN', '')], true)) json_out(['error' => 'origin'], 403);
         $ip = client_ip();
-        if (!rate_limit('lead:' . $ip, 5, 600)) json_out(['error' => 'rate_limited'], 429);
+        if (!rate_limit('lead:' . client_net(), 5, 600)) json_out(['error' => 'rate_limited'], 429);
 
         $body = file_get_contents('php://input', false, null, 0, 16385) ?: '[]';
         if (strlen($body) > 16384) json_out(['error' => 'too_large'], 413);
@@ -57,7 +57,7 @@ final class Api
         $extra = array_intersect_key($in, array_flip(['message']));
         $extra = array_map(fn($v) => mb_substr((string)$v, 0, 1000), $extra);
         if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $str('notice_version', 10))) $extra['aydınlatma_metni_sürümü'] = $str('notice_version', 10);   // ispat: hangi metin onaylandı
-        if ($type === 'booking_request') $extra['rezervasyon_koşulları'] = 'Kabul edildi';
+        if ($type === 'booking_request') $extra += ['rezervasyon_koşulları' => 'Kabul edildi'] + (booking_api() ? [] : ['gönderim' => 'WhatsApp mesajı hazırlandı']);
         q('INSERT INTO tbh_leads (type, subtype, lang, name, contact, email, company, checkin, checkout, adults, children, room, partner_code, payload, page, utm, consent_at, ip_hash)
            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,NOW(),?)', [
             $type, $str('subtype', 30) ?: null, $str('lang', 10) ?: 'tr', $name, $contact, $email ?: null, $str('company') ?: null,
@@ -87,7 +87,7 @@ final class Api
     public static function availability(): never
     {
         header('Access-Control-Allow-Origin: ' . env('SITE_URL', 'https://www.theboldhotel.com'));
-        if (!rate_limit('avail:' . client_ip(), 40, 300)) json_out(['error' => 'rate_limited'], 429);
+        if (!rate_limit('avail:' . client_net(), 40, 300)) json_out(['error' => 'rate_limited'], 429);
         $d = fn(string $k) => preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($_GET[$k] ?? '')) ? $_GET[$k] : null;
         $ci = $d('checkin'); $co = $d('checkout');
         $today = date('Y-m-d');
@@ -140,7 +140,7 @@ final class Api
      */
     public static function go(): never
     {
-        if (!rate_limit('go:' . client_ip(), 60, 300)) json_out(['error' => 'rate_limited'], 429);
+        if (!rate_limit('go:' . client_net(), 60, 300)) json_out(['error' => 'rate_limited'], 429);
         $d = fn(string $k) => preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($_GET[$k] ?? '')) ? $_GET[$k] : null;
         $ci = $d('checkin'); $co = $d('checkout');
         $room = (string)($_GET['room'] ?? ''); $channel = (string)($_GET['channel'] ?? ''); $lang = (string)($_GET['lang'] ?? 'tr');
@@ -194,20 +194,25 @@ final class Api
     {
         $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
         if ($hit = Redirects::match($path)) {
-            if ($hit['code'] == 410) { http_response_code(410); self::staticPage('410'); }
+            if ($hit['code'] == 410) self::staticPage('410', 410);
             header('Location: ' . $hit['target'], true, (int)$hit['code']);
             exit;
         }
-        if (!preg_match('#^/(wp-|cgi-bin|vendor|phpmyadmin|\.)|xmlrpc|\.(map|ico|php|env|sql|bak|zip|aspx?)$#i', $path) && mb_strlen($path) < 500) {
+        // Öneksiz eski Türkçe adres (/odalar/, /the-bold-hotel/…/): sayfa /tr/ altındaysa oraya gider
+        if (preg_match('#^/[a-z0-9/_-]+$#i', $path) && is_file(public_dir() . '/tr/' . trim($path, '/') . '/index.html')) {
+            header('Location: /tr/' . trim($path, '/') . '/', true, 301);
+            exit;
+        }
+        if (!preg_match('#^/(wp-|cgi-bin|vendor|phpmyadmin|\.)|xmlrpc|\.(map|ico|php|env|sql|bak|zip|aspx?)$#i', $path) && mb_strlen($path) < 500 && rate_limit('404:' . client_net(), 60, 300)) {
             q('INSERT INTO tbh_not_found_log (path, referrer, user_agent) VALUES (?,?,?) ON DUPLICATE KEY UPDATE hits = hits + 1, last_seen = NOW(), referrer = VALUES(referrer)',
                 [$path, mb_substr($_SERVER['HTTP_REFERER'] ?? '', 0, 500) ?: null, mb_substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 255)]);
         }
-        http_response_code(404);
-        self::staticPage('404');
+        self::staticPage('404', 404);
     }
 
-    private static function staticPage(string $name): never
+    public static function staticPage(string $name, int $code): never
     {
+        http_response_code($code);
         header('Content-Type: text/html; charset=utf-8');
         $f = public_dir() . "/$name.html";
         echo is_file($f) ? file_get_contents($f) : "<!doctype html><title>$name</title><h1>$name</h1><a href=\"/\">The Bold Hotel Şişli</a>";

@@ -3,7 +3,7 @@
 <?php if ($error): ?><div class="flash err" role="alert"><?= e($error) ?></div><?php endif ?>
 <form method="post" action="/admin/giris">
   <?= csrf_field() ?>
-  <?php $dev = env('APP_ENV') === 'development'; /* yerelde e-posta biçimi şart değil */ ?>
+  <?php $dev = is_dev(); /* yerelde e-posta biçimi şart değil */ ?>
   <label for="email"><?= $dev ? 'Kullanıcı adı' : 'E-posta' ?></label><input id="email" type="<?= $dev ? 'text' : 'email' ?>" name="email" required autocomplete="username" autofocus value="<?= e($_POST['email'] ?? '') ?>">
   <label for="password">Parola</label><input id="password" type="password" name="password" required autocomplete="current-password">
   <div class="captcha">

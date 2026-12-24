@@ -1,5 +1,5 @@
 // Yasal metinler (TR + EN). İçerik sitenin gerçek veri akışını anlatır: iletişim/kurumsal/rezervasyon formları (/api/lead),
-// panel kaydı ve e-posta bildirimi, HMS aktarımı, onaya bağlı ölçüm/reklam etiketleri, tıklamayla yüklenen harita.
+// panel kaydı ve e-posta bildirimi, WhatsApp ile rezervasyon talebi, onaya bağlı ölçüm/reklam etiketleri, tıklamayla yüklenen harita.
 // Altyapıda bu akışlardan biri değişirse metin de güncellenir.
 import { settings as S } from '../lib/data';
 
@@ -48,6 +48,7 @@ ${ul('Verilerinizin işlenip işlenmediğini öğrenme ve bilgi isteme,', 'İşl
 <h2>Güvenlik</h2>
 <p>Form verileri şifreli bağlantı (HTTPS) üzerinden iletilir. Yönetim paneline yalnızca yetkili personel, parola korumalı hesaplarla erişir; yapılan işlemler kayıt altına alınır.</p>
 <h2>Üçüncü taraf bağlantıları</h2>
+<p>Rezervasyon formunu tamamladığınızda ad soyad, telefon, e-posta, tarih, kişi sayısı ve oda tipi bilgilerinizle hazır bir WhatsApp mesajı açılır. Mesaj, siz gönderdiğinizde WhatsApp (Meta) üzerinden bize ulaşır. Aynı bilgiler, talebinizi takip edebilmemiz için yönetim panelimize de kaydedilir.</p>
 <p>WhatsApp, Instagram, harita uygulamaları ya da rezervasyon kanallarına giden bağlantılara tıkladığınızda ilgili hizmetin kendi gizlilik koşulları geçerlidir. Sayfadaki canlı Google haritası yalnızca “Haritayı göster” düğmesine bastığınızda yüklenir.</p>
 <h2>Başvuru yolu</h2>
 <p>KVKK’nın 11. ve 13. maddeleri ile Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ uyarınca haklarınız için Türkçe olarak başvurabilirsiniz.</p>
@@ -89,6 +90,7 @@ ${ul('To learn whether your data is processed and request information,', 'To lea
 <h2>Security</h2>
 <p>Form data travels over an encrypted connection (HTTPS). Only authorised staff can access the management panel, with password-protected accounts, and actions are logged.</p>
 <h2>Third-party links</h2>
+<p>When you complete the booking form, a WhatsApp message opens with your name, phone number, email, dates, number of guests and room type. The message reaches us through WhatsApp (Meta) once you send it. The same details are also saved in our management panel so that we can follow up your request.</p>
 <p>When you follow a link to WhatsApp, Instagram, a map application or a booking channel, that service’s own privacy terms apply. The live Google map on our pages loads only when you press “Show map”.</p>
 <h2>How to apply</h2>
 <p>You may exercise your rights under Articles 11 and 13 of Law No. 6698. Foreign guests may write in English; a Turkish version helps us handle it faster.</p>
@@ -245,5 +247,5 @@ ${ul('Sending false requests or using another person’s details.', 'Attempting 
 export const legalLang = (lang: string): 'tr' | 'en' => (lang === 'tr' ? 'tr' : 'en');
 export const legalPath = (id: LegalId, lang: string): string => {
   const p = legalPages.find((x) => x.id === id)!;
-  return lang === 'tr' ? `/yasal/${p.tr.slug}/` : `/en/legal/${p.en.slug}/`;
+  return lang === 'tr' ? `/tr/yasal/${p.tr.slug}/` : `/en/legal/${p.en.slug}/`;
 };

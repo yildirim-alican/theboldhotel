@@ -3,6 +3,7 @@
 //   docker compose exec php php tests/db.php        (CI: migrate + import-seed sonrası php backend/tests/db.php)
 declare(strict_types=1);
 require __DIR__ . '/../src/bootstrap.php';
+putenv('BOOKING_API=1');   // bu testler dış bağlantı açıkkenki davranışı sınar
 
 use TBH\Availability\{NotConfigured, Provider, Service};
 use TBH\Channels\{Ari, Registry, Webhook, Worker};

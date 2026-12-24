@@ -21,7 +21,7 @@ final class Admin
         header('Referrer-Policy: no-referrer');
         header('Cross-Origin-Opener-Policy: same-origin');
         header('Cross-Origin-Resource-Policy: same-origin');
-        header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'");
+        header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'nonce-" . csp_nonce() . "'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'");
         header('Cache-Control: no-store');
         header('X-Robots-Tag: noindex, nofollow');
         $post = $_SERVER['REQUEST_METHOD'] === 'POST';
@@ -36,7 +36,7 @@ final class Admin
             'saglik' => AdminOverview::health(),
             'ayarlar' => AdminSystem::settings($post),
             'entegrasyonlar' => AdminSystem::integrations($post),
-            'kanallar' => AdminSystem::channels($post),
+            'kanallar' => booking_api() ? AdminSystem::channels($post) : redirect('/admin/rezervasyon'),
             'entegrasyonlar/google/donus' => AdminSystem::googleCallback(),
             'diller' => AdminContent::languages($post),
             'sayfalar' => AdminContent::pages($post),

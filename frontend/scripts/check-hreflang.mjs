@@ -10,6 +10,7 @@ const pages = new Map();
 (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f === 'index.html') {
   const url = SITE + '/' + path.relative(DIST, path.dirname(p)).replace(/\\/g, '/') + (path.dirname(p) === DIST ? '' : '/');
   const root = parse(fs.readFileSync(p, 'utf8'));
+  if (root.querySelector('meta[http-equiv="refresh"]')) continue;   // kök adresin yönlendirme sayfası
   const alts = Object.fromEntries(root.querySelectorAll('link[rel="alternate"][hreflang]').map((l) => [l.getAttribute('hreflang'), l.getAttribute('href')]));
   pages.set(url.replace(/\/\/$/, '/'), alts);
 } } })(DIST);

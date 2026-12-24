@@ -31,8 +31,12 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
 RewriteRule (^|/)\.(?!well-known/) - [F,L]
 RewriteRule ^(composer\.(json|lock)|\.env.*|.*\.sql(\.gz)?|error_log|php\.ini|.*\.(log|bak|zip))$ - [F,L]
 RewriteRule (^|/)error_log$ - [F,L]
-# /_app yalnızca ön denetleyiciyi barındırır
+# /_app yalnızca ön denetleyiciyi barındırır; kaynak kod ya da yedek yanlışlıkla buraya yüklenirse açılmaz
 RewriteRule ^_app/(?!index\.php$) - [F,L]
+RewriteRule ^(tbh-backend|tbh-backups)(/|$) - [F,L]
+# Web kökünde çalışabilen tek betik ön denetleyicidir (eski siteden kalan ya da sonradan bırakılan .php dosyaları çalışmaz)
+RewriteCond %{REQUEST_URI} !^/_app/index\.php$
+RewriteRule \.(php\d?|phtml|phar|pht|cgi|pl|py|sh)(/|$) - [F,L,NC]
 
 # --- Panel ve API → PHP ön denetleyici (Authorization başlığını PHP'ye geçir) ---
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
@@ -41,7 +45,14 @@ RewriteRule ^(admin|yonetim|api)(/.*)?$ _app/index.php [L,QSA]
 # --- Yönlendirmeler (panel > Yönlendirmeler) ---
 {{REDIRECTS}}
 
+# --- Dil önekleri: site /tr/ ve /en/ altındadır ---
+RewriteRule ^$ /tr/ [R=301,L]
+# Öneksiz eski Türkçe adresler (/odalar/, /the-bold-hotel/<yazı>/ …): sayfa /tr/ altında varsa tek adımda oraya
+RewriteCond %{DOCUMENT_ROOT}/tr/$1/index.html -f
+RewriteRule ^([^.]+?)/?$ /tr/$1/ [R=301,L]
+
 # --- Sondaki eğik çizgi standardı (dosya olmayan yollar) ---
+RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_URI} !\.[a-z0-9]{2,5}$ [NC]
 RewriteCond %{REQUEST_URI} !/$
@@ -70,14 +81,16 @@ RewriteRule ^(.*)$ /$1/ [R=301,L]
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
   # GTM container'ı Google Ads (AW-11230636686) içeriyor → googleadservices / doubleclick / googlesyndication izinli olmalı
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://pagead2.googlesyndication.com https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.facebook.com https://www.google-analytics.com https://www.googletagmanager.com https://*.google.com https://www.google.com.tr https://*.gstatic.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net; font-src 'self' data:; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://googleads.g.doubleclick.net https://*.doubleclick.net; frame-src https://www.google.com https://td.doubleclick.net https://www.googletagmanager.com https://challenges.cloudflare.com {{HMS_ORIGIN}}; form-action 'self' {{HMS_ORIGIN}}; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  # Panel dışarıda tutulur: PHP-FPM'de .htaccess başlığı PHP'nin gönderdiğini ezer, panelin nonce'lu politikası kaybolurdu
+  <If "!(%{THE_REQUEST} =~ m#^[A-Z]+ /(admin|yonetim)([/?\s])#)">
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://pagead2.googlesyndication.com https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.facebook.com https://www.google-analytics.com https://www.googletagmanager.com https://*.google.com https://www.google.com.tr https://*.gstatic.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net; font-src 'self' data:; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://googleads.g.doubleclick.net https://*.doubleclick.net; frame-src https://www.google.com https://td.doubleclick.net https://www.googletagmanager.com https://challenges.cloudflare.com {{HMS_ORIGIN}}; form-action 'self' {{HMS_ORIGIN}}; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  </If>
 
-  # --- Panel (/admin): site CSP'si yerine sıkı panel politikası; çift/çelişen başlık bırakılmaz.
+  # --- Panel (/admin): içerik güvenlik politikasını (istek başına anahtarlı) PHP gönderir, bkz. backend/src/Admin.php.
   #     (İç yönlendirme REQUEST_URI'yi /_app/index.php yaptığı için özgün isteğe THE_REQUEST ile bakılır.) ---
   <If "%{THE_REQUEST} =~ m#^[A-Z]+ /(admin|yonetim)([/?\s])#">
     Header always set X-Frame-Options "DENY"
     Header always set Referrer-Policy "no-referrer"
-    Header always set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
     Header always set Cache-Control "no-store"
     Header always set X-Robots-Tag "noindex, nofollow"
   </If>

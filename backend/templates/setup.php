@@ -5,6 +5,7 @@ $checks = [
     ['PHP eklentileri', empty($state['ext']), 'Eksik: ' . e(implode(', ', $state['ext'] ?? [])) . '. cPanel > Select PHP Version > Extensions.'],
     ['Argon2id parola özeti', !empty($state['argon']), 'PHP, libsodium/argon2 desteğiyle derlenmemiş; hosting desteğine sorun.'],
     ['Yazılabilir klasör (tbh-backend/storage)', !empty($state['storage']), 'Dosya Yöneticisi’nde klasör iznini 750 yapın.'],
+    ['Gizli ayar dosyası (.env) başkalarına kapalı', !isset($state['private']) || $state['private'], 'Dosya Yöneticisi’nde tbh-backend/.env iznini 600 yapın.'],
     ['Veritabanı bağlantısı', !empty($state['db']), '.env içindeki DB_ alanlarını kontrol edin.'],
 ];
 ?>

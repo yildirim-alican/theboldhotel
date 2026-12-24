@@ -53,7 +53,7 @@ final class Health
         $transport = env('MAIL_TRANSPORT', 'mail');
         $mailOk = $transport === 'mail' || ($transport === 'smtp' && env('SMTP_HOST'));
         $add('Sistem', $mailOk ? 'ok' : 'bad', 'Talep bildirim e-postası', $mailOk ? 'Gönderim ayarlı. Alıcı: ' . env('LEAD_NOTIFY_TO', '—') : 'E-posta gönderimi ayarlı değil. ' . self::SUPPORT);
-        $files = glob(rtrim((string)env('BACKUP_DIR', TBH_ROOT . '/../tbh-backups'), '/') . '/db-*.sql.gz') ?: [];
+        $files = glob(backup_dir() . '/db-*.sql.gz') ?: [];
         $newest = $files ? max(array_map('filemtime', $files)) : 0;
         $fresh = $newest > time() - 2 * 86400;
         $add('Sistem', $fresh ? 'ok' : 'bad', 'Veri yedeği', $fresh ? 'Son yedek: ' . date('d.m.Y H:i', $newest) : ($newest ? 'Son yedek ' . date('d.m.Y', $newest) . ' tarihli. ' : 'Yedek bulunamadı. ') . self::SUPPORT);
@@ -72,13 +72,13 @@ final class Health
         $beat = fn(string $job) => @filemtime(storage_path('cron') . "/$job.last") ?: 0;
         $d = $beat('daily');
         $add('Sistem', $d > time() - 2 * 86400 ? 'ok' : 'bad', 'Günlük cron (yedek ve temizlik)', $d ? 'Son çalışma: ' . date('d.m.Y H:i', $d) : 'Henüz çalışmadı. cPanel > Cron Jobs satırını ekleyin. ' . self::SUPPORT);
-        if (env('HMS_API_BASE') || (int)q('SELECT COUNT(*) FROM tbh_leads WHERE hms_state = \'queued\'')->fetchColumn()) {
+        if (booking_api() && (env('HMS_API_BASE') || (int)q('SELECT COUNT(*) FROM tbh_leads WHERE hms_state = \'queued\'')->fetchColumn())) {
             $c = $beat('channels');
             $add('Sistem', $c > time() - 3600 ? 'ok' : 'warn', 'Kanal cron’u (HMS iletimi)', $c ? 'Son çalışma: ' . date('d.m.Y H:i', $c) : 'Henüz çalışmadı. cPanel > Cron Jobs satırını ekleyin.');
         }
         $add('Sistem', PHP_VERSION_ID >= 80200 ? 'ok' : 'bad', 'PHP sürümü', 'Sunucuda PHP ' . PHP_VERSION . (PHP_VERSION_ID >= 80200 ? '.' : '. 8.2 ya da üzeri gerekir (cPanel > MultiPHP Manager).'));
         // Site henüz yayında değilken sunucuya ait maddeler sorun sayılmaz.
-        if (env('APP_ENV') === 'development') {
+        if (is_dev()) {
             foreach ($out as &$c) if (($c['group'] === 'Sistem' || $c['title'] === 'Son yayın') && $c['level'] !== 'ok') {
                 $c['level'] = 'later';
                 $c['detail'] = trim(str_replace(self::SUPPORT, '', $c['detail'])) . ' Yayına alırken tamamlanacak.';
@@ -102,7 +102,7 @@ final class Health
         $base = rtrim((string)env('SITE_URL', ''), '/');
         if ($base === '') return [];
         $out = [];
-        foreach (['Ana sayfa' => '/', 'İngilizce ana sayfa' => '/en/', 'Odalar' => '/odalar/', 'İletişim' => '/iletisim/', 'Site haritası' => '/sitemap-index.xml', 'Arama motoru yönergesi' => '/robots.txt'] as $name => $path) {
+        foreach (['Ana sayfa' => '/tr/', 'İngilizce ana sayfa' => '/en/', 'Odalar' => '/tr/odalar/', 'İletişim' => '/tr/iletisim/', 'Site haritası' => '/sitemap-index.xml', 'Arama motoru yönergesi' => '/robots.txt'] as $name => $path) {
             $ch = curl_init($base . $path);
             curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 6, CURLOPT_CONNECTTIMEOUT => 4]);
             curl_exec($ch);

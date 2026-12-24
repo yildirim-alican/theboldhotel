@@ -52,7 +52,7 @@ Sistem iki parçadan oluşuyor:
 | Parça | Ne yapıyor |
 |---|---|
 | **Genel site** | Astro ile statik HTML olarak derleniyor. JavaScript kapalıyken de içeriğin tamamı görünüyor. |
-| **Panel ve API** | Bağımlılıksız, küçük bir PHP 8.2 uygulaması. İçerik, odalar, blog, medya, rezervasyon talepleri, mesajlar ve müsaitlik buradan yönetiliyor. |
+| **Panel ve API** | Bağımlılıksız, küçük bir PHP 8.2 uygulaması. İçerik, odalar, blog, medya, rezervasyon talepleri ve mesajlar buradan yönetiliyor. |
 
 Bir bakışta:
 
@@ -250,14 +250,16 @@ Tek birincil eylem her yerde aynı: **Rezervasyon / Book now.** Bölüm anahtarl
 
 | Sayfa | Adres (TR) | Not |
 |---|---|---|
-| Ana sayfa | `/` | Yukarıdaki akış |
-| Odalar | `/odalar/` | 7 oda tipi, oda sayfaları |
-| Konum | `/konum/` | OpenStreetMap'ten üretilen SVG harita, yürüme süreleri |
-| Kurumsal | `/kurumsal/` | Sağlık turizmi, acenta, şirket talepleri tek sayfa, tek form |
-| Galeri | `/galeri/` | Lobi + oda bölümleri |
-| Blog | `/blog/`, `/the-bold-hotel/<yazı>/` | 68 TR + 68 EN; İngilizce `/en/blog/<yazı>/` |
-| İletişim | `/iletisim/` | Form, telefon, WhatsApp |
-| Yasal | `/yasal/…`, `/en/legal/…` | 7 belge (KVKK, çerez, koşullar…) |
+| Ana sayfa | `/tr/` (`/` buraya yönlenir) | Yukarıdaki akış |
+| Odalar | `/tr/odalar/` | 7 oda tipi, oda sayfaları |
+| Konum | `/tr/konum/` | OpenStreetMap'ten üretilen SVG harita, yürüme süreleri |
+| Kurumsal | `/tr/kurumsal/` | Sağlık turizmi, acenta, şirket talepleri tek sayfa, tek form |
+| Galeri | `/tr/galeri/` | Lobi + oda bölümleri |
+| Blog | `/tr/blog/`, `/tr/the-bold-hotel/<yazı>/` | 68 TR + 68 EN; İngilizce `/en/blog/<yazı>/` |
+| İletişim | `/tr/iletisim/` | Form, telefon, WhatsApp |
+| Yasal | `/tr/yasal/…`, `/en/legal/…` | 7 belge (KVKK, çerez, koşullar…) |
+
+Türkçe sayfalar `/tr/`, İngilizce sayfalar `/en/`, panel `/admin` altında. Eski siteden kalan öneksiz Türkçe adresler tek 301 ile `/tr/` karşılığına gidiyor.
 
 ### Odalar
 
@@ -283,9 +285,9 @@ Her sayfada atlama bağlantısı, `header` + `nav[aria-label]`, tek `main`, `foo
 
 ```
 Ziyaretçi ──► statik HTML (public_html)               JavaScript kapalıyken de tam içerik
-              └─► /api/*  (PHP, _app/index.php)        talep, müsaitlik, sağlık, yönlendirme
+              └─► /api/*  (PHP, _app/index.php)        talep kaydı, sağlık
 Editör ─────► /admin (PHP panel, 2FA)                  içerik, oda, blog, medya, talepler, mesajlar
-cPanel cron ► cron/daily.php · cron/channels.php       yedek, temizlik, HMS iletimi (kısa işler)
+cPanel cron ► cron/daily.php                           yedek, temizlik
 Geliştirici ► npm run paket: içeriği çek ► derle ► kapılar ► tek zip ► cPanel'e yükle
 ```
 
@@ -357,7 +359,7 @@ erDiagram
 | Tek doğruluk kaynağı: panel / seed | Aynı bilgi iki yerde tutulmuyor |
 | Token'lı, saf CSS | Performans ve bakım kolaylığı |
 | Tek Preact adası | Yalnızca rezervasyon akışı etkileşimli |
-| HMS birincil, devre kesicili ve önbellekli yedek | HMS arızasında site çalışmaya devam ediyor |
+| Rezervasyon talebi WhatsApp mesajıyla gelir, dış API yok | Resepsiyon talebi doğrudan misafirin numarasından alıyor; bakım gerektiren bir bağlantı yok |
 | Worker yerine cron'la tetiklenen kısa işler | Paylaşımlı hostingde kalıcı süreç çalıştırılamıyor |
 | Tek zip paketiyle yayın | Sunucuda Node ve SSH gerekmiyor; yüklenen sürüm elimde dosya olarak duruyor ve geri alınabiliyor |
 | Kanallara fiyat/stok yazma kapsam dışı | Sertifikalı bir channel manager gerektiriyor |
@@ -369,22 +371,16 @@ erDiagram
 
 ## 8. Rezervasyon ve entegrasyonlar
 
-`GET /api/availability?checkin&checkout&adults&children&lang&room&promo` sonuçları 7 oda kategorisine eşliyor. Tasarladığım akışın tek değişmez kuralı: **müsaitlik hiçbir koşulda tahmin edilmez.**
+Dış rezervasyon sistemine bağlantı yok. Misafir talebini kendi WhatsApp'ından otele gönderiyor:
 
-| Durum | Site ne yapar |
-|---|---|
-| HMS sağlıklı | `live`: anlık sonuç; ARI önbelleğine de yazılır |
-| HMS hata verir / devre kesici açık | `cached`: bayat ve konservatif önbellek; kalan oda sayısı gösterilmez; rezervasyon yedek kanala yönlenir |
-| Önbellek de yok | `request`: talep formu |
-| HMS yapılandırılmamış | Arıza sayılmaz; talep modu |
+1. Tarih ve kişi sayısı, sonra oda tipi seçilir. Kapasitesi yetmeyen oda seçilemez.
+2. Misafir ad soyad, telefon ve isterse e-posta yazar, koşulları onaylar.
+3. **WhatsApp ile gönder** düğmesi otelin numarasına hazır bir mesaj açar: ad soyad, telefon, e-posta, giriş, çıkış, gece sayısı, oda tipi, kişi sayısı ve varsa kampanya kodu. Mesaj sitenin dilindedir.
+4. Aynı talep panele kaydedilir ve e-postayla bildirilir. Misafir mesajı göndermeden çıkarsa resepsiyon talebi yine görür.
 
-- **Devre kesici:** 3 ardışık hata → 60 sn çağrı yok → yeniden deneme. ARI önbelleği en çok 12 saat.
-- **Rezervasyon akışı:** form talebi kaydeder ve HMS'ye `pending` gönderir (HMS'de mor); resepsiyon misafiri arayıp doğrular; kabulde yeşil, rette silinir. HMS kararı `POST /api/hms-webhook` (HMAC-SHA256 imzalı) ile dönüyor. Gönderilemeyen talep artan aralıkla yaklaşık bir gün deneniyor; **e-posta hatası talebi kaybettirmez.**
-- **Arka plan işleri:** HMS iletimi ve senkron kuyruğu kalıcı bir süreçte değil, cPanel cron'unun birkaç dakikada bir tetiklediği kısa işlerde çalışıyor; dosya kilidi aynı anda tek kopyaya izin veriyor.
-- **Yedek kanallar:** Booking.com ve Expedia yalnızca okuma ve yönlendirme.
+- **Müsaitlik tahmin edilmez:** site müsaitlik ya da fiyat göstermez; ikisini de resepsiyon teyit eder.
+- **HMS ve satış kanalı kodu duruyor ama kapalı:** `.env` içinde `BOOKING_API=0` iken ilgili uç noktalar 404 döner, panel ekranları görünmez, cron iş yapmaz.
 - **Ölçüm:** GTM + Consent Mode (reddedilirse analitik ve reklam etiketleri tetiklenmez); GA4 olayları `click_call`, `click_whatsapp`, `booking_search`, `begin_booking`, `generate_lead`… Search Console günlük senkron, IndexNow sınıfı hazır.
-
-Durum: **HMS API belgesi bekleniyor**; o zamana kadar talep modu çalışıyor (panelde kayıt oluşur, e-posta gider).
 
 ---
 
@@ -501,7 +497,7 @@ Ortamın gerektirdiği uyarlamalar:
 | Konu | Çözüm |
 |---|---|
 | Veritabanı kurulumu | Tarayıcıdaki korumalı `/admin/kurulum` ekranı tabloları kuruyor, içerik boşsa başlangıç içeriğini yüklüyor ve ilk yöneticiyi oluşturuyor. İstenirse phpMyAdmin'e aktarılacak bir SQL dökümü de pakette geliyor |
-| Arka plan işleri | Kalıcı worker yok; cPanel cron'u kısa işleri tetikliyor (`daily.php`, `channels.php`) |
+| Arka plan işleri | Kalıcı worker yok; cPanel cron'u kısa işleri tetikliyor (`daily.php`) |
 | Yedek | Önce `mysqldump` deneniyor; hosting `exec()` işlevini kapattıysa döküm PHP ile alınıyor |
 | PHP sürümü | `.env.paket` içindeki `PHP_HANDLER`, her pakette `.htaccess` dosyasına cPanel'in kendi sürüm bloğu olarak yazılıyor |
 | Adlandırma | cPanel'in `kullanıcı_` önekli veritabanı ve kullanıcı adları `.env` içinde tam adıyla tanımlanıyor |
@@ -578,7 +574,7 @@ Commit'leri [Conventional Commits 1.0](https://www.conventionalcommits.org/tr/v1
 | Eski siteden geçiş, marka ve tasarım sistemi, ön yüz, panel ve API, SEO/GEO | Tamam |
 | cPanel paylaşımlı hosting uyarlaması (kurulum ekranı, cron işleri, yedek, tek zip paketi) | Tamam |
 | Blog içeriği (68 TR + 68 EN) | Sürüyor, aylık döngü |
-| Rezervasyon ve HMS | HMS API belgesi bekleniyor; talep modu çalışıyor |
+| Rezervasyon | WhatsApp mesajıyla çalışıyor; HMS bağlantısı kapalı (`BOOKING_API=0`) |
 | Kalite ve lansman | Otel doğrulamaları bekleniyor |
 | Diller (de, ru, ar) | Planlı; ana dil revizyonu olmadan indekslenmeyecek |
 

@@ -28,7 +28,7 @@ function topic(T: typeof TR): string {
 
 function prepare(e: Event) {
   const a = (e.target as HTMLElement).closest?.<HTMLAnchorElement>('a[href^="https://wa.me/"], a[href^="mailto:"]');
-  if (!a) return;
+  if (!a || a.dataset.loc === 'booking_request') return;   // hazır rezervasyon mesajı değiştirilmez
   const T = document.documentElement.lang.startsWith('tr') ? TR : EN;
   const t = topic(T);
   const page = location.origin + location.pathname;
