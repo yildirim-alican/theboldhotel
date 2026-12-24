@@ -98,7 +98,7 @@ final class Auth
     public static function attemptPassword(string $email, string $password): ?string
     {
         $email = mb_strtolower(trim($email));
-        $wrong = 'E-posta veya parola hatalı ya da hesap geçici olarak kilitli.';   // tek ileti: hesabın varlığı ve kilidi dışarıya sızmaz
+        $wrong = 'Kullanıcı adı veya parola hatalı ya da hesap geçici olarak kilitli.';   // tek ileti: hesabın varlığı ve kilidi dışarıya sızmaz
         $password = substr($password, 0, self::MAX_PASSWORD_BYTES);
         if (!rate_limit('login:' . client_net(), 10, 900)) { self::logAttempt($email, false, 'rate_limited'); return 'Çok fazla deneme. 15 dakika sonra tekrar deneyin.'; }
         $u = q('SELECT * FROM tbh_users WHERE email = ? AND active = 1', [$email])->fetch();
@@ -221,7 +221,7 @@ final class Auth
         if (strlen($password) > self::MAX_PASSWORD_BYTES) return 'Parola çok uzun.';
         if (mb_strlen($password) < self::MIN_PASSWORD) return 'Parola en az ' . self::MIN_PASSWORD . ' karakter olmalı.';
         if (!preg_match('/\p{L}/u', $password) || !preg_match('/\d/', $password)) return 'Parola en az bir harf ve bir rakam içermeli.';
-        if ($email !== '' && str_contains(mb_strtolower($password), mb_strtolower(explode('@', $email)[0]))) return 'Parola e-posta adresinizi içeremez.';
+        if ($email !== '' && str_contains(mb_strtolower($password), mb_strtolower(explode('@', $email)[0]))) return 'Parola kullanıcı adınızı içeremez.';
         return null;
     }
 

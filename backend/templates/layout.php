@@ -42,7 +42,7 @@ $badges = $inbox ? ['Rezervasyonlar' => $inbox['counts']['talepler'], 'Mesajlar'
         if ($on && count($items) > 1) $tabs = $items; ?>
         <a href="<?= e($items[0][0]) ?>" class="<?= $on ? 'on' : '' ?>" title="<?= e($group) ?>" <?= $on ? 'aria-current="page"' : '' ?>><?= icon($icons[$group]) ?><span class="label"><?= e($group) ?></span><?php if (!empty($badges[$group])): ?><span class="count"><?= (int)$badges[$group] ?></span><?php endif ?></a>
       <?php endforeach ?>
-      <a class="back" href="/" title="Siteye dön"><?= icon('external') ?><span class="label">Siteye dön</span></a>
+      <a class="back" href="/tr/" title="Siteye dön"><?= icon('external') ?><span class="label">Siteye dön</span></a>
     </nav>
   </aside>
   <button type="button" class="scrim" aria-label="Menüyü kapat" tabindex="-1"></button>

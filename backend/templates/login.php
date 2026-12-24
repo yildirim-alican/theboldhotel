@@ -3,8 +3,8 @@
 <?php if ($error): ?><div class="flash err" role="alert"><?= e($error) ?></div><?php endif ?>
 <form method="post" action="/admin/giris">
   <?= csrf_field() ?>
-  <?php $dev = is_dev(); /* yerelde e-posta biçimi şart değil */ ?>
-  <label for="email"><?= $dev ? 'Kullanıcı adı' : 'E-posta' ?></label><input id="email" type="<?= $dev ? 'text' : 'email' ?>" name="email" required autocomplete="username" autofocus value="<?= e($_POST['email'] ?? '') ?>">
+  <?php $dev = is_dev() ?>
+  <label for="email">Kullanıcı adı veya e-posta</label><input id="email" type="text" name="email" autocapitalize="none" spellcheck="false" required autocomplete="username" autofocus value="<?= e($_POST['email'] ?? '') ?>">
   <label for="password">Parola</label><input id="password" type="password" name="password" required autocomplete="current-password">
   <div class="captcha">
     <label class="check"><input type="checkbox" name="human" value="1" required> Ben robot değilim</label>

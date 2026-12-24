@@ -145,7 +145,7 @@ final class Integrations
 
     private static function fetchLive(): string
     {
-        $ch = curl_init(rtrim((string)env('SITE_URL', ''), '/') . '/');
+        $ch = curl_init(rtrim((string)env('SITE_URL', ''), '/') . '/tr/');
         curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_FOLLOWLOCATION => true, CURLOPT_USERAGENT => 'TBH-Panel/1.0']);
         $out = curl_exec($ch);
         if ($out === false) throw new \RuntimeException('Canlı siteye ulaşılamadı: ' . curl_error($ch));

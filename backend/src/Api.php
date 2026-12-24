@@ -214,7 +214,10 @@ final class Api
     {
         http_response_code($code);
         header('Content-Type: text/html; charset=utf-8');
-        $f = public_dir() . "/$name.html";
+        header('X-Content-Type-Options: nosniff');
+        header('X-Frame-Options: SAMEORIGIN');
+        // Yan yana kurulumda kök başka sitenindir; sayfa _app klasöründedir
+        $f = public_dir() . (env('SHARED_ROOT') === '1' ? "/_app/$name.html" : "/$name.html");
         echo is_file($f) ? file_get_contents($f) : "<!doctype html><title>$name</title><h1>$name</h1><a href=\"/\">The Bold Hotel Şişli</a>";
         exit;
     }

@@ -53,12 +53,13 @@ if (is_dir($st) && $posix) {
 if ($pub !== '') {
     // Web kökünde yalnızca ön denetleyici çalıştırılabilir; döküm ve arşiv dosyaları bırakılmaz
     $stray = [];
-    $walk = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($pub, FilesystemIterator::SKIP_DOTS));
-    foreach ($walk as $f) {
+    // Yan yana kurulumda kökteki diğer sitenin dosyaları denetlenmez, yalnızca bu sistemin klasörlerine bakılır
+    $own = env('SHARED_ROOT') === '1' ? array_filter(array_map(fn($d) => "$pub/$d", ['tr', 'en', 'admin', 'api', '_app', '_astro', 'media', 'favicon', 'fonts']), 'is_dir') : [$pub];
+    foreach ($own as $dir) foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS)) as $f) {
         $rel = str_replace('\\', '/', substr($f->getPathname(), strlen($pub) + 1));
         if ($rel !== '_app/index.php' && !str_starts_with($rel, '.well-known/') && preg_match('/\.(php\d?|phtml|phar|cgi|sql|gz|zip|bak|env)$/i', $rel)) $stray[] = $rel;
     }
-    $stray ? $crit('dosya', count($stray) . ' beklenmeyen dosya web kökünde: ' . implode(', ', array_slice($stray, 0, 5))) : $ok('dosya', 'Web kökünde beklenmeyen betik, döküm ya da arşiv yok');
+    $stray ? $crit('dosya', count($stray) . ' beklenmeyen dosya web kökünde: ' . implode(', ', array_slice($stray, 0, 5))) : $ok('dosya', 'Web klasörlerinde beklenmeyen betik, döküm ya da arşiv yok');
     $left = array_map('basename', array_merge(glob(dirname($pub) . '/veritabani.sql') ?: [], glob(dirname($pub) . '/*-ilk-kurulum.zip') ?: []));
     if ($left) $warn('dosya', 'Kurulum dosyası sunucuda kalmış, silin: ' . implode(', ', $left));
 }
@@ -89,6 +90,8 @@ try {
     $noMfa ? $warn('hesap', '7+ gündür 2FA kurmayan hesap: ' . implode(', ', $noMfa)) : $ok('hesap', 'Tüm etkin hesaplarda 2FA kurulu');
     $plain = (int)q("SELECT COUNT(*) FROM tbh_users WHERE totp_secret IS NOT NULL AND totp_secret NOT LIKE 'enc1:%'")->fetchColumn();
     $plain ? $warn('hesap', "$plain hesapta TOTP sırrı hâlâ düz metin: panelden 2FA'yı sıfırlayıp yeniden kurdurun") : $ok('hesap', 'TOTP sırları şifreli');
+    $default = q("SELECT email FROM tbh_users WHERE active = 1 AND must_change_password = 1 AND totp_secret IS NULL AND role = 'admin'")->fetchAll(PDO::FETCH_COLUMN);
+    if ($default) $crit('hesap', 'Varsayılan parolası hâlâ geçerli yönetici: ' . implode(', ', $default) . ' (hemen giriş yapıp parolayı değiştirin ve 2FA kurun)');
     $test = q("SELECT email FROM tbh_users WHERE active = 1 AND (email LIKE '%@example.%' OR email LIKE '%.test' OR email LIKE 'test%' OR email LIKE 'dev@%')")->fetchAll(PDO::FETCH_COLUMN);
     if ($test) $crit('hesap', 'Test/örnek hesap etkin: ' . implode(', ', $test));
     $stale = q("SELECT email FROM tbh_users WHERE active = 1 AND role = 'admin' AND COALESCE(last_login_at, created_at) < NOW() - INTERVAL 90 DAY")->fetchAll(PDO::FETCH_COLUMN);
@@ -146,7 +149,7 @@ if (!empty($opt['url'])) {
     preg_match('/"php"\s*:/', $b) ? $warn('canlı', '/api/health PHP sürümünü sızdırıyor') : $ok('canlı', '/api/health sürüm sızdırmıyor');
     [$c] = $get($base . '/api/export');
     $c === 401 ? $ok('canlı', '/api/export tokensız 401') : $crit('canlı', "/api/export tokensız $c döndü");
-    [$c] = $get(preg_replace('#^https://#', 'http://', $base) . '/');
+    [$c] = $get(preg_replace('#^https://#', 'http://', $base) . '/tr/');
     in_array($c, [301, 308], true) ? $ok('canlı', 'HTTP → HTTPS yönlendirmesi var') : $crit('canlı', "HTTP → HTTPS yönlendirmesi yok ($c)");
     $host = (string)parse_url($base, PHP_URL_HOST);
     $sock = @stream_socket_client("ssl://$host:443", $en, $es, 10, STREAM_CLIENT_CONNECT, stream_context_create(['ssl' => ['capture_peer_cert' => true, 'verify_peer' => true]]));

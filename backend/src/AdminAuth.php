@@ -66,6 +66,7 @@ final class AdminAuth
     public static function login(bool $post): never
     {
         if (strlen((string)env('SETUP_KEY', '')) >= 24 && !self::hasUsers()) redirect('/admin/kurulum');
+        harden_permissions();   // FTP ile 644 yüklenen .env ilk girişte yalnızca sahibine açılır
         $error = null;
         if ($post) {
             // Önce insan doğrulaması: geçmeyen istek parola denemesine hiç ulaşmaz
