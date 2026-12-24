@@ -4,7 +4,8 @@ $u = Auth::user();
 // Menü: başlık => sekmeler [adres, etiket, modül]. Başlık, yetki olan ilk sekmeye gider; diğerleri sayfanın üstünde sekme olur.
 $menu = [
     'Genel' => [['/admin/', 'Genel bakış', 'dashboard'], ['/admin/ai-gorunurluk', 'Arama ve yapay zekâ', 'ai']],
-    'Rezervasyonlar' => [['/admin/talepler', 'Rezervasyonlar', 'leads']],
+    // WhatsApp ile çalışırken rezervasyon kaydı tutulmaz; ekran yalnızca dış bağlantı açıkken görünür
+    ...(booking_api() ? ['Rezervasyonlar' => [['/admin/talepler', 'Rezervasyonlar', 'leads']]] : []),
     'Mesajlar' => [['/admin/mesajlar', 'Mesajlar', 'leads']],
     'Site içeriği' => [['/admin/sayfalar', 'Sayfalar', 'pages'], ['/admin/anasayfa', 'Ana sayfa', 'pages'], ['/admin/yapi', 'Menü', 'pages'], ['/admin/sss', 'Sık sorulanlar', 'pages'], ['/admin/medya', 'Görseller', 'media'], ['/admin/mekanlar', 'İstanbul rehberi', 'landmarks'], ['/admin/noktalar', 'Yakın noktalar', 'places']],
     'Blog' => [['/admin/blog', 'Blog', 'posts']],
@@ -52,10 +53,10 @@ $badges = $inbox ? ['Rezervasyonlar' => $inbox['counts']['talepler'], 'Mesajlar'
     <span class="where"><?= e($where ?: ($title ?? 'Panel')) ?></span>
     <?php if ($inbox): $waiting = $inbox['counts']['talepler']; $unread = $inbox['counts']['mesajlar']; ?>
     <a class="tool" href="/admin/mesajlar" aria-label="Mesajlar: <?= (int)$unread ?> okunmamış" title="Mesajlar"><?= icon('mail') ?><?php if ($unread): ?><span class="count"><?= (int)$unread ?></span><?php endif ?></a>
-    <details class="drop"><summary class="tool" aria-label="Bildirimler: <?= (int)$waiting ?> bekleyen rezervasyon"><?= icon('bell') ?><?php if ($waiting): ?><span class="count"><?= (int)$waiting ?></span><?php endif ?></summary>
+    <?php if (booking_api()): ?><details class="drop"><summary class="tool" aria-label="Bildirimler: <?= (int)$waiting ?> bekleyen rezervasyon"><?= icon('bell') ?><?php if ($waiting): ?><span class="count"><?= (int)$waiting ?></span><?php endif ?></summary>
       <div><p><b>Rezervasyonlar</b><span class="muted"><?= $waiting ? (int)$waiting . ' rezervasyon bekliyor' : 'Bekleyen rezervasyon yok' ?></span></p>
         <?php foreach ($inbox['latest'] as $n): ?><a href="/admin/talepler?id=<?= (int)$n['id'] ?>"><?= icon('inbox') ?><span><?= e($n['name']) ?><span class="muted"><?= $n['checkin'] ? e(date('d.m', strtotime($n['checkin'])) . ($n['checkout'] ? ' → ' . date('d.m', strtotime($n['checkout'])) : '') . ' · ') : '' ?><?= e(TBH\Labels::when($n['created_at'])) ?></span></span></a><?php endforeach ?>
-        <hr><a href="/admin/talepler">Tüm rezervasyonlar</a></div></details>
+        <hr><a href="/admin/talepler">Tüm rezervasyonlar</a></div></details><?php endif ?>
     <?php endif ?>
     <details class="drop"><summary class="tool" aria-label="Hesap menüsü"><span class="avatar" aria-hidden="true"><?= e(mb_strtoupper(mb_substr((string)($u['name'] ?? '?'), 0, 1))) ?></span><span class="name"><?= e($u['name'] ?? '') ?></span></summary>
       <div><p><b><?= e($u['name'] ?? '') ?></b><span class="muted"><?= e(Auth::roles()[$u['role'] ?? ''] ?? '') ?> · <?= e($u['email'] ?? '') ?></span></p>

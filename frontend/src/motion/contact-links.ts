@@ -31,7 +31,8 @@ function prepare(e: Event) {
   if (!a || a.dataset.loc === 'booking_request') return;   // hazır rezervasyon mesajı değiştirilmez
   const T = document.documentElement.lang.startsWith('tr') ? TR : EN;
   const t = topic(T);
-  const page = location.origin + location.pathname;
+  // Sayfanın gerçek adresi: önizleme ya da deneme alan adında açılsa bile mesajda otelin sitesi yazar
+  const page = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href || location.origin + location.pathname;
   const url = new URL(a.href);
   // Rezervasyon panelindeki tarih ve oda bilgisi korunur
   if (a.dataset.loc === 'booking_flow') a.dataset.detail ??= url.searchParams.get('text') ?? '';

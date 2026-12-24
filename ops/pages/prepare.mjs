@@ -24,11 +24,14 @@ const prefix = (s) => s
   .replace(new RegExp('(http-equiv="refresh" content="\\d+;\\s*url=)/(?!/)' + skip, 'g'), `$1${base}/`)
   .replace(/((?:image)?srcset=")([^"]*)"/g, (_, k, v) => k + v.split(',').map(fixCandidate).join(',') + '"');
 
+// Etkileşimli bileşenlerin özelliklerindeki site içi adresler (ör. yasal metin bağlantıları): &quot;/tr/…
+const islands = (s) => s.replace(/&quot;\/(tr|en)\//g, `&quot;${base}/$1/`);
+
 let changed = 0;
 for (const file of walk(dist)) {
   if (/\.(html|css)$/.test(file)) {
     const src = readFileSync(file, 'utf8');
-    let out = base ? prefix(src) : src;
+    let out = base ? islands(prefix(src)) : src;
     if (file.endsWith('.html')) {
       out = out.replace('</head>', '<meta name="robots" content="noindex, nofollow"></head>');
     }

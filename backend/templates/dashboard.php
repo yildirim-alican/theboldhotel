@@ -12,8 +12,8 @@ $tally = array_count_values(array_column($checks, 'level'));
   <div class="row noprint"><?= download_menu('/admin/saglik') ?><button class="btn ghost" type="button" data-print>Yazdır</button></div></header>
 <div class="grid">
   <?php if (Auth::can('leads')): ?>
-  <a class="card stat" href="/admin/talepler"><b><?= (int)$stats['leads_new'] ?></b><span>Bekleyen rezervasyon</span></a>
-  <a class="card stat" href="/admin/talepler?sekme=kabul"><b><?= (int)$stats['arrivals'] ?></b><span>Yaklaşan giriş · 7 gün</span></a>
+  <?php if (booking_api()): ?><a class="card stat" href="/admin/talepler"><b><?= (int)$stats['leads_new'] ?></b><span>Bekleyen rezervasyon</span></a>
+  <a class="card stat" href="/admin/talepler?sekme=kabul"><b><?= (int)$stats['arrivals'] ?></b><span>Yaklaşan giriş · 7 gün</span></a><?php endif ?>
   <a class="card stat" href="/admin/mesajlar?sekme=okunmamis"><b><?= (int)$stats['msg_new'] ?></b><span>Okunmamış mesaj</span></a>
   <?php endif ?>
   <div class="card stat"><b><?= number_format((int)$stats['clicks'], 0, ',', '.') ?></b><span>Google tıklaması · 28 gün</span></div>
@@ -22,7 +22,7 @@ $tally = array_count_values(array_column($checks, 'level'));
 </div>
 <div class="split">
   <div>
-    <?php if (Auth::can('leads')): ?>
+    <?php if (Auth::can('leads') && booking_api()): ?>
     <section class="card">
       <div class="head"><h2>Son rezervasyonlar</h2><a class="btn sm ghost" href="/admin/talepler">Tümü</a></div>
       <?php if (!$recent): ?><p class="muted">Henüz rezervasyon yok.</p><?php else: ?>

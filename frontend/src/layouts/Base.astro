@@ -148,7 +148,7 @@ const roomsForFlow = allRooms.map((r) => ({ id: r.id, name: r.i18n[lang].name, c
   <MobileActionBar lang={lang} />
   <ScrollTop lang={lang} />
   <SideDock lang={lang} />
-  <BookingFlow client:load lang={lang} hotel={S.hotel_name} terms={legalPath('booking', lang)} privacy={legalPath('privacy', lang)} rooms={roomsForFlow} whatsapp={S.whatsapp} phone={S.phone} />
+  <BookingFlow client:load lang={lang} hotel={S.hotel_name} site={S.site_url} terms={legalPath('booking', lang)} privacy={legalPath('privacy', lang)} rooms={roomsForFlow} whatsapp={S.whatsapp} phone={S.phone} />
   <ConsentBanner lang={lang} />
   <script>
     import { initTracking } from '../motion/tracking';

@@ -373,10 +373,10 @@ erDiagram
 
 Dış rezervasyon sistemine bağlantı yok. Misafir talebini kendi WhatsApp'ından otele gönderiyor:
 
-1. Tarih ve kişi sayısı, sonra oda tipi seçilir. Kapasitesi yetmeyen oda seçilemez.
-2. Misafir ad soyad, telefon ve isterse e-posta yazar, koşulları onaylar.
-3. **WhatsApp ile gönder** düğmesi otelin numarasına hazır bir mesaj açar: ad soyad, telefon, e-posta, giriş, çıkış, gece sayısı, oda tipi, kişi sayısı ve varsa kampanya kodu. Mesaj sitenin dilindedir.
-4. Aynı talep panele kaydedilir ve e-postayla bildirilir. Misafir mesajı göndermeden çıkarsa resepsiyon talebi yine görür.
+1. Tarih ve kişi sayısı, sonra oda tipi seçilir. Kapasitesi yetmeyen oda seçilemez; oda sayfasından gelindiyse oda seçili gelir.
+2. Misafir ad soyad, telefon ve isterse e-posta yazar, koşulları ve gizlilik metnini tek kutuyla onaylar.
+3. **WhatsApp ile gönder** düğmesi otelin numarasına hazır bir mesaj açar: ad soyad, telefon, e-posta, giriş, çıkış, gece sayısı, oda tipi, kişi sayısı, varsa kampanya kodu ve sitenin adresi. Mesaj sitenin dilindedir.
+4. Rezervasyon bilgisi sitede saklanmaz ve e-postayla gönderilmez; tek kayıt WhatsApp mesajıdır. İletişim ve kurumsal formlar panele kaydolur ve SMTP ile e-postaya gider.
 
 - **Müsaitlik tahmin edilmez:** site müsaitlik ya da fiyat göstermez; ikisini de resepsiyon teyit eder.
 - **HMS ve satış kanalı kodu duruyor ama kapalı:** `.env` içinde `BOOKING_API=0` iken ilgili uç noktalar 404 döner, panel ekranları görünmez, cron iş yapmaz.
@@ -561,7 +561,7 @@ Commit'leri [Conventional Commits 1.0](https://www.conventionalcommits.org/tr/v1
 | Geri alma | `Revert "<özgün başlık>"` ve gövdede `This reverts commit <hash>.` |
 | Yazar | GitHub noreply adresi |
 
-**Sürümleri** [Semantic Versioning](https://semver.org/lang/tr/) ile etiketliyorum (`vMAJOR.MINOR.PATCH`): `fix` → PATCH, `feat` → MINOR, uyumsuz değişiklik → MAJOR. Herkese açık önizleme (GitHub Pages) her push'ta değil, yalnızca `v*` etiketiyle ya da elle başlatıldığında yayınlanıyor; böylece Deployments listesinde her sürüm tek satır oluyor. Canlı yayın bundan bağımsız olarak yayın paketiyle yapılıyor.
+**Sürümleri** [Semantic Versioning](https://semver.org/lang/tr/) ile etiketliyorum (`vMAJOR.MINOR.PATCH`): `fix` → PATCH, `feat` → MINOR, uyumsuz değişiklik → MAJOR. Herkese açık önizleme (GitHub Pages) `main` dalına her gönderimde yenileniyor; böylece hep güncel kodu gösteriyor. Canlı yayın bundan bağımsız olarak yayın paketiyle yapılıyor.
 
 ---
 

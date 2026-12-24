@@ -1,5 +1,5 @@
-// Yasal metinler (TR + EN). İçerik sitenin gerçek veri akışını anlatır: iletişim/kurumsal/rezervasyon formları (/api/lead),
-// panel kaydı ve e-posta bildirimi, WhatsApp ile rezervasyon talebi, onaya bağlı ölçüm/reklam etiketleri, tıklamayla yüklenen harita.
+// Yasal metinler (TR + EN). İçerik sitenin gerçek veri akışını anlatır: iletişim ve kurumsal formlar (/api/lead: panel kaydı ve e-posta),
+// hiçbir yere kaydedilmeden WhatsApp mesajına dönüşen rezervasyon formu, onaya bağlı ölçüm/reklam etiketleri, tıklamayla yüklenen harita.
 // Altyapıda bu akışlardan biri değişirse metin de güncellenir.
 import { settings as S } from '../lib/data';
 
@@ -48,7 +48,7 @@ ${ul('Verilerinizin işlenip işlenmediğini öğrenme ve bilgi isteme,', 'İşl
 <h2>Güvenlik</h2>
 <p>Form verileri şifreli bağlantı (HTTPS) üzerinden iletilir. Yönetim paneline yalnızca yetkili personel, parola korumalı hesaplarla erişir; yapılan işlemler kayıt altına alınır.</p>
 <h2>Üçüncü taraf bağlantıları</h2>
-<p>Rezervasyon formunu tamamladığınızda ad soyad, telefon, e-posta, tarih, kişi sayısı ve oda tipi bilgilerinizle hazır bir WhatsApp mesajı açılır. Mesaj, siz gönderdiğinizde WhatsApp (Meta) üzerinden bize ulaşır. Aynı bilgiler, talebinizi takip edebilmemiz için yönetim panelimize de kaydedilir.</p>
+<p>Rezervasyon formunu tamamladığınızda ad soyad, telefon, e-posta, tarih, kişi sayısı ve oda tipi bilgilerinizle hazır bir WhatsApp mesajı açılır. Mesaj, siz gönderdiğinizde WhatsApp (Meta) üzerinden bize ulaşır. Rezervasyon formuna yazdıklarınız sitede saklanmaz.</p>
 <p>WhatsApp, Instagram, harita uygulamaları ya da rezervasyon kanallarına giden bağlantılara tıkladığınızda ilgili hizmetin kendi gizlilik koşulları geçerlidir. Sayfadaki canlı Google haritası yalnızca “Haritayı göster” düğmesine bastığınızda yüklenir.</p>
 <h2>Başvuru yolu</h2>
 <p>KVKK’nın 11. ve 13. maddeleri ile Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ uyarınca haklarınız için Türkçe olarak başvurabilirsiniz.</p>
@@ -90,7 +90,7 @@ ${ul('To learn whether your data is processed and request information,', 'To lea
 <h2>Security</h2>
 <p>Form data travels over an encrypted connection (HTTPS). Only authorised staff can access the management panel, with password-protected accounts, and actions are logged.</p>
 <h2>Third-party links</h2>
-<p>When you complete the booking form, a WhatsApp message opens with your name, phone number, email, dates, number of guests and room type. The message reaches us through WhatsApp (Meta) once you send it. The same details are also saved in our management panel so that we can follow up your request.</p>
+<p>When you complete the booking form, a WhatsApp message opens with your name, phone number, email, dates, number of guests and room type. The message reaches us through WhatsApp (Meta) once you send it. What you enter in the booking form is not stored on this site.</p>
 <p>When you follow a link to WhatsApp, Instagram, a map application or a booking channel, that service’s own privacy terms apply. The live Google map on our pages loads only when you press “Show map”.</p>
 <h2>How to apply</h2>
 <p>You may exercise your rights under Articles 11 and 13 of Law No. 6698. Foreign guests may write in English; a Turkish version helps us handle it faster.</p>
@@ -111,7 +111,7 @@ ${ul(`A signed letter delivered by hand, post or notary to ${addrEn}.`, `From an
       body: `<div class="lg-sum"><h2>Kısaca</h2>
 ${ul('Formu göndermek ücret doğurmaz; rezervasyon otelin yazılı onayıyla kesinleşir.', 'Onaylanan fiyat ve oda tipi, siz değişiklik istemedikçe değişmez.', 'Değişiklik: girişten en geç 2 gün önce.', 'Kesinleşen rezervasyonda iptal, gelmeme ve erken ayrılmada iade yoktur.', 'Otel konaklamanızı sağlayamazsa ödemeniz iade edilir.')}</div>
 <h2>Rezervasyonun kesinleşmesi</h2>
-<p>Sitedeki form bir rezervasyon <strong>talebidir</strong>; müsaitlik göstergesi bağlayıcı teklif değildir. Rezervasyon, otelin onayı size iletildiğinde kesinleşir.</p>
+<p>Sitedeki form bir rezervasyon <strong>talebidir</strong> ve WhatsApp mesajıyla iletilir. Rezervasyon, otelin onayı size iletildiğinde kesinleşir.</p>
 <h2>Fiyat ve ödeme</h2>
 <p>Sitede ödeme alınmaz. Toplam fiyat, vergiler, dâhil olan ve ücretli hizmetler ile ödeme şekli rezervasyon onayında yazılı olarak bildirilir. Onayı kontrol edin ve saklayın; yanlışlık varsa ödeme yapmadan önce bildirin. Bu koşullar ödeme alınmadan önce size iletilir.</p>
 <h2>Değişiklik</h2>
@@ -161,7 +161,7 @@ ${ul('Başkasının bilgileriyle ya da gerçek dışı talep göndermek.', 'Site
       body: `<div class="lg-sum"><h2>In short</h2>
 ${ul('Sending the form costs nothing; a booking is confirmed by the hotel’s written confirmation.', 'The confirmed price and room type do not change unless you ask for a change.', 'Changes: no later than 2 days before arrival.', 'No refund on confirmed bookings for cancellation, no-show or early departure.', 'If the hotel cannot provide your stay, your payment is refunded.')}</div>
 <h2>When a booking is confirmed</h2>
-<p>The form on this site is a booking <strong>request</strong>; the availability indicator is not a binding offer. A booking is confirmed when the hotel’s confirmation reaches you.</p>
+<p>The form on this site is a booking <strong>request</strong>, sent to us as a WhatsApp message. A booking is confirmed when the hotel’s confirmation reaches you.</p>
 <h2>Price and payment</h2>
 <p>No payment is taken on this site. The total price, taxes, included and chargeable services and the payment method are given in writing in your confirmation. Check and keep it; tell us about any mistake before you pay. These terms are sent to you before any payment is taken.</p>
 <h2>Changes</h2>

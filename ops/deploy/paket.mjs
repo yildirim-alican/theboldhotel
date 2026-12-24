@@ -227,7 +227,7 @@ NE KURULUYOR?
     /tr/  /en/     Türkçe ve İngilizce site
     /admin/        yönetim paneli
     /api/          formların kaydedildiği uç noktalar
-  Rezervasyon: misafir formu doldurur, WhatsApp mesajı hazır açılır; talep ayrıca panele kaydolur. Rezervasyon için E-POSTA GÖNDERİLMEZ.
+  Rezervasyon: misafir formu doldurur, WhatsApp mesajı hazır açılır. Talep yalnızca WhatsApp'a gelir; panele KAYDEDİLMEZ, e-posta GÖNDERİLMEZ.
   Diğer konular (iletişim, kurumsal, sağlık turizmi, acenta): SMTP ile e-postaya gider ve panele kaydolur.
 
 GEREKENLER
@@ -268,13 +268,13 @@ B. İLETİŞİM VE REZERVASYON FORMLARI
 Formlar sistemin kendi parçasıdır; eklenti ya da dış form hizmeti kurulmaz.
 
   KONU                                    SAYFA                          NASIL ULAŞIR               PANELDE
-  Rezervasyon                             her sayfadaki Rezervasyon      yalnızca WhatsApp          Rezervasyonlar
+  Rezervasyon                             her sayfadaki Rezervasyon      yalnızca WhatsApp          kaydedilmez
   İletişim                                /tr/iletisim/ /en/contact/     e-posta (SMTP)             Mesajlar
   Kurumsal, sağlık turizmi, acenta        /tr/kurumsal/ /en/corporate/  e-posta (SMTP)             Mesajlar
 
   1) WhatsApp (rezervasyon)
      Numara: Panel > Ayarlar > Otel bilgileri > WhatsApp numarası (şu an +905421743434).
-     Ek ayar, API anahtarı ya da e-posta gerekmez. Misafir WhatsApp'ta Gönder'e basmazsa mesaj gelmez; talep yine de panelde görünür.
+     Ek ayar, API anahtarı ya da e-posta gerekmez. Misafir WhatsApp'ta Gönder'e basmazsa talep otele ulaşmaz.
   2) E-posta (diğer konular) — mevcut info@theboldhotel.com kutusunun SMTP bilgileriyle çalışır. tbh-backend/.env:
        MAIL_TRANSPORT=smtp
        SMTP_HOST=mail.theboldhotel.com
@@ -326,7 +326,7 @@ F. ÇALIŞIYOR MU? SON KONTROL
 [ ] /api/health adresinde "ok": true yazıyor (false ise .env içindeki DB_ bilgileri yanlıştır)
 [ ] Panel > Ayarlar > Bağlantılar > "Deneme iletisi gönder": ileti geldi (spam klasörüne de bakın)
 [ ] /tr/iletisim/ ve /tr/kurumsal/ formlarından birer deneme: hem e-postaya hem panelde Mesajlar ekranına düştü
-[ ] Rezervasyon denemesi: WhatsApp mesajı bilgilerle hazır açıldı, talep panelde Rezervasyonlar ekranında göründü, e-posta GELMEDİ (doğrusu budur)
+[ ] Rezervasyon denemesi: bir oda sayfasından tarih seçildi, WhatsApp mesajı o oda, bilgiler ve site adresiyle hazır açıldı (panele kaydolmaz, e-posta gelmez; doğrusu budur)
 [ ] Ertesi gün: panelde Genel bakış > Site sağlığı bölümünde "Günlük cron" ve "Veri yedeği" satırları sorunsuz
 [ ] Google Search Console > Site haritaları: https://www.theboldhotel.com/sitemap-index.xml
 

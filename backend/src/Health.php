@@ -45,6 +45,7 @@ final class Health
         }
 
         foreach (['talepler' => ["= 'booking_request'", 'Bekleyen rezervasyonlar', 'talep'], 'mesajlar' => ["<> 'booking_request' AND read_at IS NULL", 'Okunmamış mesajlar', 'mesaj']] as $box => [$type, $label, $noun]) {
+            if ($box === 'talepler' && !booking_api()) continue;
             $pending = $box === 'talepler' ? "status = 'new' AND" : '';
             $c = $n("SELECT COUNT(*) FROM tbh_leads WHERE $pending type $type AND created_at < NOW() - INTERVAL 24 HOUR");
             $add('Misafir talepleri', $c ? 'bad' : 'ok', $label, $c ? "$c $noun 24 saatten uzun süredir bekliyor." : "Bekleyen eski $noun yok.", "/admin/$box", 'Aç');

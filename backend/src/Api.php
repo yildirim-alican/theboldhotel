@@ -26,6 +26,8 @@ final class Api
         $str = fn(string $k, int $max = 190) => mb_substr(trim((string)($in[$k] ?? '')), 0, $max);
         $type = $str('type', 30);
         if (!in_array($type, self::LEAD_TYPES, true)) json_out(['error' => 'type'], 422);
+        // Rezervasyon yalnızca WhatsApp ile alınır ve sunucuda saklanmaz (aydınlatma metni böyle der)
+        if ($type === 'booking_request' && !booking_api()) json_out(['error' => 'not_found'], 404);
         $name = $str('name', 160); $contact = $str('contact', 160); $email = $str('email');
         $errors = [];
         if (mb_strlen($name) < 2) $errors[] = 'name';
@@ -57,7 +59,7 @@ final class Api
         $extra = array_intersect_key($in, array_flip(['message']));
         $extra = array_map(fn($v) => mb_substr((string)$v, 0, 1000), $extra);
         if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $str('notice_version', 10))) $extra['aydınlatma_metni_sürümü'] = $str('notice_version', 10);   // ispat: hangi metin onaylandı
-        if ($type === 'booking_request') $extra += ['rezervasyon_koşulları' => 'Kabul edildi'] + (booking_api() ? [] : ['gönderim' => 'WhatsApp mesajı hazırlandı']);
+        if ($type === 'booking_request') $extra += ['rezervasyon_koşulları' => 'Kabul edildi'];
         q('INSERT INTO tbh_leads (type, subtype, lang, name, contact, email, company, checkin, checkout, adults, children, room, partner_code, payload, page, utm, consent_at, ip_hash)
            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,NOW(),?)', [
             $type, $str('subtype', 30) ?: null, preg_match('/^[a-z]{2}(-[a-z]{2,4})?$/i', $str('lang', 10)) ? strtolower($str('lang', 10)) : 'tr', $name, $contact, $email ?: null, $str('company') ?: null,
