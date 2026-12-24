@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { eskiPaketleriSil } from './eski-paketler.mjs';
 import { OWN, yanYana } from './yan-yana.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
@@ -240,4 +241,12 @@ fs.rmSync(zip, { force: true });
 const entries = fs.readdirSync(out);
 if (process.platform === 'win32') run(path.join(process.env.SystemRoot, 'System32/tar.exe'), ['-a', '-cf', zip, '-C', out, ...entries]);
 else run('zip', ['-qr', zip, ...entries], { cwd: out });
+// 6) release/ klasöründe yalnızca bu paket kalsın: yanlışlıkla eski paket yüklenmesin
+try {
+  const { silinen, korunan } = eskiPaketleriSil(path.join(root, 'release'), name);
+  if (silinen.length) console.log(`Eski paketler silindi: ${silinen.join(', ')}`);
+  if (korunan.length) console.warn(`Uyarı: .env dosyasına parola yazılmış eski paket korundu, gerekmiyorsa elle silin: ${korunan.join(', ')}`);
+} catch (e) {
+  console.warn(`Uyarı: eski paketler silinemedi (${e.message}); release klasörünü elle kontrol edin.`);
+}
 console.log(`\nPaket hazır:\n  klasör: release/${name}\n  zip:    release/${name}.zip\n  adımlar: release/${name}/OKU.txt`);
