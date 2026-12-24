@@ -60,7 +60,6 @@
 .bf-act .btn:disabled { cursor: not-allowed; }
 
 /* Onaylar */
-.bf-policy { margin: 0; padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--r-card); font-size: var(--t-1); line-height: 1.6; }
 .bf-check { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--t-2); line-height: 1.45; color: var(--ink); }
 .bf-check input { flex: none; inline-size: 1.4rem; block-size: 1.4rem; margin-block-start: 1px; accent-color: var(--ink); }
 .bf-check a { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 0.2em; font-weight: 600; }

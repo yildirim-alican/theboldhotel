@@ -14,7 +14,6 @@ const L: Record<string, Record<string, string>> = {
     change: 'Tarihleri değiştir', name: 'Ad soyad', phone: 'Telefon / WhatsApp', email: 'E-posta', phoneHint: 'Telefon numaranızı alan koduyla yazın.',
     acceptA: '', acceptL: 'Rezervasyon Koşulları', acceptB: '’nı kabul ediyorum, ', consentL: 'Gizlilik ve KVKK', consentB: ' metnini okudum.',
     stepDates: 'Tarih', stepRoom: 'Oda', stepDetails: 'Bilgiler', changeRoom: 'Odayı değiştir', picked: 'Seçtiğiniz oda', nightsOf: '{n} gece', minus: 'Azalt', plus: 'Artır',
-    policy: 'Değişiklik girişten en geç 2 gün önce istenebilir; kesinleşen rezervasyonda ücret iadesi yoktur.',
     sentTitle: 'Son adım: mesajı gönderin', sent: 'Bilgilerinizle hazırlanan WhatsApp mesajı yeni pencerede açıldı. Talebinizin bize ulaşması için WhatsApp’ta “Gönder”e basın.', blocked: 'WhatsApp mesajınız hazır. Aşağıdaki düğmeyle açın ve talebinizin bize ulaşması için “Gönder”e basın.', reopen: 'WhatsApp mesajını aç',
     pendingNote: 'Bu bir rezervasyon talebidir; resepsiyonumuz doğruladığında kesinleşir.', formNote: 'Düğmeye bastığınızda bilgileriniz, tarihleriniz ve oda tipiyle hazır bir WhatsApp mesajı açılır.',
     close: 'Kapat', whatsapp: 'WhatsApp', call: 'Ara', back: 'Geri', breakfast: 'Fiyatlar sadece oda içindir; kontinental kahvaltı ayrıca ücretlendirilir.',
@@ -24,7 +23,6 @@ const L: Record<string, Record<string, string>> = {
     change: 'Change dates', name: 'Full name', phone: 'Phone / WhatsApp', email: 'Email', phoneHint: 'Enter your phone number with the country code.',
     acceptA: 'I accept the ', acceptL: 'booking terms', acceptB: ' and have read the ', consentL: 'Privacy Notice', consentB: '.',
     stepDates: 'Dates', stepRoom: 'Room', stepDetails: 'Details', changeRoom: 'Change room', picked: 'Your choice', nightsOf: '{n} nights', minus: 'Decrease', plus: 'Increase',
-    policy: 'Changes can be requested up to 2 days before arrival; confirmed bookings are non-refundable.',
     sentTitle: 'Last step: send the message', sent: 'A WhatsApp message with your details has opened in a new window. Press “Send” in WhatsApp so that your request reaches us.', blocked: 'Your WhatsApp message is ready. Open it with the button below and press “Send” so that your request reaches us.', reopen: 'Open the WhatsApp message',
     pendingNote: 'This is a booking request. It is confirmed once our reception has verified it.', formNote: 'The button opens a ready WhatsApp message with your details, dates and room type.',
     close: 'Close', whatsapp: 'WhatsApp', call: 'Call', back: 'Back', breakfast: 'Rates are room only; continental breakfast is charged separately.',
@@ -220,7 +218,6 @@ export default function BookingFlow({ lang, hotel, site, rooms, whatsapp, phone,
             <label class="field">{T.name}<input type="text" required minLength={2} maxLength={160} autocomplete="name" value={f.name} onInput={setFv('name')} /></label>
             <label class="field">{T.phone}<input type="tel" required pattern="[+0-9][0-9 \(\)\.\-]{6,}" title={T.phoneHint} maxLength={40} autocomplete="tel" value={f.contact} onInput={setFv('contact')} /></label>
             <label class="field">{T.email}<input type="email" maxLength={190} pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" autocomplete="email" value={f.email} onInput={setFv('email')} /></label>
-            <p class="bf-policy">{T.policy}</p>
             <label class="bf-check"><input type="checkbox" required checked={f.agreed} onChange={setFv('agreed')} /> <span>{T.acceptA}<a href={terms} target="_blank" rel="noopener">{T.acceptL}</a>{T.acceptB}<a href={privacy} target="_blank" rel="noopener">{T.consentL}</a>{T.consentB}</span></label>
             {err && <p class="bf-err" role="alert">{err}</p>}
             <button class="btn btn--filled bf-cta" type="submit">{T.request}</button>
