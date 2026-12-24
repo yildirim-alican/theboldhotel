@@ -45,7 +45,7 @@ Sakin, malzemeli, güvenilir.
 
 ## 1. Proje özeti
 
-The Bold Hotel Şişli 2019'dan beri Mecidiyeköy'de konuk ağırlıyor. Bu depo, otelin eski WordPress sitesinin yerine tasarlayıp geliştirdiğim sistemin tamamını içeriyor. Hedefim dört şeydi: arama sıralamasını kaybetmeden taşınmak, mobilde hızlı ve erişilebilir olmak, birden fazla dile hazır olmak ve konuğu aracı kanallar yerine doğrudan rezervasyona yönlendirmek.
+The Bold Hotel Şişli 2019'dan beri Mecidiyeköy'de konuk ağırlıyor. Bu depo, otel için tasarlayıp geliştirdiğim sistemin tamamını içeriyor. Hedefim dört şeydi: arama sıralamasını kaybetmeden taşınmak, mobilde hızlı ve erişilebilir olmak, birden fazla dile hazır olmak ve konuğu aracı kanallar yerine doğrudan rezervasyona yönlendirmek.
 
 Sistem iki parçadan oluşuyor:
 

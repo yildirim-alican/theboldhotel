@@ -8,7 +8,7 @@ ALTER TABLE tbh_rooms
 
 CREATE TABLE IF NOT EXISTS tbh_posts (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  slug VARCHAR(190) NOT NULL UNIQUE COMMENT 'URL: /the-bold-hotel/<slug>/ (eski WordPress yapısı korunur)',
+  slug VARCHAR(190) NOT NULL UNIQUE COMMENT 'URL: /the-bold-hotel/<slug>/ (yazı adresleri değişmez)',
   kind ENUM('campaign','announcement','guide') NOT NULL DEFAULT 'campaign' COMMENT 'Kampanya (yılbaşı, balayı…), duyuru veya rehber',
   lang VARCHAR(10) NOT NULL DEFAULT 'tr',
   title VARCHAR(200) NOT NULL,

@@ -50,9 +50,10 @@ final class Health
             $add('Misafir talepleri', $c ? 'bad' : 'ok', $label, $c ? "$c $noun 24 saatten uzun süredir bekliyor." : "Bekleyen eski $noun yok.", "/admin/$box", 'Aç');
         }
 
-        $transport = env('MAIL_TRANSPORT', 'mail');
-        $mailOk = $transport === 'mail' || ($transport === 'smtp' && env('SMTP_HOST'));
-        $add('Sistem', $mailOk ? 'ok' : 'bad', 'Talep bildirim e-postası', $mailOk ? 'Gönderim ayarlı. Alıcı: ' . env('LEAD_NOTIFY_TO', '—') : 'E-posta gönderimi ayarlı değil. ' . self::SUPPORT);
+        $missing = Mailer::missing(); $last = Mailer::lastResult();
+        $add('Sistem', $missing || ($last && !$last['ok']) ? 'bad' : 'ok', 'Form bildirim e-postası', $missing
+            ?? ($last && !$last['ok'] ? 'Son gönderim başarısız (' . date('d.m.Y H:i', (int)$last['at']) . '): ' . $last['error'] : 'Gönderim ayarlı. Alıcı: ' . env('LEAD_NOTIFY_TO') . ($last ? '. Son gönderim: ' . date('d.m.Y H:i', (int)$last['at']) : '')),
+            '/admin/entegrasyonlar', 'Deneme gönder');
         $files = glob(backup_dir() . '/db-*.sql.gz') ?: [];
         $newest = $files ? max(array_map('filemtime', $files)) : 0;
         $fresh = $newest > time() - 2 * 86400;

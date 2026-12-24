@@ -41,6 +41,17 @@ final class AdminSystem
         if ($post) {
             $provider = (string)($_POST['provider'] ?? '');
             $action = (string)($_POST['action'] ?? '');
+            if ($action === 'mail_test') {
+                // Alıcı formdan alınmaz: yalnızca .env içindeki LEAD_NOTIFY_TO adresine gider
+                if (!rate_limit('mailtest:u' . $u['id'], 5, 600)) flash('Çok fazla deneme. 10 dakika sonra yeniden deneyin.', 'err');
+                else {
+                    try {
+                        Mailer::notify('[The Bold] E-posta denemesi', "Bu ileti paneldeki deneme düğmesiyle gönderildi.\nTarih: " . date('d.m.Y H:i') . "\nİletişim ve kurumsal form iletileri bu adrese gelecek.");
+                        flash('Deneme iletisi gönderildi: ' . env('LEAD_NOTIFY_TO') . '. Gelen kutusuna ve spam klasörüne bakın.');
+                    } catch (\Throwable $e) { flash('Deneme iletisi gönderilemedi: ' . $e->getMessage(), 'err'); }
+                }
+                redirect('/admin/entegrasyonlar');
+            }
             if (!isset($providers[$provider])) { flash('Bilinmeyen sağlayıcı.', 'err'); redirect('/admin/entegrasyonlar'); }
             if ($action === 'google_start' && $provider === 'google_oauth') {
                 if (!Integrations::googleConfigured()) { flash('Google bağlantısı henüz hazırlanmadı. Teknik destek ekibine iletin.', 'err'); redirect('/admin/entegrasyonlar'); }
@@ -65,7 +76,7 @@ final class AdminSystem
             $rows[$k] = $r + ['cfg' => Integrations::config($k), 'secret_fields' => []];
             if ($r['secret_enc']) { try { $rows[$k]['secret_fields'] = array_keys(Integrations::secrets($k)); } catch (\Throwable) {} }
         }
-        render('integrations', ['title' => 'Bağlantılar', 'providers' => $providers, 'rows' => $rows,
+        render('integrations', ['title' => 'Bağlantılar', 'mail' => ['missing' => Mailer::missing(), 'last' => Mailer::lastResult(), 'to' => (string)env('LEAD_NOTIFY_TO', ''), 'from' => Mailer::fromAddress()], 'providers' => $providers, 'rows' => $rows,
             'secretsReady' => Secrets::available(), 'googleReady' => Integrations::googleConfigured(),
             'adsTxt' => Integrations::adsTxtLine(Integrations::config('adsense')['publisher_id'] ?? null)]);
     }

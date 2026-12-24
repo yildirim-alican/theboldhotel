@@ -3,7 +3,8 @@ declare(strict_types=1);
 namespace TBH;
 
 /**
- * E-posta altyapısı (Composer yok). Talep bildirimleri LEAD_NOTIFY_TO adresine gider.
+ * E-posta altyapısı (Composer yok). İletişim ve kurumsal form iletileri LEAD_NOTIFY_TO adresine gider.
+ * Rezervasyon talepleri e-postayla gönderilmez: misafirin WhatsApp mesajıyla gelir ve panele kaydolur (bkz. notifies).
  *
  * MAIL_TRANSPORT:
  *   smtp : SMTP sunucusuna doğrudan bağlanır (önerilen; info@theboldhotel.com posta kutusuyla kimlik doğrulama)
@@ -16,13 +17,41 @@ final class Mailer
     private const LABELS = ['booking_request' => 'Rezervasyon talebi', 'medical' => 'Sağlık turizmi mesajı', 'agent' => 'Acenta mesajı', 'contact' => 'İletişim mesajı', 'partner' => 'Kurumsal mesaj'];
     private const TOPICS = ['medical' => 'Sağlık turizmi', 'agency' => 'Acenta ve tur operatörü', 'corporate' => 'Kurumsal anlaşma'];
 
+    /** Bu form türü e-postayla bildirilir mi? Rezervasyon yalnızca WhatsApp ile alınır (HMS bağlantısı açıksa e-posta da gider). */
+    public static function notifies(string $type): bool { return $type !== 'booking_request' || booking_api(); }
+
+    /** Gönderim ayarı eksikse nedeni, tamamsa null. */
+    public static function missing(): ?string
+    {
+        if (!self::recipients((string)env('LEAD_NOTIFY_TO', ''))) return 'Alıcı adresi (LEAD_NOTIFY_TO) boş ya da geçersiz.';
+        $transport = env('MAIL_TRANSPORT', 'mail');
+        if ($transport === 'log') return 'Gönderim kapalı (MAIL_TRANSPORT=log).';
+        if ($transport !== 'smtp') return null;
+        if (!env('SMTP_HOST')) return 'SMTP sunucusu (SMTP_HOST) boş.';
+        return env('SMTP_USER') && !env('SMTP_PASS') ? 'SMTP parolası (SMTP_PASS) boş.' : null;
+    }
+
+    /** Son gönderimin sonucu: ['ok' => bool, 'at' => zaman, 'error' => ?string]; hiç gönderim yoksa null. */
+    public static function lastResult(): ?array
+    {
+        $r = json_decode((string)@file_get_contents(storage_path('cache') . '/mail-son.json'), true);
+        return is_array($r) && isset($r['ok'], $r['at']) ? $r : null;
+    }
+
+    /** Alıcılara (LEAD_NOTIFY_TO) gönderir ve sonucu panel için saklar; hata istisna olarak iletilir. */
+    public static function notify(string $subject, string $body, ?string $replyTo = null): void
+    {
+        $save = fn(bool $ok, ?string $error) => @file_put_contents(storage_path('cache') . '/mail-son.json', json_encode(['ok' => $ok, 'at' => time(), 'error' => $error], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE), LOCK_EX);
+        try { self::send((string)env('LEAD_NOTIFY_TO', ''), $subject, $body, $replyTo); }
+        catch (\Throwable $e) { $save(false, mb_substr($e->getMessage(), 0, 250)); throw $e; }
+        $save(true, null);
+    }
+
     public static function notifyLead(int $id): void
     {
         try {
-            $to = env('LEAD_NOTIFY_TO');
-            if (!$to) return;
             $l = q('SELECT * FROM tbh_leads WHERE id = ?', [$id])->fetch();
-            if (!$l) return;
+            if (!$l || !self::notifies($l['type'])) return;
             $topic = $l['type'] === 'partner' && isset(self::TOPICS[$l['subtype']]) ? ' (' . self::TOPICS[$l['subtype']] . ')' : '';
             $subject = '[The Bold] ' . (self::LABELS[$l['type']] ?? $l['type']) . $topic . ' #' . $id . ' – ' . $l['name'];
             $lines = [];
@@ -32,7 +61,7 @@ final class Mailer
             foreach (json_decode($l['payload'] ?? '{}', true) ?: [] as $k => $v) $lines[] = ($k === 'message' ? 'Mesaj' : $k) . ': ' . $v;
             $lines[] = '';
             $lines[] = 'Panel: ' . rtrim(env('SITE_URL', ''), '/') . '/admin/' . ($l['type'] === 'booking_request' ? 'talepler' : 'mesajlar') . '?id=' . $id;
-            self::send($to, $subject, implode("\n", $lines), $l['email'] ?: null);
+            self::notify($subject, implode("\n", $lines), $l['email'] ?: null);
         } catch (\Throwable $e) {
             error_log('[tbh] e-posta bildirimi gönderilemedi: ' . $e->getMessage());
         }

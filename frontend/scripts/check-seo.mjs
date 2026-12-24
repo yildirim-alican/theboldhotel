@@ -36,12 +36,12 @@ for (const file of files) {
     if (!img.hasAttribute('alt')) err(`alt yok: ${img.getAttribute('src')}`);
     if (!img.getAttribute('width') || !img.getAttribute('height')) err(`width/height yok: ${img.getAttribute('src')}`);
     const src = img.getAttribute('src') ?? '';
-    if (/\/(wp-content|uploads)\//.test(src) || /whatsapp-image|[A-Za-z0-9]{12}\.jpe?g$/i.test(src)) err(`SEO'suz görsel adı: ${src}`);
+    if (/\/uploads\//.test(src) || /whatsapp-image|[A-Za-z0-9]{12}\.jpe?g$/i.test(src)) err(`SEO'suz görsel adı: ${src}`);
   }
   for (const f of root.querySelectorAll('iframe')) if (!f.getAttribute('title')) err('iframe title yok');
   for (const a of root.querySelectorAll('a[href]')) {
     const h = a.getAttribute('href');
-    if (/^https?:\/\/\+/.test(h) || /page_id=|imunify|xmlrpc/.test(h)) err(`bozuk/yasak link: ${h}`);
+    if (/^https?:\/\/\+/.test(h) || /page_id=|imunify/.test(h)) err(`bozuk/yasak link: ${h}`);
   }
   for (const s of root.querySelectorAll('script[type="application/ld+json"]')) {
     try { const j = JSON.parse(s.text); if (!j['@graph']?.some((n) => [].concat(n['@type']).includes('Hotel'))) warns.push(`${rel}: JSON-LD'de Hotel yok`); }

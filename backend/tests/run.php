@@ -129,6 +129,7 @@ check('Analytics: değişim yüzdesi', TBH\Analytics::change(150, 100) === 50 &&
 proc_close($srv);
 $log = is_file($rec) ? (string)file_get_contents($rec) : '';
 check('e-posta: SMTP oturumu tamamlanır', $ok && str_contains($log, 'MAIL FROM:<info@theboldhotel.com>') && str_contains($log, 'RCPT TO:<info@theboldhotel.com>') && str_contains($log, 'S: 250 2.0.0 queued'));
+check('e-posta: rezervasyon bildirilmez, diğer konular bildirilir', booking_api() || (!Mailer::notifies('booking_request') && Mailer::notifies('contact') && Mailer::notifies('partner') && Mailer::notifies('medical') && Mailer::notifies('agent')));
 check('e-posta: SMTP kimlik doğrulama', str_contains($log, 'C: AUTH LOGIN') && str_contains($log, 'S: 235 ok'));
 @unlink($rec); @unlink($rec . '.ready');
 

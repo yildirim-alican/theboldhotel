@@ -150,7 +150,7 @@ CREATE TABLE IF NOT EXISTS tbh_faqs (
 CREATE TABLE IF NOT EXISTS tbh_media (
   id VARCHAR(120) NOT NULL PRIMARY KEY COMMENT 'Kısa kimlik; dosya adı = the-bold-hotel-sisli-<id>',
   folder VARCHAR(120) NOT NULL COMMENT '/media/<folder>/',
-  legacy_file VARCHAR(190) NULL COMMENT 'Eski WordPress dosya adı (301 için)',
+  legacy_file VARCHAR(190) NULL COMMENT 'Eski dosya adı (301 için)',
   focus VARCHAR(20) NOT NULL DEFAULT '50% 50%' COMMENT 'object-position odak noktası',
   featured TINYINT(1) NOT NULL DEFAULT 0,
   photographer VARCHAR(120) NULL,

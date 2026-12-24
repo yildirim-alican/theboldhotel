@@ -3,6 +3,15 @@
 <?php if (!$secretsReady): ?>
   <div class="flash warn">Gizli anahtar alanları şu an kapalı. Teknik destek ekibine iletin.</div>
 <?php endif ?>
+<h2>E-posta</h2>
+<div class="card" id="int-eposta">
+  <?php $bad = $mail['missing'] || ($mail['last'] && !$mail['last']['ok']); ?>
+  <div class="row" style="justify-content:space-between"><strong>Form bildirimleri</strong><span class="pill <?= $bad ? 'bad' : 'good' ?>"><?= $mail['missing'] ? 'Ayar eksik' : ($bad ? 'Hata' : 'Ayarlı') ?></span></div>
+  <p class="muted">İletişim ve kurumsal form iletileri <b><?= e($mail['to'] ?: '—') ?></b> adresine gider (gönderen: <?= e($mail['from']) ?>). Rezervasyonlar e-postayla gelmez; WhatsApp ile alınır.</p>
+  <?php if ($mail['missing']): ?><p class="counter bad"><?= e($mail['missing']) ?> Sunucudaki tbh-backend/.env dosyasından düzeltin.</p><?php endif ?>
+  <?php if ($mail['last']): ?><p class="<?= $mail['last']['ok'] ? 'muted' : 'counter bad' ?>">Son gönderim: <?= e(date('d.m.Y H:i', (int)$mail['last']['at'])) ?><?= $mail['last']['ok'] ? ', başarılı' : '. Hata: ' . e($mail['last']['error']) ?></p><?php endif ?>
+  <form method="post"><?= csrf_field() ?><div class="actions"><button class="btn ghost" name="action" value="mail_test" <?= $mail['missing'] ? 'disabled' : '' ?>>Deneme iletisi gönder</button></div></form>
+</div>
 <?php
 $statusLabel = ['connected' => 'Bağlı', 'error' => 'Hata', 'disconnected' => 'Bağlı değil'];
 $statusClass = ['connected' => 'good', 'error' => 'bad', 'disconnected' => ''];

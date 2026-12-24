@@ -128,6 +128,11 @@ if (setup) {
   for (const [k, v] of Object.entries({ APP_ENV: 'production', APP_SALT: hex(32), APP_KEY: crypto.randomBytes(32).toString('base64'), EXPORT_TOKEN: hex(32), INDEXNOW_KEY: hex(16), SETUP_KEY: adminUser ? '' : hex(16), SHARED_ROOT: side ? '1' : '0', BEHIND_CLOUDFLARE: '0' })) {
     env = env.replace(new RegExp(`^${k}=.*$`, 'm'), `${k}=${v}`);
   }
+  // Elle girilecek satırlar dosyada göze çarpsın
+  for (const [k, note] of Object.entries({
+    DB_NAME: 'DOLDURUN: cPanel > MySQL Databases ekranındaki tam veritabanı adı (hesap_ önekiyle)', DB_USER: 'DOLDURUN: tam kullanıcı adı (hesap_ önekiyle)', DB_PASS: 'DOLDURUN: bu kullanıcının parolası (en az 20 karakter)',
+    SMTP_PASS: 'DOLDURUN: SMTP_USER posta kutusunun parolası', SECURITY_ALERT_TO: 'DOLDURUN: güvenlik uyarılarının gideceği e-posta', LEAD_NOTIFY_TO: 'KONTROL EDİN: iletişim ve kurumsal form iletilerinin gideceği adres (rezervasyonlar e-postayla gitmez)', ADMIN_IP_ALLOWLIST: 'İSTEĞE BAĞLI: sabit IP adresiniz varsa yazın',
+  })) env = env.replace(new RegExp(`^${k}=`, 'm'), `# >>> ${note}\n${k}=`);
   fs.writeFileSync(path.join(app, '.env'), env, { mode: 0o600 });
   // IndexNow anahtar dosyası: arama motorları bildirimi bu dosyayla doğrular
   const inKey = env.match(/^INDEXNOW_KEY=(\w+)/m)[1];
@@ -202,19 +207,149 @@ const steps = preview
     ...(side ? [setup ? 'PHP sürümü: https://www.theboldhotel.com/api/health adresini açın. "Sunucuda eksik: PHP 8.2" yazarsa MultiPHP Manager\'a DOKUNMAYIN (mevcut siteyi etkiler); public_html/_app/.htaccess içindeki üç AddHandler satırının başındaki # işaretini silin. Bu yalnızca panelin sürümünü değiştirir.' : '']
       : setup || !phpHandler ? [`cPanel > MultiPHP Manager: dosyalar yüklendikten SONRA alan adı için PHP 8.3 (en az 8.2) seçip Apply deyin (seçili görünse de).${phpHandler ? '' : ' Bu paket sürüm satırı içermez; ayarı her yüklemeden sonra yineleyin ya da işleyiciyi (ör. ea-php83) .env.paket dosyasına PHP_HANDLER olarak yazın.'}`] : []).filter(Boolean),
     ...(setup ? [
-      'Dosya Yöneticisi > tbh-backend/.env: DB_NAME, DB_USER, DB_PASS (önekli tam adlar), SMTP_PASS ve SECURITY_ALERT_TO alanlarını doldurun. APP_KEY değerini güvenli bir yere de kaydedin. Dosya iznini 600 yapın.',
+      'Dosya Yöneticisi > tbh-backend/.env > Edit: "# >>>" ile işaretli satırları doldurun (DB_NAME, DB_USER, DB_PASS, SMTP_PASS, SECURITY_ALERT_TO). Değerleri tırnaksız ve boşluksuz yazın. APP_KEY değerini güvenli bir yere de kaydedin. Dosya iznini 600 yapın.',
       adminUser
-        ? `HEMEN https://www.theboldhotel.com/admin/ adresine girin: kullanıcı adı ${adminUser}, parola size bildirilen varsayılan parola. Doğrulayıcı uygulamayı (Google Authenticator vb.) bağlayın ve istenen yeni parolayı belirleyin. Bunu ilk yapan kişi hesabın sahibi olur; bu yüzden ertelemeyin.`
+        ? `HEMEN https://www.theboldhotel.com/admin/ adresine girin: kullanıcı adı ${adminUser}, parola otel yetkilisinin size ayrıca ilettiği varsayılan parola (bu dosyada yazmaz). Doğrulayıcı uygulamayı (Google Authenticator vb.) bağlayın ve istenen yeni parolayı belirleyin. Bunu ilk yapan kişi hesabın sahibi olur; bu yüzden ertelemeyin.`
         : `https://www.theboldhotel.com/admin/kurulum adresini açın, .env içindeki SETUP_KEY ile ${hasDump ? '' : 'tabloları ve başlangıç içeriğini kurup '}ilk yöneticiyi oluşturun. Sonra SETUP_KEY satırını boşaltın.`,
-      `cPanel > Cron Jobs:  15 4 * * *  ${phpBin} $HOME/tbh-backend/cron/daily.php >> $HOME/tbh-backend/storage/cron.log 2>&1`,
-      ...(side ? ['Kontrol: https://www.theboldhotel.com/ (mevcut site), /tr/, /en/ ve /admin/ açılmalı. Mevcut sitenin yönetimi /wp-admin/ adresindedir; /admin/ artık yeni paneldir. Yönlendirmeleri /tr/ ve /en/ adreslerine verin. Geri almak için public_html içinden yalnızca paketle gelen klasör ve dosyaları silin.'] : []),
+      'Zamanlanmış görevleri (cron) aşağıdaki D bölümüne göre ekleyin.',
+      ...(side ? ['Kontrol: https://www.theboldhotel.com/ (mevcut site), /tr/, /en/ ve /admin/ açılmalı. /admin/ adresi yeni yönetim panelidir. Yönlendirmeleri /tr/ ve /en/ adreslerine verin. Geri almak için public_html içinden yalnızca paketle gelen klasör ve dosyaları silin.'] : []),
     ] : [
       'Panele girin; veritabanı güncellemesi istenirse "Veritabanını güncelle" düğmesine basın.',
       'Kaldırılan sayfaların klasörlerini public_html/tr ve public_html/en içinden elle silin.',
     ]),
   ];
 if (!preview && !side && !phpHandler) console.warn('\nUyarı: .env.paket içinde PHP_HANDLER (ör. ea-php83) yok; .htaccess cPanel PHP sürüm satırı içermiyor, sunucu varsayılan PHP sürümü kullanılır.');
-fs.writeFileSync(path.join(out, 'OKU.txt'), `The Bold Hotel — yayın paketi ${name}\nİçerik kaynağı: ${panel}\nPHP işleyicisi: ${phpHandler || '(tanımsız: sunucu varsayılanı)'}\nAyrıntılı rehber: docs/cpanel-kurulum.md\n\n${steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n`);
+// İlk kurulumda adımların önüne girilecek bilgiler, sonuna panel ayarları ve kontrol listesi eklenir.
+const intro = `BU DOSYA KİME? Sistemi sunucuya kuracak geliştirici için yazıldı; projeyi önceden bilmeniz gerekmez.
+
+NE KURULUYOR?
+  The Bold Hotel'in yeni sitesi (hazır HTML) ile PHP yönetim paneli. ${side ? 'Alan adının kökündeki mevcut site çalışmaya devam eder; yeni sistem onun yanına eklenir.' : 'Alan adının köküne tek başına kurulur.'}
+    /tr/  /en/     Türkçe ve İngilizce site
+    /admin/        yönetim paneli
+    /api/          formların kaydedildiği uç noktalar
+  Rezervasyon: misafir formu doldurur, WhatsApp mesajı hazır açılır; talep ayrıca panele kaydolur. Rezervasyon için E-POSTA GÖNDERİLMEZ.
+  Diğer konular (iletişim, kurumsal, sağlık turizmi, acenta): SMTP ile e-postaya gider ve panele kaydolur.
+
+GEREKENLER
+  cPanel ve FTP erişimi, PHP 8.2+ (önerilen 8.3; pdo_mysql, mbstring, openssl, curl), MySQL 8 ya da MariaDB 10.6+, Apache ya da LiteSpeed.
+  Sunucuda Composer, Node.js ya da SSH gerekmez.
+
+PAKETTEKİLER
+    public_html/     web köküne eklenecek klasörler (sunucudaki public_html ile birleşir)
+    tbh-backend/     panelin kaynak kodu ve .env ayar dosyası; public_html'in YANINDA durur, içine konmaz
+    tbh-backups/     günlük veritabanı yedeklerinin yazılacağı klasör
+    veritabani.sql   phpMyAdmin ile içe aktarılacak veritabanı; sunucuya yüklenmez
+
+
+`;
+const inputs = `A. GİRİLECEK BİLGİLER — başlamadan hazırlayın
+Dosya: tbh-backend/.env ("# >>>" ile işaretli satırlar)
+
+  ZORUNLU
+  [ ] DB_NAME            veritabanının tam adı, ör. hesap_tbh            cPanel > MySQL Databases
+  [ ] DB_USER            veritabanı kullanıcısının tam adı, ör. hesap_app  cPanel > MySQL Databases
+  [ ] DB_PASS            bu kullanıcının parolası (en az 20 karakter)      cPanel > MySQL Databases
+  [ ] SMTP_PASS          info@theboldhotel.com posta kutusunun parolası    cPanel > Email Accounts
+  [ ] SECURITY_ALERT_TO  güvenlik ve yedek uyarılarının gideceği e-posta
+
+  KONTROL EDİN (dolu gelir)
+  [ ] LEAD_NOTIFY_TO     info@theboldhotel.com   iletişim ve kurumsal form iletileri buraya gelir (rezervasyonlar gelmez); birden fazlaysa virgülle ayırın
+  [ ] SMTP_HOST / PORT   mail.theboldhotel.com / 465 (ssl)
+  [ ] SMTP_USER          info@theboldhotel.com   başka bir kutu kullanılacaksa MAIL_FROM ile birlikte değiştirin
+
+  İSTEĞE BAĞLI
+  [ ] ADMIN_IP_ALLOWLIST sabit IP adresiniz varsa panel yalnızca oradan açılır; IP'niz değişiyorsa BOŞ bırakın (panele giremezsiniz)
+  [ ] GOOGLE_OAUTH_*, GSC_SERVICE_ACCOUNT_FILE   Google arama verisi panelde görünsün istenirse
+
+  DEĞİŞTİRMEYİN: APP_KEY, APP_SALT, EXPORT_TOKEN, INDEXNOW_KEY, SHARED_ROOT. BOOKING_API=0 kalsın, HMS_* alanları boş kalsın (rezervasyon WhatsApp ile gelir).
+
+
+B. İLETİŞİM VE REZERVASYON FORMLARI
+Formlar sistemin kendi parçasıdır; eklenti ya da dış form hizmeti kurulmaz.
+
+  KONU                                    SAYFA                          NASIL ULAŞIR               PANELDE
+  Rezervasyon                             her sayfadaki Rezervasyon      yalnızca WhatsApp          Rezervasyonlar
+  İletişim                                /tr/iletisim/ /en/contact/     e-posta (SMTP)             Mesajlar
+  Kurumsal, sağlık turizmi, acenta        /tr/kurumsal/ /en/corporate/  e-posta (SMTP)             Mesajlar
+
+  1) WhatsApp (rezervasyon)
+     Numara: Panel > Ayarlar > Otel bilgileri > WhatsApp numarası (şu an +905421743434).
+     Ek ayar, API anahtarı ya da e-posta gerekmez. Misafir WhatsApp'ta Gönder'e basmazsa mesaj gelmez; talep yine de panelde görünür.
+  2) E-posta (diğer konular) — mevcut info@theboldhotel.com kutusunun SMTP bilgileriyle çalışır. tbh-backend/.env:
+       MAIL_TRANSPORT=smtp
+       SMTP_HOST=mail.theboldhotel.com
+       SMTP_PORT=465
+       SMTP_SECURE=ssl
+       SMTP_USER=info@theboldhotel.com
+       SMTP_PASS=            <-- posta kutusunun mevcut parolası; YAZILMASI GEREKEN TEK ALAN
+       MAIL_FROM=info@theboldhotel.com       (SMTP_USER ile aynı kutu olmalı)
+       LEAD_NOTIFY_TO=info@theboldhotel.com  (iletilerin geleceği adres)
+     Gelen iletide "Yanıtla" doğrudan formu dolduran kişiye gider. Kutunun parolası değişirse SMTP_PASS da güncellenir.
+  [ ] cPanel > Email Accounts: info@theboldhotel.com kutusunu doğrulayın. Parolayı bilmiyorsanız kutunun sahibine sorun; sıfırlarsanız kutuyu kullanan telefon ve bilgisayarlarda da değiştirmek gerekir.
+  [ ] cPanel > Email Deliverability: SPF ve DKIM satırları "Valid" olmalı; değilse Repair deyin (iletiler spam'e düşmesin).
+  [ ] Panele girdikten sonra: Ayarlar > Bağlantılar > Form bildirimleri > "Deneme iletisi gönder". Hata olursa nedeni aynı yerde yazar.
+
+
+C. KURULUM ADIMLARI
+`;
+const after = `
+
+D. ZAMANLANMIŞ GÖREVLER (CRON) — elle eklenir
+Yer: cPanel > Cron Jobs > Add New Cron Job. Zaman alanlarını ve komutu ayrı ayrı girin. Saatler sunucu saatidir.
+
+[ ] 1. Günlük bakım (ZORUNLU): veritabanı yedeği (30 gün saklanır), 2 yıldan eski taleplerin KVKK gereği anonimleştirilmesi, günlük kayıtlarının temizliği.
+       Dakika 15 | Saat 4 | Gün * | Ay * | Haftanın günü *
+       ${phpBin} $HOME/tbh-backend/cron/daily.php >> $HOME/tbh-backend/storage/cron.log 2>&1
+[ ] 2. Haftalık güvenlik denetimi (ÖNERİLİR): bulguları SECURITY_ALERT_TO adresine e-postayla gönderir.
+       Dakika 30 | Saat 4 | Gün * | Ay * | Haftanın günü 1
+       ${phpBin} $HOME/tbh-backend/bin/security-audit.php --url=https://www.theboldhotel.com --mail >> $HOME/tbh-backend/storage/cron.log 2>&1
+[ ] 3. tbh-backend/cron/channels.php: EKLEMEYİN. Yalnızca BOOKING_API=1 iken (HMS bağlantısı) gerekir; şu an kapalı.
+
+Cron'un PHP sürümü: komuttaki PHP 8.2 ya da üstü olmalı. Sitenin PHP sürümünden farklı olabilir. Eskiyse komutun başındaki yolu sunucuda bulunanla değiştirin:
+       /usr/local/bin/ea-php83   ya da   /opt/cpanel/ea-php83/root/usr/bin/php   ya da (CloudLinux) /opt/alt/php83/usr/bin/php
+Hemen denemek için: 1. görevi birkaç dakika sonrasına ayarlayın, çalışınca 04:15'e geri alın. Beklenen sonuç:
+       tbh-backups/ içinde db-<tarih>.sql.gz dosyası ve tbh-backend/storage/cron.log içinde "Yedek (...)" satırı.
+Dosya oluşmadıysa cron.log dosyasındaki hatayı okuyun. Yedekleri ayda bir bilgisayara da indirin.
+
+
+E. KURULUMDAN SONRA PANELDEN GİRİLECEKLER
+[ ] Ayarlar > Otel bilgileri: telefon, WhatsApp (+905421743434) ve adresin doğruluğunu kontrol edin. Boş gelen alanlar: fiyat aralığı, kahvaltı dahil mi, arama motoru doğrulama kodları.
+[ ] Kullanıcılar: kendi e-postanızla ikinci bir yönetici hesabı açın; telefonunuz kaybolursa panele bununla girersiniz.
+[ ] Ayarlar > Bağlantılar: Google Tag Manager kimliğinin sizin hesabınıza ait olduğunu doğrulayın; kullanıyorsanız Analytics ve Meta Pixel kimliklerini girin.
+[ ] KVKK metni: "Veri sorumlusu" bölümünde yalnızca otel adı ve adresi var. Şirketin tam ticaret unvanını (varsa MERSİS ve KEP bilgisini) hukuk danışmanınızla netleştirip ekletin.
+Not: Panelde değiştirilen otel bilgileri ve sayfa metinleri siteye, yeni bir güncelleme paketi hazırlanıp yüklenince yansır.
+
+
+F. ÇALIŞIYOR MU? SON KONTROL
+[ ] https://www.theboldhotel.com/${side ? ' mevcut siteyi eskisi gibi açıyor' : ' Türkçe siteye gidiyor'}
+[ ] /tr/ ve /en/ açılıyor, dil değiştirme çalışıyor
+[ ] /api/health adresinde "ok": true yazıyor (false ise .env içindeki DB_ bilgileri yanlıştır)
+[ ] Panel > Ayarlar > Bağlantılar > "Deneme iletisi gönder": ileti geldi (spam klasörüne de bakın)
+[ ] /tr/iletisim/ ve /tr/kurumsal/ formlarından birer deneme: hem e-postaya hem panelde Mesajlar ekranına düştü
+[ ] Rezervasyon denemesi: WhatsApp mesajı bilgilerle hazır açıldı, talep panelde Rezervasyonlar ekranında göründü, e-posta GELMEDİ (doğrusu budur)
+[ ] Ertesi gün: panelde Genel bakış > Site sağlığı bölümünde "Günlük cron" ve "Veri yedeği" satırları sorunsuz
+[ ] Google Search Console > Site haritaları: https://www.theboldhotel.com/sitemap-index.xml
+
+
+G. SORUN GİDERME
+  "Sunucuda eksik: ..."          PHP sürümü ya da uzantısı uygun değil; C bölümündeki PHP adımına bakın.
+  500 / "Beklenmeyen bir hata"   .env içindeki DB_ bilgileri yanlış ya da veritabani.sql içe aktarılmamış. Ayrıntı: public_html/_app/error_log
+  /tr/ açılıyor, /admin/ 404     admin, api ya da _app klasöründeki .htaccess yüklenmemiş (FTP'de gizli dosyaları gösterin).
+  Panel sayfası kod olarak iniyor ya da 503  _app/.htaccess içinde seçilen PHP sürümü sunucuda kurulu değil.
+  Giriş kilitlendi               5'ten fazla hatalı denemede 15 dakika bekleyin.
+  2FA kodu kabul edilmiyor       telefonun saatini otomatik ayara alın.
+  E-posta gelmiyor               Panel > Ayarlar > Bağlantılar ekranındaki hataya bakın. "535" ya da "authentication": SMTP_PASS yanlış.
+                                 "bağlantı kurulamadı": SMTP_PORT=587 ve SMTP_SECURE=tls deneyin; olmazsa MAIL_TRANSPORT=mail yazın.
+  Rezervasyon e-postası gelmiyor Hata değil: rezervasyonlar yalnızca WhatsApp ile gelir.
+
+
+H. TESLİM EDERKEN VE SONRASI
+[ ] Otel yetkilisine kendi yönetici hesabını açın; varsayılan admin hesabını kullanmaya devam etmeyecekseniz kapatın.
+[ ] APP_KEY değerini otel yetkilisine güvenli biçimde iletin: kaybolursa 2FA kayıtları okunamaz.
+[ ] FTP, cPanel ve veritabanı parolalarını e-posta ya da sohbette düz metin olarak paylaşmayın; iş bitince geçici erişimleri kapatın.
+[ ] Bu ilk kurulum paketini bir daha YÜKLEMEYİN: sunucudaki .env dosyasını ezer. Sonraki değişiklikler için "canlı güncelleme paketi" istenir (.env içermez).
+`;
+fs.writeFileSync(path.join(out, 'OKU.txt'), `${`The Bold Hotel — yayın paketi ${name}\nİçerik kaynağı: ${panel}\nPHP işleyicisi: ${phpHandler || '(tanımsız: sunucu varsayılanı)'}\n${setup ? '\nBölümleri sırayla uygulayın ve biten satırın [ ] kutusunu işaretleyin.\n' : ''}\n${setup ? intro : ''}${setup ? inputs : ''}${steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n${setup ? after : ''}`.replace(/\n/g, '\r\n')}`);
 
 // 4) Paketi denetle: yanlışlıkla giren bir sır ya da betik yüklemeden önce yakalanır
 const files = fs.readdirSync(out, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => path.relative(out, path.join(f.parentPath, f.name)).replaceAll('\\', '/'));
