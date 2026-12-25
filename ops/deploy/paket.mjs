@@ -330,7 +330,11 @@ F. ÇALIŞIYOR MU? SON KONTROL
 [ ] /tr/iletisim/ ve /tr/kurumsal/ formlarından birer deneme: ileti e-postaya düştü (panele kaydolmaz)
 [ ] Rezervasyon denemesi: bir oda sayfasından tarih seçildi, WhatsApp mesajı o oda, bilgiler ve site adresiyle hazır açıldı (panele kaydolmaz, e-posta gelmez; doğrusu budur)
 [ ] Ertesi gün: panelde Genel bakış > Site sağlığı bölümünde "Günlük cron" ve "Veri yedeği" satırları sorunsuz
-[ ] Google Search Console > Site haritaları: https://www.theboldhotel.com/sitemap-index.xml
+[ ] Google Search Console > Site haritaları: https://www.theboldhotel.com/sitemap-index.xml${side ? `
+[ ] robots.txt: pakette YOKTUR, mevcut sitenin dosyası kullanılır; silmeyin ve değiştirmeyin, yalnızca sonuna şu satırı ekleyin:
+       Sitemap: https://www.theboldhotel.com/sitemap-index.xml
+     public_html içinde robots.txt dosyası görünmüyorsa içeriği mevcut sitenin yönetim panelindeki SEO ayarlarından gelir; satırı oradan ekleyin, yeni dosya oluşturmayın.
+     Kontrol: https://www.theboldhotel.com/robots.txt adresinde eski satırlar duruyor, yeni satır da görünüyor. /tr/ ya da /en/ için "Disallow" satırı olmamalı.` : ''}
 
 
 G. SORUN GİDERME
